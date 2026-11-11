@@ -12,3 +12,5 @@
 | s3verl 21-260 | 2026-11-10 | fast recipe + vLLM kept resident (free_cache_engine=False), resumed from step 20 | 21-260 | 154 / 164 | 2.77M | 3.1% | 26.1% | 18.3% | 9.1% | 8.6% | 18.6% |
 | ab_A 262-264 | 2026-11-11 | A/B baseline from step-260 checkpoint | 262-264 | 150 / 150 | 2.72M | 3.0% | 27.1% | 19.0% | 9.1% | 9.1% | 19.1% |
 | ab_B 262-264 | 2026-11-11 | + early old log-probs during generation, pinned weight push | 262-264 | 146 / 146 | 2.78M | 2.9% | 18.9% | 19.0% | 9.6% | 9.6% | 19.2% |
+| mode colocate_async 262-265 | 2026-11-11 | MODE=colocate_async: 2 batches in flight, train on the first 64 finished teams, partial rollouts | 262-265 | 134 / 134 | 2.85M | 4.2% | 23.3% | 18.9% | 10.8% | 10.8% | 19.1% |
+| mode separate_async 2+2, 2-5 | 2026-11-11 | MODE=separate_async: 2 training + 2 rollout GPUs, hostshm weight sync (from the step-260 HF export) | 2-5 | 137 / 137 | 2.80M | – | 19.5% | 16.7% | 10.3% | 10.3% | 16.9% |

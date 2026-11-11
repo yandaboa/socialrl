@@ -17,14 +17,16 @@ RUNS = [  # (label, change, log, model, steps or None)
     ("s3verl 21-260", "fast recipe + vLLM kept resident (free_cache_engine=False), resumed from step 20", f"{C}/s3verl/train.log", "qwen3_5_4b", (21, 260)),
     ("ab_A 262-264", "A/B baseline from step-260 checkpoint", f"{C}/s3verl_ab_A/train.log", "qwen3_5_4b", (262, 264)),
     ("ab_B 262-264", "+ early old log-probs during generation, pinned weight push", f"{C}/s3verl_ab_B/train.log", "qwen3_5_4b", (262, 264)),
+    ("mode colocate_async 262-265", "MODE=colocate_async: 2 batches in flight, train on the first 64 finished teams, partial rollouts", f"{C}/s3verl_mode_colo/train.log", "qwen3_5_4b", (262, 265)),
+    ("mode separate_async 2+2, 2-5", "MODE=separate_async: 2 training + 2 rollout GPUs, hostshm weight sync (from the step-260 HF export)", f"{C}/s3verl_mode_sep22/train.log", "qwen3_5_4b", (2, 5), 2),
 ]
 
 DATES = {"s3verl 1-20": "2026-11-08", "repro · Poly-EPO, Qwen3-4B-Base, no aiter": "2026-11-02", "repro · Poly-EPO, Qwen3-4B-Base, aiter": "2026-10-30"}  # run dates (logs were copied later)
 rows = []
-for label, change, log, model, steps in RUNS:
+for label, change, log, model, steps, *tg in RUNS:   # optional 6th field: training GPUs (separate_async)
     if not os.path.exists(log):
         continue
-    r = summarize(log, model, 4, steps)
+    r = summarize(log, model, 4, steps, train_gpus=tg[0] if tg else None)
     if not r:
         continue
     r.pop("per_step")

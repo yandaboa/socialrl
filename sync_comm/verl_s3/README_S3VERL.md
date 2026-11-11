@@ -69,3 +69,33 @@ runs at ~17.7k tok/s end-to-end = the single-GPU microbenchmark (17.8k) — FSDP
 - Context parallelism (Ulysses) would not help: sequences fit, trainer is compute-bound, CP only adds communication.
 Defaults left at FULL_SHARD + checkpointing + 64k. Knobs: `GRAD_CKPT`, `ACTOR_MAX_TOK`, `RESHARD`, `PREFETCH`, `NOSYNC`,
 `FSDP_STRATEGY=NO_SHARD` (patch 06).
+
+## Trainer modes (sync / colocate_async / separate_async)
+
+`MODE=sync|colocate_async|separate_async ./run_verl_s3.sh` selects verl's v1 trainer loop. The agent loop, reward, optimiser
+settings and logs are identical in all three; only the scheduling of rollout vs. training differs.
+
+| MODE | GPUs | what a step waits for | weights reach vLLM |
+|---|---|---|---|
+| `sync` | all GPUs alternate rollout / training | every team of the step's batch | after the step (shm push) |
+| `colocate_async` | same GPUs; (1+`WARMUP`) batches in flight | the first `PROMPTS` finished teams; the rest are paused during training and resume on the new weights | after the step, then generation resumes |
+| `separate_async` | `TRAIN_GPUS` train, the others generate without pause | `MINI` finished teams per local update (`PROMPTS/MINI` updates per step) | after the step, over `WEIGHT_BACKEND` (default `hostshm`: `hostshm_checkpoint_engine.py`, one /dev/shm file; verl's nccl backend fails on this node, RCCL rejects the group) |
+
+Knobs: `WARMUP` (batches prefetched), `MAX_STALE` / `STALE_STRATEGY` (policy versions a team may span; drop or wait),
+`TRAIN_GPUS`, `HYBRID` / `HYBRID_SWITCH` (lendable rollout replicas on the training GPUs), `MODEL_PATH`, `PROMPTS`, `MINI`, `TEAM_N`.
+
+What makes the harness mode-agnostic (`s3_agent_loop.py`, `async_rl/s3_rollout.py`):
+- streams go straight to a replica's HTTP endpoint, so they bypass verl's abort/resume client. Before every (re)submission
+  a 1-token request goes through verl's client: it parks while the replica is paused, is re-routed if the replica left the
+  rotation, and returns the replica's policy version.
+- a stream that the server aborts (finish_reason `abort`), that closes without a finish reason, or that delivers nothing
+  for `S3_STALL_S` (60 s) is resubmitted as prompt + tokens received so far with the remaining budget. A partially emitted
+  stop string at the cut is trimmed so the server can still match it.
+- every agent records the min/max policy version of its tokens (`min/max_global_steps` → replay-buffer staleness control);
+  team records carry `ver_min`, `ver_max`, `submit_step`, `resumes`, `mixed_agents`. `step` = version the team started on.
+
+Extra patches needed by the async modes: `10_vllm_pause_mode.py` (verl 0.9.1 calls `pause_generation` with a keyword vLLM
+0.32 no longer has), `09_early_logprob_async.py` (early old-log-probs only at the first local update of a step).
+FSDP checkpoints are sharded per training-GPU count: `fsdp_ckpt_to_hf.py` rebuilds a full HF model so a run can continue
+with a different `TRAIN_GPUS` (optimizer state is not carried over).
+Comparison runs: `patches/run_mode.sh TAG STEPS MODE=... [FROM_HF=1]` → `/workspace/ckpt/s3verl_mode_TAG`.

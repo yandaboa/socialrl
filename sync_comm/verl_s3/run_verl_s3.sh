@@ -5,7 +5,7 @@
 #   colocate_async  same GPUs, partial rollouts: (1+WARMUP) batches are in flight, a step trains on the first PROMPTS
 #                   finished teams, unfinished ones are paused during training and resume on the new weights.
 #   separate_async  TRAIN_GPUS train, the other GPUs generate without pause; weights are pushed after every step
-#                   (WEIGHT_BACKEND, default nccl = RCCL); HYBRID=True also puts lendable rollout replicas on the training GPUs.
+#                   (WEIGHT_BACKEND, default hostshm = hostshm_checkpoint_engine.py, one /dev/shm file); HYBRID=True also puts lendable rollout replicas on the training GPUs.
 #   Async knobs: WARMUP (batches prefetched), MAX_STALE / STALE_STRATEGY (policy versions a team may span: drop | wait).
 # Speed settings (see SPEEDUPS in README_S3VERL.md): streamed pieces, aiter unified attention, MTP x2 drafts, fla varlen conv,
 # fused linear+logprob, 64k-token micro-batches.
@@ -27,11 +27,11 @@ case $MODE in
     MODE_ARGS="trainer.v1.trainer_mode=separate_async trainer.v1.separate_async.num_warmup_batches=${WARMUP:-1} \
       trainer.v1.separate_async.parameter_sync_step=$((PROMPTS / MINI)) trainer.v1.separate_async.hybrid_rollout.enable_switch=${HYBRID_SWITCH:-False} \
       actor_rollout_ref.hybrid_engine=${HYBRID:-False} actor_rollout_ref.rollout.nnodes=1 actor_rollout_ref.rollout.n_gpus_per_node=$ROLLOUT_GPUS \
-      actor_rollout_ref.rollout.checkpoint_engine.backend=${WEIGHT_BACKEND:-nccl} $ASYNC_ARGS" ;;
+      actor_rollout_ref.rollout.checkpoint_engine.backend=${WEIGHT_BACKEND:-hostshm} actor_rollout_ref.rollout.checkpoint_engine.custom_backend_module=hostshm_checkpoint_engine $ASYNC_ARGS" ;;
   *) echo "unknown MODE=$MODE"; exit 1 ;;
 esac
 echo "MODE=$MODE train_gpus=$TRAIN_GPUS rollout_gpus=${ROLLOUT_GPUS:-colocated} prompts=$PROMPTS x $TEAM_N mini=$MINI"
-MODEL=$(ls -d $HF_HOME/hub/models--Qwen--Qwen3.5-4B/snapshots/*| head -1)
+MODEL=${MODEL_PATH:-$(ls -d $HF_HOME/hub/models--Qwen--Qwen3.5-4B/snapshots/*| head -1)}   # MODEL_PATH: start from other weights (e.g. fsdp_ckpt_to_hf.py output)
 [ -f $OUT/data/val.parquet ] || python3 $V/prep_data.py $OUT/data
 # judge replicas: one per GPU in JUDGE_GPUS (ports 8100+gpu); the agent loop round-robins over them
 JUDGE_GPUS=${JUDGE_GPUS:-0 1 2 3}; JURLS=()

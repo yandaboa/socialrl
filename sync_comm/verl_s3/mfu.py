@@ -55,21 +55,23 @@ def fwdbwd_flops(model, T, mean_len):
     return achieved_tflops * 1e12
 
 
-def step_mfu(d, model, gpus, testing_inside_step):
+def step_mfu(d, model, gpus, testing_inside_step, train_gpus=None):
     T, L = d["perf/total_num_tokens"], d["prompt_length/mean"] + d["response_length/mean"]
     F3 = fwdbwd_flops(model, T, L); F1 = F3 / 3; cap = gpus * PEAK
+    tcap = (train_gpus or gpus) * PEAK   # separate_async: update / old log-probs run on the training GPUs only
     extra = (d.get("timing_s/testing", 0.0) if testing_inside_step else 0.0) + d.get("timing_s/save_checkpoint", 0.0)
     core = d["timing_s/step"] - extra
     return {"T": T, "flops_per_token_fwdbwd": F3 / T, "core_step": core,
-            "update": F3 / (d["timing_s/update_actor"] * cap),
+            "update": F3 / (d["timing_s/update_actor"] * tcap),
             # with early old log-probs most of the pass runs inside generation: count that time too (it overlaps rollout)
-            "old_log_prob": F1 / ((d["timing_s/old_log_prob"] + d.get("early_logprob/time_during_gen", 0.0)) * cap),
-            "rollout": F1 / (d["timing_s/gen"] * cap), "e2e": 5 * F1 / (core * cap), "logged_actor": d.get("perf/mfu/actor"),
+            "old_log_prob": F1 / ((d["timing_s/old_log_prob"] + d.get("early_logprob/time_during_gen", 0.0)) * tcap),
+            # separate_async: timing_s/gen is only the trainer's wait for samples, not rollout time -> not measurable from the log
+            "rollout": F1 / (d["timing_s/gen"] * cap) if train_gpus is None else None, "e2e": 5 * F1 / (core * cap), "logged_actor": d.get("perf/mfu/actor"),
             "gen": d["timing_s/gen"], "olp": d["timing_s/old_log_prob"], "upd": d["timing_s/update_actor"], "sync": d.get("timing_s/update_weights"),
             "val_ckpt": d.get("timing_s/testing", 0.0) + d.get("timing_s/save_checkpoint", 0.0)}
 
 
-def summarize(path, model="qwen3_5_4b", gpus=4, steps=None, testing_inside_step=None):
+def summarize(path, model="qwen3_5_4b", gpus=4, steps=None, testing_inside_step=None, train_gpus=None):
     S = parse_log(path)
     if steps:
         S = {k: v for k, v in S.items() if steps[0] <= k <= steps[1]}
@@ -79,7 +81,7 @@ def summarize(path, model="qwen3_5_4b", gpus=4, steps=None, testing_inside_step=
     if testing_inside_step is None:  # old verl wraps validation inside the step timer
         tv = [v for v in S.values() if v.get("timing_s/testing")]
         testing_inside_step = bool(tv) and all(v["timing_s/step"] >= v["timing_s/testing"] + v["timing_s/gen"] for v in tv)
-    rows = {k: step_mfu(v, model, gpus, testing_inside_step) for k, v in sorted(S.items())}
+    rows = {k: step_mfu(v, model, gpus, testing_inside_step, train_gpus) for k, v in sorted(S.items())}
     m = lambda key: st.mean(r[key] for r in rows.values() if r[key] is not None) if any(r[key] is not None for r in rows.values()) else None
     core = m("core_step"); wall = core + sum(r["val_ckpt"] for r in rows.values()) / len(rows)
     F1 = m("T") * m("flops_per_token_fwdbwd") / 3
