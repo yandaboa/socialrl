@@ -38,6 +38,10 @@ from gen_s3 import Board  # noqa: E402
 from gen_sync import SUFFIX  # noqa: E402
 
 TEAM_N = int(os.environ.get("S3_TEAM_N", "8"))
+TEAMS_PER = int(os.environ.get("S3_TEAMS_PER_PROBLEM", "1"))     # training: teams per problem (rollout.n = TEAM_N * TEAMS_PER); eval: 1
+# member   = Poly-EPO per-agent advantage inside one team (zero-sum within the team; needs TEAM_N > 4)
+# team_loo = every member gets its team's set score minus the mean set score of the OTHER teams on the same problem
+OBJECTIVE = os.environ.get("S3_OBJECTIVE", "team_loo" if TEAMS_PER > 1 else "member")
 ALLOWANCE = int(os.environ.get("S3_ALLOWANCE", "6144"))
 RESP_MAX = int(os.environ.get("S3_RESP_MAX", "12288"))
 MAXLEN = int(os.environ.get("S3_MAXLEN", "16384"))
@@ -80,7 +84,7 @@ def _judge():
 def polyepo_adv(scores, clusters, n_set=4):
     """per-response Poly-EPO advantage (mean over the n_set-subsets containing it of set score - mean set score); set score
     = mean correctness x (#distinct non-degenerate clusters) / n_set.  Same as async_rl/rl_train.py and the repro's core_algos."""
-    n = len(scores)
+    n = len(scores); n_set = min(n_set, n)
     subsets = list(itertools.combinations(range(n), n_set))
     adv = np.zeros(n); cnt = np.zeros(n)
     ss = np.array([np.mean([scores[i] for i in s]) * len({clusters[i] for i in s if clusters[i] != 100}) / n_set for s in subsets])
@@ -261,6 +265,20 @@ def _write(kind, rec, team, problem, gt):
                   open(os.path.join(d, f"{kind}_step{rec['step']}_{rec['uid'][:8]}.json"), "w"), ensure_ascii=False)
 
 
+async def _group(tasks):
+    """All teams of one problem; with the team_loo objective the reward of every member of team k is
+    f_k - mean_{j != k} f_j, f = the team's set score (mean correctness x distinct clusters / team size)."""
+    teams = await asyncio.gather(*tasks)
+    f = [float(t["rec"]["set_score"]) for t in teams]
+    for k, t in enumerate(teams):
+        t["rec"].update(team_idx=k, teams_per_problem=len(teams), objective=OBJECTIVE if len(teams) > 1 else "member")
+        if OBJECTIVE == "team_loo" and len(teams) > 1:
+            base = (sum(f) - f[k]) / (len(teams) - 1)
+            t["adv"] = np.full(len(t["sc"]), f[k] - base)
+            t["rec"].update(team_adv=f[k] - base, loo_baseline=base)
+    return teams
+
+
 class S3TeamAgentLoop(AgentLoopBase):
     async def run(self, sampling_params: dict[str, Any], **kwargs) -> AgentLoopOutput:
         uid = str(kwargs["uid"])
@@ -270,14 +288,17 @@ class S3TeamAgentLoop(AgentLoopBase):
         kind = "val" if kwargs.get("data_source") == "math_500" else "train"
         ent = _TEAMS.get(uid)
         if ent is None:
-            runner = VerlS3(self.server_manager, self.tokenizer)
-            ent = _TEAMS[uid] = {"task": asyncio.ensure_future(runner.team(uid, problem, gt, TEAM_N)), "next": 0, "done": 0}
+            K = 1 if kind == "val" else TEAMS_PER
+            tasks = [asyncio.ensure_future(VerlS3(self.server_manager, self.tokenizer).team(f"{uid}-t{i}" if K > 1 else uid, problem, gt, TEAM_N)) for i in range(K)]
+            ent = _TEAMS[uid] = {"task": asyncio.ensure_future(_group(tasks)), "next": 0, "done": 0, "K": K}
         k = ent["next"]; ent["next"] += 1
-        team = await ent["task"]
+        teams = await ent["task"]
         ent["done"] += 1
-        if ent["done"] >= TEAM_N:
+        if ent["done"] >= TEAM_N * ent["K"]:
             _TEAMS.pop(uid, None)
-        if k == 0:
+        team = teams[(k // TEAM_N) % len(teams)]      # session k -> team k // TEAM_N, member k % TEAM_N
+        if k % TEAM_N == 0 and k // TEAM_N < len(teams):
+            team["rec"]["problem_uid"] = uid
             team["rec"]["submit_step"] = int(kwargs["global_steps"]) if kwargs.get("global_steps") is not None else None
             _write(kind, team["rec"], team, problem, gt)
         st = team["res"][k % TEAM_N]
@@ -292,7 +313,7 @@ class S3TeamAgentLoop(AgentLoopBase):
         rec = team["rec"]
         extra = {"acc": float(team["sc"][k % TEAM_N]), "team_acc": rec["acc"], "clusters": float(rec["clusters"]), "set_score": rec["set_score"],
                  "sends": float(st["n_send"]), "recv": float(st["n_recv"]), "pushes": float(st["n_push"]), "stop": float(st["finish"] == "stop"),
-                 "gen_tokens": float(st["used"] + st.get("final_used", 0))}
+                 "gen_tokens": float(st["used"] + st.get("final_used", 0)), "team_adv": float(team["adv"][k % TEAM_N])}
         return AgentLoopOutput(prompt_ids=st["seq"][:pl], response_ids=resp, response_mask=mask, response_logprobs=lps, reward_score=float(team["adv"][k % TEAM_N]),
                                num_turns=1 + len(st["transcript"]), metrics=AgentLoopMetrics(generate_sequences=rec["t_rollout"], compute_score=rec["t_judge"]),
                                extra_fields={"reward_extra_info": extra, "turn_scores": [], "tool_rewards": [], "min_global_steps": int(st["ver"][0] if st["ver"][0] is not None else 0), "max_global_steps": int(st["ver"][1] if st["ver"][1] is not None else 0)})

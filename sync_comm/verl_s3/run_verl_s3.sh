@@ -16,7 +16,10 @@ source /workspace/s3verl/venv/bin/activate
 export HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export PYTHONPATH=$V:$S:$S/async_rl CLUSTER_PROMPTS=$S/cluster_prompts.py S3_LOG_DIR=$OUT/teams
 export VERL_FORCE_SHM=1 VERL_DROP_TIED_LMHEAD=1 VERL_FLA_CONV=${FLA_CONV:-1} RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES=1 VLLM_ROCM_USE_AITER=${AITER:-1} S3_STREAM=${STREAM:-1} S3_EARLY_LOGPROB=${EARLY_LOGPROB:-0} S3_EARLY_CHUNK=${EARLY_CHUNK:-8} VERL_PIN_SHM=${PIN_SHM:-0} TOKENIZERS_PARALLELISM=false VERL_FSDP_STRATEGY=${FSDP_STRATEGY:-}
-MODE=${MODE:-sync}; NGPU=${NGPU:-4}; PROMPTS=${PROMPTS:-64}; MINI=${MINI:-32}; TEAM_N=${TEAM_N:-8}; export S3_TEAM_N=$TEAM_N
+MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams x TEAM_N agents (default 32 x 8 x 4 = 1024 agents/step), MINI problems per gradient step.
+# TEAMS_PER > 1: team-level reward with a leave-one-out baseline over the other teams of the problem (S3_OBJECTIVE=team_loo).
+# The runs up to step 260 were PROMPTS=64 MINI=32 TEAM_N=8 TEAMS_PER=1 (per-agent Poly-EPO advantage inside one team of 8).
+PROMPTS=${PROMPTS:-32}; MINI=${MINI:-16}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
 # response cap = generated + injected tokens after the prompt; the harness stops an agent before it (no truncation in training)
 RESP_CAP=${RESP_CAP:-8192}; export S3_RESP_MAX=$RESP_CAP
 ASYNC_ARGS="trainer.v1.sampler.max_off_policy_threshold=${MAX_STALE:-4} trainer.v1.sampler.max_off_policy_strategy=${STALE_STRATEGY:-drop}"
@@ -32,7 +35,7 @@ case $MODE in
       actor_rollout_ref.rollout.checkpoint_engine.backend=${WEIGHT_BACKEND:-hostshm} actor_rollout_ref.rollout.checkpoint_engine.custom_backend_module=hostshm_checkpoint_engine $ASYNC_ARGS" ;;
   *) echo "unknown MODE=$MODE"; exit 1 ;;
 esac
-echo "MODE=$MODE train_gpus=$TRAIN_GPUS rollout_gpus=${ROLLOUT_GPUS:-colocated} prompts=$PROMPTS x $TEAM_N mini=$MINI"
+echo "MODE=$MODE train_gpus=$TRAIN_GPUS rollout_gpus=${ROLLOUT_GPUS:-colocated} problems=$PROMPTS x $TEAMS_PER teams x $TEAM_N agents, mini=$MINI, cap=$RESP_CAP"
 MODEL=${MODEL_PATH:-$(ls -d $HF_HOME/hub/models--Qwen--Qwen3.5-4B/snapshots/*| head -1)}   # MODEL_PATH: start from other weights (e.g. fsdp_ckpt_to_hf.py output)
 [ -f $OUT/data/val.parquet ] || python3 $V/prep_data.py $OUT/data
 # judge replicas: one per GPU in JUDGE_GPUS (ports 8100+gpu); the agent loop round-robins over them
@@ -68,13 +71,13 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.actor.fsdp_config.use_no_sync_for_gradient_accumulation=${NOSYNC:-False} \
   actor_rollout_ref.rollout.name=vllm actor_rollout_ref.rollout.mode=async actor_rollout_ref.rollout.tensor_model_parallel_size=1 \
   actor_rollout_ref.rollout.gpu_memory_utilization=${GPU_UTIL:-0.45} actor_rollout_ref.rollout.max_model_len=16384 \
-  actor_rollout_ref.rollout.max_num_seqs=${MAX_SEQS:-256} actor_rollout_ref.rollout.max_num_batched_tokens=${MAXBATCH:-16384} \
+  actor_rollout_ref.rollout.max_num_seqs=${MAX_SEQS:-512} actor_rollout_ref.rollout.max_num_batched_tokens=${MAXBATCH:-16384} \
   actor_rollout_ref.rollout.enforce_eager=${EAGER:-False} actor_rollout_ref.rollout.free_cache_engine=${FREE_CACHE:-True} \
   +actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=${ROLLOUT_ATTN:-ROCM_AITER_UNIFIED_ATTN} \
   actor_rollout_ref.rollout.load_format=auto actor_rollout_ref.rollout.disable_log_stats=False actor_rollout_ref.rollout.skip_tokenizer_init=False \
   actor_rollout_ref.model.mtp.enable=${MTP:-True} actor_rollout_ref.model.mtp.enable_rollout=${MTP:-True} actor_rollout_ref.model.mtp.enable_train=False \
   actor_rollout_ref.model.mtp.method=mtp actor_rollout_ref.model.mtp.num_speculative_tokens=${MTP_TOKENS:-2} \
-  actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=4096 actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$TEAM_N \
+  actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=4096 actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$((TEAM_N * TEAMS_PER)) \
   actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=${LOGP_MAX_TOK:-65536} \
   actor_rollout_ref.rollout.val_kwargs.n=$TEAM_N actor_rollout_ref.rollout.val_kwargs.do_sample=True \
   actor_rollout_ref.rollout.val_kwargs.temperature=1.0 actor_rollout_ref.rollout.val_kwargs.top_p=1.0 \

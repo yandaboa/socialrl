@@ -260,6 +260,30 @@ svg .mut { fill: var(--muted); }
     </ul>
   </div>
 </section>
+<section>
+  <div class="q">Update 6 · Nov 11</div>
+  <h2>New batch shape: 32 problems × 8 teams × 4 agents, team-level reward</h2>
+  <p class="lede">Now the launcher default. Teams have 4 agents, each problem is attempted by 8 independent teams, and a step holds 1,024 agents (256 per GPU, twice as many as before) on 32 problems instead of 64. Every member of a team gets the same reward: the team's set score (mean correctness × distinct solution clusters ÷ 4) minus the mean set score of the other 7 teams on that problem. The response cap is 8,192 (was 12,288). Smoke test: 3 sync steps from the step-260 policy.</p>
+  <div class="fig" style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr><th></th><th>agents/step</th><th>rollout</th><th>old log-probs</th><th>update</th><th>step</th><th>tokens/step</th><th>trained tok/s</th></tr></thead>
+      <tbody>
+        <tr><td>before · 64 problems × 1 team of 8 (sync)</td><td>512</td><td>91 s</td><td>10 s</td><td>43 s</td><td>150 s</td><td>2.72M</td><td>18.0k</td></tr>
+        <tr><td>now · 32 problems × 8 teams of 4 (sync)</td><td>1,024</td><td>135 s</td><td>23 s</td><td>96 s</td><td>263 s</td><td>5.88M</td><td><b>22.4k (+24%)</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notes">
+    <ul>
+      <li><b>Twice the agents cost 1.5× the rollout time,</b> so rollout throughput per GPU rises by about a third, as the concurrency sweep predicted. Trainer phases scale with tokens, so the whole step gains 24% in trained tokens per second.</li>
+      <li><b>The reward is no longer zero-sum inside a team.</b> Team advantages in the test ranged from −0.38 to +0.72 and average zero across the 8 teams of a problem; all four teammates share the same value, so a message that helps a teammate now helps the sender.</li>
+    </ul>
+    <ul>
+      <li><b>Not yet combined with the async modes.</b> This test ran in sync mode; colocated async with this batch shape is untested.</li>
+      <li>Evaluation keeps one team per problem (now a team of 4), so its set-score numbers are not comparable with the earlier team-of-8 evals.</li>
+    </ul>
+  </div>
+</section>
 </div>
 
 <script>
