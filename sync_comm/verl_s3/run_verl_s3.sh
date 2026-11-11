@@ -20,6 +20,8 @@ MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams
 # TEAMS_PER > 1: team-level reward with a leave-one-out baseline over the other teams of the problem (S3_OBJECTIVE=team_loo).
 # The runs up to step 260 were PROMPTS=64 MINI=32 TEAM_N=8 TEAMS_PER=1 (per-agent Poly-EPO advantage inside one team of 8).
 PROMPTS=${PROMPTS:-32}; MINI=${MINI:-16}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
+# TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
+export S3_TEAM_SCORE=${TEAM_SCORE:-set}
 # response cap = generated + injected tokens after the prompt; the harness stops an agent before it (no truncation in training)
 RESP_CAP=${RESP_CAP:-8192}; export S3_RESP_MAX=$RESP_CAP
 ASYNC_ARGS="trainer.v1.sampler.max_off_policy_threshold=${MAX_STALE:-4} trainer.v1.sampler.max_off_policy_strategy=${STALE_STRATEGY:-drop}"

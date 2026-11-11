@@ -42,6 +42,8 @@ TEAMS_PER = int(os.environ.get("S3_TEAMS_PER_PROBLEM", "1"))     # training: tea
 # member   = Poly-EPO per-agent advantage inside one team (zero-sum within the team; needs TEAM_N > 4)
 # team_loo = every member gets its team's set score minus the mean set score of the OTHER teams on the same problem
 OBJECTIVE = os.environ.get("S3_OBJECTIVE", "team_loo" if TEAMS_PER > 1 else "member")
+# team_loo score f: "set" = mean correctness x distinct clusters / team size (Poly-EPO set score); "acc" = mean correctness only (baseline)
+TEAM_SCORE = os.environ.get("S3_TEAM_SCORE", "set")
 ALLOWANCE = int(os.environ.get("S3_ALLOWANCE", "6144"))
 RESP_MAX = int(os.environ.get("S3_RESP_MAX", "12288"))
 MAXLEN = int(os.environ.get("S3_MAXLEN", "16384"))
@@ -269,13 +271,13 @@ async def _group(tasks):
     """All teams of one problem; with the team_loo objective the reward of every member of team k is
     f_k - mean_{j != k} f_j, f = the team's set score (mean correctness x distinct clusters / team size)."""
     teams = await asyncio.gather(*tasks)
-    f = [float(t["rec"]["set_score"]) for t in teams]
+    f = [float(t["rec"]["acc" if TEAM_SCORE == "acc" else "set_score"]) for t in teams]
     for k, t in enumerate(teams):
         t["rec"].update(team_idx=k, teams_per_problem=len(teams), objective=OBJECTIVE if len(teams) > 1 else "member")
         if OBJECTIVE == "team_loo" and len(teams) > 1:
             base = (sum(f) - f[k]) / (len(teams) - 1)
             t["adv"] = np.full(len(t["sc"]), f[k] - base)
-            t["rec"].update(team_adv=f[k] - base, loo_baseline=base)
+            t["rec"].update(team_adv=f[k] - base, loo_baseline=base, team_score=TEAM_SCORE)
     return teams
 
 
