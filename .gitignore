@@ -1,0 +1,22 @@
+# model checkpoints / weights
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+**/ckpt/
+
+# raw rollout dumps (15-95MB each; regenerate with sync_comm/gen_*.py)
+*.pkl
+
+# nested clone of github.com/ifdita-hasan/polyepo -- its own repo.
+# Local unpushed work is snapshotted in polyepo_patches/.
+/polyepo/
+
+# misc
+__pycache__/
+*.pyc
+*.prof
+.claude/
+.DS_Store

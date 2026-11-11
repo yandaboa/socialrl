@@ -1,0 +1,46 @@
+INFO 10-29 09:18:37 [__init__.py:216] Automatically detected platform rocm.
+vllm 0.11.1.dev0+gb8b302cde.d20261029
+INFO 10-29 09:18:38 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'max_model_len': 4096, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.3, 'disable_log_stats': True, 'enforce_eager': True, 'disable_custom_all_reduce': True, 'model': 'Qwen/Qwen3-1.7B-Base'}
+INFO 10-29 09:18:38 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO 10-29 09:18:38 [model.py:1510] Using max model len 4096
+INFO 10-29 09:18:39 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 10-29 09:18:39 [__init__.py:381] Cudagraph is disabled under eager mode
+WARNING 10-29 09:18:39 [__init__.py:3036] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+INFO 10-29 09:18:41 [__init__.py:216] Automatically detected platform rocm.
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:42 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:42 [core.py:77] Initializing a V1 LLM engine (v0.11.1.dev0+gb8b302cde.d20261029) with config: model='Qwen/Qwen3-1.7B-Base', speculative_config=None, tokenizer='Qwen/Qwen3-1.7B-Base', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qwen/Qwen3-1.7B-Base, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+[rank0]:[W1029 09:18:43.977147454 ProcessGroupGloo.cpp:527] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:43 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:43 [gpu_model_runner.py:2602] Starting to load model Qwen/Qwen3-1.7B-Base...
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:44 [gpu_model_runner.py:2634] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:44 [rocm.py:253] Using Triton Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:44 [weight_utils.py:392] Using model weights format ['*.safetensors']
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:44 [weight_utils.py:450] No model.safetensors.index.json found in remote.
+[1;36m(EngineCore_DP0 pid=17434)[0;0m Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+[1;36m(EngineCore_DP0 pid=17434)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.12s/it]
+[1;36m(EngineCore_DP0 pid=17434)[0;0m Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.12s/it]
+[1;36m(EngineCore_DP0 pid=17434)[0;0m 
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:45 [default_loader.py:267] Loading weights took 1.22 seconds
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:46 [gpu_model_runner.py:2653] Model loading took 3.3164 GiB and 1.595274 seconds
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:53 [gpu_worker.py:298] Available KV cache memory: 75.67 GiB
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:53 [kv_cache_utils.py:1087] GPU KV cache size: 708,464 tokens
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:53 [kv_cache_utils.py:1091] Maximum concurrency for 4,096 tokens per request: 172.96x
+[1;36m(EngineCore_DP0 pid=17434)[0;0m WARNING 10-29 09:18:53 [cudagraph_dispatcher.py:106] cudagraph dispatching keys are not initialized. No cudagraph will be used.
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:53 [core.py:210] init engine (profile, create kv cache, warmup model) took 7.16 seconds
+[1;36m(EngineCore_DP0 pid=17434)[0;0m INFO 10-29 09:18:53 [__init__.py:381] Cudagraph is disabled under eager mode
+INFO 10-29 09:18:54 [llm.py:306] Supported_tasks: ['generate']
+init 15.9 s
+Adding requests:   0%|          | 0/64 [00:00<?, ?it/s]Adding requests: 100%|██████████| 64/64 [00:00<00:00, 4822.94it/s]
+Processed prompts:   0%|          | 0/256 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   2%|▏         | 4/256 [00:03<03:46,  1.11it/s, est. speed input: 17.78 toks/s, output: 189.21 toks/s]Processed prompts:   3%|▎         | 8/256 [00:03<01:38,  2.53it/s, est. speed input: 33.97 toks/s, output: 372.11 toks/s]Processed prompts: 100%|██████████| 256/256 [00:03<00:00,  2.53it/s, est. speed input: 914.53 toks/s, output: 14951.62 toks/s]Processed prompts: 100%|██████████| 256/256 [00:03<00:00, 67.74it/s, est. speed input: 914.53 toks/s, output: 14951.62 toks/s]
+gen 3.8 s; tokens 56502 tok/s 14896
+ Show your work.
+
+To solve \( 17 \times 23 \), we can use the distributive property of multiplication. We break down 17 into 10 and 7, then multiply each part by 23 and add the results: \((10 \times 23) + (7 \times 23) = 230 + 161 = 391\).
+
+Estimate: What estimate would you make to solve this proble
+alloc before sleep GB 0.0
+Adding requests:   0%|          | 0/1 [00:00<?, ?it/s]Adding requests: 100%|██████████| 1/1 [00:00<00:00, 4169.29it/s]
+Processed prompts:   0%|          | 0/1 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  2.84it/s, est. speed input: 5.68 toks/s, output: 45.45 toks/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  2.84it/s, est. speed input: 5.68 toks/s, output: 45.45 toks/s]Processed prompts: 100%|██████████| 1/1 [00:00<00:00,  2.84it/s, est. speed input: 5.68 toks/s, output: 45.45 toks/s]
+after wake:  not only a city where I, as a mother found her way with my baby
+xgrammar ok

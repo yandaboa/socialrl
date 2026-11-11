@@ -1,0 +1,9 @@
+RESULT mode=cg spec=none batch=256 max_tokens=4096 ignore_eos=False: prefill 31209 tok in 1.9s (16636 tok/s); decode 281
+../logs/jb_eager.log:0
+../logs/jb_cg.log:0
+RESULT url=http://127.0.0.1:8100/v1 conc=32 schema=1: 128 jobs, ~823k response tokens: 59.3s
+RESULT url=http://127.0.0.1:8100/v1 conc=128 schema=1: 128 jobs, ~823k response tokens: 21.7s
+RESULT url=http://127.0.0.1:8101/v1 conc=32 schema=1: 128 jobs, ~823k response tokens: 59.8s
+RESULT url=http://127.0.0.1:8101/v1 conc=128 schema=1: 128 jobs, ~823k response tokens: 21.0s
+RESULT url=http://127.0.0.1:8101/v1 conc=128 schema=0: 128 jobs, ~823k response tokens: 22.5s
+BENCH_DONE

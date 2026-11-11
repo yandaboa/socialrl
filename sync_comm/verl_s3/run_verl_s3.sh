@@ -1,0 +1,85 @@
+#!/bin/bash
+# s^3 coord_min Poly-EPO RL on verl 0.9.1 (FSDP actor + vLLM rollout on the 4 GPUs of mi355x-4); one judge replica per GPU.
+# MODE selects verl's v1 trainer loop; the agent loop, reward, optimisation settings and logging are the same in all three:
+#   sync            rollout and training alternate on all GPUs; a step waits for every team of its batch.
+#   colocate_async  same GPUs, partial rollouts: (1+WARMUP) batches are in flight, a step trains on the first PROMPTS
+#                   finished teams, unfinished ones are paused during training and resume on the new weights.
+#   separate_async  TRAIN_GPUS train, the other GPUs generate without pause; weights are pushed after every step
+#                   (WEIGHT_BACKEND, default nccl = RCCL); HYBRID=True also puts lendable rollout replicas on the training GPUs.
+#   Async knobs: WARMUP (batches prefetched), MAX_STALE / STALE_STRATEGY (policy versions a team may span: drop | wait).
+# Speed settings (see SPEEDUPS in README_S3VERL.md): streamed pieces, aiter unified attention, MTP x2 drafts, fla varlen conv,
+# fused linear+logprob, 64k-token micro-batches.
+# Same optimisation as async_rl/run_rl_pod.sh: 64 teams x 8, 2 mini-batches, lr 1e-6, clip 0.2/0.28, dual clip 3, grad clip 0.3,
+# seq-mean-token-sum-norm over 12288, allowance 6144, response cap 12288; eval = 100 MATH-500 problems x 1 team of 8.
+S=/workspace/sync_comm; V=$S/verl_s3; OUT=${OUT:-/workspace/ckpt/s3verl}; mkdir -p $OUT/teams
+source /workspace/s3verl/venv/bin/activate
+export HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH=$V:$S:$S/async_rl CLUSTER_PROMPTS=$S/cluster_prompts.py S3_LOG_DIR=$OUT/teams
+export VERL_FORCE_SHM=1 VERL_DROP_TIED_LMHEAD=1 VERL_FLA_CONV=${FLA_CONV:-1} RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES=1 VLLM_ROCM_USE_AITER=${AITER:-1} S3_STREAM=${STREAM:-1} S3_EARLY_LOGPROB=${EARLY_LOGPROB:-0} S3_EARLY_CHUNK=${EARLY_CHUNK:-8} VERL_PIN_SHM=${PIN_SHM:-0} TOKENIZERS_PARALLELISM=false VERL_FSDP_STRATEGY=${FSDP_STRATEGY:-}
+MODE=${MODE:-sync}; NGPU=${NGPU:-4}; PROMPTS=${PROMPTS:-64}; MINI=${MINI:-32}; TEAM_N=${TEAM_N:-8}; export S3_TEAM_N=$TEAM_N
+ASYNC_ARGS="trainer.v1.sampler.max_off_policy_threshold=${MAX_STALE:-4} trainer.v1.sampler.max_off_policy_strategy=${STALE_STRATEGY:-drop}"
+case $MODE in
+  sync) TRAIN_GPUS=$NGPU; MODE_ARGS="trainer.v1.trainer_mode=sync" ;;
+  colocate_async) TRAIN_GPUS=$NGPU; FREE_CACHE=${FREE_CACHE:-False}
+    MODE_ARGS="trainer.v1.trainer_mode=colocate_async trainer.v1.colocate_async.num_warmup_batches=${WARMUP:-1} $ASYNC_ARGS" ;;
+  separate_async) TRAIN_GPUS=${TRAIN_GPUS:-2}; ROLLOUT_GPUS=$((NGPU - TRAIN_GPUS)); FREE_CACHE=${FREE_CACHE:-False}
+    GPU_UTIL=${GPU_UTIL:-0.8}; MAX_SEQS=${MAX_SEQS:-512}
+    MODE_ARGS="trainer.v1.trainer_mode=separate_async trainer.v1.separate_async.num_warmup_batches=${WARMUP:-1} \
+      trainer.v1.separate_async.parameter_sync_step=$((PROMPTS / MINI)) trainer.v1.separate_async.hybrid_rollout.enable_switch=${HYBRID_SWITCH:-False} \
+      actor_rollout_ref.hybrid_engine=${HYBRID:-False} actor_rollout_ref.rollout.nnodes=1 actor_rollout_ref.rollout.n_gpus_per_node=$ROLLOUT_GPUS \
+      actor_rollout_ref.rollout.checkpoint_engine.backend=${WEIGHT_BACKEND:-nccl} $ASYNC_ARGS" ;;
+  *) echo "unknown MODE=$MODE"; exit 1 ;;
+esac
+echo "MODE=$MODE train_gpus=$TRAIN_GPUS rollout_gpus=${ROLLOUT_GPUS:-colocated} prompts=$PROMPTS x $TEAM_N mini=$MINI"
+MODEL=$(ls -d $HF_HOME/hub/models--Qwen--Qwen3.5-4B/snapshots/*| head -1)
+[ -f $OUT/data/val.parquet ] || python3 $V/prep_data.py $OUT/data
+# judge replicas: one per GPU in JUDGE_GPUS (ports 8100+gpu); the agent loop round-robins over them
+JUDGE_GPUS=${JUDGE_GPUS:-0 1 2 3}; JURLS=()
+for g in $JUDGE_GPUS; do
+  p=$((8100+g)); JURLS+=("http://127.0.0.1:$p/v1")
+  if ! curl -s -m 3 localhost:$p/v1/models >/dev/null; then
+    HIP_VISIBLE_DEVICES=$g nohup vllm serve Qwen/Qwen3-4B-Instruct-2507 --served-model-name judge --host 127.0.0.1 --port $p --dtype bfloat16 \
+      --gpu-memory-utilization ${JUDGE_UTIL:-0.1} --max-model-len 65536 --max-num-seqs 256 --max-num-batched-tokens ${JUDGE_MAXB:-65536} --enable-prefix-caching --attention-backend ${JUDGE_ATTN:-ROCM_AITER_UNIFIED_ATTN} > $OUT/judge_$g.log 2>&1 &
+  fi
+done
+export JUDGE_URL=$(IFS=,; echo "${JURLS[*]}")
+for i in $(seq 120); do ok=1; for u in "${JURLS[@]}"; do curl -s -m 3 ${u%/v1}/v1/models >/dev/null || ok=0; done; [ $ok = 1 ] && break; sleep 10; done
+[ $ok = 1 ] || { echo "judge failed"; exit 1; }
+echo "judge up $(date -u)"
+cd $OUT
+python3 -m verl.trainer.main_ppo \
+  algorithm.adv_estimator=grpo algorithm.norm_adv_by_std_in_grpo=False algorithm.use_kl_in_reward=False \
+  data.train_files=$OUT/data/train.parquet data.val_files=$OUT/data/val.parquet \
+  data.train_batch_size=$PROMPTS data.val_batch_size=100 data.max_prompt_length=2048 data.max_response_length=12288 \
+  data.filter_overlong_prompts=False data.truncation=error data.shuffle=True data.seed=1 data.dataloader_num_workers=2 \
+  actor_rollout_ref.model.path=$MODEL actor_rollout_ref.model.use_remove_padding=True actor_rollout_ref.model.enable_gradient_checkpointing=${GRAD_CKPT:-True} \
+  actor_rollout_ref.model.use_fused_kernels=${FUSED:-True} actor_rollout_ref.model.fused_kernel_options.impl_backend=triton \
+  actor_rollout_ref.actor.optim.lr=1e-6 actor_rollout_ref.actor.optim.weight_decay=0.01 \
+  actor_rollout_ref.actor.ppo_mini_batch_size=$MINI actor_rollout_ref.actor.use_dynamic_bsz=True \
+  actor_rollout_ref.actor.ppo_max_token_len_per_gpu=${ACTOR_MAX_TOK:-65536} \
+  actor_rollout_ref.actor.clip_ratio_low=0.2 actor_rollout_ref.actor.clip_ratio_high=0.28 actor_rollout_ref.actor.clip_ratio_c=3.0 \
+  actor_rollout_ref.actor.grad_clip=0.3 actor_rollout_ref.actor.ppo_epochs=1 \
+  actor_rollout_ref.actor.loss_agg_mode=seq-mean-token-sum-norm actor_rollout_ref.actor.loss_scale_factor=12288 \
+  actor_rollout_ref.actor.use_kl_loss=False actor_rollout_ref.actor.entropy_coeff=0 actor_rollout_ref.actor.use_torch_compile=${COMPILE:-False} \
+  actor_rollout_ref.actor.fsdp_config.param_offload=False actor_rollout_ref.actor.fsdp_config.optimizer_offload=False \
+  actor_rollout_ref.actor.fsdp_config.reshard_after_forward=${RESHARD:-True} actor_rollout_ref.actor.fsdp_config.forward_prefetch=${PREFETCH:-False} \
+  actor_rollout_ref.actor.fsdp_config.use_no_sync_for_gradient_accumulation=${NOSYNC:-False} \
+  actor_rollout_ref.rollout.name=vllm actor_rollout_ref.rollout.mode=async actor_rollout_ref.rollout.tensor_model_parallel_size=1 \
+  actor_rollout_ref.rollout.gpu_memory_utilization=${GPU_UTIL:-0.45} actor_rollout_ref.rollout.max_model_len=16384 \
+  actor_rollout_ref.rollout.max_num_seqs=${MAX_SEQS:-256} actor_rollout_ref.rollout.max_num_batched_tokens=${MAXBATCH:-16384} \
+  actor_rollout_ref.rollout.enforce_eager=${EAGER:-False} actor_rollout_ref.rollout.free_cache_engine=${FREE_CACHE:-True} \
+  +actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=${ROLLOUT_ATTN:-ROCM_AITER_UNIFIED_ATTN} \
+  actor_rollout_ref.rollout.load_format=auto actor_rollout_ref.rollout.disable_log_stats=False actor_rollout_ref.rollout.skip_tokenizer_init=False \
+  actor_rollout_ref.model.mtp.enable=${MTP:-True} actor_rollout_ref.model.mtp.enable_rollout=${MTP:-True} actor_rollout_ref.model.mtp.enable_train=False \
+  actor_rollout_ref.model.mtp.method=mtp actor_rollout_ref.model.mtp.num_speculative_tokens=${MTP_TOKENS:-2} \
+  actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=4096 actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$TEAM_N \
+  actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=${LOGP_MAX_TOK:-65536} \
+  actor_rollout_ref.rollout.val_kwargs.n=$TEAM_N actor_rollout_ref.rollout.val_kwargs.do_sample=True \
+  actor_rollout_ref.rollout.val_kwargs.temperature=1.0 actor_rollout_ref.rollout.val_kwargs.top_p=1.0 \
+  actor_rollout_ref.rollout.agent.num_workers=4 actor_rollout_ref.rollout.agent.default_agent_loop=s3_team \
+  actor_rollout_ref.rollout.agent.agent_loop_config_path=$V/agent_loops.yaml \
+  trainer.logger='["console"]' trainer.project_name=s3verl trainer.experiment_name=${EXP:-coord_min} \
+  trainer.n_gpus_per_node=$TRAIN_GPUS trainer.nnodes=1 trainer.val_before_train=${VAL_BEFORE:-True} trainer.test_freq=${TEST_FREQ:-10} \
+  trainer.total_training_steps=${STEPS:-20} trainer.total_epochs=1 trainer.save_freq=${SAVE_FREQ:-20} \
+  trainer.default_local_dir=$OUT/ckpt trainer.resume_mode=${RESUME:-disable} ${RESUME_PATH:+trainer.resume_from_path=$RESUME_PATH} trainer.max_actor_ckpt_to_keep=1 \
+  ray_kwargs.ray_init.num_cpus=64 $MODE_ARGS $EXTRA 2>&1 | tee -a $OUT/train.log

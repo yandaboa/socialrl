@@ -1,0 +1,3 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+triton gen_cg.pkl {'tokens': 312494, 'mean_abs_dlogp': 0.01130087673664093, 'p99_abs_dlogp': 0.18297889828681946, 'frac_abs_dlogp_gt1': 0.0, 'kl_k3': 0.0006260529044084251, 'kl_top20': 0.0006096168949713834}
+triton gen_aiter_eager.pkl {'tokens': 333792, 'mean_abs_dlogp': 0.029671890661120415, 'p99_abs_dlogp': 0.31285563111305237, 'frac_abs_dlogp_gt1': 7.789281948039498e-05, 'kl_k3': 0.0027894240338355303, 'kl_top20': 0.0016007387981404656}

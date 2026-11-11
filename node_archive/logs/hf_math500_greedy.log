@@ -1,0 +1,22 @@
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 293.57it/s]
+sample:
+ To convert the point \((0, 3)\) from rectangular coordinates to polar coordinates, we need to find the values of \(r\) and \(\theta\).
+
+### Step 1: Calculate \(r\)
+The formula for \(r\) in polar coordinates is:
+\[ r = \sqrt{x^2 + y^2} \]
+
+For the point \((0, 3)\):
+\[ x = 0 \]
+\[ y = 3 \]
+
+Substitute these values into the formula:
+\[ r = \sqrt{0^2 + 3^2} \]
+\[ r = \sqrt{0 + 9} \]
+\[ r = \sqrt{9} \]
+\[ r = 3 \]
+
+### Step 2: Calculate \(\theta\)
+The formula for \(\theta\) in polar coordinates is:
+\
+HF greedy (flash_attention_2) accuracy = 0.7750 over 40 prompts, 672s

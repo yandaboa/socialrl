@@ -1,0 +1,843 @@
+2026-10-30 11:08:11,439	WARNING authentication_token_setup.py:85 -- Token authentication is enabled for this Ray cluster. Set RAY_AUTH_MODE=disabled to opt out. For more information, see https://docs.ray.io/en/latest/ray-security/token-auth.html
+2026-10-30 11:08:17,106	INFO worker.py:2024 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8266 [39m[22m
+[36m(TaskRunner pid=2238835)[0m TaskRunner hostname: 92114d76a7e1, PID: 2238835
+[36m(TaskRunner pid=2238835)[0m {'actor_rollout_ref': {'actor': {'checkpoint': {'load_contents': ['model',
+[36m(TaskRunner pid=2238835)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=2238835)[0m                                                                   'extra'],
+[36m(TaskRunner pid=2238835)[0m                                                 'save_contents': ['model',
+[36m(TaskRunner pid=2238835)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=2238835)[0m                                                                   'extra']},
+[36m(TaskRunner pid=2238835)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunner pid=2238835)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunner pid=2238835)[0m                                  'clip_ratio_high': 0.28,
+[36m(TaskRunner pid=2238835)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=2238835)[0m                                  'dtype': 'bfloat16',
+[36m(TaskRunner pid=2238835)[0m                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=2238835)[0m                                  'entropy_coeff': 0,
+[36m(TaskRunner pid=2238835)[0m                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=2238835)[0m                                  'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2238835)[0m                                                  'fsdp_size': -1,
+[36m(TaskRunner pid=2238835)[0m                                                  'offload_policy': False,
+[36m(TaskRunner pid=2238835)[0m                                                  'optimizer_offload': False,
+[36m(TaskRunner pid=2238835)[0m                                                  'param_offload': False,
+[36m(TaskRunner pid=2238835)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunner pid=2238835)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2238835)[0m                                  'grad_clip': 0.3,
+[36m(TaskRunner pid=2238835)[0m                                  'kl_loss_coef': 0.0,
+[36m(TaskRunner pid=2238835)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunner pid=2238835)[0m                                  'loss_agg_mode': 'seq-mean-token-sum-norm',
+[36m(TaskRunner pid=2238835)[0m                                  'optim': {'lr': 1e-06,
+[36m(TaskRunner pid=2238835)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunner pid=2238835)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=2238835)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=2238835)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunner pid=2238835)[0m                                            'total_training_steps': -1,
+[36m(TaskRunner pid=2238835)[0m                                            'warmup_style': 'constant',
+[36m(TaskRunner pid=2238835)[0m                                            'weight_decay': 0.01},
+[36m(TaskRunner pid=2238835)[0m                                  'policy_loss': {'clip_cov_lb': 1.0,
+[36m(TaskRunner pid=2238835)[0m                                                  'clip_cov_ratio': 0.0002,
+[36m(TaskRunner pid=2238835)[0m                                                  'clip_cov_ub': 5.0,
+[36m(TaskRunner pid=2238835)[0m                                                  'kl_cov_ratio': 0.0002,
+[36m(TaskRunner pid=2238835)[0m                                                  'loss_mode': 'vanilla',
+[36m(TaskRunner pid=2238835)[0m                                                  'ppo_kl_coef': 0.1},
+[36m(TaskRunner pid=2238835)[0m                                  'ppo_epochs': 1,
+[36m(TaskRunner pid=2238835)[0m                                  'ppo_max_token_len_per_gpu': 24576,
+[36m(TaskRunner pid=2238835)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m                                  'ppo_micro_batch_size_per_gpu': 1,
+[36m(TaskRunner pid=2238835)[0m                                  'ppo_mini_batch_size': 64,
+[36m(TaskRunner pid=2238835)[0m                                  'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2238835)[0m                                               'discrete': False,
+[36m(TaskRunner pid=2238835)[0m                                               'ranks': None},
+[36m(TaskRunner pid=2238835)[0m                                  'shuffle': False,
+[36m(TaskRunner pid=2238835)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=2238835)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2238835)[0m                                  'use_dynamic_bsz': True,
+[36m(TaskRunner pid=2238835)[0m                                  'use_kl_loss': False,
+[36m(TaskRunner pid=2238835)[0m                                  'use_torch_compile': True},
+[36m(TaskRunner pid=2238835)[0m                        'hybrid_engine': True,
+[36m(TaskRunner pid=2238835)[0m                        'model': {'attn_implementation': 'flash_attention_2',
+[36m(TaskRunner pid=2238835)[0m                                  'enable_activation_offload': False,
+[36m(TaskRunner pid=2238835)[0m                                  'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=2238835)[0m                                  'external_lib': None,
+[36m(TaskRunner pid=2238835)[0m                                  'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunner pid=2238835)[0m                                  'lora_alpha': 16,
+[36m(TaskRunner pid=2238835)[0m                                  'lora_rank': 0,
+[36m(TaskRunner pid=2238835)[0m                                  'override_config': {},
+[36m(TaskRunner pid=2238835)[0m                                  'path': 'Qwen/Qwen3-4B-Base',
+[36m(TaskRunner pid=2238835)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunner pid=2238835)[0m                                  'trust_remote_code': False,
+[36m(TaskRunner pid=2238835)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=2238835)[0m                                  'use_liger': False,
+[36m(TaskRunner pid=2238835)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=2238835)[0m                                  'use_shm': False},
+[36m(TaskRunner pid=2238835)[0m                        'ref': {'entropy_checkpointing': False,
+[36m(TaskRunner pid=2238835)[0m                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=2238835)[0m                                'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2238835)[0m                                                'param_offload': True,
+[36m(TaskRunner pid=2238835)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunner pid=2238835)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2238835)[0m                                'log_prob_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2238835)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m                                'log_prob_micro_batch_size_per_gpu': 1,
+[36m(TaskRunner pid=2238835)[0m                                'log_prob_use_dynamic_bsz': True,
+[36m(TaskRunner pid=2238835)[0m                                'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2238835)[0m                                             'discrete': False,
+[36m(TaskRunner pid=2238835)[0m                                             'ranks': None},
+[36m(TaskRunner pid=2238835)[0m                                'strategy': 'fsdp',
+[36m(TaskRunner pid=2238835)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2238835)[0m                                'use_torch_compile': True},
+[36m(TaskRunner pid=2238835)[0m                        'rollout': {'calculate_log_probs': False,
+[36m(TaskRunner pid=2238835)[0m                                    'disable_log_stats': True,
+[36m(TaskRunner pid=2238835)[0m                                    'do_sample': True,
+[36m(TaskRunner pid=2238835)[0m                                    'dtype': 'bfloat16',
+[36m(TaskRunner pid=2238835)[0m                                    'enable_chunked_prefill': True,
+[36m(TaskRunner pid=2238835)[0m                                    'enforce_eager': False,
+[36m(TaskRunner pid=2238835)[0m                                    'engine_kwargs': {'sglang': {'attention_backend': None},
+[36m(TaskRunner pid=2238835)[0m                                                      'vllm': {'compilation_config': {'cudagraph_mode': 'FULL',
+[36m(TaskRunner pid=2238835)[0m                                                                                      'level': 0},
+[36m(TaskRunner pid=2238835)[0m                                                               'disable_mm_preprocessor_cache': False,
+[36m(TaskRunner pid=2238835)[0m                                                               'swap_space': None}},
+[36m(TaskRunner pid=2238835)[0m                                    'free_cache_engine': False,
+[36m(TaskRunner pid=2238835)[0m                                    'gpu_memory_utilization': 0.3,
+[36m(TaskRunner pid=2238835)[0m                                    'ignore_eos': False,
+[36m(TaskRunner pid=2238835)[0m                                    'layered_summon': False,
+[36m(TaskRunner pid=2238835)[0m                                    'load_format': 'dummy_dtensor',
+[36m(TaskRunner pid=2238835)[0m                                    'log_prob_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2238835)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m                                    'log_prob_micro_batch_size_per_gpu': 1,
+[36m(TaskRunner pid=2238835)[0m                                    'log_prob_use_dynamic_bsz': True,
+[36m(TaskRunner pid=2238835)[0m                                    'max_model_len': None,
+[36m(TaskRunner pid=2238835)[0m                                    'max_num_batched_tokens': 16384,
+[36m(TaskRunner pid=2238835)[0m                                    'max_num_seqs': 1024,
+[36m(TaskRunner pid=2238835)[0m                                    'mode': 'sync',
+[36m(TaskRunner pid=2238835)[0m                                    'multi_turn': {'completion_callback': None,
+[36m(TaskRunner pid=2238835)[0m                                                   'enable': False,
+[36m(TaskRunner pid=2238835)[0m                                                   'enable_tokenization_sanity_check': True,
+[36m(TaskRunner pid=2238835)[0m                                                   'max_turns': None,
+[36m(TaskRunner pid=2238835)[0m                                                   'tool_config_path': None,
+[36m(TaskRunner pid=2238835)[0m                                                   'use_inference_chat_template': False},
+[36m(TaskRunner pid=2238835)[0m                                    'n': 8,
+[36m(TaskRunner pid=2238835)[0m                                    'name': 'vllm',
+[36m(TaskRunner pid=2238835)[0m                                    'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2238835)[0m                                                 'discrete': False,
+[36m(TaskRunner pid=2238835)[0m                                                 'ranks': None},
+[36m(TaskRunner pid=2238835)[0m                                    'prompt_length': 1024,
+[36m(TaskRunner pid=2238835)[0m                                    'response_length': 4096,
+[36m(TaskRunner pid=2238835)[0m                                    'temperature': 1.0,
+[36m(TaskRunner pid=2238835)[0m                                    'tensor_model_parallel_size': 1,
+[36m(TaskRunner pid=2238835)[0m                                    'top_k': -1,
+[36m(TaskRunner pid=2238835)[0m                                    'top_p': 1,
+[36m(TaskRunner pid=2238835)[0m                                    'use_fire_sampling': False,
+[36m(TaskRunner pid=2238835)[0m                                    'val_kwargs': {'do_sample': True,
+[36m(TaskRunner pid=2238835)[0m                                                   'gen_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m                                                   'n': 16,
+[36m(TaskRunner pid=2238835)[0m                                                   'temperature': 1.0,
+[36m(TaskRunner pid=2238835)[0m                                                   'top_k': -1,
+[36m(TaskRunner pid=2238835)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunner pid=2238835)[0m  'algorithm': {'adv_estimator': 'polyepo',
+[36m(TaskRunner pid=2238835)[0m                'advantage_type': 'grpo',
+[36m(TaskRunner pid=2238835)[0m                'gamma': 1.0,
+[36m(TaskRunner pid=2238835)[0m                'kl_ctrl': {'horizon': 10000,
+[36m(TaskRunner pid=2238835)[0m                            'kl_coef': 0.0,
+[36m(TaskRunner pid=2238835)[0m                            'target_kl': 0.1,
+[36m(TaskRunner pid=2238835)[0m                            'type': 'fixed'},
+[36m(TaskRunner pid=2238835)[0m                'kl_penalty': 'kl',
+[36m(TaskRunner pid=2238835)[0m                'lam': 1.0,
+[36m(TaskRunner pid=2238835)[0m                'norm_adv_by_std_in_grpo': False,
+[36m(TaskRunner pid=2238835)[0m                'pass_k': 1,
+[36m(TaskRunner pid=2238835)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunner pid=2238835)[0m                'truncate_order': 16,
+[36m(TaskRunner pid=2238835)[0m                'use_kl_in_reward': False,
+[36m(TaskRunner pid=2238835)[0m                'use_pf_ppo': False},
+[36m(TaskRunner pid=2238835)[0m  'critic': {'checkpoint': {'load_contents': ['model', 'optimizer', 'extra'],
+[36m(TaskRunner pid=2238835)[0m                            'save_contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunner pid=2238835)[0m             'cliprange_value': 0.5,
+[36m(TaskRunner pid=2238835)[0m             'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2238835)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m             'forward_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=2238835)[0m             'grad_clip': 1.0,
+[36m(TaskRunner pid=2238835)[0m             'loss_agg_mode': 'seq-mean-token-sum-norm',
+[36m(TaskRunner pid=2238835)[0m             'model': {'enable_activation_offload': False,
+[36m(TaskRunner pid=2238835)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=2238835)[0m                       'external_lib': None,
+[36m(TaskRunner pid=2238835)[0m                       'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2238835)[0m                                       'fsdp_size': -1,
+[36m(TaskRunner pid=2238835)[0m                                       'offload_policy': False,
+[36m(TaskRunner pid=2238835)[0m                                       'optimizer_offload': False,
+[36m(TaskRunner pid=2238835)[0m                                       'param_offload': False,
+[36m(TaskRunner pid=2238835)[0m                                       'reshard_after_forward': True,
+[36m(TaskRunner pid=2238835)[0m                                       'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2238835)[0m                       'lora_alpha': 16,
+[36m(TaskRunner pid=2238835)[0m                       'lora_rank': 0,
+[36m(TaskRunner pid=2238835)[0m                       'override_config': {},
+[36m(TaskRunner pid=2238835)[0m                       'path': '~/models/deepseek-llm-7b-chat',
+[36m(TaskRunner pid=2238835)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunner pid=2238835)[0m                       'tokenizer_path': 'Qwen/Qwen3-4B-Base',
+[36m(TaskRunner pid=2238835)[0m                       'trust_remote_code': False,
+[36m(TaskRunner pid=2238835)[0m                       'use_remove_padding': False,
+[36m(TaskRunner pid=2238835)[0m                       'use_shm': False},
+[36m(TaskRunner pid=2238835)[0m             'optim': {'lr': 1e-05,
+[36m(TaskRunner pid=2238835)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=2238835)[0m                       'min_lr_ratio': None,
+[36m(TaskRunner pid=2238835)[0m                       'total_training_steps': -1,
+[36m(TaskRunner pid=2238835)[0m                       'warmup_style': 'constant',
+[36m(TaskRunner pid=2238835)[0m                       'weight_decay': 0.01},
+[36m(TaskRunner pid=2238835)[0m             'ppo_epochs': 1,
+[36m(TaskRunner pid=2238835)[0m             'ppo_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2238835)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m             'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=2238835)[0m             'ppo_mini_batch_size': 64,
+[36m(TaskRunner pid=2238835)[0m             'profiler': {'all_ranks': False, 'discrete': False, 'ranks': None},
+[36m(TaskRunner pid=2238835)[0m             'rollout_n': 8,
+[36m(TaskRunner pid=2238835)[0m             'shuffle': False,
+[36m(TaskRunner pid=2238835)[0m             'strategy': 'fsdp',
+[36m(TaskRunner pid=2238835)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2238835)[0m             'use_dynamic_bsz': True},
+[36m(TaskRunner pid=2238835)[0m  'custom_reward_function': {'name': 'compute_score', 'path': None},
+[36m(TaskRunner pid=2238835)[0m  'data': {'apply_chat_template': True,
+[36m(TaskRunner pid=2238835)[0m           'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunner pid=2238835)[0m           'filter_overlong_prompts': True,
+[36m(TaskRunner pid=2238835)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunner pid=2238835)[0m           'image_key': 'images',
+[36m(TaskRunner pid=2238835)[0m           'max_prompt_length': 1024,
+[36m(TaskRunner pid=2238835)[0m           'max_response_length': 4096,
+[36m(TaskRunner pid=2238835)[0m           'prompt_key': 'prompt',
+[36m(TaskRunner pid=2238835)[0m           'return_full_prompt': False,
+[36m(TaskRunner pid=2238835)[0m           'return_raw_chat': False,
+[36m(TaskRunner pid=2238835)[0m           'return_raw_input_ids': False,
+[36m(TaskRunner pid=2238835)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunner pid=2238835)[0m           'shuffle': True,
+[36m(TaskRunner pid=2238835)[0m           'tokenizer': None,
+[36m(TaskRunner pid=2238835)[0m           'train_batch_size': 128,
+[36m(TaskRunner pid=2238835)[0m           'train_files': '/root/work/polyepo/data/polaris/train.parquet',
+[36m(TaskRunner pid=2238835)[0m           'truncation': 'error',
+[36m(TaskRunner pid=2238835)[0m           'trust_remote_code': False,
+[36m(TaskRunner pid=2238835)[0m           'use_shm': False,
+[36m(TaskRunner pid=2238835)[0m           'val_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m           'val_files': ['/root/work/polyepo/data/math_500/test.parquet',
+[36m(TaskRunner pid=2238835)[0m                         '/root/work/polyepo/data/aime25/test.parquet',
+[36m(TaskRunner pid=2238835)[0m                         '/root/work/polyepo/data/beyondaime/test.parquet',
+[36m(TaskRunner pid=2238835)[0m                         '/root/work/polyepo/data/minerva/test.parquet'],
+[36m(TaskRunner pid=2238835)[0m           'validation_shuffle': False,
+[36m(TaskRunner pid=2238835)[0m           'video_key': 'videos'},
+[36m(TaskRunner pid=2238835)[0m  'diagnostics': {'checkpoint_dir': None,
+[36m(TaskRunner pid=2238835)[0m                  'grad_norm_threshold_for_saving_checkpoint': None},
+[36m(TaskRunner pid=2238835)[0m  'polyppo_clustering': {'cluster_prompt_file': '/root/work/polyepo/verl/trainer/ppo/cluster_prompts.py',
+[36m(TaskRunner pid=2238835)[0m                         'cluster_prompt_fn': 'math_cluster_fn'},
+[36m(TaskRunner pid=2238835)[0m  'ray_init': {'num_cpus': 64,
+[36m(TaskRunner pid=2238835)[0m               'ray_dir': '/tmp/ray_polyepo_qwen3_4b',
+[36m(TaskRunner pid=2238835)[0m               'timeline_json_file': None},
+[36m(TaskRunner pid=2238835)[0m  'resume_training_parameters': {'dataloader_local_path': None,
+[36m(TaskRunner pid=2238835)[0m                                 'resume_global_steps': None,
+[36m(TaskRunner pid=2238835)[0m                                 'wandb_id_to_resume': None},
+[36m(TaskRunner pid=2238835)[0m  'reward_model': {'enable': False,
+[36m(TaskRunner pid=2238835)[0m                   'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2238835)[0m                   'launch_reward_fn_async': False,
+[36m(TaskRunner pid=2238835)[0m                   'max_length': None,
+[36m(TaskRunner pid=2238835)[0m                   'micro_batch_size': None,
+[36m(TaskRunner pid=2238835)[0m                   'micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=2238835)[0m                   'model': {'external_lib': None,
+[36m(TaskRunner pid=2238835)[0m                             'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2238835)[0m                                             'fsdp_size': -1,
+[36m(TaskRunner pid=2238835)[0m                                             'param_offload': False,
+[36m(TaskRunner pid=2238835)[0m                                             'reshard_after_forward': True,
+[36m(TaskRunner pid=2238835)[0m                                             'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2238835)[0m                             'input_tokenizer': 'Qwen/Qwen3-4B-Base',
+[36m(TaskRunner pid=2238835)[0m                             'path': '~/models/FsfairX-LLaMA3-RM-v0.1',
+[36m(TaskRunner pid=2238835)[0m                             'trust_remote_code': False,
+[36m(TaskRunner pid=2238835)[0m                             'use_fused_kernels': False,
+[36m(TaskRunner pid=2238835)[0m                             'use_remove_padding': False,
+[36m(TaskRunner pid=2238835)[0m                             'use_shm': False},
+[36m(TaskRunner pid=2238835)[0m                   'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2238835)[0m                                'discrete': False,
+[36m(TaskRunner pid=2238835)[0m                                'ranks': None},
+[36m(TaskRunner pid=2238835)[0m                   'reward_manager': 'multi_thread',
+[36m(TaskRunner pid=2238835)[0m                   'sandbox_fusion': {'max_concurrent': 64, 'url': None},
+[36m(TaskRunner pid=2238835)[0m                   'strategy': 'fsdp',
+[36m(TaskRunner pid=2238835)[0m                   'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2238835)[0m                   'use_dynamic_bsz': True},
+[36m(TaskRunner pid=2238835)[0m  'trainer': {'balance_batch': False,
+[36m(TaskRunner pid=2238835)[0m              'controller_nsight_options': {'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=2238835)[0m                                            'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=2238835)[0m                                            'trace': 'cuda,nvtx,cublas,ucx'},
+[36m(TaskRunner pid=2238835)[0m              'critic_warmup': 0,
+[36m(TaskRunner pid=2238835)[0m              'default_hdfs_dir': None,
+[36m(TaskRunner pid=2238835)[0m              'default_local_dir': '/root/work/ckpt/polyepo_qwen3_4b',
+[36m(TaskRunner pid=2238835)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunner pid=2238835)[0m              'device': 'cuda',
+[36m(TaskRunner pid=2238835)[0m              'eval_on_last_step': True,
+[36m(TaskRunner pid=2238835)[0m              'experiment_name': 'polyepo_qwen3_4b',
+[36m(TaskRunner pid=2238835)[0m              'log_val_generations': 1,
+[36m(TaskRunner pid=2238835)[0m              'logger': ['console'],
+[36m(TaskRunner pid=2238835)[0m              'max_actor_ckpt_to_keep': 1,
+[36m(TaskRunner pid=2238835)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunner pid=2238835)[0m              'n_gpus_per_node': 2,
+[36m(TaskRunner pid=2238835)[0m              'nnodes': 1,
+[36m(TaskRunner pid=2238835)[0m              'profile_steps': None,
+[36m(TaskRunner pid=2238835)[0m              'project_name': 'verl_polyepo',
+[36m(TaskRunner pid=2238835)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunner pid=2238835)[0m              'resume_from_path': None,
+[36m(TaskRunner pid=2238835)[0m              'resume_mode': 'auto',
+[36m(TaskRunner pid=2238835)[0m              'rollout_data_dir': None,
+[36m(TaskRunner pid=2238835)[0m              'save_freq': 25,
+[36m(TaskRunner pid=2238835)[0m              'test_freq': 50,
+[36m(TaskRunner pid=2238835)[0m              'total_epochs': 5,
+[36m(TaskRunner pid=2238835)[0m              'total_training_steps': 850,
+[36m(TaskRunner pid=2238835)[0m              'val_before_train': False,
+[36m(TaskRunner pid=2238835)[0m              'val_on_last_step': True,
+[36m(TaskRunner pid=2238835)[0m              'val_only': False,
+[36m(TaskRunner pid=2238835)[0m              'validation_data_dir': None,
+[36m(TaskRunner pid=2238835)[0m              'worker_nsight_options': {'capture-range': 'cudaProfilerApi',
+[36m(TaskRunner pid=2238835)[0m                                        'capture-range-end': None,
+[36m(TaskRunner pid=2238835)[0m                                        'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=2238835)[0m                                        'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=2238835)[0m                                        'kill': 'none',
+[36m(TaskRunner pid=2238835)[0m                                        'trace': 'cuda,nvtx,cublas,ucx'}}}
+[36m(TaskRunner pid=2238835)[0m 
+[36m(TaskRunner pid=2238835)[0m Reward model is using this many reward actors:  16 
+[36m(TaskRunner pid=2238835)[0m 
+[36m(TaskRunner pid=2238835)[0m 
+[36m(TaskRunner pid=2238835)[0m Reward model is using this many reward actors:  16 
+[36m(TaskRunner pid=2238835)[0m 
+[36m(TaskRunner pid=2238835)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   0%|          | 0/53291 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   2%|▏         | 1000/53291 [00:00<00:07, 6555.17 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   4%|▍         | 2000/53291 [00:00<00:07, 7101.71 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   6%|▌         | 3000/53291 [00:00<00:06, 7294.24 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   8%|▊         | 4000/53291 [00:00<00:06, 7438.88 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   9%|▉         | 5000/53291 [00:00<00:06, 7484.99 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  11%|█▏        | 6000/53291 [00:00<00:06, 7573.47 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  13%|█▎        | 7000/53291 [00:00<00:06, 7547.84 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  15%|█▌        | 8000/53291 [00:01<00:06, 7511.31 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  17%|█▋        | 9000/53291 [00:01<00:05, 7512.60 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  19%|█▉        | 10000/53291 [00:01<00:05, 7505.01 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  21%|██        | 11000/53291 [00:01<00:05, 7541.31 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  23%|██▎       | 12000/53291 [00:01<00:05, 7593.61 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  24%|██▍       | 13000/53291 [00:01<00:05, 7634.14 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  26%|██▋       | 14000/53291 [00:01<00:05, 7607.56 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  28%|██▊       | 15000/53291 [00:02<00:05, 7542.41 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  30%|███       | 16000/53291 [00:02<00:04, 7536.89 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  32%|███▏      | 17000/53291 [00:02<00:04, 7551.12 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  34%|███▍      | 18000/53291 [00:02<00:04, 7613.46 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  36%|███▌      | 19000/53291 [00:02<00:04, 7556.03 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  38%|███▊      | 20000/53291 [00:02<00:04, 7470.43 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  39%|███▉      | 21000/53291 [00:02<00:04, 7524.38 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  41%|████▏     | 22000/53291 [00:02<00:04, 7616.01 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  43%|████▎     | 23000/53291 [00:03<00:03, 7689.05 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  45%|████▌     | 24000/53291 [00:03<00:03, 7641.58 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  47%|████▋     | 25000/53291 [00:03<00:03, 7580.26 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  49%|████▉     | 26000/53291 [00:03<00:03, 7576.67 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  51%|█████     | 27000/53291 [00:03<00:03, 7594.29 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  53%|█████▎    | 28000/53291 [00:03<00:03, 7683.22 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  54%|█████▍    | 29000/53291 [00:03<00:03, 7719.55 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  56%|█████▋    | 30000/53291 [00:03<00:02, 7768.27 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  58%|█████▊    | 31000/53291 [00:04<00:02, 7842.82 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  60%|██████    | 32000/53291 [00:04<00:02, 7877.75 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  62%|██████▏   | 33000/53291 [00:04<00:02, 7828.02 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  64%|██████▍   | 34000/53291 [00:04<00:02, 7837.29 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  66%|██████▌   | 35000/53291 [00:04<00:02, 7259.50 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  68%|██████▊   | 36000/53291 [00:04<00:02, 6341.79 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  69%|██████▉   | 37000/53291 [00:05<00:02, 5950.55 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  71%|███████▏  | 38000/53291 [00:05<00:02, 5458.63 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  73%|███████▎  | 39000/53291 [00:05<00:02, 5305.73 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  75%|███████▌  | 40000/53291 [00:05<00:02, 5185.20 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  77%|███████▋  | 41000/53291 [00:05<00:02, 4857.66 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  79%|███████▉  | 42000/53291 [00:06<00:03, 3526.92 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  81%|████████  | 43000/53291 [00:06<00:03, 3022.94 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  83%|████████▎ | 44000/53291 [00:06<00:02, 3543.01 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  84%|████████▍ | 45000/53291 [00:07<00:02, 3934.72 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  86%|████████▋ | 46000/53291 [00:07<00:01, 4088.65 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  88%|████████▊ | 47000/53291 [00:07<00:01, 4481.20 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  90%|█████████ | 48000/53291 [00:07<00:01, 4463.22 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  92%|█████████▏| 49000/53291 [00:07<00:00, 4619.44 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  94%|█████████▍| 50000/53291 [00:08<00:00, 4773.52 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  96%|█████████▌| 51000/53291 [00:08<00:00, 4597.22 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  98%|█████████▊| 52000/53291 [00:08<00:00, 4637.16 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:  99%|█████████▉| 53000/53291 [00:08<00:00, 4874.77 examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens: 100%|██████████| 53291/53291 [00:08<00:00, 5998.04 examples/s]
+[36m(TaskRunner pid=2238835)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens:   0%|          | 0/902 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=2238835)[0m Filtering prompts longer than 1024 tokens: 100%|██████████| 902/902 [00:00<00:00, 6851.38 examples/s]Filtering prompts longer than 1024 tokens: 100%|██████████| 902/902 [00:00<00:00, 6796.63 examples/s]
+[36m(TaskRunner pid=2238835)[0m /root/work/polyepo_env/lib/python3.12/site-packages/torchdata/stateful_dataloader/stateful_dataloader.py:379: UserWarning: 'set_vital' is deprecated, please do not call
+[36m(TaskRunner pid=2238835)[0m   torch.set_vital("Dataloader", "enabled", "True")  # type: ignore[attr-defined]
+[36m(TaskRunner pid=2238835)[0m DeprecationWarning: `ray.state.available_resources_per_node` is a private attribute and access will be removed in a future Ray version.
+[36m(TaskRunner pid=2238835)[0m WARNING:2026-10-30 11:08:33,959:Waiting for register center actor OhbVrp_register_center to be ready. Elapsed time: 0 seconds out of 300 seconds.
+[36m(TaskRunner pid=2238835)[0m [validate_config] All configuration checks passed successfully!
+[36m(TaskRunner pid=2238835)[0m Size of train dataloader: 416, Size of val dataloader: 1
+[36m(TaskRunner pid=2238835)[0m Total training steps: 850
+[36m(TaskRunner pid=2238835)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(WorkerDict pid=2241493)[0m [W1030 11:08:41.896834980 ProcessGroupGloo.cpp:527] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+[36m(WorkerDict pid=2241493)[0m Model config after override: Qwen3Config {
+[36m(WorkerDict pid=2241493)[0m   "architectures": [
+[36m(WorkerDict pid=2241493)[0m     "Qwen3ForCausalLM"
+[36m(WorkerDict pid=2241493)[0m   ],
+[36m(WorkerDict pid=2241493)[0m   "attention_bias": false,
+[36m(WorkerDict pid=2241493)[0m   "attention_dropout": 0.0,
+[36m(WorkerDict pid=2241493)[0m   "dtype": "bfloat16",
+[36m(WorkerDict pid=2241493)[0m   "eos_token_id": 151643,
+[36m(WorkerDict pid=2241493)[0m   "head_dim": 128,
+[36m(WorkerDict pid=2241493)[0m   "hidden_act": "silu",
+[36m(WorkerDict pid=2241493)[0m   "hidden_size": 2560,
+[36m(WorkerDict pid=2241493)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=2241493)[0m   "intermediate_size": 9728,
+[36m(WorkerDict pid=2241493)[0m   "layer_types": [
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention",
+[36m(WorkerDict pid=2241493)[0m     "full_attention"
+[36m(WorkerDict pid=2241493)[0m   ],
+[36m(WorkerDict pid=2241493)[0m   "max_position_embeddings": 32768,
+[36m(WorkerDict pid=2241493)[0m   "max_window_layers": 36,
+[36m(WorkerDict pid=2241493)[0m   "model_type": "qwen3",
+[36m(WorkerDict pid=2241493)[0m   "num_attention_heads": 32,
+[36m(WorkerDict pid=2241493)[0m   "num_hidden_layers": 36,
+[36m(WorkerDict pid=2241493)[0m   "num_key_value_heads": 8,
+[36m(WorkerDict pid=2241493)[0m   "pad_token_id": 151643,
+[36m(WorkerDict pid=2241493)[0m   "rms_norm_eps": 1e-06,
+[36m(WorkerDict pid=2241493)[0m   "rope_scaling": null,
+[36m(WorkerDict pid=2241493)[0m   "rope_theta": 1000000,
+[36m(WorkerDict pid=2241493)[0m   "sliding_window": null,
+[36m(WorkerDict pid=2241493)[0m   "tie_word_embeddings": true,
+[36m(WorkerDict pid=2241493)[0m   "transformers_version": "4.57.1",
+[36m(WorkerDict pid=2241493)[0m   "use_cache": true,
+[36m(WorkerDict pid=2241493)[0m   "use_sliding_window": false,
+[36m(WorkerDict pid=2241493)[0m   "vocab_size": 151936
+[36m(WorkerDict pid=2241493)[0m }
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241710)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(WorkerDict pid=2241710)[0m Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+[36m(WorkerDict pid=2241710)[0m Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3Model is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+[36m(WorkerDict pid=2241710)[0m Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+[36m(WorkerDict pid=2241710)[0m Loading checkpoint shards:  33%|███▎      | 1/3 [00:01<00:02,  1.50s/it]
+[36m(WorkerDict pid=2241710)[0m Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.51s/it]Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.02s/it]
+[36m(WorkerDict pid=2241710)[0m [W1030 11:08:41.896295183 ProcessGroupGloo.cpp:527] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+[36m(WorkerDict pid=2241710)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=2241710)[0m Skipping monkey patch for Qwen3ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=2241493)[0m Loading checkpoint shards: 100%|██████████| 3/3 [00:03<00:00,  1.08s/it]
+[36m(WorkerDict pid=2241493)[0m Qwen3ForCausalLM contains 4.02B parameters
+[36m(WorkerDict pid=2241493)[0m wrap_policy: functools.partial(<function _or_policy at 0x7df0f79d9620>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7df0f79d94e0>, transformer_layer_cls={<class 'transformers.models.qwen3.modeling_qwen3.Qwen3DecoderLayer'>})])
+[36m(WorkerDict pid=2241493)[0m RCCL version : 2.30.7-HEAD:7da4302
+[36m(WorkerDict pid=2241493)[0m HIP version  : 7.16.26385-0000000
+[36m(WorkerDict pid=2241493)[0m ROCm version : 10.1.0.0-9999-7da43026
+[36m(WorkerDict pid=2241493)[0m Hostname     : 92114d76a7e1
+[36m(WorkerDict pid=2241493)[0m Librccl path : /usr/local/lib/python3.12/dist-packages/_rocm_sdk_libraries/lib/librccl.so.1
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:850 NCCL WARN Could not read node # 5
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 5
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 5
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 5
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 5
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:850 NCCL WARN Could not read node # 3
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 3
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 3
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 3
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 3
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:850 NCCL WARN Could not read node # 4
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 4
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 4
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 4
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 4
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:850 NCCL WARN Could not read node # 2
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 2
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 2
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 2
+[36m(WorkerDict pid=2241493)[0m 
+[36m(WorkerDict pid=2241493)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241493:2241493 [0] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 2
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241710)[0m 
+[36m(WorkerDict pid=2241493)[0m Total steps: 850, num_warmup_steps: 0
+[36m(WorkerDict pid=2241493)[0m Actor use_remove_padding=True
+[36m(WorkerDict pid=2241493)[0m Actor use_fused_kernels=False
+[36m(WorkerDict pid=2241710)[0m `torch_dtype` is deprecated! Use `dtype` instead![32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(WorkerDict pid=2241493)[0m Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen3Model is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`[32m [repeated 2x across cluster][0m
+[36m(WorkerDict pid=2241493)[0m Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]
+[36m(WorkerDict pid=2241493)[0m Loading checkpoint shards:  67%|██████▋   | 2/3 [00:03<00:01,  1.60s/it][32m [repeated 2x across cluster][0m
+[36m(WorkerDict pid=2241710)[0m [aiter] type hints mismatch, override to --> rmsnorm2d_fwd(input: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> torch.Tensor
+[36m(WorkerDict pid=2241710)[0m WARNING:2026-10-30 11:08:53,926:type hints mismatch, override to --> rmsnorm2d_fwd(input: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> torch.Tensor
+[36m(WorkerDict pid=2241710)[0m [aiter] type hints mismatch, override to --> rmsnorm2d_fwd_with_add(out: torch.Tensor, input: torch.Tensor, residual_in: torch.Tensor, residual_out: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> None
+[36m(WorkerDict pid=2241710)[0m WARNING:2026-10-30 11:08:55,436:type hints mismatch, override to --> rmsnorm2d_fwd_with_add(out: torch.Tensor, input: torch.Tensor, residual_in: torch.Tensor, residual_out: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> None
+[36m(WorkerDict pid=2241493)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(WorkerDict pid=2241493)[0m WARNING 10-30 11:08:58 [gpu_model_runner.py:3643] CUDAGraphMode.FULL is not supported with AiterFlashAttentionMetadataBuilder backend (support: AttentionCGSupport.UNIFORM_SINGLE_TOKEN_DECODE); setting cudagraph_mode=FULL_DECODE_ONLY
+[36m(WorkerDict pid=2241493)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=2241493)[0m Skipping monkey patch for Qwen3ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=2241710)[0m [2026-10-30 11:08:47] 92114d76a7e1:2241710:2241710 [1] /__w/rockrel/rockrel/build/comm-libs/rccl/build/hipify/src/misc/alt_rsmi.cc:811 NCCL WARN Could not read node # 2[32m [repeated 20x across cluster][0m
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):   0%|          | 0/67 [00:00<?, ?it/s]
+[36m(WorkerDict pid=2241493)[0m [aiter] type hints mismatch, override to --> rmsnorm2d_fwd(input: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> torch.Tensor
+[36m(WorkerDict pid=2241493)[0m WARNING:2026-10-30 11:08:54,924:type hints mismatch, override to --> rmsnorm2d_fwd(input: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> torch.Tensor
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):   6%|▌         | 4/67 [00:00<00:01, 36.58it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  13%|█▎        | 9/67 [00:00<00:01, 40.80it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  21%|██        | 14/67 [00:00<00:01, 42.02it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  28%|██▊       | 19/67 [00:00<00:01, 42.63it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  36%|███▌      | 24/67 [00:00<00:00, 43.10it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  43%|████▎     | 29/67 [00:00<00:00, 43.42it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  51%|█████     | 34/67 [00:00<00:00, 43.07it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  58%|█████▊    | 39/67 [00:00<00:00, 43.50it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  66%|██████▌   | 44/67 [00:01<00:00, 43.29it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  73%|███████▎  | 49/67 [00:01<00:00, 43.08it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  81%|████████  | 54/67 [00:01<00:00, 43.32it/s]
+[36m(WorkerDict pid=2241493)[0m [aiter] type hints mismatch, override to --> rmsnorm2d_fwd_with_add(out: torch.Tensor, input: torch.Tensor, residual_in: torch.Tensor, residual_out: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> None
+[36m(WorkerDict pid=2241493)[0m WARNING:2026-10-30 11:08:56,472:type hints mismatch, override to --> rmsnorm2d_fwd_with_add(out: torch.Tensor, input: torch.Tensor, residual_in: torch.Tensor, residual_out: torch.Tensor, weight: torch.Tensor, epsilon: typing.SupportsFloat | typing.SupportsIndex, use_model_sensitive_rmsnorm: typing.SupportsInt | typing.SupportsIndex = 0) -> None
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  88%|████████▊ | 59/67 [00:01<00:00, 43.78it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL):  96%|█████████▌| 64/67 [00:01<00:00, 44.27it/s]
+[36m(WorkerDict pid=2241493)[0m Capturing CUDA graphs (decode, FULL): 100%|██████████| 67/67 [00:01<00:00, 43.34it/s]
+[36m(WorkerDict pid=2241710)[0m kwargs: {'n': 8, 'logprobs': 0, 'max_tokens': 4096, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}
+[36m(WorkerDict pid=2241710)[0m /root/work/polyepo_fast/verl/workers/sharding_manager/fsdp_vllm.py:78: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=2241710)[0m   FSDP.set_state_dict_type(
+[36m(TaskRunner pid=2238835)[0m Found checkpoint: %s /root/work/ckpt/polyepo_qwen3_4b/global_step_350
+[36m(TaskRunner pid=2238835)[0m Load from checkpoint folder: /root/work/ckpt/polyepo_qwen3_4b/global_step_350
+[36m(TaskRunner pid=2238835)[0m Setting global step to 350
+[36m(TaskRunner pid=2238835)[0m Resuming from /root/work/ckpt/polyepo_qwen3_4b/global_step_350
+[36m(WorkerDict pid=2241493)[0m   prev_state_dict_settings = FullyShardedDataParallel.set_state_dict_type(
+[36m(WorkerDict pid=2241493)[0m INFO:2026-10-30 11:09:04,753:[Rank 0] Loaded model from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/model_world_size_2_rank_0.pt
+[36m(WorkerDict pid=2241710)[0m INFO:2026-10-30 11:09:09,966:[Rank 1] Loaded optimizer from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/optim_world_size_2_rank_1.pt
+[36m(WorkerDict pid=2241710)[0m   FullyShardedDataParallel.set_state_dict_type(
+[36m(WorkerDict pid=2241710)[0m INFO:2026-10-30 11:09:09,968:[Rank 1] Loaded rng from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/extra_state_world_size_2_rank_1.pt
+[36m(WorkerDict pid=2241710)[0m INFO:2026-10-30 11:09:09,969:[Rank 1] Loaded lr_scheduler from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/extra_state_world_size_2_rank_1.pt
+[36m(WorkerDict pid=2241710)[0m /usr/local/lib/python3.12/dist-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:828: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .[32m [repeated 4x across cluster][0m
+[36m(WorkerDict pid=2241493)[0m   FSDP.set_state_dict_type(
+[36m(WorkerDict pid=2241710)[0m   prev_state_dict_settings = FullyShardedDataParallel.set_state_dict_type(
+[36m(WorkerDict pid=2241710)[0m INFO:2026-10-30 11:09:04,752:[Rank 1] Loaded model from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/model_world_size_2_rank_1.pt
+[36m(TaskRunner pid=2238835)[0m Training Progress:  41%|████      | 350/850 [00:00<?, ?it/s]
+[36m(TaskRunner pid=2238835)[0m Previous WANDB id is provided!
+[36m(TaskRunner pid=2238835)[0m WANDB Run ID loaded:  None
+[36m(TaskRunner pid=2238835)[0m Using LocalLogger is deprecated. The constructor API will change 
+[36m(TaskRunner pid=2238835)[0m Wandb new run initialized since we are training from scratch.
+[36m(TaskRunner pid=2238835)[0m Wandb ID:  None
+[36m(WorkerDict pid=2241710)[0m WARNING 10-30 11:08:58 [gpu_model_runner.py:3643] CUDAGraphMode.FULL is not supported with AiterFlashAttentionMetadataBuilder backend (support: AttentionCGSupport.UNIFORM_SINGLE_TOKEN_DECODE); setting cudagraph_mode=FULL_DECODE_ONLY
+[36m(WorkerDict pid=2241493)[0m kwargs: {'n': 8, 'logprobs': 0, 'max_tokens': 4096, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}
+[36m(WorkerDict pid=2241493)[0m [aiter] type hints mismatch, override to --> mha_varlen_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, cu_seqlens_q: torch.Tensor, cu_seqlens_k: torch.Tensor | None, max_seqlen_q: typing.SupportsInt | typing.SupportsIndex, max_seqlen_k: typing.SupportsInt | typing.SupportsIndex, min_seqlen_q: typing.SupportsInt | typing.SupportsIndex, dropout_p: typing.SupportsFloat | typing.SupportsIndex, softmax_scale: typing.SupportsFloat | typing.SupportsIndex, logits_soft_cap: typing.SupportsFloat | typing.SupportsIndex, zero_tensors: bool, is_causal: bool, window_size_left: typing.SupportsInt | typing.SupportsIndex, window_size_right: typing.SupportsInt | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, out: torch.Tensor | None = None, block_table: torch.Tensor | None = None, bias: torch.Tensor | None = None, alibi_slopes: torch.Tensor | None = None, gen: torch.Generator | None = None) -> list[torch.Tensor]
+[36m(WorkerDict pid=2241493)[0m WARNING:2026-10-30 11:09:11,301:type hints mismatch, override to --> mha_varlen_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, cu_seqlens_q: torch.Tensor, cu_seqlens_k: torch.Tensor | None, max_seqlen_q: typing.SupportsInt | typing.SupportsIndex, max_seqlen_k: typing.SupportsInt | typing.SupportsIndex, min_seqlen_q: typing.SupportsInt | typing.SupportsIndex, dropout_p: typing.SupportsFloat | typing.SupportsIndex, softmax_scale: typing.SupportsFloat | typing.SupportsIndex, logits_soft_cap: typing.SupportsFloat | typing.SupportsIndex, zero_tensors: bool, is_causal: bool, window_size_left: typing.SupportsInt | typing.SupportsIndex, window_size_right: typing.SupportsInt | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, out: torch.Tensor | None = None, block_table: torch.Tensor | None = None, bias: torch.Tensor | None = None, alibi_slopes: torch.Tensor | None = None, gen: torch.Generator | None = None) -> list[torch.Tensor]
+[36m(WorkerDict pid=2241710)[0m [rollout_timeline] 64 requests, 4096 engine steps, 65.1s: 50%@43.4s/2029st 90%@62.3s/3764st 95%@65.1s/4096st 99%@65.1s/4096st 100%@65.1s/4096st | 512st@13.1s/479left 1024st@25.4s/259left 1536st@35.7s/130left 2048st@43.8s/60left 2560st@50.9s/33left 3072st@55.9s/19left 3584st@60.6s/11left 4096st@65.1s/0left
+[36m(WorkerDict pid=2241710)[0m [stream_judge] 64 groups, generation 65.1s, judge finished +7.8s after generation, waited 7.6s
+[36m(WorkerDict pid=2241493)[0m [rollout_timeline] 64 requests, 4096 engine steps, 75.1s: 50%@53.1s/2440st 90%@75.1s/4096st 95%@75.1s/4096st 99%@75.1s/4096st 100%@75.1s/4096st | 512st@13.9s/462left 1024st@25.9s/267left 1536st@36.8s/151left 2048st@46.7s/87left 2560st@56.2s/61left 3072st@63.9s/37left 3584st@70.8s/24left 4096st@75.1s/0left
+[36m(WorkerDict pid=2241493)[0m [stream_judge] 64 groups, generation 75.1s, judge finished +6.1s after generation, waited 5.9s
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:   0%|          | 0/24 [00:00<?, ?round/s]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:   0%|          | 0/24 [00:00<?, ?round/s, round=1/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m INFO:2026-10-30 11:09:10,140:[Rank 0] Loaded optimizer from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/optim_world_size_2_rank_0.pt
+[36m(WorkerDict pid=2241493)[0m   FullyShardedDataParallel.set_state_dict_type(
+[36m(WorkerDict pid=2241493)[0m INFO:2026-10-30 11:09:10,142:[Rank 0] Loaded rng from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/extra_state_world_size_2_rank_0.pt
+[36m(WorkerDict pid=2241493)[0m INFO:2026-10-30 11:09:10,142:[Rank 0] Loaded lr_scheduler from /root/work/ckpt/polyepo_qwen3_4b/global_step_350/actor/extra_state_world_size_2_rank_0.pt
+[36m(WorkerDict pid=2241493)[0m /usr/local/lib/python3.12/dist-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:828: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=2241710)[0m [aiter] type hints mismatch, override to --> mha_varlen_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, cu_seqlens_q: torch.Tensor, cu_seqlens_k: torch.Tensor | None, max_seqlen_q: typing.SupportsInt | typing.SupportsIndex, max_seqlen_k: typing.SupportsInt | typing.SupportsIndex, min_seqlen_q: typing.SupportsInt | typing.SupportsIndex, dropout_p: typing.SupportsFloat | typing.SupportsIndex, softmax_scale: typing.SupportsFloat | typing.SupportsIndex, logits_soft_cap: typing.SupportsFloat | typing.SupportsIndex, zero_tensors: bool, is_causal: bool, window_size_left: typing.SupportsInt | typing.SupportsIndex, window_size_right: typing.SupportsInt | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, out: torch.Tensor | None = None, block_table: torch.Tensor | None = None, bias: torch.Tensor | None = None, alibi_slopes: torch.Tensor | None = None, gen: torch.Generator | None = None) -> list[torch.Tensor]
+[36m(WorkerDict pid=2241710)[0m WARNING:2026-10-30 11:09:11,276:type hints mismatch, override to --> mha_varlen_fwd(q: torch.Tensor, k: torch.Tensor, v: torch.Tensor, cu_seqlens_q: torch.Tensor, cu_seqlens_k: torch.Tensor | None, max_seqlen_q: typing.SupportsInt | typing.SupportsIndex, max_seqlen_k: typing.SupportsInt | typing.SupportsIndex, min_seqlen_q: typing.SupportsInt | typing.SupportsIndex, dropout_p: typing.SupportsFloat | typing.SupportsIndex, softmax_scale: typing.SupportsFloat | typing.SupportsIndex, logits_soft_cap: typing.SupportsFloat | typing.SupportsIndex, zero_tensors: bool, is_causal: bool, window_size_left: typing.SupportsInt | typing.SupportsIndex, window_size_right: typing.SupportsInt | typing.SupportsIndex, return_softmax_lse: bool, return_dropout_randval: bool, out: torch.Tensor | None = None, block_table: torch.Tensor | None = None, bias: torch.Tensor | None = None, alibi_slopes: torch.Tensor | None = None, gen: torch.Generator | None = None) -> list[torch.Tensor]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:   4%|▍         | 1/24 [00:00<00:17,  1.34round/s, round=1/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:   4%|▍         | 1/24 [00:00<00:17,  1.34round/s, round=2/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:   8%|▊         | 2/24 [00:01<00:13,  1.68round/s, round=2/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:   8%|▊         | 2/24 [00:01<00:13,  1.68round/s, round=3/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  12%|█▎        | 3/24 [00:01<00:11,  1.82round/s, round=3/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  12%|█▎        | 3/24 [00:01<00:11,  1.82round/s, round=4/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  17%|█▋        | 4/24 [00:02<00:10,  1.86round/s, round=4/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  17%|█▋        | 4/24 [00:02<00:10,  1.86round/s, round=5/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  21%|██        | 5/24 [00:02<00:10,  1.89round/s, round=5/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  21%|██        | 5/24 [00:02<00:10,  1.89round/s, round=6/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  25%|██▌       | 6/24 [00:03<00:09,  1.87round/s, round=6/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  25%|██▌       | 6/24 [00:03<00:09,  1.87round/s, round=7/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  29%|██▉       | 7/24 [00:03<00:08,  1.93round/s, round=7/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  29%|██▉       | 7/24 [00:03<00:08,  1.93round/s, round=8/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  33%|███▎      | 8/24 [00:04<00:08,  1.96round/s, round=8/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  33%|███▎      | 8/24 [00:04<00:08,  1.96round/s, round=9/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  38%|███▊      | 9/24 [00:04<00:07,  1.96round/s, round=9/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  38%|███▊      | 9/24 [00:04<00:07,  1.96round/s, round=10/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  42%|████▏     | 10/24 [00:05<00:07,  1.93round/s, round=10/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  42%|████▏     | 10/24 [00:05<00:07,  1.93round/s, round=11/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  46%|████▌     | 11/24 [00:05<00:06,  1.94round/s, round=11/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  46%|████▌     | 11/24 [00:05<00:06,  1.94round/s, round=12/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  50%|█████     | 12/24 [00:06<00:06,  1.94round/s, round=12/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  50%|█████     | 12/24 [00:06<00:06,  1.94round/s, round=13/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  54%|█████▍    | 13/24 [00:06<00:05,  1.91round/s, round=13/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  54%|█████▍    | 13/24 [00:06<00:05,  1.91round/s, round=14/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  58%|█████▊    | 14/24 [00:07<00:05,  1.89round/s, round=14/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  58%|█████▊    | 14/24 [00:07<00:05,  1.89round/s, round=15/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  62%|██████▎   | 15/24 [00:07<00:04,  1.90round/s, round=15/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  62%|██████▎   | 15/24 [00:07<00:04,  1.90round/s, round=16/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  67%|██████▋   | 16/24 [00:08<00:04,  1.88round/s, round=16/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  67%|██████▋   | 16/24 [00:08<00:04,  1.88round/s, round=17/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  71%|███████   | 17/24 [00:09<00:03,  1.89round/s, round=17/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  71%|███████   | 17/24 [00:09<00:03,  1.89round/s, round=18/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  75%|███████▌  | 18/24 [00:09<00:03,  1.93round/s, round=18/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  75%|███████▌  | 18/24 [00:09<00:03,  1.93round/s, round=19/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  79%|███████▉  | 19/24 [00:10<00:02,  1.96round/s, round=19/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  79%|███████▉  | 19/24 [00:10<00:02,  1.96round/s, round=20/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  83%|████████▎ | 20/24 [00:10<00:02,  1.94round/s, round=20/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  83%|████████▎ | 20/24 [00:10<00:02,  1.94round/s, round=21/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  88%|████████▊ | 21/24 [00:11<00:01,  1.93round/s, round=21/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  88%|████████▊ | 21/24 [00:11<00:01,  1.93round/s, round=22/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  92%|█████████▏| 22/24 [00:11<00:01,  1.92round/s, round=22/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  92%|█████████▏| 22/24 [00:11<00:01,  1.92round/s, round=23/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  96%|█████████▌| 23/24 [00:12<00:00,  1.91round/s, round=23/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds:  96%|█████████▌| 23/24 [00:12<00:00,  1.91round/s, round=24/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds: 100%|██████████| 24/24 [00:12<00:00,  1.90round/s, round=24/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 24 rounds: 100%|██████████| 24/24 [00:12<00:00,  1.90round/s, round=24/24, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(TaskRunner pid=2238835)[0m Executing PolyEPO at global step: 351
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   0%|          | 0/17 [00:00<?, ?round/s]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   0%|          | 0/17 [00:00<?, ?round/s, round=1/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   6%|▌         | 1/17 [00:03<00:59,  3.69s/round, round=1/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   6%|▌         | 1/17 [00:03<00:59,  3.69s/round, round=2/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  12%|█▏        | 2/17 [00:05<00:36,  2.42s/round, round=2/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  12%|█▏        | 2/17 [00:05<00:36,  2.42s/round, round=3/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  18%|█▊        | 3/17 [00:06<00:29,  2.07s/round, round=3/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  18%|█▊        | 3/17 [00:06<00:29,  2.07s/round, round=4/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  24%|██▎       | 4/17 [00:08<00:24,  1.89s/round, round=4/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  24%|██▎       | 4/17 [00:08<00:24,  1.89s/round, round=5/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  29%|██▉       | 5/17 [00:10<00:21,  1.81s/round, round=5/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  29%|██▉       | 5/17 [00:10<00:21,  1.81s/round, round=6/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  35%|███▌      | 6/17 [00:11<00:18,  1.71s/round, round=6/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  35%|███▌      | 6/17 [00:11<00:18,  1.71s/round, round=7/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  41%|████      | 7/17 [00:13<00:16,  1.67s/round, round=7/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  41%|████      | 7/17 [00:13<00:16,  1.67s/round, round=8/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  47%|████▋     | 8/17 [00:14<00:14,  1.64s/round, round=8/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  47%|████▋     | 8/17 [00:14<00:14,  1.64s/round, round=9/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  53%|█████▎    | 9/17 [00:16<00:13,  1.66s/round, round=9/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  53%|█████▎    | 9/17 [00:16<00:13,  1.66s/round, round=10/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  59%|█████▉    | 10/17 [00:18<00:11,  1.67s/round, round=10/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  59%|█████▉    | 10/17 [00:18<00:11,  1.67s/round, round=11/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  65%|██████▍   | 11/17 [00:19<00:09,  1.64s/round, round=11/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  65%|██████▍   | 11/17 [00:19<00:09,  1.64s/round, round=12/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  71%|███████   | 12/17 [00:21<00:08,  1.64s/round, round=12/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  71%|███████   | 12/17 [00:21<00:08,  1.64s/round, round=13/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  76%|███████▋  | 13/17 [00:23<00:06,  1.63s/round, round=13/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  76%|███████▋  | 13/17 [00:23<00:06,  1.63s/round, round=14/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  82%|████████▏ | 14/17 [00:24<00:04,  1.64s/round, round=14/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  82%|████████▏ | 14/17 [00:24<00:04,  1.64s/round, round=15/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  88%|████████▊ | 15/17 [00:26<00:03,  1.60s/round, round=15/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  88%|████████▊ | 15/17 [00:26<00:03,  1.60s/round, round=16/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  94%|█████████▍| 16/17 [00:27<00:01,  1.62s/round, round=16/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  94%|█████████▍| 16/17 [00:27<00:01,  1.62s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds: 100%|██████████| 17/17 [00:29<00:00,  1.63s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds: 100%|██████████| 17/17 [00:29<00:00,  1.74s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:   0%|          | 0/16 [00:00<?, ?round/s]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:   0%|          | 0/16 [00:00<?, ?round/s, round=1/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:   6%|▋         | 1/16 [00:01<00:26,  1.75s/round, round=1/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:   6%|▋         | 1/16 [00:01<00:26,  1.75s/round, round=2/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  12%|█▎        | 2/16 [00:03<00:24,  1.77s/round, round=2/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  12%|█▎        | 2/16 [00:03<00:24,  1.77s/round, round=3/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  19%|█▉        | 3/16 [00:05<00:22,  1.76s/round, round=3/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  19%|█▉        | 3/16 [00:05<00:22,  1.76s/round, round=4/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  25%|██▌       | 4/16 [00:07<00:20,  1.75s/round, round=4/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  25%|██▌       | 4/16 [00:07<00:20,  1.75s/round, round=5/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  31%|███▏      | 5/16 [00:08<00:19,  1.74s/round, round=5/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  31%|███▏      | 5/16 [00:08<00:19,  1.74s/round, round=6/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  38%|███▊      | 6/16 [00:10<00:17,  1.72s/round, round=6/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  38%|███▊      | 6/16 [00:10<00:17,  1.72s/round, round=7/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  44%|████▍     | 7/16 [00:12<00:15,  1.78s/round, round=7/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  44%|████▍     | 7/16 [00:12<00:15,  1.78s/round, round=8/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  50%|█████     | 8/16 [00:14<00:14,  1.76s/round, round=8/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  50%|█████     | 8/16 [00:14<00:14,  1.76s/round, round=9/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  56%|█████▋    | 9/16 [00:15<00:11,  1.70s/round, round=9/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  56%|█████▋    | 9/16 [00:15<00:11,  1.70s/round, round=10/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  62%|██████▎   | 10/16 [00:17<00:10,  1.72s/round, round=10/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  62%|██████▎   | 10/16 [00:17<00:10,  1.72s/round, round=11/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  69%|██████▉   | 11/16 [00:19<00:08,  1.77s/round, round=11/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  69%|██████▉   | 11/16 [00:19<00:08,  1.77s/round, round=12/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  75%|███████▌  | 12/16 [00:20<00:06,  1.71s/round, round=12/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  75%|███████▌  | 12/16 [00:20<00:06,  1.71s/round, round=13/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  81%|████████▏ | 13/16 [00:22<00:05,  1.73s/round, round=13/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  81%|████████▏ | 13/16 [00:22<00:05,  1.73s/round, round=14/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  88%|████████▊ | 14/16 [00:24<00:03,  1.74s/round, round=14/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  88%|████████▊ | 14/16 [00:24<00:03,  1.74s/round, round=15/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  94%|█████████▍| 15/16 [00:26<00:01,  1.71s/round, round=15/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds:  94%|█████████▍| 15/16 [00:26<00:01,  1.71s/round, round=16/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 16 rounds: 100%|██████████| 16/16 [00:27<00:00,  1.72s/round, round=16/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 16 rounds: 100%|██████████| 16/16 [00:27<00:00,  1.74s/round, round=16/16, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(TaskRunner pid=2238835)[0m Training Progress:  41%|████▏     | 351/850 [02:34<21:25:19, 154.55s/it]
+[36m(TaskRunner pid=2238835)[0m step:351 - actor/entropy:152.168 - train_all_datasets_binning/fraction_of_prompts_in_[0.0, 0.0]:0.391 - train_all_datasets_binning/fraction_of_prompts_in_(0.0, 0.0009765625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0009765625, 0.001953125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.001953125, 0.00390625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.00390625, 0.0078125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0078125, 0.015625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.015625, 0.03125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.03125, 0.0625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0625, 0.125]:0.156 - train_all_datasets_binning/fraction_of_prompts_in_(0.125, 0.25]:0.070 - train_all_datasets_binning/fraction_of_prompts_in_(0.25, 0.5]:0.148 - train_all_datasets_binning/fraction_of_prompts_in_(0.5, 1.0):0.195 - train_all_datasets_binning/fraction_of_prompts_in_[1.0, 1.0]:0.039 - train_binning_for_dataset_polaris/fraction_of_prompts_in_[0.0, 0.0]:0.391 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0, 0.0009765625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0009765625, 0.001953125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.001953125, 0.00390625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.00390625, 0.0078125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0078125, 0.015625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.015625, 0.03125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.03125, 0.0625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0625, 0.125]:0.156 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.125, 0.25]:0.070 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.25, 0.5]:0.148 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.5, 1.0):0.195 - train_binning_for_dataset_polaris/fraction_of_prompts_in_[1.0, 1.0]:0.039 - diversity/grpo_path_diversity:0.303 - clusters/avg_unique_clusters_across_prompts:2.422 - clusters/var_unique_clusters_across_prompts:2.244 - clusters/avg_unique_clusters_for_correct_ans:1.526 - clusters/var_unique_clusters_for_correct_ans:1.198 - clusters/avg_unique_clusters_for_incorrect_ans:2.146 - clusters/var_unique_clusters_for_incorrect_ans:1.946 - clusters/avg_cluster_100_generations_per_prompt:1.195 - diversity/avg_of_set_avg_scores:0.374 - diversity/avg_of_set_var_scores:0.010 - actor/entropy_coeff:0.000 - actor/pg_loss:0.003 - actor/pg_clipfrac:0.001 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.022 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:143.397 - perf/max_memory_reserved_gb:176.250 - perf/cpu_memory_used_gb:250.619 - actor/lr:0.000 - timing_distributed_ms/backward:43840.855 - timing_distributed_ms/data_to_cpu:0.170 - timing_distributed_ms/forward:13088.861 - timing_distributed_ms/load_model_to_gpu:0.001 - timing_distributed_ms/load_optimizer_to_gpu:0.002 - timing_distributed_ms/offload_model_to_cpu:0.001 - timing_distributed_ms/offload_optimizer_to_cpu:0.001 - timing_distributed_ms/optimizer_step:155.887 - timing_distributed_ms/output_to_cpu:0.002 - timing_distributed_ms/sharding_postprocess:0.005 - timing_distributed_ms/sharding_preprocess:0.002 - timing_distributed_ms/rpc_coordination:767.668 - training/global_step:351.000 - training/epoch:0.000 - critic/score/mean:0.283 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.283 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.001 - critic/advantages/max:0.125 - critic/advantages/min:-0.096 - critic/returns/mean:0.100 - critic/returns/max:0.964 - critic/returns/min:0.000 - response_length/mean:1304.003 - response_length/max:4096.000 - response_length/min:155.000 - response_length/clip_ratio:0.021 - prompt_length/mean:167.906 - prompt_length/max:815.000 - prompt_length/min:38.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:77.383 - timing_s/reshard:0.410 - timing_s/gen:82.209 - timing_s/reward:0.905 - timing_s/old_log_prob:13.036 - timing_s/adv:0.342 - timing_s/update_actor:57.853 - timing_s/step:154.348 - timing_per_token_ms/update_actor:0.038 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.062 - perf/total_num_tokens:1507235.000 - perf/time_per_step:154.348 - perf/throughput:4882.600
+[36m(WorkerDict pid=2241710)[0m [rollout_timeline] 64 requests, 4096 engine steps, 70.9s: 50%@42.4s/1880st 90%@70.9s/4096st 95%@70.9s/4096st 99%@70.9s/4096st 100%@70.9s/4096st | 512st@12.2s/473left 1024st@24.7s/272left 1536st@35.8s/149left 2048st@45.1s/87left 2560st@53.5s/58left 3072st@59.8s/38left 3584st@65.5s/27left 4096st@70.9s/0left
+[36m(WorkerDict pid=2241493)[0m [rollout_timeline] 64 requests, 4096 engine steps, 77.1s: 50%@51.2s/2100st 90%@77.1s/4096st 95%@77.1s/4096st 99%@77.1s/4096st 100%@77.1s/4096st | 512st@13.8s/489left 1024st@27.8s/298left 1536st@39.0s/147left 2048st@50.3s/94left 2560st@58.5s/57left 3072st@64.6s/37left 3584st@70.4s/24left 4096st@77.1s/0left
+[36m(WorkerDict pid=2241710)[0m [stream_judge] 64 groups, generation 70.9s, judge finished +9.5s after generation, waited 9.2s
+[36m(WorkerDict pid=2241493)[0m Warning: LLM-judge call failed. Error: name 'completion_tokens' is not defined. Defaulting to distinct.
+[36m(WorkerDict pid=2241493)[0m [stream_judge] 64 groups, generation 77.1s, judge finished +11.5s after generation, waited 11.2s
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:   0%|          | 0/25 [00:00<?, ?round/s]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:   0%|          | 0/25 [00:00<?, ?round/s, round=1/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:   4%|▍         | 1/25 [00:00<00:11,  2.13round/s, round=1/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:   4%|▍         | 1/25 [00:00<00:11,  2.13round/s, round=2/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:   8%|▊         | 2/25 [00:01<00:11,  1.96round/s, round=2/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:   8%|▊         | 2/25 [00:01<00:11,  1.96round/s, round=3/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  12%|█▏        | 3/25 [00:01<00:11,  1.94round/s, round=3/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  12%|█▏        | 3/25 [00:01<00:11,  1.94round/s, round=4/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  16%|█▌        | 4/25 [00:02<00:11,  1.90round/s, round=4/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  16%|█▌        | 4/25 [00:02<00:11,  1.90round/s, round=5/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  20%|██        | 5/25 [00:02<00:10,  1.91round/s, round=5/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  20%|██        | 5/25 [00:02<00:10,  1.91round/s, round=6/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  24%|██▍       | 6/25 [00:03<00:09,  1.93round/s, round=6/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  24%|██▍       | 6/25 [00:03<00:09,  1.93round/s, round=7/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  28%|██▊       | 7/25 [00:03<00:09,  1.93round/s, round=7/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  28%|██▊       | 7/25 [00:03<00:09,  1.93round/s, round=8/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  32%|███▏      | 8/25 [00:04<00:08,  1.91round/s, round=8/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  32%|███▏      | 8/25 [00:04<00:08,  1.91round/s, round=9/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  36%|███▌      | 9/25 [00:04<00:08,  1.91round/s, round=9/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  36%|███▌      | 9/25 [00:04<00:08,  1.91round/s, round=10/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  40%|████      | 10/25 [00:05<00:07,  1.90round/s, round=10/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  40%|████      | 10/25 [00:05<00:07,  1.90round/s, round=11/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  44%|████▍     | 11/25 [00:05<00:07,  1.90round/s, round=11/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  44%|████▍     | 11/25 [00:05<00:07,  1.90round/s, round=12/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  48%|████▊     | 12/25 [00:06<00:06,  1.87round/s, round=12/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  48%|████▊     | 12/25 [00:06<00:06,  1.87round/s, round=13/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  52%|█████▏    | 13/25 [00:06<00:06,  1.87round/s, round=13/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  52%|█████▏    | 13/25 [00:06<00:06,  1.87round/s, round=14/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  56%|█████▌    | 14/25 [00:07<00:05,  1.87round/s, round=14/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  56%|█████▌    | 14/25 [00:07<00:05,  1.87round/s, round=15/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  60%|██████    | 15/25 [00:07<00:05,  1.87round/s, round=15/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  60%|██████    | 15/25 [00:07<00:05,  1.87round/s, round=16/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  64%|██████▍   | 16/25 [00:08<00:04,  1.88round/s, round=16/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  64%|██████▍   | 16/25 [00:08<00:04,  1.88round/s, round=17/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  68%|██████▊   | 17/25 [00:08<00:04,  1.90round/s, round=17/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  68%|██████▊   | 17/25 [00:08<00:04,  1.90round/s, round=18/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  72%|███████▏  | 18/25 [00:09<00:03,  1.91round/s, round=18/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  72%|███████▏  | 18/25 [00:09<00:03,  1.91round/s, round=19/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  76%|███████▌  | 19/25 [00:10<00:03,  1.86round/s, round=19/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  76%|███████▌  | 19/25 [00:10<00:03,  1.86round/s, round=20/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  80%|████████  | 20/25 [00:10<00:02,  1.85round/s, round=20/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  80%|████████  | 20/25 [00:10<00:02,  1.85round/s, round=21/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  84%|████████▍ | 21/25 [00:11<00:02,  1.85round/s, round=21/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  84%|████████▍ | 21/25 [00:11<00:02,  1.85round/s, round=22/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  88%|████████▊ | 22/25 [00:11<00:01,  1.84round/s, round=22/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  88%|████████▊ | 22/25 [00:11<00:01,  1.84round/s, round=23/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  92%|█████████▏| 23/25 [00:12<00:01,  1.82round/s, round=23/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  92%|█████████▏| 23/25 [00:12<00:01,  1.82round/s, round=24/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  96%|█████████▌| 24/25 [00:12<00:00,  1.83round/s, round=24/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds:  96%|█████████▌| 24/25 [00:12<00:00,  1.83round/s, round=25/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds: 100%|██████████| 25/25 [00:13<00:00,  1.83round/s, round=25/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 25 rounds: 100%|██████████| 25/25 [00:13<00:00,  1.88round/s, round=25/25, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(TaskRunner pid=2238835)[0m Executing PolyEPO at global step: 352
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   0%|          | 0/17 [00:00<?, ?round/s]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   0%|          | 0/17 [00:00<?, ?round/s, round=1/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   6%|▌         | 1/17 [00:01<00:30,  1.88s/round, round=1/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   6%|▌         | 1/17 [00:01<00:30,  1.88s/round, round=2/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  12%|█▏        | 2/17 [00:03<00:25,  1.70s/round, round=2/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  12%|█▏        | 2/17 [00:03<00:25,  1.70s/round, round=3/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  18%|█▊        | 3/17 [00:05<00:23,  1.70s/round, round=3/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  18%|█▊        | 3/17 [00:05<00:23,  1.70s/round, round=4/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  24%|██▎       | 4/17 [00:06<00:21,  1.65s/round, round=4/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  24%|██▎       | 4/17 [00:06<00:21,  1.65s/round, round=5/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  29%|██▉       | 5/17 [00:08<00:19,  1.65s/round, round=5/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  29%|██▉       | 5/17 [00:08<00:19,  1.65s/round, round=6/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  35%|███▌      | 6/17 [00:10<00:18,  1.66s/round, round=6/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  35%|███▌      | 6/17 [00:10<00:18,  1.66s/round, round=7/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  41%|████      | 7/17 [00:11<00:16,  1.66s/round, round=7/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  41%|████      | 7/17 [00:11<00:16,  1.66s/round, round=8/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  47%|████▋     | 8/17 [00:13<00:14,  1.65s/round, round=8/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  47%|████▋     | 8/17 [00:13<00:14,  1.65s/round, round=9/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  53%|█████▎    | 9/17 [00:14<00:13,  1.65s/round, round=9/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  53%|█████▎    | 9/17 [00:14<00:13,  1.65s/round, round=10/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  59%|█████▉    | 10/17 [00:16<00:11,  1.65s/round, round=10/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  59%|█████▉    | 10/17 [00:16<00:11,  1.65s/round, round=11/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  65%|██████▍   | 11/17 [00:18<00:09,  1.65s/round, round=11/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  65%|██████▍   | 11/17 [00:18<00:09,  1.65s/round, round=12/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  71%|███████   | 12/17 [00:20<00:09,  1.81s/round, round=12/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  71%|███████   | 12/17 [00:20<00:09,  1.81s/round, round=13/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  76%|███████▋  | 13/17 [00:22<00:06,  1.75s/round, round=13/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  76%|███████▋  | 13/17 [00:22<00:06,  1.75s/round, round=14/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  82%|████████▏ | 14/17 [00:23<00:05,  1.74s/round, round=14/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  82%|████████▏ | 14/17 [00:23<00:05,  1.74s/round, round=15/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  88%|████████▊ | 15/17 [00:25<00:03,  1.72s/round, round=15/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  88%|████████▊ | 15/17 [00:25<00:03,  1.72s/round, round=16/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  94%|█████████▍| 16/17 [00:27<00:01,  1.67s/round, round=16/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  94%|█████████▍| 16/17 [00:27<00:01,  1.67s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds: 100%|██████████| 17/17 [00:28<00:00,  1.66s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds: 100%|██████████| 17/17 [00:28<00:00,  1.69s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:   0%|          | 0/18 [00:00<?, ?round/s]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:   0%|          | 0/18 [00:00<?, ?round/s, round=1/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:   6%|▌         | 1/18 [00:01<00:29,  1.71s/round, round=1/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:   6%|▌         | 1/18 [00:01<00:29,  1.71s/round, round=2/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  11%|█         | 2/18 [00:03<00:26,  1.65s/round, round=2/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  11%|█         | 2/18 [00:03<00:26,  1.65s/round, round=3/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  17%|█▋        | 3/18 [00:05<00:25,  1.70s/round, round=3/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  17%|█▋        | 3/18 [00:05<00:25,  1.70s/round, round=4/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  22%|██▏       | 4/18 [00:06<00:23,  1.68s/round, round=4/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  22%|██▏       | 4/18 [00:06<00:23,  1.68s/round, round=5/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  28%|██▊       | 5/18 [00:08<00:21,  1.69s/round, round=5/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  28%|██▊       | 5/18 [00:08<00:21,  1.69s/round, round=6/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  33%|███▎      | 6/18 [00:10<00:20,  1.69s/round, round=6/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  33%|███▎      | 6/18 [00:10<00:20,  1.69s/round, round=7/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  39%|███▉      | 7/18 [00:11<00:18,  1.70s/round, round=7/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  39%|███▉      | 7/18 [00:11<00:18,  1.70s/round, round=8/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  44%|████▍     | 8/18 [00:13<00:17,  1.72s/round, round=8/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  44%|████▍     | 8/18 [00:13<00:17,  1.72s/round, round=9/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  50%|█████     | 9/18 [00:15<00:15,  1.73s/round, round=9/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  50%|█████     | 9/18 [00:15<00:15,  1.73s/round, round=10/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  56%|█████▌    | 10/18 [00:16<00:13,  1.69s/round, round=10/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  56%|█████▌    | 10/18 [00:16<00:13,  1.69s/round, round=11/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  61%|██████    | 11/18 [00:18<00:11,  1.71s/round, round=11/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  61%|██████    | 11/18 [00:18<00:11,  1.71s/round, round=12/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  67%|██████▋   | 12/18 [00:20<00:10,  1.75s/round, round=12/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  67%|██████▋   | 12/18 [00:20<00:10,  1.75s/round, round=13/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  72%|███████▏  | 13/18 [00:22<00:08,  1.75s/round, round=13/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  72%|███████▏  | 13/18 [00:22<00:08,  1.75s/round, round=14/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  78%|███████▊  | 14/18 [00:24<00:06,  1.73s/round, round=14/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  78%|███████▊  | 14/18 [00:24<00:06,  1.73s/round, round=15/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  83%|████████▎ | 15/18 [00:25<00:05,  1.73s/round, round=15/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  83%|████████▎ | 15/18 [00:25<00:05,  1.73s/round, round=16/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  89%|████████▉ | 16/18 [00:27<00:03,  1.73s/round, round=16/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  89%|████████▉ | 16/18 [00:27<00:03,  1.73s/round, round=17/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  94%|█████████▍| 17/18 [00:29<00:01,  1.74s/round, round=17/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds:  94%|█████████▍| 17/18 [00:29<00:01,  1.74s/round, round=18/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 18 rounds: 100%|██████████| 18/18 [00:30<00:00,  1.72s/round, round=18/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 18 rounds: 100%|██████████| 18/18 [00:30<00:00,  1.72s/round, round=18/18, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(TaskRunner pid=2238835)[0m Training Progress:  41%|████▏     | 352/850 [05:19<22:13:18, 160.64s/it]
+[36m(TaskRunner pid=2238835)[0m step:352 - actor/entropy:165.647 - train_all_datasets_binning/fraction_of_prompts_in_[0.0, 0.0]:0.461 - train_all_datasets_binning/fraction_of_prompts_in_(0.0, 0.0009765625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0009765625, 0.001953125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.001953125, 0.00390625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.00390625, 0.0078125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0078125, 0.015625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.015625, 0.03125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.03125, 0.0625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0625, 0.125]:0.109 - train_all_datasets_binning/fraction_of_prompts_in_(0.125, 0.25]:0.086 - train_all_datasets_binning/fraction_of_prompts_in_(0.25, 0.5]:0.109 - train_all_datasets_binning/fraction_of_prompts_in_(0.5, 1.0):0.148 - train_all_datasets_binning/fraction_of_prompts_in_[1.0, 1.0]:0.086 - train_binning_for_dataset_polaris/fraction_of_prompts_in_[0.0, 0.0]:0.461 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0, 0.0009765625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0009765625, 0.001953125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.001953125, 0.00390625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.00390625, 0.0078125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0078125, 0.015625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.015625, 0.03125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.03125, 0.0625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0625, 0.125]:0.109 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.125, 0.25]:0.086 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.25, 0.5]:0.109 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.5, 1.0):0.148 - train_binning_for_dataset_polaris/fraction_of_prompts_in_[1.0, 1.0]:0.086 - diversity/grpo_path_diversity:0.309 - clusters/avg_unique_clusters_across_prompts:2.469 - clusters/var_unique_clusters_across_prompts:2.546 - clusters/avg_unique_clusters_for_correct_ans:1.594 - clusters/var_unique_clusters_for_correct_ans:1.198 - clusters/avg_unique_clusters_for_incorrect_ans:2.282 - clusters/var_unique_clusters_for_incorrect_ans:2.066 - clusters/avg_cluster_100_generations_per_prompt:1.164 - diversity/avg_of_set_avg_scores:0.377 - diversity/avg_of_set_var_scores:0.011 - actor/entropy_coeff:0.000 - actor/pg_loss:0.003 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.026 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:143.397 - perf/max_memory_reserved_gb:176.250 - perf/cpu_memory_used_gb:251.048 - actor/lr:0.000 - timing_distributed_ms/backward:44980.499 - timing_distributed_ms/data_to_cpu:0.172 - timing_distributed_ms/forward:14409.138 - timing_distributed_ms/load_model_to_gpu:0.001 - timing_distributed_ms/load_optimizer_to_gpu:0.002 - timing_distributed_ms/offload_model_to_cpu:0.001 - timing_distributed_ms/offload_optimizer_to_cpu:0.001 - timing_distributed_ms/optimizer_step:88.102 - timing_distributed_ms/output_to_cpu:0.002 - timing_distributed_ms/sharding_postprocess:0.004 - timing_distributed_ms/sharding_preprocess:0.002 - timing_distributed_ms/rpc_coordination:582.569 - training/global_step:352.000 - training/epoch:0.000 - critic/score/mean:0.284 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.284 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.000 - critic/advantages/max:0.125 - critic/advantages/min:-0.114 - critic/returns/mean:0.082 - critic/returns/max:0.757 - critic/returns/min:0.000 - response_length/mean:1391.685 - response_length/max:4096.000 - response_length/min:280.000 - response_length/clip_ratio:0.031 - prompt_length/mean:178.398 - prompt_length/max:803.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:84.785 - timing_s/reshard:0.731 - timing_s/gen:89.839 - timing_s/reward:0.985 - timing_s/old_log_prob:13.643 - timing_s/adv:0.346 - timing_s/update_actor:60.060 - timing_s/step:164.875 - timing_per_token_ms/update_actor:0.037 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.063 - perf/total_num_tokens:1607765.000 - perf/time_per_step:164.875 - perf/throughput:4875.711
+[36m(WorkerDict pid=2241493)[0m [rollout_timeline] 64 requests, 4096 engine steps, 75.3s: 50%@49.5s/2148st 90%@75.3s/4096st 95%@75.3s/4096st 99%@75.3s/4096st 100%@75.3s/4096st | 512st@13.3s/484left 1024st@26.5s/295left 1536st@38.2s/162left 2048st@47.7s/105left 2560st@56.2s/66left 3072st@63.3s/47left 3584st@69.4s/29left 4096st@75.3s/0left
+[36m(WorkerDict pid=2241493)[0m [stream_judge] 64 groups, generation 75.4s, judge finished +11.6s after generation, waited 11.3s
+[36m(WorkerDict pid=2241710)[0m [rollout_timeline] 64 requests, 4096 engine steps, 80.2s: 50%@53.8s/2367st 90%@80.2s/4096st 95%@80.2s/4096st 99%@80.2s/4096st 100%@80.2s/4096st | 512st@12.9s/494left 1024st@25.8s/302left 1536st@37.9s/171left 2048st@47.9s/106left 2560st@57.0s/74left 3072st@64.2s/52left 3584st@71.6s/35left 4096st@80.2s/0left
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:   0%|          | 0/27 [00:00<?, ?round/s]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:   0%|          | 0/27 [00:00<?, ?round/s, round=1/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:   4%|▎         | 1/27 [00:00<00:12,  2.07round/s, round=1/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:   4%|▎         | 1/27 [00:00<00:12,  2.07round/s, round=2/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:   7%|▋         | 2/27 [00:01<00:19,  1.30round/s, round=2/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:   7%|▋         | 2/27 [00:01<00:19,  1.30round/s, round=3/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  11%|█         | 3/27 [00:01<00:15,  1.52round/s, round=3/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  11%|█         | 3/27 [00:01<00:15,  1.52round/s, round=4/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  15%|█▍        | 4/27 [00:02<00:13,  1.65round/s, round=4/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  15%|█▍        | 4/27 [00:02<00:13,  1.65round/s, round=5/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  19%|█▊        | 5/27 [00:03<00:12,  1.74round/s, round=5/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  19%|█▊        | 5/27 [00:03<00:12,  1.74round/s, round=6/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  22%|██▏       | 6/27 [00:03<00:11,  1.76round/s, round=6/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  22%|██▏       | 6/27 [00:03<00:11,  1.76round/s, round=7/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  26%|██▌       | 7/27 [00:04<00:11,  1.79round/s, round=7/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  26%|██▌       | 7/27 [00:04<00:11,  1.79round/s, round=8/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  30%|██▉       | 8/27 [00:04<00:10,  1.78round/s, round=8/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  30%|██▉       | 8/27 [00:04<00:10,  1.78round/s, round=9/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  33%|███▎      | 9/27 [00:05<00:09,  1.81round/s, round=9/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  33%|███▎      | 9/27 [00:05<00:09,  1.81round/s, round=10/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  37%|███▋      | 10/27 [00:05<00:09,  1.84round/s, round=10/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  37%|███▋      | 10/27 [00:05<00:09,  1.84round/s, round=11/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  41%|████      | 11/27 [00:06<00:08,  1.84round/s, round=11/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  41%|████      | 11/27 [00:06<00:08,  1.84round/s, round=12/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  44%|████▍     | 12/27 [00:06<00:08,  1.83round/s, round=12/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  44%|████▍     | 12/27 [00:06<00:08,  1.83round/s, round=13/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  48%|████▊     | 13/27 [00:07<00:07,  1.85round/s, round=13/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  48%|████▊     | 13/27 [00:07<00:07,  1.85round/s, round=14/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  52%|█████▏    | 14/27 [00:07<00:07,  1.85round/s, round=14/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  52%|█████▏    | 14/27 [00:07<00:07,  1.85round/s, round=15/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  56%|█████▌    | 15/27 [00:08<00:06,  1.85round/s, round=15/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  56%|█████▌    | 15/27 [00:08<00:06,  1.85round/s, round=16/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  59%|█████▉    | 16/27 [00:08<00:05,  1.85round/s, round=16/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  59%|█████▉    | 16/27 [00:08<00:05,  1.85round/s, round=17/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  63%|██████▎   | 17/27 [00:09<00:05,  1.85round/s, round=17/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  63%|██████▎   | 17/27 [00:09<00:05,  1.85round/s, round=18/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  67%|██████▋   | 18/27 [00:10<00:04,  1.85round/s, round=18/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  67%|██████▋   | 18/27 [00:10<00:04,  1.85round/s, round=19/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  70%|███████   | 19/27 [00:10<00:04,  1.84round/s, round=19/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  70%|███████   | 19/27 [00:10<00:04,  1.84round/s, round=20/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  74%|███████▍  | 20/27 [00:11<00:03,  1.85round/s, round=20/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  74%|███████▍  | 20/27 [00:11<00:03,  1.85round/s, round=21/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  78%|███████▊  | 21/27 [00:11<00:03,  1.87round/s, round=21/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  78%|███████▊  | 21/27 [00:11<00:03,  1.87round/s, round=22/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  81%|████████▏ | 22/27 [00:12<00:02,  1.89round/s, round=22/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  81%|████████▏ | 22/27 [00:12<00:02,  1.89round/s, round=23/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  85%|████████▌ | 23/27 [00:12<00:02,  1.88round/s, round=23/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  85%|████████▌ | 23/27 [00:12<00:02,  1.88round/s, round=24/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  89%|████████▉ | 24/27 [00:13<00:01,  1.86round/s, round=24/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  89%|████████▉ | 24/27 [00:13<00:01,  1.86round/s, round=25/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  93%|█████████▎| 25/27 [00:13<00:01,  1.85round/s, round=25/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  93%|█████████▎| 25/27 [00:13<00:01,  1.85round/s, round=26/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  96%|█████████▋| 26/27 [00:14<00:00,  1.85round/s, round=26/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds:  96%|█████████▋| 26/27 [00:14<00:00,  1.85round/s, round=27/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds: 100%|██████████| 27/27 [00:14<00:00,  1.86round/s, round=27/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]Actor[GPU 0/1] compute_log_prob: 512 batches, 27 rounds: 100%|██████████| 27/27 [00:14<00:00,  1.81round/s, round=27/27, batches_per_gpu=512, micro_batch_size=1, world_size=2]
+[36m(TaskRunner pid=2238835)[0m Executing PolyEPO at global step: 353
+[36m(WorkerDict pid=2241710)[0m [stream_judge] 64 groups, generation 80.2s, judge finished +8.4s after generation, waited 8.2s
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   0%|          | 0/17 [00:00<?, ?round/s]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   0%|          | 0/17 [00:00<?, ?round/s, round=1/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   6%|▌         | 1/17 [00:01<00:26,  1.69s/round, round=1/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:   6%|▌         | 1/17 [00:01<00:26,  1.69s/round, round=2/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  12%|█▏        | 2/17 [00:03<00:30,  2.00s/round, round=2/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  12%|█▏        | 2/17 [00:03<00:30,  2.00s/round, round=3/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  18%|█▊        | 3/17 [00:05<00:26,  1.91s/round, round=3/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  18%|█▊        | 3/17 [00:05<00:26,  1.91s/round, round=4/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  24%|██▎       | 4/17 [00:07<00:23,  1.84s/round, round=4/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  24%|██▎       | 4/17 [00:07<00:23,  1.84s/round, round=5/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  29%|██▉       | 5/17 [00:09<00:21,  1.77s/round, round=5/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  29%|██▉       | 5/17 [00:09<00:21,  1.77s/round, round=6/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  35%|███▌      | 6/17 [00:10<00:19,  1.76s/round, round=6/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  35%|███▌      | 6/17 [00:10<00:19,  1.76s/round, round=7/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  41%|████      | 7/17 [00:12<00:17,  1.74s/round, round=7/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  41%|████      | 7/17 [00:12<00:17,  1.74s/round, round=8/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  47%|████▋     | 8/17 [00:14<00:15,  1.72s/round, round=8/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  47%|████▋     | 8/17 [00:14<00:15,  1.72s/round, round=9/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  53%|█████▎    | 9/17 [00:15<00:13,  1.73s/round, round=9/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  53%|█████▎    | 9/17 [00:15<00:13,  1.73s/round, round=10/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  59%|█████▉    | 10/17 [00:17<00:11,  1.71s/round, round=10/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  59%|█████▉    | 10/17 [00:17<00:11,  1.71s/round, round=11/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  65%|██████▍   | 11/17 [00:19<00:10,  1.75s/round, round=11/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  65%|██████▍   | 11/17 [00:19<00:10,  1.75s/round, round=12/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  71%|███████   | 12/17 [00:21<00:08,  1.74s/round, round=12/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  71%|███████   | 12/17 [00:21<00:08,  1.74s/round, round=13/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  76%|███████▋  | 13/17 [00:22<00:06,  1.74s/round, round=13/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  76%|███████▋  | 13/17 [00:22<00:06,  1.74s/round, round=14/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  82%|████████▏ | 14/17 [00:24<00:05,  1.77s/round, round=14/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  82%|████████▏ | 14/17 [00:24<00:05,  1.77s/round, round=15/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  88%|████████▊ | 15/17 [00:27<00:03,  1.95s/round, round=15/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  88%|████████▊ | 15/17 [00:27<00:03,  1.95s/round, round=16/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  94%|█████████▍| 16/17 [00:28<00:01,  1.89s/round, round=16/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds:  94%|█████████▍| 16/17 [00:28<00:01,  1.89s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 17 rounds: 100%|██████████| 17/17 [00:30<00:00,  1.82s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 17 rounds: 100%|██████████| 17/17 [00:30<00:00,  1.80s/round, round=17/17, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:   0%|          | 0/19 [00:00<?, ?round/s]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:   0%|          | 0/19 [00:00<?, ?round/s, round=1/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:   5%|▌         | 1/19 [00:01<00:32,  1.78s/round, round=1/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:   5%|▌         | 1/19 [00:01<00:32,  1.78s/round, round=2/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  11%|█         | 2/19 [00:03<00:29,  1.75s/round, round=2/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  11%|█         | 2/19 [00:03<00:29,  1.75s/round, round=3/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  16%|█▌        | 3/19 [00:05<00:28,  1.77s/round, round=3/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  16%|█▌        | 3/19 [00:05<00:28,  1.77s/round, round=4/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  21%|██        | 4/19 [00:07<00:26,  1.78s/round, round=4/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  21%|██        | 4/19 [00:07<00:26,  1.78s/round, round=5/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  26%|██▋       | 5/19 [00:08<00:24,  1.76s/round, round=5/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  26%|██▋       | 5/19 [00:08<00:24,  1.76s/round, round=6/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  32%|███▏      | 6/19 [00:10<00:22,  1.75s/round, round=6/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  32%|███▏      | 6/19 [00:10<00:22,  1.75s/round, round=7/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  37%|███▋      | 7/19 [00:12<00:20,  1.75s/round, round=7/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  37%|███▋      | 7/19 [00:12<00:20,  1.75s/round, round=8/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  42%|████▏     | 8/19 [00:14<00:19,  1.74s/round, round=8/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  42%|████▏     | 8/19 [00:14<00:19,  1.74s/round, round=9/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  47%|████▋     | 9/19 [00:15<00:17,  1.75s/round, round=9/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  47%|████▋     | 9/19 [00:15<00:17,  1.75s/round, round=10/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  53%|█████▎    | 10/19 [00:17<00:15,  1.75s/round, round=10/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  53%|█████▎    | 10/19 [00:17<00:15,  1.75s/round, round=11/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  58%|█████▊    | 11/19 [00:19<00:14,  1.75s/round, round=11/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  58%|█████▊    | 11/19 [00:19<00:14,  1.75s/round, round=12/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  63%|██████▎   | 12/19 [00:21<00:12,  1.76s/round, round=12/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  63%|██████▎   | 12/19 [00:21<00:12,  1.76s/round, round=13/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  68%|██████▊   | 13/19 [00:22<00:10,  1.77s/round, round=13/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  68%|██████▊   | 13/19 [00:22<00:10,  1.77s/round, round=14/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  74%|███████▎  | 14/19 [00:24<00:08,  1.77s/round, round=14/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  74%|███████▎  | 14/19 [00:24<00:08,  1.77s/round, round=15/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  79%|███████▉  | 15/19 [00:26<00:06,  1.74s/round, round=15/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  79%|███████▉  | 15/19 [00:26<00:06,  1.74s/round, round=16/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  84%|████████▍ | 16/19 [00:28<00:05,  1.78s/round, round=16/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  84%|████████▍ | 16/19 [00:28<00:05,  1.78s/round, round=17/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  89%|████████▉ | 17/19 [00:29<00:03,  1.77s/round, round=17/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  89%|████████▉ | 17/19 [00:29<00:03,  1.77s/round, round=18/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  95%|█████████▍| 18/19 [00:31<00:01,  1.77s/round, round=18/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds:  95%|█████████▍| 18/19 [00:31<00:01,  1.77s/round, round=19/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(WorkerDict pid=2241493)[0m Actor[GPU 0/1] update_policy: 256 batches, 19 rounds: 100%|██████████| 19/19 [00:33<00:00,  1.80s/round, round=19/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]Actor[GPU 0/1] update_policy: 256 batches, 19 rounds: 100%|██████████| 19/19 [00:33<00:00,  1.77s/round, round=19/19, batches_per_gpu=256, micro_batch_size=1, world_size=2]
+[36m(TaskRunner pid=2238835)[0m Training Progress:  42%|████▏     | 353/850 [08:09<22:47:46, 165.12s/it]
+[36m(TaskRunner pid=2238835)[0m step:353 - actor/entropy:181.081 - train_all_datasets_binning/fraction_of_prompts_in_[0.0, 0.0]:0.477 - train_all_datasets_binning/fraction_of_prompts_in_(0.0, 0.0009765625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0009765625, 0.001953125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.001953125, 0.00390625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.00390625, 0.0078125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0078125, 0.015625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.015625, 0.03125]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.03125, 0.0625]:0.000 - train_all_datasets_binning/fraction_of_prompts_in_(0.0625, 0.125]:0.109 - train_all_datasets_binning/fraction_of_prompts_in_(0.125, 0.25]:0.078 - train_all_datasets_binning/fraction_of_prompts_in_(0.25, 0.5]:0.109 - train_all_datasets_binning/fraction_of_prompts_in_(0.5, 1.0):0.164 - train_all_datasets_binning/fraction_of_prompts_in_[1.0, 1.0]:0.062 - train_binning_for_dataset_polaris/fraction_of_prompts_in_[0.0, 0.0]:0.477 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0, 0.0009765625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0009765625, 0.001953125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.001953125, 0.00390625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.00390625, 0.0078125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0078125, 0.015625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.015625, 0.03125]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.03125, 0.0625]:0.000 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.0625, 0.125]:0.109 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.125, 0.25]:0.078 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.25, 0.5]:0.109 - train_binning_for_dataset_polaris/fraction_of_prompts_in_(0.5, 1.0):0.164 - train_binning_for_dataset_polaris/fraction_of_prompts_in_[1.0, 1.0]:0.062 - diversity/grpo_path_diversity:0.307 - clusters/avg_unique_clusters_across_prompts:2.453 - clusters/var_unique_clusters_across_prompts:2.826 - clusters/avg_unique_clusters_for_correct_ans:1.507 - clusters/var_unique_clusters_for_correct_ans:1.116 - clusters/avg_unique_clusters_for_incorrect_ans:2.217 - clusters/var_unique_clusters_for_incorrect_ans:2.486 - clusters/avg_cluster_100_generations_per_prompt:0.789 - diversity/avg_of_set_avg_scores:0.390 - diversity/avg_of_set_var_scores:0.011 - actor/entropy_coeff:0.000 - actor/pg_loss:0.001 - actor/pg_clipfrac:0.001 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.141 - perf/mfu/actor:0.000 - perf/max_memory_allocated_gb:143.397 - perf/max_memory_reserved_gb:176.250 - perf/cpu_memory_used_gb:250.860 - actor/lr:0.000 - timing_distributed_ms/backward:48126.877 - timing_distributed_ms/data_to_cpu:0.174 - timing_distributed_ms/forward:15832.401 - timing_distributed_ms/load_model_to_gpu:0.001 - timing_distributed_ms/load_optimizer_to_gpu:0.001 - timing_distributed_ms/offload_model_to_cpu:0.001 - timing_distributed_ms/offload_optimizer_to_cpu:0.000 - timing_distributed_ms/optimizer_step:88.175 - timing_distributed_ms/output_to_cpu:0.001 - timing_distributed_ms/sharding_postprocess:0.002 - timing_distributed_ms/sharding_preprocess:0.002 - timing_distributed_ms/rpc_coordination:536.677 - training/global_step:353.000 - training/epoch:0.000 - critic/score/mean:0.260 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.260 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.001 - critic/advantages/max:0.104 - critic/advantages/min:-0.107 - critic/returns/mean:0.080 - critic/returns/max:0.786 - critic/returns/min:0.000 - response_length/mean:1472.060 - response_length/max:4096.000 - response_length/min:159.000 - response_length/clip_ratio:0.035 - prompt_length/mean:156.758 - prompt_length/max:738.000 - prompt_length/min:41.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:88.079 - timing_s/reshard:0.399 - timing_s/gen:89.510 - timing_s/reward:0.754 - timing_s/old_log_prob:15.231 - timing_s/adv:0.350 - timing_s/update_actor:64.584 - timing_s/step:170.432 - timing_per_token_ms/update_actor:0.039 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.059 - perf/total_num_tokens:1667909.000 - perf/time_per_step:170.432 - perf/throughput:4893.173
+*** SIGTERM received at time=1793359045 on cpu 158 ***
+PC: @     0x78ca9c18ee51  (unknown)  (unknown)
+    @     0x78ca9c13b330   84130432  (unknown)
+    @     0x78ca9c191d6e        224  pthread_cond_timedwait
+    @     0x78c9eada926f       1184  ray::core::GetRequest::Wait()
+    @     0x78c9eadab3c7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+    @     0x78c9eadabe19         64  ray::core::CoreWorkerMemoryStore::Get()
+    @     0x78c9eadac01f        208  ray::core::CoreWorkerMemoryStore::Get()
+    @     0x78c9eac3ff7a       1472  ray::core::CoreWorker::GetObjects()
+    @     0x78c9eac40c60        160  ray::core::CoreWorker::Get()
+    @     0x78c9eab58210        272  __pyx_pw_3ray_7_raylet_10CoreWorker_35get_objects()
+    @           0x5499b5         32  PyObject_Vectorcall
+    @           0x5d710f        384  _PyEval_EvalFrameDefault
+    @           0x5d55eb        128  PyEval_EvalCode
+    @           0x5d33dc        112  (unknown)
+    @           0x581fed         64  (unknown)
+    @           0x5499b5         32  PyObject_Vectorcall
+    @           0x5d710f        384  _PyEval_EvalFrameDefault
+    @           0x6bcf22         80  (unknown)
+    @           0x6bcb52        288  Py_RunMain
+    @           0x6bc7bd         48  Py_BytesMain
+    @     0x78ca9c1201ca        160  (unknown)
+    @     0x78ca9c12028b         96  __libc_start_main
+    @           0x657a05  (unknown)  _start
+[2026-10-30 11:17:25,441 E 2234098 2234098] logging.cc:474: *** SIGTERM received at time=1793359045 on cpu 158 ***
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474: PC: @     0x78ca9c18ee51  (unknown)  (unknown)
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78ca9c13b330   84130432  (unknown)
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78ca9c191d6e        224  pthread_cond_timedwait
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eada926f       1184  ray::core::GetRequest::Wait()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eadab3c7       1328  ray::core::CoreWorkerMemoryStore::GetImpl()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eadabe19         64  ray::core::CoreWorkerMemoryStore::Get()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eadac01f        208  ray::core::CoreWorkerMemoryStore::Get()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eac3ff7a       1472  ray::core::CoreWorker::GetObjects()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eac40c60        160  ray::core::CoreWorker::Get()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78c9eab58210        272  __pyx_pw_3ray_7_raylet_10CoreWorker_35get_objects()
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x5499b5         32  PyObject_Vectorcall
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x5d710f        384  _PyEval_EvalFrameDefault
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x5d55eb        128  PyEval_EvalCode
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x5d33dc        112  (unknown)
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x581fed         64  (unknown)
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x5499b5         32  PyObject_Vectorcall
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x5d710f        384  _PyEval_EvalFrameDefault
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x6bcf22         80  (unknown)
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x6bcb52        288  Py_RunMain
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x6bc7bd         48  Py_BytesMain
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78ca9c1201ca        160  (unknown)
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @     0x78ca9c12028b         96  __libc_start_main
+[2026-10-30 11:17:25,442 E 2234098 2234098] logging.cc:474:     @           0x657a05  (unknown)  _start

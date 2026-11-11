@@ -1,0 +1,597 @@
+diff --git a/verl/models/transformers/monkey_patch.py b/verl/models/transformers/monkey_patch.py
+index 168f442..16e1f7a 100644
+--- a/verl/models/transformers/monkey_patch.py
++++ b/verl/models/transformers/monkey_patch.py
+@@ -197,6 +197,11 @@ def apply_monkey_patch(
+     If the model is not supported with fused kernel, please return after patch.
+     """
+ 
++    # Optional (VERL_AITER_FA=1): route transformers flash_attention_2 kernels to aiter (ROCm CK).
++    from verl.models.transformers.aiter_fa import maybe_patch_aiter_flash_attn
++
++    maybe_patch_aiter_flash_attn()
++
+     """Replace _flash_attention_forward to _ulysses_flash_attention_forward"""
+     module = sys.modules[model.__module__]
+ 
+diff --git a/verl/trainer/main_ppo.py b/verl/trainer/main_ppo.py
+index 432b437..9d152ef 100644
+--- a/verl/trainer/main_ppo.py
++++ b/verl/trainer/main_ppo.py
+@@ -46,6 +46,7 @@ def run_ppo(config) -> None:
+                     "NCCL_DEBUG": "WARN", 
+                     "VLLM_LOGGING_LEVEL": "WARN", 
+                     "VLLM_ALLOW_RUNTIME_LORA_UPDATING": "true",
++                    **{k: v for k, v in os.environ.items() if k.startswith(("JUDGE_", "SUMMARIZER_", "OPENRELAY_", "GEMINI_", "VERL_", "VLLM_", "FLASH_ATTENTION", "HF_", "HUGGINGFACE", "RAY_EXPERIMENTAL", "TRITON", "HSA_", "POLYEPO_", "AITER_", "GPU_ARCHS", "PYTHONPATH"))},
+                 } 
+             },
+             "num_cpus": config.ray_init.num_cpus,
+diff --git a/verl/trainer/ppo/core_algos.py b/verl/trainer/ppo/core_algos.py
+index 237a95e..5b69bea 100644
+--- a/verl/trainer/ppo/core_algos.py
++++ b/verl/trainer/ppo/core_algos.py
+@@ -302,7 +302,8 @@ def compute_grpo_outcome_advantage(
+         }
+         for idx in sorted(id2indices)
+     ]
+-    if api_jobs:
++    # (GRPO path) the judge is only used for logging diversity metrics here; allow skipping it to save compute.
++    if api_jobs and os.environ.get("POLYEPO_SKIP_JUDGE_METRICS", "0") != "1":
+         with torch.no_grad():
+             all_cluster_assignments = asyncio.run(fetch_all_cluster_assignments_async(api_jobs))
+         metrics.update(cluster_diversity_metrics(api_jobs, all_cluster_assignments, id2indices, raw_scores))
+@@ -323,9 +324,12 @@ def compute_polyepo_advantage(
+     epsilon: float = 1e-6,
+     norm_adv_by_std_in_grpo: bool = False,
+     global_steps: int = 0,
++    precomputed_clusters: Optional[np.ndarray] = None,
+ ) -> tuple[torch.Tensor, torch.Tensor, dict]:
+     """
+     Compute PolyEPO advantage via set RL with LLM-judged cluster diversity.
++    precomputed_clusters: per-sample cluster ids already obtained from the same judge call by the
++    rollout workers (POLYEPO_STREAM_JUDGE=1); None entries mean that call failed.
+     Returns the PolyEPO signal as the training advantage
+     """
+     print(f"Executing PolyEPO at global step: {global_steps}")
+@@ -362,7 +366,13 @@ def compute_polyepo_advantage(
+         })
+ 
+     # fetch LLM cluster assignments and build prompt -> clusters map 
+-    if api_jobs:
++    if api_jobs and precomputed_clusters is not None:
++        all_cluster_assignments = []
++        for job in api_jobs:
++            ids = [precomputed_clusters[i] for i in id2indices[job["prompt_id"]]]
++            # a failed judge call falls back to all-distinct, as in fetch_all_cluster_assignments_async
++            all_cluster_assignments.append(list(range(1, len(ids) + 1)) if any(c is None for c in ids) else ids)
++    elif api_jobs:
+         print(f"Fetching {len(api_jobs)} cluster assignments (1 per prompt)...")
+         all_cluster_assignments = asyncio.run(fetch_all_cluster_assignments_async(api_jobs))
+     else:
+diff --git a/verl/trainer/ppo/diversity_judge.py b/verl/trainer/ppo/diversity_judge.py
+index 38265a5..666f91f 100644
+--- a/verl/trainer/ppo/diversity_judge.py
++++ b/verl/trainer/ppo/diversity_judge.py
+@@ -4,18 +4,26 @@ import json
+ import os
+ from typing import Callable, List, Optional
+ 
+-from dotenv import load_dotenv
+ from openai import AsyncOpenAI
+ 
+ from verl.trainer.ppo.cluster_prompts import math_cluster_fn as default_cluster_fn
+-
+-load_dotenv()
++from verl.trainer.ppo.judge_client import (
++    JudgeConfig,
++    build_chat_kwargs,
++    extract_json,
++    get_judge_config,
++    make_async_clients,
++)
+ 
+ #### DIVERSITY AND CLUSTERING FUNCTIONS
+ 
+ # Module-level cluster prompt function - set once during initialization
+ _active_cluster_prompt_fn = None
+ 
++# Per-process judge call counters (a failed call silently falls back to all-distinct,
++# so this is the only way to tell "judge disagreed" from "judge errored").
++judge_stats = {"calls": 0, "failures": 0}
++
+ def load_cluster_prompt_fn_from_file(prompt_file_path: str, prompt_fn_name: str) -> Callable[[str, List[str]], tuple[str, str]]:
+     """
+     Load cluster prompt text from a file and return a function that uses it.
+@@ -117,56 +125,55 @@ async def async_get_cluster_assignments(
+     client: AsyncOpenAI, 
+     context: str, 
+     responses: list[str], 
+-    semaphore: asyncio.Semaphore
++    semaphore: asyncio.Semaphore,
++    cfg: Optional[JudgeConfig] = None,
+ ) -> List[int]:
+     """
+-    Updated to accept the client from the parent orchestrator.
++    One clustering call. The client and judge config come from the parent orchestrator
++    (``fetch_all_cluster_assignments_async`` or ``StreamJudge``); see judge_client.py for
++    how the backend (OpenRelay / Gemini / local vLLM) is selected.
+     """
++    cfg = cfg or get_judge_config()
+     async with semaphore:
++        judge_stats["calls"] += 1
+         system_prompt, user_prompt = cluster_prompt(context, responses)
+         num_responses = len(responses)
+         full_prompt = f"{system_prompt}\n\n{user_prompt}"
+ 
+         try:
+-            # Use the client passed from fetch_all_cluster_assignments_async
+             # LLM Judge Call 
+             completion = await client.chat.completions.create(
+-                model="gemini-2.0-flash", # or your preferred model
+                 messages=[{"role": "user", "content": full_prompt}],
+-                response_format={"type": "json_object"},
+-                temperature=0.0,
++                **build_chat_kwargs(cfg, num_responses),
+             )
+             
+             response_text = completion.choices[0].message.content
+-            response_data = json.loads(response_text)
++            try:
++                response_data = extract_json(response_text)
++            except Exception:
++                usage = getattr(completion, "usage", None)
++                print(f"Judge output unparseable: finish_reason={completion.choices[0].finish_reason} "
++                      f"completion_tokens={getattr(usage, 'completion_tokens', None)} tail={(response_text or '')[-160:]!r}")
++                raise
+             
+             cluster_ids = [
+-                response_data[str(i)]["cluster_id"]
++                int(response_data[str(i)]["cluster_id"])
+                 for i in range(1, num_responses + 1)
+             ]
+             return cluster_ids
+ 
+         except Exception as e:
++            judge_stats["failures"] += 1
+             print(f"Warning: LLM-judge call failed. Error: {e}. Defaulting to distinct.")
+             return list(range(1, num_responses + 1))
+         
+ async def fetch_all_cluster_assignments_async(groups_data: list[dict]) -> list[List[int]]:
+-    # Initialize client using the environment key as in your example
+-    
+-    # FOR QWEN JUDGE:
+-    # client = AsyncOpenAI(
+-    #     base_url="<host_url>", # Put host url 
+-    #     api_key="random",
+-    # )
+-    
+-    # FOR GEMINI JUDGE:
+-    client = AsyncOpenAI(
+-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+-        api_key=os.environ.get('GEMINI_API_KEY'),
+-    )
+-    
+-    MAX_CONCURRENT_REQUESTS = 32
+-    semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
++    # Judge backend (OpenRelay / Gemini / local vLLM) is selected via JUDGE_PROFILE and
++    # JUDGE_* env vars; see verl/trainer/ppo/judge_client.py. JUDGE_BASE_URL may be a
++    # comma-separated list of replicas; jobs are assigned round-robin.
++    cfg = get_judge_config()
++    _clients = make_async_clients(cfg)
++    semaphore = asyncio.Semaphore(cfg.max_concurrency)
+ 
+     try:
+         tasks = []
+@@ -174,16 +181,17 @@ async def fetch_all_cluster_assignments_async(groups_data: list[dict]) -> list[L
+             # Pass the client instance to the child function
+             tasks.append(
+                 async_get_cluster_assignments(
+-                    client,
++                    _clients[len(tasks) % len(_clients)],
+                     group["context"],
+                     group["responses"],
+                     semaphore,
++                    cfg,
+                 )
+             )
+ 
+         # Gather all tasks. return_exceptions=True prevents one crash from stopping the whole batch
+         results = await asyncio.gather(*tasks, return_exceptions=True)
+-        print("Finished fetching all cluster assignments from Gemini.")
++        print(f"Finished fetching all cluster assignments from judge ({cfg.profile}: {cfg.model}).")
+ 
+     except Exception as e:
+         print(f"Unexpected error during async processing: {e}")
+@@ -191,7 +199,8 @@ async def fetch_all_cluster_assignments_async(groups_data: list[dict]) -> list[L
+         return [list(range(1, len(g["responses"]) + 1)) for g in groups_data]
+     
+     finally:
+-        await client.close()
++        for _c in _clients:
++            await _c.close()
+ 
+     # Process results and handle exceptions per individual prompt
+     final_assignments = []
+diff --git a/verl/trainer/ppo/ray_trainer.py b/verl/trainer/ppo/ray_trainer.py
+index f3ad47d..fea5ba9 100644
+--- a/verl/trainer/ppo/ray_trainer.py
++++ b/verl/trainer/ppo/ray_trainer.py
+@@ -281,6 +281,8 @@ def compute_advantage(
+     elif adv_estimator == AdvantageEstimator.POLYEPO:
+         # Initialize the mask for GRPO calculation
+         grpo_calculation_mask = data.batch["response_mask"]
++        if multi_turn:  # board rollout: no advantage on the injected board turn
++            grpo_calculation_mask = data.batch["loss_mask"][:, -grpo_calculation_mask.size(1):]
+         device = data.batch["token_level_rewards"].device
+         advantages, returns, adv_metrics = core_algos.compute_polyepo_advantage(
+             token_level_rewards=data.batch["token_level_rewards"],
+@@ -289,7 +291,8 @@ def compute_advantage(
+             inputs=inputs,
+             responses=responses,
+             norm_adv_by_std_in_grpo=False,
+-            global_steps=global_steps
++            global_steps=global_steps,
++            precomputed_clusters=data.non_tensor_batch.get("judge_clusters"),
+         )
+         data.batch["advantages"] = advantages
+         data.batch["returns"] = returns
+@@ -1799,6 +1802,18 @@ class RayPPOTrainer:
+                             values = self.critic_wg.compute_values(batch)
+                             batch = batch.union(values)
+ 
++                    # Poly-EPO streaming judge (POLYEPO_JUDGE_DEFER=1): the judge calls kept running while
++                    # old log-probs were computed; fetch the per-sample cluster ids now
++                    if (
++                        self.config.algorithm.adv_estimator == AdvantageEstimator.POLYEPO
++                        and os.environ.get("POLYEPO_STREAM_JUDGE", "0") == "1"
++                        and os.environ.get("POLYEPO_JUDGE_DEFER", "0") == "1"
++                    ):
++                        with marked_timer("judge_wait", timing_raw, color="brown"):
++                            ws = self.actor_rollout_wg.world_size
++                            judge_out = self.actor_rollout_wg.collect_judge_clusters(DataProto.from_dict(tensors={"dummy": torch.zeros(ws, 1)}))
++                            batch.non_tensor_batch["judge_clusters"] = judge_out.non_tensor_batch["judge_clusters"]
++
+                     with marked_timer("adv", timing_raw, color="brown"):
+                         # we combine with rule-based rm
+                         reward_extra_infos_dict: dict[str, list]
+@@ -1876,7 +1891,7 @@ class RayPPOTrainer:
+                             lam=self.config.algorithm.lam,
+                             num_repeat=self.config.actor_rollout_ref.rollout.n,
+                             norm_adv_by_std_in_grpo=norm_adv_by_std_in_grpo,
+-                            multi_turn=self.config.actor_rollout_ref.rollout.multi_turn.enable,
++                            multi_turn=self.config.actor_rollout_ref.rollout.multi_turn.enable or "loss_mask" in batch.batch.keys(),
+                             config=self.config.algorithm,
+                             global_steps=self.global_steps
+                         )
+@@ -1893,7 +1908,7 @@ class RayPPOTrainer:
+                     if self.config.trainer.critic_warmup <= self.global_steps:
+                         # update actor
+                         with marked_timer("update_actor", timing_raw, color="red"):
+-                            batch.meta_info["multi_turn"] = self.config.actor_rollout_ref.rollout.multi_turn.enable
++                            batch.meta_info["multi_turn"] = self.config.actor_rollout_ref.rollout.multi_turn.enable or "loss_mask" in batch.batch.keys()
+                             actor_output = self.actor_rollout_wg.update_actor(batch)
+                         actor_output_metrics = reduce_metrics(actor_output.meta_info["metrics"])
+                         metrics.update(actor_output_metrics)
+diff --git a/verl/utils/checkpoint/fsdp_checkpoint_manager.py b/verl/utils/checkpoint/fsdp_checkpoint_manager.py
+index b037512..0ac90bd 100644
+--- a/verl/utils/checkpoint/fsdp_checkpoint_manager.py
++++ b/verl/utils/checkpoint/fsdp_checkpoint_manager.py
+@@ -78,6 +78,62 @@ class FSDPCheckpointManager(BaseCheckpointManager):
+             checkpoint_contents=checkpoint_contents,
+         )
+ 
++    def _load_resharded_checkpoint(self, local_path: str):
++        """Load a checkpoint saved with a different world size (e.g. 2 GPUs -> 4 GPUs).
++
++        Model: DTensor shards (Shard(0)) are concatenated to full tensors and re-sliced to this rank's shard.
++        Optimizer: per-rank flat FSDP shards of exp_avg/exp_avg_sq are concatenated (old tail padding
++        trimmed or zero-padded to the new padded length) and re-sliced. Extra state comes from old rank
++        (rank % old_world_size); the lr scheduler state is identical on all ranks.
++        """
++        import glob
++        import re
++
++        files = glob.glob(os.path.join(local_path, "model_world_size_*_rank_0.pt"))
++        assert len(files) == 1, f"cannot reshard: expected one saved world size in {local_path}, found {files}"
++        old_ws = int(re.search(r"model_world_size_(\d+)_rank_0", files[0]).group(1))
++        log_with_rank(f"Resharding checkpoint {local_path} from world size {old_ws} to {self.world_size}", rank=self.rank, logger=logger, log_only_rank_0=True)
++        state_dict_cfg = ShardedStateDictConfig(offload_to_cpu=True if is_cuda_available else False) if self.should_load_model else None
++        optim_cfg = ShardedOptimStateDictConfig(offload_to_cpu=True if is_cuda_available else False) if self.should_load_optimizer else None
++        with get_fsdp_state_ctx(self.model, StateDictType.SHARDED_STATE_DICT, state_dict_cfg, optim_cfg):
++            if self.should_load_model:
++                old = [torch.load(os.path.join(local_path, f"model_world_size_{old_ws}_rank_{r}.pt"), weights_only=False, map_location="cpu") for r in range(old_ws)]
++                target = self.model.state_dict()
++                for key, value in target.items():
++                    full = torch.cat([o[key].to_local() for o in old], dim=0)
++                    local = value.to_local()
++                    rows = (full.shape[0] + self.world_size - 1) // self.world_size
++                    piece = full[self.rank * rows : self.rank * rows + local.shape[0]]
++                    assert piece.shape == local.shape, f"{key}: {piece.shape} vs {local.shape}"
++                    local.copy_(piece.to(local.dtype))
++                del old
++                self.model.load_state_dict(target)
++            if self.should_load_optimizer:
++                old = [torch.load(os.path.join(local_path, f"optim_world_size_{old_ws}_rank_{r}.pt"), weights_only=False, map_location="cpu") for r in range(old_ws)]
++                new_state = {}
++                params = [p for g in self.optimizer.param_groups for p in g["params"]]
++                for idx, st in old[0]["state"].items():
++                    numel = params[idx].numel()
++                    entry = {}
++                    for name, val in st.items():
++                        if name == "step" or val.dim() == 0:
++                            entry[name] = val.clone()
++                            continue
++                        full = torch.cat([o["state"][idx][name] for o in old], dim=0)
++                        total = numel * self.world_size
++                        full = full[:total] if full.numel() >= total else torch.cat([full, full.new_zeros(total - full.numel())])
++                        entry[name] = full[self.rank * numel : (self.rank + 1) * numel].clone()
++                    new_state[idx] = entry
++                self.optimizer.load_state_dict({"state": new_state, "param_groups": old[0]["param_groups"]})
++                del old
++        if self.should_load_extra:
++            extra = torch.load(os.path.join(local_path, f"extra_state_world_size_{old_ws}_rank_{self.rank % old_ws}.pt"), weights_only=False)
++            if "rng" in extra:
++                self.load_rng_state(extra["rng"])
++            if extra["lr_scheduler"] is not None and self.lr_scheduler is not None:
++                self.lr_scheduler.load_state_dict(extra["lr_scheduler"])
++        log_with_rank(f"Loaded resharded checkpoint from {local_path}", rank=self.rank, logger=logger)
++
+     def load_checkpoint(self, local_path: str, hdfs_path: str = None, del_local_after_load=False):
+         """
+         Load an FSDP checkpoint for this rank.
+@@ -100,6 +156,9 @@ class FSDPCheckpointManager(BaseCheckpointManager):
+         if self.should_load_optimizer:
+             assert self.optimizer is not None, "optimizer must be provided when checkpoint_contents.load includes ['optimizer']"
+ 
++        if not os.path.exists(os.path.join(local_path, f"model_world_size_{self.world_size}_rank_{self.rank}.pt")):
++            return self._load_resharded_checkpoint(local_path)
++
+         # every rank download its own checkpoint
+         state_dict_cfg = ShardedStateDictConfig(offload_to_cpu=True if is_cuda_available else False) if self.should_load_model else None
+         optim_cfg = ShardedOptimStateDictConfig(offload_to_cpu=True if is_cuda_available else False) if self.should_load_optimizer else None
+diff --git a/verl/utils/flops_counter.py b/verl/utils/flops_counter.py
+index 36a0b44..220bea8 100644
+--- a/verl/utils/flops_counter.py
++++ b/verl/utils/flops_counter.py
+@@ -33,7 +33,9 @@ def get_device_flops(unit="T"):
+     device_name = get_torch_device().get_device_name()
+     flops = float("inf")  # INF flops for unkown gpu type
+ 
+-    if "MI300X" in device_name:
++    if "MI355X" in device_name:
++        flops = 2500e12  # dense bf16, same value upstream verl 0.9.1 uses
++    elif "MI300X" in device_name:
+         flops = 1336e12
+     elif "H100" in device_name or "H800" in device_name or "H200" in device_name:
+         flops = 989e12
+diff --git a/verl/workers/fsdp_workers.py b/verl/workers/fsdp_workers.py
+index b2fddec..57f446b 100644
+--- a/verl/workers/fsdp_workers.py
++++ b/verl/workers/fsdp_workers.py
+@@ -843,6 +843,12 @@ class ActorRolloutRefWorker(Worker, WorkerProfilerExtension):
+         get_torch_device().empty_cache()
+         return output
+ 
++    @register(dispatch_mode=Dispatch.DP_COMPUTE_PROTO)
++    def collect_judge_clusters(self, data: DataProto):
++        """One dummy row per rank in; this rank's Poly-EPO judge cluster ids from the last rollout out."""
++        clusters = self.rollout.collect_judge_clusters()
++        return DataProto.from_dict(tensors={"judge_dummy": torch.zeros(len(clusters), 1)}, non_tensors={"judge_clusters": clusters})
++
+     @register(dispatch_mode=Dispatch.DP_COMPUTE_PROTO)
+     @WorkerProfiler.annotate(color="blue")
+     def compute_log_prob(self, data: DataProto):
+diff --git a/verl/workers/reward_manager/multi_thread_naive.py b/verl/workers/reward_manager/multi_thread_naive.py
+index a64aab9..ef3fca6 100644
+--- a/verl/workers/reward_manager/multi_thread_naive.py
++++ b/verl/workers/reward_manager/multi_thread_naive.py
+@@ -356,6 +356,8 @@ class MultiThreadNaiveRewardManager:
+             response_ids = data_item.batch["responses"]
+             valid_resp_len = attn_mask[prompt_len:].sum()
+             valid_resp_ids = response_ids[:valid_resp_len]
++            if "solution_start" in data_item.non_tensor_batch:  # board rollout: score the solution turn only
++                valid_resp_ids = valid_resp_ids[int(data_item.non_tensor_batch["solution_start"]):]
+ 
+             prompt_str = self.tokenizer.decode(valid_prompt_ids, skip_special_tokens=True)
+             response_str = self.tokenizer.decode(valid_resp_ids, skip_special_tokens=True)
+diff --git a/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py b/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
+index 28cc0f2..c1c04ca 100644
+--- a/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
++++ b/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
+@@ -28,6 +28,7 @@ When working with Megatron:
+ 
+ import logging
+ import os
++import time
+ from contextlib import contextmanager
+ from copy import deepcopy
+ from typing import Any, Dict, List, Union
+@@ -96,7 +97,7 @@ class vLLMRollout(BaseRollout):
+ 
+         if kwargs.get("train_tp") is not None:
+             # deployed with megatron
+-            import os
++            pass  # os imported at module level
+ 
+             os.environ["CUDA_TIMER_STREAM_KAFKA_ENABLE"] = "0"
+             os.environ["MEGATRON_IMPORT_TIMERS"] = "0"
+@@ -149,7 +150,7 @@ class vLLMRollout(BaseRollout):
+ 
+         self.inference_engine = LLM(
+             model=model_path,
+-            enable_sleep_mode=True,
++            enable_sleep_mode=(os.environ.get("VERL_VLLM_SLEEP", "1") == "1"),
+             tensor_parallel_size=tensor_parallel_size,
+             distributed_executor_backend="external_launcher",
+             dtype=config.dtype,
+@@ -170,7 +171,8 @@ class vLLMRollout(BaseRollout):
+         )
+ 
+         # Offload vllm model to reduce peak memory usage
+-        self.inference_engine.sleep(level=1)
++        if os.environ.get("VERL_VLLM_SLEEP", "1") == "1":
++            self.inference_engine.sleep(level=1)
+ 
+         kwargs = dict(
+             n=1,
+@@ -257,6 +259,10 @@ class vLLMRollout(BaseRollout):
+ 
+         do_sample = prompts.meta_info.get("do_sample", True)
+         is_validate = prompts.meta_info.get("validate", False)
++        if do_sample and not is_validate and self.sampling_params.n > 1 and os.environ.get("POLYEPO_BOARD", "0") == "1":
++            from verl.workers.rollout.vllm_rollout.board_rollout import generate_board_sequences
++
++            return generate_board_sequences(self, prompts)
+         if not do_sample:
+             kwargs = {
+                 "best_of": 1,
+@@ -282,14 +288,16 @@ class vLLMRollout(BaseRollout):
+                 lora_int_id = lora_int_ids[0]
+                 lora_requests = [LoRARequest(lora_name=f"{lora_int_id}", lora_int_id=lora_int_id, lora_path="/simon-stub-path")] * batch_size
+ 
++        # Poly-EPO: judge each prompt group as soon as its samples finish (overlaps the generation tail)
++        stream_judge = None
++        if do_sample and not is_validate and self.sampling_params.n > 1 and os.environ.get("POLYEPO_STREAM_JUDGE", "0") == "1":
++            from verl.trainer.ppo.stream_judge import StreamJudge
++
++            stream_judge = StreamJudge(self._tokenizer)
++
+         # users can customize different sampling_params at different run
+         with self.update_sampling_params(**kwargs):
+-            outputs = self.inference_engine.generate(
+-                prompts=vllm_inputs,  # because we have already convert it to prompt token id
+-                sampling_params=self.sampling_params,
+-                lora_request=lora_requests,
+-                use_tqdm=False,
+-            )
++            outputs = self._generate_with_hooks(vllm_inputs, lora_requests, stream_judge)
+ 
+             # TODO(sgm): disable logprob when recompute_log_prob is enable
+             # if n = 1: (bs, response_length) ; if n > 1: (bs * n, response_length)
+@@ -328,6 +336,12 @@ class vLLMRollout(BaseRollout):
+             # finish_reason is "stop" if EOS reached, "length" if max length reached
+             non_tensor_batch["finish_reasons"] = np.array(finish_reasons, dtype=object)
+ 
++            if stream_judge is not None:
++                self._pending_judge = (stream_judge, [(o.request_id, len(o.outputs)) for o in outputs], len(outputs))
++                if os.environ.get("POLYEPO_JUDGE_DEFER", "0") != "1":
++                    # otherwise the trainer fetches them later via collect_judge_clusters(), after old log-probs
++                    non_tensor_batch["judge_clusters"] = self.collect_judge_clusters()
++
+             seq = torch.cat([idx, response], dim=-1)
+ 
+         response_length = response.size(1)
+@@ -373,6 +387,70 @@ class vLLMRollout(BaseRollout):
+ 
+         return DataProto(batch=batch, non_tensor_batch=non_tensor_batch)
+ 
++    def collect_judge_clusters(self) -> np.ndarray:
++        """Wait for the streaming judge calls of the last generate_sequences and return per-sample cluster ids."""
++        stream_judge, request_sizes, num_groups = self._pending_judge
++        self._pending_judge = None
++        t_wait = time.time()
++        clusters = stream_judge.collect()
++        judge_tail = stream_judge.last_done() - self._gen_end_time
++        stream_judge.close()
++        per_sample = []
++        for request_id, n in request_sizes:
++            c = clusters.get(request_id)
++            for sample_id in range(n):
++                per_sample.append(None if c is None else c[sample_id] if sample_id < len(c) else None)
++        print(f"[stream_judge] {num_groups} groups, generation {self._gen_elapsed:.1f}s, judge finished {judge_tail:+.1f}s after generation, waited {time.time() - t_wait:.1f}s", flush=True)
++        return np.array(per_sample, dtype=object)
++
++    def _generate_with_hooks(self, vllm_inputs, lora_requests, stream_judge):
++        """LLM.generate, with a per-finished-request hook (streaming judge) and an optional
++        timeline log (VERL_ROLLOUT_TIMELINE=1) of unfinished requests over time."""
++        llm = self.inference_engine
++        timeline = os.environ.get("VERL_ROLLOUT_TIMELINE", "0") == "1"
++        t0 = time.time()
++
++        def _run_engine(*, use_tqdm=True):
++            # same loop as vllm.LLM._run_engine
++            outputs = []
++            marks = []
++            ticks = []
++            steps = 0
++            while llm.llm_engine.has_unfinished_requests():
++                step_outputs = llm.llm_engine.step()
++                steps += 1
++                if timeline and steps % 512 == 0:
++                    ticks.append(f"{steps}st@{time.time() - t0:.1f}s/{llm.llm_engine.get_num_unfinished_requests()}left")
++                for output in step_outputs:
++                    if output.finished:
++                        outputs.append(output)
++                        if stream_judge is not None:
++                            stream_judge.submit(output.request_id, list(output.prompt_token_ids), [list(o.token_ids) for o in output.outputs])
++                        if timeline:
++                            marks.append((time.time() - t0, steps, max(len(o.token_ids) for o in output.outputs)))
++            if timeline and marks:
++                total = len(marks)
++                desc = []
++                for frac in (0.5, 0.9, 0.95, 0.99, 1.0):
++                    t, s, _ = marks[min(total - 1, int(frac * total + 0.999) - 1)]
++                    desc.append(f"{int(frac * 100)}%@{t:.1f}s/{s}st")
++                print(f"[rollout_timeline] {total} requests, {steps} engine steps, {time.time() - t0:.1f}s: " + " ".join(desc) + " | " + " ".join(ticks), flush=True)
++            return sorted(outputs, key=lambda x: int(x.request_id))
++
++        llm._run_engine = _run_engine
++        try:
++            outputs = llm.generate(
++                prompts=vllm_inputs,  # because we have already convert it to prompt token id
++                sampling_params=self.sampling_params,
++                lora_request=lora_requests,
++                use_tqdm=False,
++            )
++        finally:
++            del llm._run_engine
++        self._gen_end_time = time.time()
++        self._gen_elapsed = self._gen_end_time - t0
++        return outputs
++
+ 
+ class vLLMAsyncRollout:
+     """vLLMAsyncRollout is a thin wrapper of WorkerWrapperBase,
+diff --git a/verl/workers/sharding_manager/fsdp_vllm.py b/verl/workers/sharding_manager/fsdp_vllm.py
+index 0df3dde..bd6b217 100644
+--- a/verl/workers/sharding_manager/fsdp_vllm.py
++++ b/verl/workers/sharding_manager/fsdp_vllm.py
+@@ -43,6 +43,8 @@ from verl.utils.vllm_utils import TensorLoRARequest, VLLMHijack, is_version_ge,
+ 
+ from .base import BaseShardingManager
+ 
++_SLEEP_ENABLED = os.environ.get("VERL_VLLM_SLEEP", "1") == "1"
++
+ logger = logging.getLogger(__file__)
+ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
+ 
+@@ -180,9 +182,9 @@ class FSDPVLLMShardingManager(BaseShardingManager):
+                 log_gpu_memory_usage("After sync model weights in sharding manager", logger=logger)
+                 del params
+             else:
+-                if "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
++                if _SLEEP_ENABLED and "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
+                     self.inference_engine.wake_up(tags=["weights"])
+-                else:
++                elif _SLEEP_ENABLED:
+                     self.inference_engine.wake_up()
+ 
+                 # update model params
+@@ -193,7 +195,7 @@ class FSDPVLLMShardingManager(BaseShardingManager):
+                     offload_fsdp_model_to_cpu(self.module)
+                 get_torch_device().empty_cache()
+ 
+-                if "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
++                if _SLEEP_ENABLED and "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
+                     self.inference_engine.wake_up(tags=["kv_cache"])
+ 
+             log_gpu_memory_usage("After del state_dict and empty_cache in sharding manager", logger=logger)
+@@ -211,7 +213,7 @@ class FSDPVLLMShardingManager(BaseShardingManager):
+             "0.6.3",
+         ):
+             self.inference_engine.offload_model_weights()
+-        else:
++        elif _SLEEP_ENABLED:
+             self.inference_engine.sleep(level=1)
+ 
+         self.module.train()

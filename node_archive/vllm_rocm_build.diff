@@ -1,0 +1,56 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 180b896a7a..0207570795 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -13,7 +13,7 @@ cmake_minimum_required(VERSION 3.26)
+ # cmake --install . --component _C
+ project(vllm_extensions LANGUAGES CXX)
+ 
+-set(CMAKE_CXX_STANDARD 17)
++set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ 
+ 
+@@ -109,6 +109,9 @@ endif()
+ # Set up GPU language and check the torch version and warn if it isn't
+ # what is expected.
+ #
++if(PYTORCH_FOUND_HIP)
++  set(HIP_FOUND TRUE)
++endif()
+ if (NOT HIP_FOUND AND CUDA_FOUND)
+   set(VLLM_GPU_LANG "CUDA")
+ 
+diff --git a/cmake/cpu_extension.cmake b/cmake/cpu_extension.cmake
+index e6d0012c1a..aac039236e 100644
+--- a/cmake/cpu_extension.cmake
++++ b/cmake/cpu_extension.cmake
+@@ -1,7 +1,7 @@
+ include(FetchContent)
+ 
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+-set(CMAKE_CXX_STANDARD 17)
++set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_EXTENSIONS ON)
+ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+ 
+diff --git a/csrc/quantization/gptq/compat.cuh b/csrc/quantization/gptq/compat.cuh
+index 1b3fb3d391..5f1540ac7c 100644
+--- a/csrc/quantization/gptq/compat.cuh
++++ b/csrc/quantization/gptq/compat.cuh
+@@ -44,13 +44,13 @@ __device__ __forceinline__ void atomicAdd_half2(half2* address, half2 val) {
+ //
+ 
+ #if defined(__CUDA_ARCH__) || defined(USE_ROCM)
+-  #if __CUDA_ARCH__ < 700 || defined(USE_ROCM)
++  #if __CUDA_ARCH__ < 700 && !defined(USE_ROCM)
+ 
+ __device__ __forceinline__ void atomicAdd(half* address, half val) {
+   atomicAdd_half(address, val);
+ }
+ 
+-    #if __CUDA_ARCH__ < 600 || defined(USE_ROCM)
++    #if __CUDA_ARCH__ < 600 && !defined(USE_ROCM)
+ __device__ __forceinline__ void atomicAdd(half2* address, half2 val) {
+   atomicAdd_half2(address, val);
+ }

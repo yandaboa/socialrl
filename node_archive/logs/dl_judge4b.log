@@ -1,0 +1,28 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Downloading '.gitattributes' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/52373fe24473b1aa44333d318f578ae6bf04b49b.incomplete'
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/52373fe24473b1aa44333d318f578ae6bf04b49b
+Downloading 'merges.txt' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0.incomplete'
+Downloading 'model-00003-of-00003.safetensors' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d.incomplete'
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0
+Downloading 'model.safetensors.index.json' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/4747b0297d3109f14db49886972e3369c9a00b2a.incomplete'
+Downloading 'model-00001-of-00003.safetensors' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6.incomplete'
+Downloading 'generation_config.json' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/432531a002c181a19de338313d2375e9d7494d7e.incomplete'
+Downloading 'LICENSE' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/6634c8cc3133b3848ec74b9f275acaaa1ea618ab.incomplete'
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/4747b0297d3109f14db49886972e3369c9a00b2a
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/432531a002c181a19de338313d2375e9d7494d7e
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/6634c8cc3133b3848ec74b9f275acaaa1ea618ab
+Downloading 'README.md' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/b85879f8e465b5b02bd7ea13dd7ffaf22816bf59.incomplete'
+Downloading 'config.json' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/6988f134db143052042f2bd6e0c897bc6a605189.incomplete'
+Downloading 'tokenizer.json' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4.incomplete'
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/6988f134db143052042f2bd6e0c897bc6a605189
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/b85879f8e465b5b02bd7ea13dd7ffaf22816bf59
+Downloading 'tokenizer_config.json' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/51c1be0d9192e7f6e6596de71d0f07d58fbc32ac.incomplete'
+Downloading 'vocab.json' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/4783fe10ac3adce15ac8f358ef5462739852c569.incomplete'
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/51c1be0d9192e7f6e6596de71d0f07d58fbc32ac
+Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 25.44it/s]Downloading 'model-00002-of-00003.safetensors' to '/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1.incomplete'
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/4783fe10ac3adce15ac8f358ef5462739852c569
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6
+Download complete. Moving file to /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/blobs/0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1
+Fetching 13 files: 100%|██████████| 13/13 [00:05<00:00,  2.20it/s]
+/root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554

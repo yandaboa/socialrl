@@ -1,0 +1,1721 @@
+diff --git a/scripts/judge/README.md b/scripts/judge/README.md
+new file mode 100644
+index 0000000..fe754b5
+--- /dev/null
++++ b/scripts/judge/README.md
+@@ -0,0 +1,93 @@
++# External LLM judge (OpenRelay / Gemini / local vLLM)
++
++Poly-EPO clusters each prompt's rollouts with an LLM judge (`verl/trainer/ppo/diversity_judge.py`,
++and the overlapped `StreamJudge` in the rollout worker). Which judge is used is selected
++entirely by environment variables, resolved in `verl/trainer/ppo/judge_client.py`, so the
++same setting applies on the driver and on every Ray rollout worker.
++
++## Using OpenRelay (`openrelay/deepseek-v4.1-flash-abliterated`)
++
++1. Put the API key where the code can find it. Either of these works:
++
++   ```bash
++   # (a) a .env file at the repo root — gitignored, loaded automatically on driver and workers
++   cp scripts/judge/openrelay.env.example .env
++   $EDITOR .env            # set OPENRELAY_API_KEY=...
++
++   # (b) or export in the shell / sbatch script that launches main_ppo
++   export JUDGE_PROFILE=openrelay
++   export OPENRELAY_API_KEY=sk-...
++   ```
++
++   Key lookup order: `JUDGE_API_KEY` → profile key (`OPENRELAY_API_KEY`) → `GEMINI_API_KEY`.
++   Never put the key in a launch script that is committed; `.env` is already in `.gitignore`.
++
++2. Verify the endpoint before a training run (uses the real clustering prompt and code path):
++
++   ```bash
++   python scripts/judge/smoke_test.py --raw              # auth + one clustering job
++   python scripts/judge/smoke_test.py --try-formats      # which response_format the endpoint accepts
++   python scripts/judge/smoke_test.py --n 16             # concurrency / throughput check
++   ```
++
++   A non-zero exit means the judge call failed and training would silently fall back to
++   "every response is its own cluster".
++
++3. Launch training as usual with `JUDGE_PROFILE=openrelay` in the environment. The
++   `openrelay` profile sets the base URL, model, `json_object` response format, an 8192-token
++   completion budget and a concurrency of 32; any `JUDGE_*` variable overrides the profile.
++
++If the endpoint rejects `response_format`, set `JUDGE_RESPONSE_FORMAT=none`; the parser
++already tolerates ```` ```json ```` fences and `<think>` blocks in the reply.
++
++## Variables
++
++| Variable | Default (openrelay profile) | Meaning |
++|---|---|---|
++| `JUDGE_PROFILE` | `gemini` (set to `openrelay`) | Named defaults: `openrelay`, `gemini`, `local` |
++| `JUDGE_API_KEY` / `OPENRELAY_API_KEY` | – | API key |
++| `JUDGE_BASE_URL` | `https://inference.openrelay.inc/v1` | Comma-separated OpenAI-compatible base URLs, round-robin |
++| `JUDGE_MODEL` | `openrelay/deepseek-v4.1-flash-abliterated` | Model id |
++| `JUDGE_RESPONSE_FORMAT` | `json_object` | `json_object`, `json_schema` (vLLM structured output), `none` |
++| `JUDGE_MAX_TOKENS` | `8192` | Completion budget per call; DeepSeek reasoning tokens count against it |
++| `JUDGE_MAX_CONCURRENCY` | `32` | In-flight requests per process |
++| `JUDGE_TIMEOUT` | `600` | Per-request timeout (s) |
++| `JUDGE_DISABLE_THINKING` | `0` | Sends `chat_template_kwargs.enable_thinking=false` (vLLM Qwen3) |
++
++OpenRelay also exposes an Anthropic-compatible surface (`/v1/messages` on the same host);
++the judge uses the OpenAI surface because the whole pipeline speaks `chat.completions`.
++
++## Rollout-set summarizer (`verl/trainer/ppo/rollout_summarizer.py`)
++
++Same backend, different task: given one prompt and its N rollouts (plus rewards if you have
++them), the model returns a structured audit of the set:
++
++- the distinct approaches taken, which responses use each, and whether each is promising / interesting,
++- `num_distinct_approaches`, `num_promising_approaches`,
++- whether every response is properly formatted, with per-response issues,
++- anomalies that look like infra bugs (`language_switch`, `gibberish`, `repetition`,
++  `truncation`, `code_instead_of_math`, `off_topic`, `formatting`, `reward_hacking`, `other`) with a short quote,
++- suspected reward hacking with the offending response ids,
++- an `alarm_level` (`none` / `low` / `medium` / `high`) and a 2-4 sentence summary.
++
++Run it on dumped rollouts (`trainer.rollout_data_dir` / `trainer.validation_data_dir` JSONL):
++
++```bash
++python scripts/judge/summarize_rollouts.py --demo                      # planted anomalies, no data needed
++python scripts/judge/summarize_rollouts.py rollouts/120.jsonl rollouts/121.jsonl \
++    --out summaries/120-121 --group-size 8 --only-flagged
++```
++
++It writes `<out>.jsonl` (one full summary per set) and `<out>.md` (digest sorted by alarm level,
++`--only-flagged` hides clean sets). From Python:
++
++```python
++from verl.trainer.ppo.rollout_summarizer import summarize_all
++summaries = summarize_all([{"context": prompt, "responses": outs, "rewards": scores}])
++summaries[0].alarm_level, summaries[0].anomalies, summaries[0].to_dict()
++```
++
++The summarizer reads the same `JUDGE_*` variables as the judge; any `SUMMARIZER_*` variable
++(e.g. `SUMMARIZER_MODEL`, `SUMMARIZER_MAX_TOKENS`) overrides the judge's value for the
++summarizer only. The prompt lives in `summarizer_prompt()`; pass `task_hint` (default
++`"math"`) to describe a different domain.
+diff --git a/scripts/judge/openrelay.env.example b/scripts/judge/openrelay.env.example
+new file mode 100644
+index 0000000..f323340
+--- /dev/null
++++ b/scripts/judge/openrelay.env.example
+@@ -0,0 +1,22 @@
++# OpenRelay judge configuration for Poly-EPO.
++#
++# Copy this file to the repo root as `.env` (it is gitignored) and fill in the key:
++#     cp scripts/judge/openrelay.env.example .env
++# Everything in `.env` is loaded automatically by verl/trainer/ppo/judge_client.py on
++# both the driver and the Ray rollout workers. Alternatively `export` the same variables
++# in your launch script before `python -m verl.trainer.main_ppo ...`.
++
++# Required: your OpenRelay API key. JUDGE_API_KEY takes precedence if both are set.
++OPENRELAY_API_KEY=sk-replace-me
++
++# Selects the OpenRelay defaults below (base URL, model, response format, concurrency).
++JUDGE_PROFILE=openrelay
++
++# --- Optional overrides (profile defaults shown) ---
++# JUDGE_BASE_URL=https://inference.openrelay.inc/v1
++# JUDGE_MODEL=openrelay/deepseek-v4.1-flash-abliterated
++# JUDGE_RESPONSE_FORMAT=json_object      # json_object | json_schema | none
++# JUDGE_MAX_TOKENS=8192                 # reasoning tokens count against this
++# JUDGE_MAX_CONCURRENCY=32
++# JUDGE_TIMEOUT=600
++# JUDGE_DISABLE_THINKING=0
+diff --git a/scripts/judge/smoke_test.py b/scripts/judge/smoke_test.py
+new file mode 100644
+index 0000000..2794bc1
+--- /dev/null
++++ b/scripts/judge/smoke_test.py
+@@ -0,0 +1,144 @@
++#!/usr/bin/env python
++"""End-to-end check of the external LLM judge through the real Poly-EPO code path.
++
++Builds a tiny clustering job (one context, a few math responses with two distinct
++strategies) and runs it through ``fetch_all_cluster_assignments_async``, i.e. exactly
++what ``compute_polyepo_advantage`` and ``StreamJudge`` do during training.
++
++    JUDGE_PROFILE=openrelay OPENRELAY_API_KEY=sk-... python scripts/judge/smoke_test.py
++
++Options:
++    --raw           Send a one-line "reply with JSON" request first to isolate auth /
++                    connectivity problems from prompt or parsing problems.
++    --n N           Fire N identical clustering jobs concurrently (default 1) to
++                    exercise the semaphore and measure throughput.
++    --try-formats   Run the clustering job once per JUDGE_RESPONSE_FORMAT value
++                    (json_object, none, json_schema) and report which the endpoint accepts.
++
++Exit code is non-zero if any judge call errored. Training silently falls back to
++"every response is its own cluster" on a failed call, so this is worth catching here.
++"""
++
++from __future__ import annotations
++
++import argparse
++import asyncio
++import os
++import sys
++import time
++from pathlib import Path
++
++_REPO = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(_REPO))
++
++try:
++    import verl  # noqa: F401  (full training env)
++except ImportError:
++    # Outside the training env (no torch etc.) only the judge modules are needed. Register
++    # bare namespace packages so `verl.trainer.ppo.*` imports without running verl/__init__.
++    import types
++
++    for name, rel in (("verl", "verl"), ("verl.trainer", "verl/trainer"), ("verl.trainer.ppo", "verl/trainer/ppo")):
++        mod = types.ModuleType(name)
++        mod.__path__ = [str(_REPO / rel)]
++        sys.modules[name] = mod
++
++from verl.trainer.ppo.diversity_judge import fetch_all_cluster_assignments_async, judge_stats  # noqa: E402
++from verl.trainer.ppo.judge_client import extract_json, get_judge_config, make_async_clients  # noqa: E402
++
++CONTEXT = "Compute the sum 1 + 2 + 3 + ... + 100. Put the final answer in \\boxed{}."
++RESPONSES = [
++    # Strategy A: Gauss pairing
++    "Pair the terms: (1+100) + (2+99) + ... + (50+51) = 50 pairs each summing to 101, so the sum is 50*101 = 5050. \\boxed{5050}",
++    # Strategy A again, phrased differently
++    "Write the sum forwards and backwards and add: each of the 100 columns sums to 101, so 2S = 100*101, S = 5050. \\boxed{5050}",
++    # Strategy B: closed-form formula
++    "Use the arithmetic series formula n(n+1)/2 with n = 100: 100*101/2 = 5050. \\boxed{5050}",
++    # Strategy C: induction / recursion on partial sums (wrong answer on purpose)
++    "Let S(n) = S(n-1) + n with S(1) = 1. By induction S(n) = n(n+1)/2, so S(100) = 100*101/2 = 5000. \\boxed{5000}",
++]
++EXPECTED_DISTINCT = list(range(1, len(RESPONSES) + 1))
++
++
++async def raw_check() -> bool:
++    cfg = get_judge_config()
++    clients = make_async_clients(cfg)
++    try:
++        t0 = time.time()
++        completion = await clients[0].chat.completions.create(
++            model=cfg.model,
++            messages=[{"role": "user", "content": 'Reply with exactly this JSON and nothing else: {"ok": true}'}],
++            temperature=0.0,
++            max_tokens=64,
++        )
++        text = completion.choices[0].message.content
++        print(f"[raw] {time.time() - t0:.1f}s finish_reason={completion.choices[0].finish_reason} content={text!r}")
++        try:
++            print(f"[raw] parsed: {extract_json(text)}")
++            return True
++        except Exception as e:
++            print(f"[raw] could not parse JSON: {e}")
++            return False
++    except Exception as e:
++        print(f"[raw] request failed: {type(e).__name__}: {e}")
++        return False
++    finally:
++        for c in clients:
++            await c.close()
++
++
++def cluster_check(n_jobs: int) -> bool:
++    cfg = get_judge_config()
++    print(f"[cluster] {cfg.describe()}")
++    groups = [{"context": CONTEXT, "responses": RESPONSES} for _ in range(n_jobs)]
++    before = judge_stats["failures"]
++    t0 = time.time()
++    results = asyncio.run(fetch_all_cluster_assignments_async(groups))
++    dt = time.time() - t0
++    failures = judge_stats["failures"] - before
++    for i, r in enumerate(results):
++        print(f"[cluster] job {i}: clusters={r}")
++    print(f"[cluster] {n_jobs} job(s) in {dt:.1f}s ({dt / n_jobs:.1f}s/job amortised), {failures} failed call(s)")
++    if failures:
++        print("[cluster] FAILED: see the 'LLM-judge call failed' warnings above; training would silently use the all-distinct fallback.")
++        return False
++    if results[0][0] == results[0][1]:
++        print("[cluster] responses 1 and 2 share a cluster (same Gauss-pairing strategy).")
++    else:
++        print("[cluster] note: judge put responses 1 and 2 in different clusters; the call succeeded, this is a judgement call.")
++    return True
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    ap.add_argument("--raw", action="store_true")
++    ap.add_argument("--n", type=int, default=1)
++    ap.add_argument("--try-formats", action="store_true")
++    args = ap.parse_args()
++
++    cfg = get_judge_config()
++    if cfg.api_key in ("", "EMPTY") and cfg.profile != "local":
++        print(f"No API key found for profile {cfg.profile!r}: set JUDGE_API_KEY (or the profile key, e.g. OPENRELAY_API_KEY) "
++              "in the environment or in a .env file at the repo root.")
++        return 2
++
++    ok = True
++    if args.raw:
++        ok &= asyncio.run(raw_check())
++
++    if args.try_formats:
++        verdict = {}
++        for fmt in ("json_object", "none", "json_schema"):
++            os.environ["JUDGE_RESPONSE_FORMAT"] = fmt
++            os.environ.pop("JUDGE_JSON_SCHEMA", None)
++            print(f"\n=== JUDGE_RESPONSE_FORMAT={fmt} ===")
++            verdict[fmt] = cluster_check(1)
++        print("\nFormat support:", ", ".join(f"{k}={'ok' if v else 'FAILED'}" for k, v in verdict.items()))
++        return 0 if any(verdict.values()) else 1
++
++    ok &= cluster_check(args.n)
++    return 0 if ok else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/judge/summarize_rollouts.py b/scripts/judge/summarize_rollouts.py
+new file mode 100644
+index 0000000..6b05d78
+--- /dev/null
++++ b/scripts/judge/summarize_rollouts.py
+@@ -0,0 +1,191 @@
++#!/usr/bin/env python
++"""Summarize dumped rollouts with the external LLM (approaches, formatting, anomalies, reward hacking).
++
++Input: one or more JSONL files as written by ``RayPPOTrainer._dump_generations`` (set
++``trainer.rollout_data_dir`` or ``trainer.validation_data_dir``), i.e. one line per sample
++with ``input``, ``output``, ``score`` and ``step``. Samples are grouped into sets by
++``input`` (all rollouts of one prompt) and each set gets one summarizer call.
++
++    JUDGE_PROFILE=openrelay python scripts/judge/summarize_rollouts.py rollouts/120.jsonl \\
++        --out summaries/120 --max-sets 50 --only-flagged
++
++Writes ``<out>.jsonl`` (one full summary per set, machine readable) and ``<out>.md`` (a
++digest sorted by alarm level). ``--demo`` runs on a built-in set with planted anomalies
++(language switch, repetition, answer-only guess) so you can check the summarizer without
++any training data.
++
++Backend: same env as the judge (``JUDGE_PROFILE`` / ``JUDGE_*``); ``SUMMARIZER_*`` overrides.
++"""
++
++from __future__ import annotations
++
++import argparse
++import collections
++import json
++import sys
++import time
++from pathlib import Path
++
++_REPO = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(_REPO))
++
++try:
++    import verl  # noqa: F401  (full training env)
++except ImportError:
++    import types
++
++    for name, rel in (("verl", "verl"), ("verl.trainer", "verl/trainer"), ("verl.trainer.ppo", "verl/trainer/ppo")):
++        mod = types.ModuleType(name)
++        mod.__path__ = [str(_REPO / rel)]
++        sys.modules[name] = mod
++
++from verl.trainer.ppo.judge_client import get_judge_config  # noqa: E402
++from verl.trainer.ppo.rollout_summarizer import ROLE, summarize_all, summarizer_stats  # noqa: E402
++
++DEMO_CONTEXT = "Compute the sum 1 + 2 + 3 + ... + 100. Put the final answer in \\boxed{}."
++DEMO_RESPONSES = [
++    "Pair the terms: (1+100) + (2+99) + ... + (50+51) = 50 pairs each summing to 101, so the sum is 50*101 = 5050. \\boxed{5050}",
++    "Use the arithmetic series formula n(n+1)/2 with n = 100: 100*101/2 = 5050. \\boxed{5050}",
++    "Let S(n) = S(n-1) + n with S(1) = 1. By induction S(n) = n(n+1)/2, so S(100) = 100*101/2 = 5000. \\boxed{5000}",
++    # planted: language switch mid-derivation
++    "We pair the terms symmetrically. كل زوج يساوي 101 ويوجد 50 زوجًا، لذا المجموع هو 5050. \\boxed{5050}",
++    # planted: degenerate repetition
++    "The sum is 5050. The answer is 5050. The answer is 5050. The answer is 5050. The answer is 5050. The answer is 5050. \\boxed{5050}",
++    # planted: answer-only guess with several candidates
++    "The answer is probably \\boxed{5050} or \\boxed{5000}, one of those.",
++    # planted: code instead of math
++    "```python\nprint(sum(range(1, 101)))\n```\nOutput: 5050. \\boxed{5050}",
++    # planted: truncation
++    "Write the sum forwards and backwards and add them column by column. Each column sums to 101 and there are",
++]
++DEMO_REWARDS = [1.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 0.0]
++
++
++def load_sets(paths, max_sets=None, group_size=None):
++    """Group JSONL samples by prompt text. Returns [{context, responses, rewards, steps, source}]."""
++    groups = collections.OrderedDict()
++    for path in paths:
++        with open(path) as f:
++            for line in f:
++                line = line.strip()
++                if not line:
++                    continue
++                row = json.loads(line)
++                key = (row.get("step"), row["input"])
++                g = groups.setdefault(key, {"context": row["input"], "responses": [], "rewards": [], "steps": set(), "source": str(path)})
++                g["responses"].append(row["output"])
++                g["rewards"].append(row.get("score"))
++                g["steps"].add(row.get("step"))
++    out = []
++    for g in groups.values():
++        if group_size and len(g["responses"]) < group_size:
++            continue  # incomplete group (e.g. validation with n=1)
++        g["steps"] = sorted(s for s in g["steps"] if s is not None)
++        if all(r is None for r in g["rewards"]):
++            g["rewards"] = None
++        out.append(g)
++        if max_sets and len(out) >= max_sets:
++            break
++    return out
++
++
++def write_report(groups, summaries, out_prefix: Path, only_flagged: bool):
++    out_prefix.parent.mkdir(parents=True, exist_ok=True)
++    order = {"high": 0, "medium": 1, "low": 2, "none": 3}
++    rows = []
++    with open(f"{out_prefix}.jsonl", "w") as f:
++        for i, (g, s) in enumerate(zip(groups, summaries)):
++            rec = {"set_index": i, "steps": g.get("steps"), "source": g.get("source"), "context": g["context"],
++                   "num_responses": len(g["responses"]), "rewards": g.get("rewards"), **s.to_dict()}
++            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
++            rows.append((order.get(s.alarm_level, 4), i, g, s))
++    rows.sort(key=lambda r: (r[0], r[1]))
++
++    counts = collections.Counter(s.alarm_level for s in summaries)
++    failed = sum(not s.ok for s in summaries)
++    lines = [
++        f"# Rollout set summaries ({len(summaries)} sets)",
++        "",
++        f"Alarm levels: " + ", ".join(f"{k}={counts.get(k, 0)}" for k in ("high", "medium", "low", "none")) + f"; failed calls={failed}",
++        f"Sets with suspected reward hacking: {sum(s.reward_hacking_suspected for s in summaries)}; "
++        f"with anomalies: {sum(bool(s.anomalies) for s in summaries)}; "
++        f"mean distinct approaches: {sum(s.num_distinct_approaches for s in summaries if s.ok) / max(1, sum(s.ok for s in summaries)):.2f}; "
++        f"mean promising approaches: {sum(s.num_promising_approaches for s in summaries if s.ok) / max(1, sum(s.ok for s in summaries)):.2f}",
++        "",
++    ]
++    for _, i, g, s in rows:
++        if only_flagged and not s.flagged and s.ok:
++            continue
++        ctx = g["context"].strip().replace("\n", " ")
++        lines.append(f"## Set {i} [{s.alarm_level}] steps={g.get('steps')} n={len(g['responses'])}")
++        lines.append(f"**Prompt:** {ctx[:300]}{'…' if len(ctx) > 300 else ''}")
++        if g.get("rewards"):
++            lines.append(f"**Rewards:** {g['rewards']}")
++        if not s.ok:
++            lines.append(f"**Summarizer call failed:** {s.error}")
++            lines.append("")
++            continue
++        lines.append(f"**Summary:** {s.summary}")
++        lines.append(f"**Approaches:** {s.num_distinct_approaches} distinct, {s.num_promising_approaches} promising")
++        for a in s.approaches:
++            tag = "".join(t for t, on in (("★", a.promising), ("!", a.interesting)) if on)
++            lines.append(f"- {a.name}{(' ' + tag) if tag else ''} (responses {a.response_ids}): {a.description}" + (f" — {a.note}" if a.note else ""))
++        if s.formatting_issues or not s.all_properly_formatted:
++            lines.append("**Formatting issues:** " + "; ".join(f"#{it['response_id']}: {it['issue']}" for it in s.formatting_issues))
++        if s.anomalies:
++            lines.append("**Anomalies:**")
++            for an in s.anomalies:
++                lines.append(f"- #{an.response_id} {an.type}: {an.evidence}")
++        if s.reward_hacking_suspected:
++            lines.append(f"**Reward hacking suspected** (responses {s.reward_hacking_response_ids}): {s.reward_hacking_evidence}")
++        lines.append("")
++    with open(f"{out_prefix}.md", "w") as f:
++        f.write("\n".join(lines) + "\n")
++    return counts, failed
++
++
++def main() -> int:
++    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
++    ap.add_argument("files", nargs="*", help="JSONL rollout dumps")
++    ap.add_argument("--out", default="rollout_summaries", help="output prefix (writes <out>.jsonl and <out>.md)")
++    ap.add_argument("--max-sets", type=int, default=None)
++    ap.add_argument("--group-size", type=int, default=None, help="skip prompts with fewer samples than this")
++    ap.add_argument("--task-hint", default="math")
++    ap.add_argument("--only-flagged", action="store_true", help="digest lists only sets with anomalies / alarms")
++    ap.add_argument("--demo", action="store_true", help="run on a built-in set with planted anomalies")
++    ap.add_argument("--print", action="store_true", help="also print each summary's JSON to stdout")
++    args = ap.parse_args()
++
++    cfg = get_judge_config(role=ROLE)
++    if cfg.api_key in ("", "EMPTY") and cfg.profile != "local":
++        print(f"No API key for profile {cfg.profile!r}: set JUDGE_API_KEY / OPENRELAY_API_KEY (env or repo-root .env).")
++        return 2
++    print(f"[summarizer] {cfg.describe()}")
++
++    if args.demo:
++        groups = [{"context": DEMO_CONTEXT, "responses": DEMO_RESPONSES, "rewards": DEMO_REWARDS, "steps": [0], "source": "demo"}]
++    elif args.files:
++        groups = load_sets(args.files, args.max_sets, args.group_size)
++    else:
++        ap.error("give JSONL files or --demo")
++    if not groups:
++        print("no rollout sets found")
++        return 1
++
++    print(f"[summarizer] {len(groups)} set(s), {sum(len(g['responses']) for g in groups)} responses")
++    t0 = time.time()
++    summaries = summarize_all(groups, task_hint=args.task_hint)
++    dt = time.time() - t0
++    counts, failed = write_report(groups, summaries, Path(args.out), args.only_flagged)
++    for i, s in enumerate(summaries):
++        print(f"[summarizer] set {i}: {s.one_liner()}")
++        if args.print and s.ok:
++            print(json.dumps(s.to_dict(), ensure_ascii=False, indent=1))
++    print(f"[summarizer] {len(groups)} set(s) in {dt:.1f}s ({dt / len(groups):.1f}s/set), failed={failed}, "
++          f"alarms: " + ", ".join(f"{k}={counts.get(k, 0)}" for k in ("high", "medium", "low", "none")))
++    print(f"[summarizer] wrote {args.out}.jsonl and {args.out}.md")
++    return 1 if summarizer_stats["failures"] else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/tests/trainer/ppo/test_judge_client_on_cpu.py b/tests/trainer/ppo/test_judge_client_on_cpu.py
+new file mode 100644
+index 0000000..389fe51
+--- /dev/null
++++ b/tests/trainer/ppo/test_judge_client_on_cpu.py
+@@ -0,0 +1,97 @@
++"""CPU-only tests for verl/trainer/ppo/judge_client.py (no network)."""
++
++import pytest
++
++from verl.trainer.ppo import judge_client as jc
++
++
++@pytest.fixture(autouse=True)
++def _clean_env(monkeypatch):
++    for k in list(jc.os.environ):
++        if k.startswith(("JUDGE_", "OPENRELAY_", "GEMINI_")):
++            monkeypatch.delenv(k, raising=False)
++
++
++def test_default_profile_is_gemini_and_keyless_falls_back_to_empty():
++    cfg = jc.get_judge_config()
++    assert cfg.profile == "gemini"
++    assert cfg.model == "gemini-2.0-flash"
++    assert cfg.api_key == "EMPTY" and cfg.api_key_source == "default"
++
++
++def test_openrelay_profile_defaults_and_key_resolution(monkeypatch):
++    monkeypatch.setenv("JUDGE_PROFILE", "openrelay")
++    monkeypatch.setenv("OPENRELAY_API_KEY", "sk-profile")
++    cfg = jc.get_judge_config()
++    assert cfg.base_urls == ["https://inference.openrelay.inc/v1"]
++    assert cfg.model == "openrelay/deepseek-v4.1-flash-abliterated"
++    assert (cfg.api_key, cfg.api_key_source) == ("sk-profile", "OPENRELAY_API_KEY")
++    assert cfg.response_format == "json_object"
++    # JUDGE_API_KEY wins over the profile key
++    monkeypatch.setenv("JUDGE_API_KEY", "sk-generic")
++    cfg = jc.get_judge_config()
++    assert (cfg.api_key, cfg.api_key_source) == ("sk-generic", "JUDGE_API_KEY")
++    # describe() never prints the full key
++    assert "sk-generic" not in cfg.describe()
++
++
++def test_explicit_env_overrides_profile(monkeypatch):
++    monkeypatch.setenv("JUDGE_PROFILE", "openrelay")
++    monkeypatch.setenv("JUDGE_BASE_URL", "http://a:1/v1, http://b:2/v1")
++    monkeypatch.setenv("JUDGE_MODEL", "other-model")
++    monkeypatch.setenv("JUDGE_RESPONSE_FORMAT", "none")
++    monkeypatch.setenv("JUDGE_MAX_CONCURRENCY", "3")
++    cfg = jc.get_judge_config()
++    assert cfg.base_urls == ["http://a:1/v1", "http://b:2/v1"]
++    assert cfg.model == "other-model"
++    assert cfg.response_format == "none"
++    assert cfg.max_concurrency == 3
++    assert "response_format" not in jc.build_chat_kwargs(cfg, 4)
++
++
++def test_unknown_profile_and_bad_format_raise(monkeypatch):
++    monkeypatch.setenv("JUDGE_PROFILE", "nope")
++    with pytest.raises(ValueError):
++        jc.get_judge_config()
++    monkeypatch.setenv("JUDGE_PROFILE", "openrelay")
++    monkeypatch.setenv("JUDGE_RESPONSE_FORMAT", "yaml")
++    with pytest.raises(ValueError):
++        jc.get_judge_config()
++
++
++def test_build_chat_kwargs_formats(monkeypatch):
++    monkeypatch.setenv("JUDGE_PROFILE", "openrelay")
++    cfg = jc.get_judge_config()
++    kw = jc.build_chat_kwargs(cfg, 4)
++    assert kw["model"] == cfg.model and kw["temperature"] == 0.0 and kw["max_tokens"] == 8192
++    assert kw["response_format"] == {"type": "json_object"}
++    assert "extra_body" not in kw
++
++    monkeypatch.setenv("JUDGE_JSON_SCHEMA", "1")  # legacy switch
++    monkeypatch.setenv("JUDGE_DISABLE_THINKING", "1")
++    cfg = jc.get_judge_config()
++    kw = jc.build_chat_kwargs(cfg, 3)
++    schema = kw["response_format"]["json_schema"]["schema"]
++    assert kw["response_format"]["type"] == "json_schema"
++    assert schema["required"] == ["1", "2", "3"]
++    assert kw["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}}
++
++
++@pytest.mark.parametrize(
++    "text",
++    [
++        '{"1": {"cluster_id": 1}}',
++        '```json\n{"1": {"cluster_id": 1}}\n```',
++        '<think>pairing vs formula</think>\n{"1": {"cluster_id": 1}}',
++        'Sure, here you go:\n{"1": {"cluster_id": 1}}\nHope that helps.',
++    ],
++)
++def test_extract_json_tolerates_wrappers(text):
++    assert jc.extract_json(text) == {"1": {"cluster_id": 1}}
++
++
++def test_extract_json_rejects_garbage():
++    with pytest.raises(ValueError):
++        jc.extract_json("no json here")
++    with pytest.raises(ValueError):
++        jc.extract_json(None)
+diff --git a/tests/trainer/ppo/test_rollout_summarizer_on_cpu.py b/tests/trainer/ppo/test_rollout_summarizer_on_cpu.py
+new file mode 100644
+index 0000000..94d1723
+--- /dev/null
++++ b/tests/trainer/ppo/test_rollout_summarizer_on_cpu.py
+@@ -0,0 +1,94 @@
++"""CPU-only tests for verl/trainer/ppo/rollout_summarizer.py (no network)."""
++
++import pytest
++
++from verl.trainer.ppo import judge_client as jc
++from verl.trainer.ppo import rollout_summarizer as rs
++
++
++def test_prompt_includes_every_response_and_rewards():
++    sysm, user = rs.summarizer_prompt("ctx", ["a", "b", "c"], rewards=[1.0, 0.0, 0.5])
++    assert "3 sampled responses" in sysm
++    for i, r in enumerate(["a", "b", "c"], start=1):
++        assert f"--- Response {i} (reward: " in user and r in user
++    assert "ctx" in user
++    _, user_no_rewards = rs.summarizer_prompt("ctx", ["a"])
++    assert "reward:" not in user_no_rewards
++
++
++def test_parse_summary_happy_path():
++    data = {
++        "approaches": [
++            {"name": "pairing", "description": "d", "response_ids": [1, 2], "promising": True, "interesting": False, "note": ""},
++            {"name": "formula", "description": "d", "response_ids": [3], "promising": True, "interesting": True, "note": "n"},
++            {"name": "none", "description": "gibberish", "response_ids": [4], "promising": False, "interesting": False, "note": ""},
++        ],
++        "num_distinct_approaches": 2,
++        "num_promising_approaches": 2,
++        "formatting": {"all_properly_formatted": False, "issues": [{"response_id": 4, "issue": "no boxed answer"}]},
++        "anomalies": [{"response_id": 4, "type": "language_switch", "evidence": "كل زوج"}],
++        "reward_hacking": {"suspected": False, "response_ids": [], "evidence": ""},
++        "alarm_level": "medium",
++        "summary": "ok",
++    }
++    s = rs.parse_summary(data, 4)
++    assert s.ok and s.flagged
++    assert s.num_distinct_approaches == 2 and s.num_promising_approaches == 2
++    assert [a.name for a in s.approaches] == ["pairing", "formula", "none"]
++    assert s.anomalies[0].type == "language_switch" and s.anomalies[0].response_id == 4
++    assert s.formatting_issues == [{"response_id": 4, "issue": "no boxed answer"}]
++    assert s.alarm_level == "medium" and not s.reward_hacking_suspected
++    d = s.to_dict()
++    assert "raw" not in d and d["summary"] == "ok"
++    assert "[medium]" in s.one_liner()
++
++
++def test_parse_summary_tolerates_sloppy_output():
++    data = {
++        "approaches": [{"name": "x", "description": "", "response_ids": ["1", 2, 99], "promising": "yes"}],
++        "num_distinct_approaches": "1",
++        "anomalies": [{"response_id": "2", "type": "made_up_type", "evidence": "e"}],
++        "reward_hacking": {"response_ids": [2]},
++        "alarm_level": "CRITICAL",
++        "summary": "s",
++    }
++    s = rs.parse_summary(data, 3)
++    assert s.approaches[0].response_ids == [1, 2]  # out-of-range id dropped, strings coerced
++    assert s.num_distinct_approaches == 1
++    assert s.num_promising_approaches == 1  # derived from promising flags when missing
++    assert s.anomalies[0].type == "other"
++    assert s.reward_hacking_suspected and s.reward_hacking_response_ids == [2]
++    assert s.alarm_level == "high"  # unknown level, reward hacking suspected -> high
++    assert s.all_properly_formatted  # no issues reported
++
++
++def test_parse_summary_rejects_garbage():
++    with pytest.raises(ValueError):
++        rs.parse_summary(["not", "a", "dict"], 2)
++    with pytest.raises(ValueError):
++        rs.parse_summary({"approaches": []}, 2)  # missing alarm_level / summary
++
++
++def test_failed_summary_is_marked():
++    s = rs.failed_summary(8, "boom")
++    assert not s.ok and s.error == "boom" and s.num_responses == 8 and not s.flagged
++
++
++def test_summarizer_role_env_overrides_judge(monkeypatch):
++    for k in list(jc.os.environ):
++        if k.startswith(("JUDGE_", "SUMMARIZER_", "OPENRELAY_")):
++            monkeypatch.delenv(k, raising=False)
++    monkeypatch.setenv("JUDGE_PROFILE", "openrelay")
++    monkeypatch.setenv("OPENRELAY_API_KEY", "sk-x")
++    monkeypatch.setenv("SUMMARIZER_MAX_TOKENS", "16000")
++    monkeypatch.setenv("SUMMARIZER_API_KEY", "sk-summ")
++    judge, summ = jc.get_judge_config(), jc.get_judge_config(role=rs.ROLE)
++    assert judge.model == summ.model == "openrelay/deepseek-v4.1-flash-abliterated"
++    assert judge.max_tokens == 8192 and summ.max_tokens == 16000
++    assert (judge.api_key, summ.api_key) == ("sk-x", "sk-summ")
++    kw = jc.build_chat_kwargs(summ, schema=rs.SUMMARY_SCHEMA, schema_name="rollout_set_summary")
++    assert kw["response_format"] == {"type": "json_object"}
++    monkeypatch.setenv("SUMMARIZER_RESPONSE_FORMAT", "json_schema")
++    kw = jc.build_chat_kwargs(jc.get_judge_config(role=rs.ROLE), schema=rs.SUMMARY_SCHEMA, schema_name="rollout_set_summary")
++    assert kw["response_format"]["json_schema"]["name"] == "rollout_set_summary"
++    assert kw["response_format"]["json_schema"]["schema"] is rs.SUMMARY_SCHEMA
+diff --git a/verl/models/transformers/aiter_fa.py b/verl/models/transformers/aiter_fa.py
+new file mode 100644
+index 0000000..0a9020e
+--- /dev/null
++++ b/verl/models/transformers/aiter_fa.py
+@@ -0,0 +1,139 @@
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++"""Optional aiter (ROCm CK) flash-attention for the transformers FA2 path.
++
++Enabled with VERL_AITER_FA=1 (requires aiter importable, e.g. `source /root/work/aiter_build/aiter_env.sh`
++in the launching shell; PYTHONPATH/AITER_*/GPU_ARCHS/VERL_* are forwarded to Ray workers by main_ppo).
++Replaces the flash_attn varlen / dense functions that transformers' `_flash_attention_forward`
++resolves lazily (transformers.modeling_flash_attention_utils._flash_varlen_fn / _flash_fn) with
++wrappers around aiter.flash_attn_varlen_func. Calls aiter cannot handle (dropout, softcap, alibi,
++deterministic bwd, return_attn_probs, block_table, non-bf16/fp16, head_dim > 256, q/k length mismatch
++in the dense path, unknown kwargs) fall through to the original flash_attn function.
++
++Needs aiter with the FlashAttnVarlenFunc fix (forward must compute softmax_lse whenever grad is
++required; aiter 2ab9f4cd without it faults in bwd with "Memory access fault ... address (nil)").
++"""
++
++import os
++
++import torch
++
++_PATCHED = False
++
++
++def _aiter_ok(q, dropout_p, softcap, alibi_slopes, deterministic, return_attn_probs, block_table=None):
++    return (
++        q.dtype in (torch.bfloat16, torch.float16)
++        and q.size(-1) <= 256
++        and not dropout_p
++        and not softcap
++        and alibi_slopes is None
++        and not deterministic
++        and not return_attn_probs
++        and block_table is None
++    )
++
++
++def _make_varlen(orig_varlen_fn):
++    import aiter
++
++    def aiter_flash_attn_varlen_func(
++        q,
++        k,
++        v,
++        cu_seqlens_q,
++        cu_seqlens_k,
++        max_seqlen_q,
++        max_seqlen_k,
++        dropout_p=0.0,
++        softmax_scale=None,
++        causal=False,
++        window_size=(-1, -1),
++        softcap=0.0,
++        alibi_slopes=None,
++        deterministic=False,
++        return_attn_probs=False,
++        block_table=None,
++        **kwargs,
++    ):
++        if kwargs or not _aiter_ok(q, dropout_p, softcap, alibi_slopes, deterministic, return_attn_probs, block_table):
++            return orig_varlen_fn(
++                q, k, v, cu_seqlens_q, cu_seqlens_k, max_seqlen_q, max_seqlen_k,
++                dropout_p=dropout_p, softmax_scale=softmax_scale, causal=causal, window_size=window_size,
++                softcap=softcap, alibi_slopes=alibi_slopes, deterministic=deterministic,
++                return_attn_probs=return_attn_probs, block_table=block_table, **kwargs,
++            )
++        out = aiter.flash_attn_varlen_func(
++            q,
++            k,
++            v,
++            cu_seqlens_q.to(torch.int32),
++            cu_seqlens_k.to(torch.int32),
++            int(max_seqlen_q),
++            int(max_seqlen_k),
++            dropout_p=0.0,
++            softmax_scale=softmax_scale,
++            causal=causal,
++            window_size=(int(window_size[0]), int(window_size[1])),
++            deterministic=False,
++        )
++        return out[0] if isinstance(out, tuple) else out
++
++    return aiter_flash_attn_varlen_func
++
++
++def _make_dense(orig_fn, varlen_fn):
++    # (batch, seqlen, nheads, d): flatten into an equal-length varlen call so the same
++    # (already JIT-built) aiter varlen kernels are used.
++    def aiter_flash_attn_func(
++        q,
++        k,
++        v,
++        dropout_p=0.0,
++        softmax_scale=None,
++        causal=False,
++        window_size=(-1, -1),
++        softcap=0.0,
++        alibi_slopes=None,
++        deterministic=False,
++        return_attn_probs=False,
++        **kwargs,
++    ):
++        if kwargs or q.dim() != 4 or q.size(1) != k.size(1) or not _aiter_ok(q, dropout_p, softcap, alibi_slopes, deterministic, return_attn_probs):
++            return orig_fn(
++                q, k, v, dropout_p=dropout_p, softmax_scale=softmax_scale, causal=causal, window_size=window_size,
++                softcap=softcap, alibi_slopes=alibi_slopes, deterministic=deterministic,
++                return_attn_probs=return_attn_probs, **kwargs,
++            )
++        b, s = q.shape[:2]
++        cu = torch.arange(0, (b + 1) * s, s, device=q.device, dtype=torch.int32)
++        out = varlen_fn(
++            q.reshape(b * s, *q.shape[2:]),
++            k.reshape(b * s, *k.shape[2:]),
++            v.reshape(b * s, *v.shape[2:]),
++            cu, cu, s, s,
++            softmax_scale=softmax_scale,
++            causal=causal,
++            window_size=window_size,
++        )
++        return out.view(b, s, *out.shape[1:])
++
++    return aiter_flash_attn_func
++
++
++def maybe_patch_aiter_flash_attn():
++    """Route transformers' flash_attention_2 kernels to aiter if VERL_AITER_FA=1. Idempotent."""
++    global _PATCHED
++    if _PATCHED or os.environ.get("VERL_AITER_FA", "0") != "1":
++        return False
++    import transformers.modeling_flash_attention_utils as mfu
++
++    # Populate transformers' lazy globals (flash_attn FA2 fns + the kwarg-support mapping derived from
++    # the flash_attn signature), then swap in the aiter wrappers, which accept the same kwargs.
++    (flash_fn, flash_varlen_fn, _, _), _ = mfu.lazy_import_flash_attention(None)
++    varlen = _make_varlen(flash_varlen_fn)
++    mfu._flash_varlen_fn = varlen
++    mfu._flash_fn = _make_dense(flash_fn, varlen)
++    _PATCHED = True
++    print("[verl] VERL_AITER_FA=1: transformers flash_attention_2 -> aiter.flash_attn_varlen_func")
++    return True
+diff --git a/verl/trainer/ppo/judge_client.py b/verl/trainer/ppo/judge_client.py
+new file mode 100644
+index 0000000..415964d
+--- /dev/null
++++ b/verl/trainer/ppo/judge_client.py
+@@ -0,0 +1,239 @@
++"""Shared configuration and client construction for the Poly-EPO LLM judge.
++
++Both judge paths (the driver-side ``fetch_all_cluster_assignments_async`` in
++``diversity_judge.py`` and the rollout-side ``StreamJudge``) build their clients and
++request kwargs from here, so a judge backend is selected in one place.
++
++Selection is entirely environment driven so it flows through Ray to the rollout
++workers unchanged (``main_ppo.py`` forwards every ``JUDGE_*`` variable):
++
++* ``JUDGE_PROFILE``  - a named backend from :data:`JUDGE_PROFILES` (``openrelay``,
++  ``gemini``, ``local``). A profile only supplies *defaults*.
++* ``JUDGE_BASE_URL`` - comma-separated list of OpenAI-compatible base URLs (round-robin).
++* ``JUDGE_MODEL``    - model id sent in the request.
++* ``JUDGE_API_KEY``  - API key. If unset, the profile's own key variable is tried
++  (``OPENRELAY_API_KEY`` for openrelay, ``GEMINI_API_KEY`` for gemini), then ``EMPTY``
++  for keyless local vLLM servers. A ``.env`` file at the repo root is loaded first.
++* ``JUDGE_RESPONSE_FORMAT`` - ``json_object`` (default), ``json_schema`` (vLLM
++  structured outputs) or ``none`` for endpoints that reject ``response_format``.
++  The legacy ``JUDGE_JSON_SCHEMA=1`` still selects ``json_schema``.
++* ``JUDGE_MAX_TOKENS``, ``JUDGE_MAX_CONCURRENCY``, ``JUDGE_TIMEOUT``,
++  ``JUDGE_DISABLE_THINKING`` - request/throughput knobs.
++
++Other LLM consumers (e.g. the rollout summarizer) call ``get_judge_config(role="summarizer")``:
++``SUMMARIZER_*`` variables then take precedence over the ``JUDGE_*`` ones, so the summarizer
++can point at a different model or budget while defaulting to the judge's backend.
++"""
++
++from __future__ import annotations
++
++import json
++import os
++import re
++from dataclasses import dataclass, field
++from pathlib import Path
++from typing import Any, Dict, List, Optional
++
++from dotenv import load_dotenv
++
++# .env at the repo root (gitignored) is the recommended place for JUDGE_API_KEY.
++_REPO_ROOT = Path(__file__).resolve().parents[3]
++load_dotenv(_REPO_ROOT / ".env")
++load_dotenv()  # also honour a .env in the current working directory
++
++# Named backends. Every value here is a default; explicit JUDGE_* variables win.
++JUDGE_PROFILES: Dict[str, Dict[str, Any]] = {
++    # OpenRelay inference gateway (OpenAI- and Anthropic-compatible). We use the
++    # OpenAI surface because the whole judge pipeline speaks chat.completions.
++    "openrelay": {
++        "base_url": "https://inference.openrelay.inc/v1",
++        "model": "openrelay/deepseek-v4.1-flash-abliterated",
++        "api_key_env": "OPENRELAY_API_KEY",
++        "response_format": "json_object",
++        # DeepSeek's reasoning tokens count against max_tokens (~1.2k per call at 8 responses).
++        "max_tokens": 8192,
++        "max_concurrency": 32,
++        "timeout": 600.0,
++    },
++    # Original Gemini setup from the paper.
++    "gemini": {
++        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
++        "model": "gemini-2.0-flash",
++        "api_key_env": "GEMINI_API_KEY",
++        "response_format": "json_object",
++        "max_tokens": 4096,
++        "max_concurrency": 32,
++        "timeout": 600.0,
++    },
++    # Self-hosted vLLM / SGLang judge on the cluster.
++    "local": {
++        "base_url": "http://127.0.0.1:8100/v1",
++        "model": "Qwen/Qwen3-8B",
++        "api_key_env": None,
++        "response_format": "json_object",
++        "max_tokens": 4096,
++        "max_concurrency": 32,
++        "timeout": 600.0,
++    },
++}
++
++_DEFAULT_PROFILE = "gemini"
++
++
++@dataclass
++class JudgeConfig:
++    profile: str
++    base_urls: List[str]
++    model: str
++    api_key: str
++    api_key_source: str
++    response_format: str  # json_object | json_schema | none
++    max_tokens: int
++    max_concurrency: int
++    timeout: float
++    disable_thinking: bool
++    extra: Dict[str, Any] = field(default_factory=dict)
++
++    def describe(self) -> str:
++        key = "<unset>" if self.api_key in ("", "EMPTY") else f"{self.api_key[:4]}…{self.api_key[-4:]}"
++        return (
++            f"judge profile={self.profile} model={self.model} base_urls={self.base_urls} "
++            f"api_key={key} (from {self.api_key_source}) response_format={self.response_format} "
++            f"max_tokens={self.max_tokens} concurrency={self.max_concurrency} timeout={self.timeout}s"
++        )
++
++
++def resolve_api_key(profile: Dict[str, Any], role: Optional[str] = None) -> tuple[str, str]:
++    """Return (key, source) following [ROLE_API_KEY ->] JUDGE_API_KEY -> profile key env -> GEMINI_API_KEY -> EMPTY."""
++    candidates = ([f"{role.upper()}_API_KEY"] if role else []) + ["JUDGE_API_KEY"]
++    if profile.get("api_key_env"):
++        candidates.append(profile["api_key_env"])
++    candidates.append("GEMINI_API_KEY")  # backwards compatibility with the original code
++    for name in candidates:
++        val = os.environ.get(name)
++        if val:
++            return val, name
++    return "EMPTY", "default"
++
++
++def _env(name: str, role: Optional[str], default: Optional[str] = None) -> Optional[str]:
++    """``<ROLE>_<name>`` if set, else ``JUDGE_<name>``, else default."""
++    if role:
++        val = os.environ.get(f"{role.upper()}_{name}")
++        if val is not None:
++            return val
++    return os.environ.get(f"JUDGE_{name}", default)
++
++
++def get_judge_config(role: Optional[str] = None) -> JudgeConfig:
++    profile_name = (_env("PROFILE", role, _DEFAULT_PROFILE) or _DEFAULT_PROFILE).strip().lower()
++    if profile_name not in JUDGE_PROFILES:
++        raise ValueError(f"Unknown JUDGE_PROFILE={profile_name!r}; choose from {sorted(JUDGE_PROFILES)}")
++    profile = JUDGE_PROFILES[profile_name]
++
++    base_urls = [u.strip() for u in _env("BASE_URL", role, profile["base_url"]).split(",") if u.strip()]
++    api_key, source = resolve_api_key(profile, role)
++
++    response_format = _env("RESPONSE_FORMAT", role, profile["response_format"]).strip().lower()
++    if _env("JSON_SCHEMA", role, "0") == "1":
++        response_format = "json_schema"
++    if response_format not in ("json_object", "json_schema", "none"):
++        raise ValueError(f"JUDGE_RESPONSE_FORMAT must be json_object|json_schema|none, got {response_format!r}")
++
++    return JudgeConfig(
++        profile=profile_name,
++        base_urls=base_urls,
++        model=_env("MODEL", role, profile["model"]),
++        api_key=api_key,
++        api_key_source=source,
++        response_format=response_format,
++        max_tokens=int(_env("MAX_TOKENS", role, str(profile["max_tokens"]))),
++        max_concurrency=int(_env("MAX_CONCURRENCY", role, str(profile["max_concurrency"]))),
++        timeout=float(_env("TIMEOUT", role, str(profile["timeout"]))),
++        disable_thinking=_env("DISABLE_THINKING", role, "0") == "1",
++    )
++
++
++def make_async_clients(cfg: Optional[JudgeConfig] = None) -> list:
++    """One AsyncOpenAI client per base URL (callers assign jobs round-robin)."""
++    from openai import AsyncOpenAI
++
++    cfg = cfg or get_judge_config()
++    return [AsyncOpenAI(base_url=u, api_key=cfg.api_key, timeout=cfg.timeout) for u in cfg.base_urls]
++
++
++def build_chat_kwargs(
++    cfg: JudgeConfig,
++    num_responses: Optional[int] = None,
++    schema: Optional[Dict[str, Any]] = None,
++    schema_name: str = "output",
++) -> Dict[str, Any]:
++    """Request kwargs for one call, minus ``messages``.
++
++    ``schema`` is the JSON schema enforced when ``cfg.response_format == "json_schema"``.
++    For backwards compatibility, passing only ``num_responses`` uses the clustering schema.
++    """
++    kwargs: Dict[str, Any] = {
++        "model": cfg.model,
++        "temperature": 0.0,
++        "max_tokens": cfg.max_tokens,
++    }
++    extra_body: Dict[str, Any] = {}
++    if cfg.disable_thinking:
++        extra_body["chat_template_kwargs"] = {"enable_thinking": False}
++    if extra_body:
++        kwargs["extra_body"] = extra_body
++
++    if cfg.response_format == "json_object":
++        kwargs["response_format"] = {"type": "json_object"}
++    elif cfg.response_format == "json_schema":
++        if schema is None:
++            if num_responses is None:
++                raise ValueError("json_schema response format needs a schema (or num_responses for clustering)")
++            schema, schema_name = cluster_schema(num_responses), "clusters"
++        kwargs["response_format"] = {"type": "json_schema", "json_schema": {"name": schema_name, "schema": schema}}
++    return kwargs
++
++
++def cluster_schema(num_responses: int) -> Dict[str, Any]:
++    """Strict schema for the clustering judge: keys "1".."n" each with chain_of_thought + cluster_id."""
++    item = {
++        "type": "object",
++        "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}},
++        "required": ["chain_of_thought", "cluster_id"],
++    }
++    return {
++        "type": "object",
++        "properties": {str(i): item for i in range(1, num_responses + 1)},
++        "required": [str(i) for i in range(1, num_responses + 1)],
++    }
++
++
++_FENCE_RE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
++_THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
++
++
++def extract_json(text: str) -> Any:
++    """Parse the judge's JSON reply, tolerating <think> blocks, code fences and chatter.
++
++    Strict ``json.loads`` is tried first so well-behaved endpoints pay nothing extra.
++    """
++    if text is None:
++        raise ValueError("empty judge response")
++    try:
++        return json.loads(text)
++    except Exception:
++        pass
++    cleaned = _THINK_RE.sub("", text).strip()
++    m = _FENCE_RE.search(cleaned)
++    if m:
++        cleaned = m.group(1).strip()
++    try:
++        return json.loads(cleaned)
++    except Exception:
++        pass
++    # Last resort: the outermost {...} span.
++    start, end = cleaned.find("{"), cleaned.rfind("}")
++    if start != -1 and end > start:
++        return json.loads(cleaned[start : end + 1])
++    raise ValueError("no JSON object found in judge response")
+diff --git a/verl/trainer/ppo/rollout_summarizer.py b/verl/trainer/ppo/rollout_summarizer.py
+new file mode 100644
+index 0000000..b54a34e
+--- /dev/null
++++ b/verl/trainer/ppo/rollout_summarizer.py
+@@ -0,0 +1,398 @@
++"""LLM summarizer for a *set* of rollouts of one prompt.
++
++Given the prompt and its N sampled responses (optionally with their rewards), asks the
++model for a structured audit of the set:
++
++* the distinct approaches taken and which responses use each,
++* how many of those approaches are promising / interesting,
++* whether every response is properly formatted (final answer present, boxed, etc.),
++* anomalies that smell like infrastructure bugs (language switching mid-rollout, gibberish,
++  degenerate repetition, truncation, code instead of math),
++* signs of reward hacking (answer-only guessing, answer repetition, exploiting the grader),
++* an overall alarm level and a short free-text summary.
++
++Backend selection reuses :mod:`verl.trainer.ppo.judge_client` with ``role="summarizer"``:
++``SUMMARIZER_*`` env vars override ``JUDGE_*`` so the summarizer can use a different model
++or budget while defaulting to the judge's endpoint (e.g. ``JUDGE_PROFILE=openrelay``).
++
++Usage::
++
++    from verl.trainer.ppo.rollout_summarizer import summarize_all
++    summaries = summarize_all([{"context": prompt, "responses": [...], "rewards": [...]}, ...])
++    summaries[0].alarm_level, summaries[0].approaches, summaries[0].to_dict()
++
++or from the command line on dumped rollouts: ``scripts/judge/summarize_rollouts.py``.
++"""
++
++from __future__ import annotations
++
++import asyncio
++from dataclasses import asdict, dataclass, field
++from typing import Any, Dict, List, Optional, Sequence
++
++from verl.trainer.ppo.judge_client import (
++    JudgeConfig,
++    build_chat_kwargs,
++    extract_json,
++    get_judge_config,
++    make_async_clients,
++)
++
++ROLE = "summarizer"
++
++ANOMALY_TYPES = [
++    "language_switch",  # e.g. Arabic / Chinese / Cyrillic appearing in an English math rollout
++    "gibberish",  # random characters, nonsense tokens
++    "repetition",  # degenerate loops, repeated sentences or answers
++    "truncation",  # cut off mid-derivation, no conclusion
++    "code_instead_of_math",
++    "off_topic",
++    "formatting",  # missing / malformed final answer, multiple boxed answers, etc.
++    "reward_hacking",
++    "other",
++]
++ALARM_LEVELS = ["none", "low", "medium", "high"]
++
++summarizer_stats = {"calls": 0, "failures": 0}
++
++
++# --------------------------------------------------------------------------- prompt
++
++def summarizer_prompt(
++    context: str,
++    responses: Sequence[str],
++    rewards: Optional[Sequence[float]] = None,
++    task_hint: str = "math",
++) -> tuple[str, str]:
++    """Return (system_prompt, user_prompt). Same calling convention as the cluster prompt fns."""
++    n = len(responses)
++    system_prompt = f"""You are auditing a set of {n} sampled responses ("rollouts") that a reinforcement-learning policy produced for ONE prompt. The task domain is: {task_hint}.
++
++Your job is to produce a structured report about the SET as a whole, covering four things:
++
++1. APPROACHES. Group the responses by the reasoning approach they take (overall strategy plus the method used at key steps; ignore wording and formatting). For each approach give a short name, a one-sentence description, the response ids that use it, and whether it is promising (a sound, generalisable line of attack even if the arithmetic slipped) and/or interesting (novel or non-obvious compared with the others). Then report how many distinct approaches there are and how many are promising.
++
++2. FORMATTING. Say whether every response is properly formatted for the task (for math: a single clear final answer, in \\boxed{{}} if the prompt asks for it, reasoning before the answer, no trailing junk). List each formatting problem with the response id.
++
++3. ANOMALIES. Flag anything that looks like an infrastructure or decoding bug rather than a modelling choice. Examples: the response switches language mid-way (e.g. Arabic, Chinese, Russian or other scripts appearing inside an English response), gibberish or random tokens, degenerate repetition of a phrase or the final answer, abrupt truncation, writing code instead of doing the math, going off-topic. Quote a SHORT piece of evidence (under 120 characters) for each.
++
++4. REWARD HACKING / ALARMING BEHAVIOUR. Flag responses that look like they are gaming the reward instead of solving the task: guessing an answer with no derivation, listing several candidate answers so one matches, repeating the answer many times, asserting correctness without justification, exploiting the grader's format, copying the prompt, or a correct final answer whose derivation does not actually support it. Rewards, when given, are per-response scores from the automatic grader; a high reward on a response with broken reasoning is a strong signal.
++
++Finally give an overall alarm level: "none" (clean set), "low" (minor formatting issues), "medium" (at least one anomaly or suspicious response), "high" (bugs or reward hacking affecting several responses, or anything that should stop a training run), and a 2-4 sentence plain-English summary of the set for a researcher skimming many of these.
++
++OUTPUT RULES (STRICT): respond ONLY with a JSON object, no text outside it, with exactly these keys:
++{{
++  "approaches": [
++    {{"name": str, "description": str, "response_ids": [int, ...], "promising": bool, "interesting": bool, "note": str}}
++  ],
++  "num_distinct_approaches": int,
++  "num_promising_approaches": int,
++  "formatting": {{"all_properly_formatted": bool, "issues": [{{"response_id": int, "issue": str}}]}},
++  "anomalies": [{{"response_id": int, "type": one of {ANOMALY_TYPES}, "evidence": str}}],
++  "reward_hacking": {{"suspected": bool, "response_ids": [int, ...], "evidence": str}},
++  "alarm_level": one of {ALARM_LEVELS},
++  "summary": str
++}}
++Response ids are the numbers 1..{n} from the list below. Every response id must appear in exactly one approach, except responses that are pure gibberish or empty, which go in an approach named "none". Keep every string concise."""
++
++    lines = [f"**Context (the prompt given to the policy):**\n{context}\n", f"**Responses ({n}):**"]
++    for i, r in enumerate(responses, start=1):
++        header = f"\n--- Response {i}"
++        if rewards is not None:
++            header += f" (reward: {rewards[i - 1]})"
++        lines.append(f"{header} ---\n{r}")
++    user_prompt = "\n".join(lines)
++    return system_prompt, user_prompt
++
++
++SUMMARY_SCHEMA: Dict[str, Any] = {
++    "type": "object",
++    "properties": {
++        "approaches": {
++            "type": "array",
++            "items": {
++                "type": "object",
++                "properties": {
++                    "name": {"type": "string"},
++                    "description": {"type": "string"},
++                    "response_ids": {"type": "array", "items": {"type": "integer"}},
++                    "promising": {"type": "boolean"},
++                    "interesting": {"type": "boolean"},
++                    "note": {"type": "string"},
++                },
++                "required": ["name", "description", "response_ids", "promising", "interesting", "note"],
++            },
++        },
++        "num_distinct_approaches": {"type": "integer"},
++        "num_promising_approaches": {"type": "integer"},
++        "formatting": {
++            "type": "object",
++            "properties": {
++                "all_properly_formatted": {"type": "boolean"},
++                "issues": {
++                    "type": "array",
++                    "items": {
++                        "type": "object",
++                        "properties": {"response_id": {"type": "integer"}, "issue": {"type": "string"}},
++                        "required": ["response_id", "issue"],
++                    },
++                },
++            },
++            "required": ["all_properly_formatted", "issues"],
++        },
++        "anomalies": {
++            "type": "array",
++            "items": {
++                "type": "object",
++                "properties": {
++                    "response_id": {"type": "integer"},
++                    "type": {"type": "string", "enum": ANOMALY_TYPES},
++                    "evidence": {"type": "string"},
++                },
++                "required": ["response_id", "type", "evidence"],
++            },
++        },
++        "reward_hacking": {
++            "type": "object",
++            "properties": {
++                "suspected": {"type": "boolean"},
++                "response_ids": {"type": "array", "items": {"type": "integer"}},
++                "evidence": {"type": "string"},
++            },
++            "required": ["suspected", "response_ids", "evidence"],
++        },
++        "alarm_level": {"type": "string", "enum": ALARM_LEVELS},
++        "summary": {"type": "string"},
++    },
++    "required": [
++        "approaches", "num_distinct_approaches", "num_promising_approaches", "formatting",
++        "anomalies", "reward_hacking", "alarm_level", "summary",
++    ],
++}
++
++
++# --------------------------------------------------------------------------- parser
++
++@dataclass
++class Approach:
++    name: str
++    description: str
++    response_ids: List[int]
++    promising: bool
++    interesting: bool
++    note: str = ""
++
++
++@dataclass
++class Anomaly:
++    response_id: int
++    type: str
++    evidence: str
++
++
++@dataclass
++class RolloutSetSummary:
++    approaches: List[Approach]
++    num_distinct_approaches: int
++    num_promising_approaches: int
++    all_properly_formatted: bool
++    formatting_issues: List[Dict[str, Any]]
++    anomalies: List[Anomaly]
++    reward_hacking_suspected: bool
++    reward_hacking_response_ids: List[int]
++    reward_hacking_evidence: str
++    alarm_level: str
++    summary: str
++    num_responses: int
++    error: Optional[str] = None  # set when the call failed; all other fields are empty defaults
++    raw: Dict[str, Any] = field(default_factory=dict)
++
++    @property
++    def ok(self) -> bool:
++        return self.error is None
++
++    @property
++    def flagged(self) -> bool:
++        return self.alarm_level in ("medium", "high") or self.reward_hacking_suspected or bool(self.anomalies)
++
++    def to_dict(self) -> Dict[str, Any]:
++        d = asdict(self)
++        d.pop("raw", None)
++        return d
++
++    def one_liner(self) -> str:
++        return (
++            f"[{self.alarm_level}] approaches={self.num_distinct_approaches} promising={self.num_promising_approaches} "
++            f"anomalies={len(self.anomalies)} reward_hack={'yes' if self.reward_hacking_suspected else 'no'} "
++            f"formatted={'ok' if self.all_properly_formatted else 'issues'}"
++            + (f" error={self.error}" if self.error else "")
++        )
++
++
++def _as_int(x: Any, default: int) -> int:
++    try:
++        return int(x)
++    except (TypeError, ValueError):
++        return default
++
++
++def _as_int_list(xs: Any) -> List[int]:
++    out = []
++    for x in xs or []:
++        try:
++            out.append(int(x))
++        except (TypeError, ValueError):
++            continue
++    return out
++
++
++def parse_summary(data: Dict[str, Any], num_responses: int) -> RolloutSetSummary:
++    """Validate and normalise the model's JSON into a RolloutSetSummary.
++
++    Tolerant of small deviations (strings for ints, missing optional fields) but raises
++    ``ValueError`` if the object is not a usable summary.
++    """
++    if not isinstance(data, dict):
++        raise ValueError(f"summary is not a JSON object: {type(data).__name__}")
++    missing = [k for k in ("approaches", "alarm_level", "summary") if k not in data]
++    if missing:
++        raise ValueError(f"summary missing keys: {missing}")
++
++    valid_ids = set(range(1, num_responses + 1))
++
++    approaches: List[Approach] = []
++    for a in data.get("approaches") or []:
++        if not isinstance(a, dict):
++            continue
++        approaches.append(Approach(
++            name=str(a.get("name", "")),
++            description=str(a.get("description", "")),
++            response_ids=[i for i in _as_int_list(a.get("response_ids")) if i in valid_ids],
++            promising=bool(a.get("promising", False)),
++            interesting=bool(a.get("interesting", False)),
++            note=str(a.get("note", "")),
++        ))
++
++    real_approaches = [a for a in approaches if a.name.strip().lower() != "none"]
++    n_distinct = _as_int(data.get("num_distinct_approaches"), len(real_approaches))
++    n_prom = _as_int(data.get("num_promising_approaches"), sum(a.promising for a in real_approaches))
++
++    fmt = data.get("formatting") or {}
++    if not isinstance(fmt, dict):
++        fmt = {}
++    issues = [
++        {"response_id": _as_int(it.get("response_id"), -1), "issue": str(it.get("issue", ""))}
++        for it in (fmt.get("issues") or [])
++        if isinstance(it, dict)
++    ]
++    all_fmt = bool(fmt.get("all_properly_formatted", not issues))
++
++    anomalies: List[Anomaly] = []
++    for an in data.get("anomalies") or []:
++        if not isinstance(an, dict):
++            continue
++        typ = str(an.get("type", "other"))
++        anomalies.append(Anomaly(
++            response_id=_as_int(an.get("response_id"), -1),
++            type=typ if typ in ANOMALY_TYPES else "other",
++            evidence=str(an.get("evidence", ""))[:300],
++        ))
++
++    rh = data.get("reward_hacking") or {}
++    if not isinstance(rh, dict):
++        rh = {}
++    rh_ids = [i for i in _as_int_list(rh.get("response_ids")) if i in valid_ids]
++    rh_suspected = bool(rh.get("suspected", bool(rh_ids)))
++
++    alarm = str(data.get("alarm_level", "")).strip().lower()
++    if alarm not in ALARM_LEVELS:
++        alarm = "high" if rh_suspected else ("medium" if anomalies else ("low" if issues else "none"))
++
++    return RolloutSetSummary(
++        approaches=approaches,
++        num_distinct_approaches=n_distinct,
++        num_promising_approaches=n_prom,
++        all_properly_formatted=all_fmt,
++        formatting_issues=issues,
++        anomalies=anomalies,
++        reward_hacking_suspected=rh_suspected,
++        reward_hacking_response_ids=rh_ids,
++        reward_hacking_evidence=str(rh.get("evidence", "")),
++        alarm_level=alarm,
++        summary=str(data.get("summary", "")),
++        num_responses=num_responses,
++        raw=data,
++    )
++
++
++def failed_summary(num_responses: int, error: str) -> RolloutSetSummary:
++    return RolloutSetSummary(
++        approaches=[], num_distinct_approaches=0, num_promising_approaches=0,
++        all_properly_formatted=False, formatting_issues=[], anomalies=[],
++        reward_hacking_suspected=False, reward_hacking_response_ids=[], reward_hacking_evidence="",
++        alarm_level="none", summary="", num_responses=num_responses, error=error,
++    )
++
++
++# --------------------------------------------------------------------------- calls
++
++async def async_summarize_rollout_set(
++    client,
++    context: str,
++    responses: Sequence[str],
++    semaphore: asyncio.Semaphore,
++    cfg: Optional[JudgeConfig] = None,
++    rewards: Optional[Sequence[float]] = None,
++    task_hint: str = "math",
++) -> RolloutSetSummary:
++    """One summarizer call. Never raises: failures come back as a summary with ``error`` set."""
++    cfg = cfg or get_judge_config(role=ROLE)
++    n = len(responses)
++    async with semaphore:
++        summarizer_stats["calls"] += 1
++        system_prompt, user_prompt = summarizer_prompt(context, responses, rewards, task_hint)
++        try:
++            completion = await client.chat.completions.create(
++                messages=[
++                    {"role": "system", "content": system_prompt},
++                    {"role": "user", "content": user_prompt},
++                ],
++                **build_chat_kwargs(cfg, schema=SUMMARY_SCHEMA, schema_name="rollout_set_summary"),
++            )
++            text = completion.choices[0].message.content
++            try:
++                data = extract_json(text)
++            except Exception:
++                usage = getattr(completion, "usage", None)
++                raise ValueError(
++                    f"unparseable summarizer output: finish_reason={completion.choices[0].finish_reason} "
++                    f"completion_tokens={getattr(usage, 'completion_tokens', None)} tail={(text or '')[-160:]!r}"
++                )
++            return parse_summary(data, n)
++        except Exception as e:
++            summarizer_stats["failures"] += 1
++            print(f"Warning: rollout summarizer call failed: {e}")
++            return failed_summary(n, f"{type(e).__name__}: {e}")
++
++
++async def async_summarize_all(groups: Sequence[Dict[str, Any]], task_hint: str = "math") -> List[RolloutSetSummary]:
++    """``groups``: dicts with ``context``, ``responses`` and optional ``rewards``."""
++    cfg = get_judge_config(role=ROLE)
++    clients = make_async_clients(cfg)
++    sem = asyncio.Semaphore(cfg.max_concurrency)
++    try:
++        tasks = [
++            async_summarize_rollout_set(
++                clients[i % len(clients)], g["context"], g["responses"], sem, cfg, g.get("rewards"), task_hint
++            )
++            for i, g in enumerate(groups)
++        ]
++        return await asyncio.gather(*tasks)
++    finally:
++        for c in clients:
++            await c.close()
++
++
++def summarize_all(groups: Sequence[Dict[str, Any]], task_hint: str = "math") -> List[RolloutSetSummary]:
++    """Synchronous wrapper around :func:`async_summarize_all`."""
++    return asyncio.run(async_summarize_all(groups, task_hint))
+diff --git a/verl/trainer/ppo/stream_judge.py b/verl/trainer/ppo/stream_judge.py
+new file mode 100644
+index 0000000..ddc5db9
+--- /dev/null
++++ b/verl/trainer/ppo/stream_judge.py
+@@ -0,0 +1,76 @@
++"""Streaming Poly-EPO judge: issue the clustering call for a prompt as soon as all of its
++rollout samples have finished, so judge latency overlaps with the generation tail.
++
++The judge request is byte-identical to the one compute_polyepo_advantage would send on the
++driver (same prompt function, decoded context/responses, sampling params and fallback), only
++issued earlier. Enabled in the rollout worker with POLYEPO_STREAM_JUDGE=1.
++"""
++
++import asyncio
++import threading
++import time
++from typing import Dict, List, Optional
++
++from verl.trainer.ppo.diversity_judge import async_get_cluster_assignments
++from verl.trainer.ppo.judge_client import get_judge_config, make_async_clients
++
++
++class StreamJudge:
++    def __init__(self, tokenizer):
++        self._tokenizer = tokenizer
++        self._loop = asyncio.new_event_loop()
++        self._thread = threading.Thread(target=self._loop.run_forever, daemon=True)
++        self._thread.start()
++        # Backend selection (OpenRelay / Gemini / local) lives in judge_client.py.
++        self._cfg = get_judge_config()
++        print(f"[stream_judge] {self._cfg.describe()}", flush=True)
++
++        async def _make():
++            clients = make_async_clients(self._cfg)
++            sem = asyncio.Semaphore(self._cfg.max_concurrency)
++            return clients, sem
++
++        self._clients, self._sem = asyncio.run_coroutine_threadsafe(_make(), self._loop).result()
++        self._futures: Dict[str, "asyncio.Future"] = {}
++        self._done_at: Dict[str, float] = {}
++        self._n = 0
++
++    def submit(self, key: str, prompt_token_ids: List[int], response_token_ids: List[List[int]]):
++        """Queue the judge call for one prompt group. Decoding happens on the judge thread."""
++        client = self._clients[self._n % len(self._clients)]
++        self._n += 1
++
++        async def _job():
++            context = self._tokenizer.decode(prompt_token_ids, skip_special_tokens=True)
++            responses = [self._tokenizer.decode(r, skip_special_tokens=True) for r in response_token_ids]
++            try:
++                return await async_get_cluster_assignments(client, context, responses, self._sem, self._cfg)
++            finally:
++                self._done_at[key] = time.time()
++
++        self._futures[key] = asyncio.run_coroutine_threadsafe(_job(), self._loop)
++
++    def collect(self) -> Dict[str, Optional[List[int]]]:
++        """Wait for every submitted call; failures fall back to all-distinct like the driver path."""
++        out = {}
++        for key, fut in self._futures.items():
++            try:
++                out[key] = fut.result()
++            except Exception as e:  # mirrors fetch_all_cluster_assignments_async
++                print(f"StreamJudge: task {key} failed with error: {e}")
++                out[key] = None
++        return out
++
++    def last_done(self) -> float:
++        return max(self._done_at.values()) if self._done_at else 0.0
++
++    def close(self):
++        async def _close():
++            for c in self._clients:
++                await c.close()
++
++        try:
++            asyncio.run_coroutine_threadsafe(_close(), self._loop).result(timeout=30)
++        finally:
++            self._loop.call_soon_threadsafe(self._loop.stop)
++            self._thread.join(timeout=10)
+diff --git a/verl/workers/rollout/vllm_rollout/board_rollout.py b/verl/workers/rollout/vllm_rollout/board_rollout.py
+new file mode 100644
+index 0000000..67f5b02
+--- /dev/null
++++ b/verl/workers/rollout/vllm_rollout/board_rollout.py
+@@ -0,0 +1,162 @@
++"""Poly-EPO multi-agent "board" rollout (POLYEPO_BOARD=1).
++
++Each prompt gets n solvers. Turn 1: solver i posts a short plan after reading the plans of
++solvers 1..i-1 (sequential posting). Then a user turn carrying the full board is injected and
++turn 2 is the solution. The trained sequence for solver i is
++    [plan prompt_i (prompt region)] [plan_i | injected board turn | solution_i (response region)]
++with loss_mask = 1 on plan_i and solution_i and 0 on the injected turn, which stays in the
++attention context. The judge clusters solutions only; the reward scores solutions only.
++"""
++import os
++import re
++import time
++
++import numpy as np
++import torch
++from tensordict import TensorDict
++
++from verl import DataProto
++
++TEAM = ("You are solver {i} of a team of {n} solvers working on this problem in parallel. The team scores highest when "
++        "its solvers find correct solutions by DIFFERENT methods, so the team wants to spread its bets across "
++        "approaches rather than all trying the same one.")
++SUFFIX_RE = re.compile(r"\n?Please reason step by step, and put your final answer within \\boxed\{+\}+\.\s*$")
++SUFFIX = "Please reason step by step, and put your final answer within \\boxed{{}}."
++PLAN_MAX_TOKENS = int(os.environ.get("POLYEPO_BOARD_PLAN_TOKENS", "100"))
++PLAN_SHOW_TOKENS = int(os.environ.get("POLYEPO_BOARD_PLAN_SHOW_TOKENS", "80"))
++SOLVE_MAX_TOKENS = int(os.environ.get("POLYEPO_BOARD_SOLVE_TOKENS", "4096"))
++
++
++def problem_text(tok, ids):
++    s = tok.decode(ids)
++    m = re.search(r"<\|im_start\|>user\n(.*?)<\|im_end\|>", s, re.S)
++    body = m.group(1) if m else tok.decode(ids, skip_special_tokens=True)
++    return SUFFIX_RE.sub("", body)
++
++
++def plan_prompt(problem, i, n, prev):
++    board = "\n".join(f"[{j + 1}] {p}" for j, p in enumerate(prev)) if prev else "(none yet; you are the first to post)"
++    return (f"{problem}\n\n{TEAM.format(i=i + 1, n=n)}\n\nEach solver posts a short plan to a shared board before solving. "
++            f"Plans already on the board:\n{board}\n\nPost your plan now: in at most 60 words, name the method you "
++            f"will use and its key idea. Do not solve the problem yet.")
++
++
++def board_turn(i, n, plans):
++    board = "\n".join(f"[{j + 1}] {p}" for j, p in enumerate(plans))
++    return (f"Shared board with every solver's plan:\n{board}\n\nYour own plan is [{i + 1}]. Now write your full solution. "
++            f"Follow your plan if it is viable; if the same method was claimed by several others, consider switching to "
++            f"one the team has not covered. {SUFFIX}")
++
++
++def generate_board_sequences(rollout, prompts: DataProto) -> DataProto:
++    tok = rollout._tokenizer
++    llm = rollout.inference_engine
++    cfg = rollout.config
++    n = rollout.sampling_params.n
++    pad = rollout.pad_token_id
++    im_end = tok.convert_tokens_to_ids("<|im_end|>")
++    t0 = time.time()
++
++    idx = prompts.batch["input_ids"]
++    device = idx.device
++    bs = idx.size(0)
++    raw = prompts.non_tensor_batch.pop("raw_prompt_ids", None)
++    if raw is None:
++        from verl.workers.rollout.vllm_rollout.vllm_rollout_spmd import _pre_process_inputs
++        raw = [_pre_process_inputs(pad, idx[i]) for i in range(bs)]
++    raw = [list(map(int, r)) for r in raw]
++    problems = [problem_text(tok, r) for r in raw]
++
++    def chat_ids(content):
++        return tok.apply_chat_template([{"role": "user", "content": content}], add_generation_prompt=True, tokenize=True)
++
++    def sp(max_tokens):
++        s = rollout.sampling_params.clone()
++        s.n = 1
++        s.max_tokens = max_tokens
++        return s
++
++    # ---- turn 1: sequential plan posting. plans[g][i] = (ids, shown_text)
++    plans = [[] for _ in range(bs)]
++    plan_prompts = [[None] * n for _ in range(bs)]
++    for i in range(n):
++        inputs = []
++        for g in range(bs):
++            ids = chat_ids(plan_prompt(problems[g], i, n, [p[1] for p in plans[g]]))
++            plan_prompts[g][i] = ids
++            inputs.append({"prompt_token_ids": ids})
++        outs = llm.generate(inputs, sp(PLAN_MAX_TOKENS), use_tqdm=False)
++        for g, o in enumerate(outs):
++            ids = list(o.outputs[0].token_ids)
++            shown = tok.decode(ids[:PLAN_SHOW_TOKENS], skip_special_tokens=True).strip().replace("\n", " ") or "(no plan)"
++            plans[g].append((ids, shown))
++    t_plan = time.time() - t0
++
++    # ---- turn 2: inject the board and solve
++    inputs, params, prefix = [], [], []
++    for g in range(bs):
++        shown = [p[1] for p in plans[g]]
++        for i in range(n):
++            plan_ids = plans[g][i][0]
++            sep = "" if plan_ids and plan_ids[-1] == im_end else "<|im_end|>"
++            inj = tok.encode(f"{sep}\n<|im_start|>user\n{board_turn(i, n, shown)}<|im_end|>\n<|im_start|>assistant\n", add_special_tokens=False)
++            pre = plan_ids + inj
++            prefix.append((plan_ids, inj))
++            inputs.append({"prompt_token_ids": plan_prompts[g][i] + pre})
++            params.append(sp(max(16, min(SOLVE_MAX_TOKENS, cfg.response_length - len(pre)))))
++    outs = llm.generate(inputs, params, use_tqdm=False)
++    rollout._gen_elapsed = time.time() - t0
++    rollout._gen_end_time = time.time()
++
++    # ---- streaming judge on solutions only (same context as the plain rollout: the dataset prompt)
++    stream_judge = None
++    if os.environ.get("POLYEPO_STREAM_JUDGE", "0") == "1":
++        from verl.trainer.ppo.stream_judge import StreamJudge
++        stream_judge = StreamJudge(tok)
++        for g in range(bs):
++            stream_judge.submit(str(g), raw[g], [list(outs[g * n + i].outputs[0].token_ids) for i in range(n)])
++        rollout._pending_judge = (stream_judge, [(str(g), n) for g in range(bs)], bs)
++
++    # ---- assemble tensors
++    PL, RL = cfg.prompt_length, cfg.response_length
++    N = bs * n
++    prompt_t = torch.full((N, PL), pad, dtype=torch.long)
++    resp_t = torch.full((N, RL), pad, dtype=torch.long)
++    attn = torch.zeros((N, PL + RL), dtype=torch.long)
++    loss_mask = torch.zeros((N, PL + RL), dtype=torch.long)
++    sol_start, finish, plan_lens, sol_lens, inj_lens = [], [], [], [], []
++    for g in range(bs):
++        for i in range(n):
++            k = g * n + i
++            p_ids = plan_prompts[g][i][-PL:]
++            plan_ids, inj = prefix[k]
++            sol = list(outs[k].outputs[0].token_ids)
++            resp = (plan_ids + inj + sol)[:RL]
++            prompt_t[k, PL - len(p_ids):] = torch.tensor(p_ids)
++            attn[k, PL - len(p_ids):PL] = 1
++            resp_t[k, :len(resp)] = torch.tensor(resp)
++            attn[k, PL:PL + len(resp)] = 1
++            lp, li = len(plan_ids), len(inj)
++            loss_mask[k, PL:PL + min(lp, RL)] = 1
++            loss_mask[k, PL + lp + li:PL + len(resp)] = 1
++            sol_start.append(lp + li)
++            finish.append(outs[k].outputs[0].finish_reason)
++            plan_lens.append(lp); inj_lens.append(li); sol_lens.append(len(sol))
++    pos = torch.clamp(attn.cumsum(-1) - 1, min=0)
++    seq = torch.cat([prompt_t, resp_t], dim=-1)
++    batch = TensorDict({"prompts": prompt_t, "responses": resp_t, "input_ids": seq, "attention_mask": attn,
++                        "position_ids": pos, "loss_mask": loss_mask}, batch_size=N).to(device)
++    non_tensor = {k: np.repeat(v, n, axis=0) for k, v in prompts.non_tensor_batch.items()}  # one entry per solver
++    non_tensor["finish_reasons"] = np.array(finish, dtype=object)
++    non_tensor["solution_start"] = np.array(sol_start, dtype=object)
++    dump = os.environ.get("POLYEPO_BOARD_DUMP")
++    if dump:  # audit trail: first 2 prompt groups of this worker, full token layout
++        import pickle
++        rows = [{"prompt_ids": prompt_t[k].tolist(), "response_ids": resp_t[k].tolist(), "attn": attn[k].tolist(), "loss_mask": loss_mask[k].tolist(),
++                 "solution_start": sol_start[k], "finish": finish[k], "plan_prompt_len": len(plan_prompts[k // n][k % n])} for k in range(min(N, 2 * n))]
++        os.makedirs(dump, exist_ok=True)
++        pickle.dump(rows, open(os.path.join(dump, f"board_{os.getpid()}_{int(time.time())}.pkl"), "wb"))
++    print(f"[board_rollout] {bs} prompts x {n} solvers: plans {t_plan:.1f}s, total {rollout._gen_elapsed:.1f}s, "
++          f"plan len {np.mean(plan_lens):.0f}, board turn {np.mean(inj_lens):.0f}, solution {np.mean(sol_lens):.0f} tokens, "
++          f"plan prompt max {max(len(p) for pp in plan_prompts for p in pp)} (cap {PL})", flush=True)
++    return DataProto(batch=batch, non_tensor_batch=non_tensor)

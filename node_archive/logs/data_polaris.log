@@ -1,0 +1,14 @@
+/root/work/polyepo/verl/utils/reward_score/math.py:192: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace("\%", "")  # noqa: W605
+Loading the POLARIS-Project/Polaris-Dataset-53K dataset from huggingface...
+Generating train split:   0%|          | 0/53291 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 53291/53291 [00:00<00:00, 1857223.08 examples/s]
+Map:   0%|          | 0/53291 [00:00<?, ? examples/s]Question:  The front tires of a car wear out after 25,000 km, and the rear tires wear out after 15,000 km. When should the tires be swapped so that they wear out at the same time?
+Please reason step by step, and put your final answer within \boxed{{}}.
+Answer:  <class 'str'>   9375
+Map:  14%|█▍        | 7341/53291 [00:00<00:00, 73084.23 examples/s]Map:  32%|███▏      | 17251/53291 [00:00<00:01, 31756.76 examples/s]Map:  47%|████▋     | 25000/53291 [00:00<00:00, 42186.39 examples/s]Map:  62%|██████▏   | 33000/53291 [00:00<00:00, 51026.52 examples/s]Map:  77%|███████▋  | 41000/53291 [00:00<00:00, 57679.99 examples/s]Map:  91%|█████████ | 48567/53291 [00:00<00:00, 62492.08 examples/s]Map: 100%|██████████| 53291/53291 [00:00<00:00, 54063.85 examples/s]
+Map:   0%|          | 0/53291 [00:00<?, ? examples/s]Question:  The front tires of a car wear out after 25,000 km, and the rear tires wear out after 15,000 km. When should the tires be swapped so that they wear out at the same time?
+Please reason step by step, and put your final answer within \boxed{{}}.
+Answer:  <class 'str'>   9375
+Map:  13%|█▎        | 7083/53291 [00:00<00:00, 70524.38 examples/s]Map:  30%|███       | 16000/53291 [00:00<00:01, 36948.55 examples/s]Map:  45%|████▌     | 24000/53291 [00:00<00:00, 48134.85 examples/s]Map:  60%|██████    | 32000/53291 [00:00<00:00, 56167.26 examples/s]Map:  74%|███████▍  | 39625/53291 [00:00<00:00, 61835.42 examples/s]Map:  88%|████████▊ | 47000/53291 [00:00<00:00, 64893.77 examples/s]Map: 100%|██████████| 53291/53291 [00:00<00:00, 58742.23 examples/s]
+Creating parquet from Arrow format:   0%|          | 0/54 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 54/54 [00:00<00:00, 836.75ba/s]
+Creating parquet from Arrow format:   0%|          | 0/54 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 54/54 [00:00<00:00, 826.54ba/s]

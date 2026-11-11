@@ -1,0 +1,18 @@
+{
+  "createdAt": "2026-11-03T07:03:14Z",
+  "diskSizeGb": 400,
+  "endpointUrl": "polyepo-b300-mw0ccq91.run.openrelay.inc",
+  "gpuCount": 4,
+  "gpuManufacturer": "NVIDIA",
+  "gpuModelId": "5b2c0fd7-596f-4e87-a4a2-48e93986898b",
+  "gpuModelName": "B300",
+  "id": "6995b6a9-c13c-4f08-97b0-b0594a6e3aa3",
+  "name": "polyepo-b300",
+  "organizationId": "c632a58f-1396-4e42-841a-d9c1ab96c9d9",
+  "pricePerHourCents": 3396,
+  "provisioningStage": "running",
+  "public": false,
+  "status": "terminated",
+  "statusReason": "user_terminated",
+  "tier": "community"
+}

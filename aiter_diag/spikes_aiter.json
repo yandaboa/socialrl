@@ -1,0 +1,7815 @@
+{
+ "summary": {
+  "tokens": 329086,
+  "frac_absd_gt_0_7": 0.0005044274148531258,
+  "frac_absd_gt_1": 6.381310959113762e-05,
+  "frac_w_gt_2": 4.8619509470881894e-05,
+  "frac_w_lt_half": 0.0004831563855987042,
+  "mean_w": 1.000032663345337,
+  "E_w_minus_1_sq": 0.004590416792780161
+ },
+ "spikes": [
+  {
+   "sample": 109,
+   "pos": 917,
+   "len": 1172,
+   "d": -34.04236602783203,
+   "lp_sampler": -12.676382064819336,
+   "lp_train": -46.71875,
+   "token": " Trustees",
+   "before": " D \\).\n\nComparing both:\n\n\\[\n\\deg\\left(P_1^n + P_2^n + \\cdots + P_n^n - nP_1P_2\\cd",
+   "after": "\\cdots P_n\\right) \\geq",
+   "sampler_top": [
+    [
+     "ots",
+     -0.723
+    ],
+    [
+     "fty",
+     -4.005
+    ],
+    [
+     "its",
+     -5.473
+    ],
+    [
+     "ot",
+     -5.817
+    ]
+   ],
+   "train_top": [
+    [
+     "ots",
+     0.0
+    ],
+    [
+     "ot",
+     -17.5
+    ],
+    [
+     "ds",
+     -20.875
+    ],
+    [
+     "om",
+     -21.0
+    ]
+   ]
+  },
+  {
+   "sample": 79,
+   "pos": 324,
+   "len": 1930,
+   "d": -29.723068237304688,
+   "lp_sampler": -12.714431762695312,
+   "lp_train": -42.4375,
+   "token": "كب",
+   "before": "partial}{\\partial x} (y^3 + x^5) & \\frac{\\partial}{\\partial y} (y^3 + x^5) \\\\\n\\frac{\\partial}{",
+   "after": "مصمصصصصمصصصصمص",
+   "sampler_top": [
+    [
+     "\\",
+     -1.472
+    ],
+    [
+     " \\",
+     -4.285
+    ],
+    [
+     "1",
+     -5.16
+    ],
+    [
+     "2",
+     -5.253
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.0
+    ],
+    [
+     "%",
+     -16.5
+    ],
+    [
+     "/\\",
+     -18.0
+    ],
+    [
+     "{\\",
+     -18.0
+    ]
+   ]
+  },
+  {
+   "sample": 183,
+   "pos": 1666,
+   "len": 1668,
+   "d": -1.5615015029907227,
+   "lp_sampler": -6.631234169006348,
+   "lp_train": -8.19273567199707,
+   "token": " km",
+   "before": " the options and calculations, since we need the exact distance, recheck square roots and conditions to finalize the exact integer value.\n\nThe final answer is:\n\n\\[\n\\boxed{78}\n\\]",
+   "after": "<|endoftext|>",
+   "sampler_top": [
+    [
+     "<|endoftext|>",
+     -0.006
+    ],
+    [
+     " km",
+     -6.631
+    ],
+    [
+     " \n\n",
+     -7.006
+    ],
+    [
+     " \n",
+     -7.506
+    ]
+   ],
+   "train_top": [
+    [
+     "<|endoftext|>",
+     -0.005
+    ],
+    [
+     " \n\n",
+     -6.755
+    ],
+    [
+     " \n",
+     -7.443
+    ],
+    [
+     " km",
+     -8.193
+    ]
+   ]
+  },
+  {
+   "sample": 186,
+   "pos": 1034,
+   "len": 2203,
+   "d": -1.4025115966796875,
+   "lp_sampler": -2.127609968185425,
+   "lp_train": -3.5301215648651123,
+   "token": "{\\",
+   "before": " / (1/2)}{\\text{side length of } ABC.}\n\\]\n\nFinally, after solving for side lengths and applying the circle formula, we get:\n\\[\nR = \\boxed",
+   "after": "frac{10}{ \\sqrt{3} }",
+   "sampler_top": [
+    [
+     "{",
+     -0.128
+    ],
+    [
+     "{\\",
+     -2.128
+    ],
+    [
+     " {",
+     -7.628
+    ],
+    [
+     " ",
+     -9.753
+    ]
+   ],
+   "train_top": [
+    [
+     "{",
+     -0.03
+    ],
+    [
+     "{\\",
+     -3.53
+    ],
+    [
+     " {",
+     -8.155
+    ],
+    [
+     " ",
+     -10.28
+    ]
+   ]
+  },
+  {
+   "sample": 27,
+   "pos": 192,
+   "len": 1710,
+   "d": -1.3859740495681763,
+   "lp_sampler": -1.467908501625061,
+   "lp_train": -2.8538825511932373,
+   "token": "ABCDEFG",
+   "before": "line{QR}\\), \\(E\\), \\(F\\) on \\(\\overline{RS}\\), \\(G\\), \\(H\\) on \\(\\overline{SP}\\) such that \\(",
+   "after": "H\\) forms a regular octagon and the side length",
+   "sampler_top": [
+    [
+     "AP",
+     -0.343
+    ],
+    [
+     "ABCDEFG",
+     -1.468
+    ],
+    [
+     "A",
+     -3.843
+    ],
+    [
+     "AB",
+     -4.093
+    ]
+   ],
+   "train_top": [
+    [
+     "AP",
+     -0.104
+    ],
+    [
+     "ABCDEFG",
+     -2.854
+    ],
+    [
+     "A",
+     -3.979
+    ],
+    [
+     "AB",
+     -4.729
+    ]
+   ]
+  },
+  {
+   "sample": 239,
+   "pos": 488,
+   "len": 685,
+   "d": -1.3005084991455078,
+   "lp_sampler": -2.3521177768707275,
+   "lp_train": -3.6526262760162354,
+   "token": " few",
+   "before": " \\) must be an integer, the maximum possible number of unique distances is **83**.\n\n### Finding Feasibility\n\nThe problem can be approached by considering the configurations that might result in so",
+   "after": " distinct distances. One way to achieve relatively few distances is",
+   "sampler_top": [
+    [
+     " many",
+     -0.102
+    ],
+    [
+     " few",
+     -2.352
+    ],
+    [
+     " much",
+     -8.102
+    ],
+    [
+     " little",
+     -8.352
+    ]
+   ],
+   "train_top": [
+    [
+     " many",
+     -0.028
+    ],
+    [
+     " few",
+     -3.653
+    ],
+    [
+     " much",
+     -7.903
+    ],
+    [
+     "-called",
+     -8.778
+    ]
+   ]
+  },
+  {
+   "sample": 63,
+   "pos": 1818,
+   "len": 2483,
+   "d": -1.2470078468322754,
+   "lp_sampler": -5.504432201385498,
+   "lp_train": -6.751440048217773,
+   "token": "}\n",
+   "before": "[\n|\\overrightarrow{b}|^2 = |\\overrightarrow{a}|^2 - 2A \\quad \\text{(Equation 1)}\n\\]\n\n**For the second condition:",
+   "after": "\\[\n|\\overrightarrow{a} - \\over",
+   "sampler_top": [
+    [
+     "**\n",
+     -0.004
+    ],
+    [
+     "}\n",
+     -5.504
+    ],
+    [
+     "**\n\n",
+     -8.004
+    ],
+    [
+     " **\n",
+     -12.254
+    ]
+   ],
+   "train_top": [
+    [
+     "**\n",
+     -0.001
+    ],
+    [
+     "}\n",
+     -6.751
+    ],
+    [
+     "**\n\n",
+     -8.251
+    ],
+    [
+     " **\n",
+     -12.751
+    ]
+   ]
+  },
+  {
+   "sample": 18,
+   "pos": 102,
+   "len": 1129,
+   "d": -1.2364611625671387,
+   "lp_sampler": -4.783951282501221,
+   "lp_train": -6.020412445068359,
+   "token": " figure",
+   "before": " implies that rotating the hexagon by \\(120^\\circ\\) around \\(P\\) leaves it unchanged.\n  \n### **Understanding the Symmetry:**\n1. **Symmetry Axis:** Since the",
+   "after": " has \\(120^\\circ\\) rotational symmetry,",
+   "sampler_top": [
+    [
+     " hex",
+     -0.034
+    ],
+    [
+     " rotation",
+     -4.034
+    ],
+    [
+     " figure",
+     -4.784
+    ],
+    [
+     " symmetry",
+     -5.909
+    ]
+   ],
+   "train_top": [
+    [
+     " hex",
+     -0.02
+    ],
+    [
+     " rotation",
+     -4.27
+    ],
+    [
+     " figure",
+     -6.02
+    ],
+    [
+     " symmetry",
+     -6.395
+    ]
+   ]
+  },
+  {
+   "sample": 250,
+   "pos": 815,
+   "len": 2858,
+   "d": -1.2132959365844727,
+   "lp_sampler": -1.1369976997375488,
+   "lp_train": -2.3502936363220215,
+   "token": "1",
+   "before": ") \\geq 0\n\\]\n\nSimplify the expression:\n\n\\[\nx^{4} - 8x^{3} - 79202x^{2} + ",
+   "after": "6x^{2} + 3168",
+   "sampler_top": [
+    [
+     "3",
+     -0.387
+    ],
+    [
+     "1",
+     -1.137
+    ],
+    [
+     "2",
+     -10.387
+    ],
+    [
+     "4",
+     -10.637
+    ]
+   ],
+   "train_top": [
+    [
+     "3",
+     -0.1
+    ],
+    [
+     "1",
+     -2.35
+    ],
+    [
+     "2",
+     -10.725
+    ],
+    [
+     "4",
+     -11.35
+    ]
+   ]
+  },
+  {
+   "sample": 226,
+   "pos": 230,
+   "len": 1155,
+   "d": -1.2032966613769531,
+   "lp_sampler": -4.729686260223389,
+   "lp_train": -5.932982921600342,
+   "token": "Range",
+   "before": " house number)**.\n   - \\( d \\) is the **common difference**.\n   - The last term is \\( a + 13d = 599 \\).\n\n2. **",
+   "after": " of House Numbers:**\n   \n   All house numbers range",
+   "sampler_top": [
+    [
+     "Even",
+     -0.855
+    ],
+    [
+     "Number",
+     -2.105
+    ],
+    [
+     "Par",
+     -2.355
+    ],
+    [
+     "Odd",
+     -2.98
+    ]
+   ],
+   "train_top": [
+    [
+     "Even",
+     -0.683
+    ],
+    [
+     "Number",
+     -2.183
+    ],
+    [
+     "Par",
+     -2.433
+    ],
+    [
+     "Odd",
+     -2.808
+    ]
+   ]
+  },
+  {
+   "sample": 156,
+   "pos": 203,
+   "len": 920,
+   "d": 1.1753064393997192,
+   "lp_sampler": -1.2939449548721313,
+   "lp_train": -0.1186385452747345,
+   "token": ".e",
+   "before": " Years:**\n- All stones return to their **initial boxes**.\n- **Total number of moves**: Since Sisyphus moves one stone per hour for 1000 years (i",
+   "after": "., 1000 hours per day for ",
+   "sampler_top": [
+    [
+     "3",
+     -0.544
+    ],
+    [
+     ".e",
+     -1.294
+    ],
+    [
+     "=\\",
+     -3.044
+    ],
+    [
+     "1",
+     -3.169
+    ]
+   ],
+   "train_top": [
+    [
+     ".e",
+     -0.119
+    ],
+    [
+     "3",
+     -2.744
+    ],
+    [
+     "=\\",
+     -3.869
+    ],
+    [
+     "1",
+     -4.744
+    ]
+   ]
+  },
+  {
+   "sample": 222,
+   "pos": 797,
+   "len": 878,
+   "d": -1.1520535945892334,
+   "lp_sampler": -0.9756486415863037,
+   "lp_train": -2.127702236175537,
+   "token": "2",
+   "before": " difference between \\(2023\\) and \\(1\\) (the sequence alternates between these) remains maximal, and this value is \\(2022 - 1 = 202",
+   "after": "\\).\n\nAfter \\(2022\\) steps with",
+   "sampler_top": [
+    [
+     "1",
+     -0.476
+    ],
+    [
+     "2",
+     -0.976
+    ],
+    [
+     "3",
+     -6.601
+    ],
+    [
+     "0",
+     -8.726
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.128
+    ],
+    [
+     "2",
+     -2.128
+    ],
+    [
+     "3",
+     -7.378
+    ],
+    [
+     "0",
+     -9.003
+    ]
+   ]
+  },
+  {
+   "sample": 71,
+   "pos": 772,
+   "len": 1591,
+   "d": -1.1347367763519287,
+   "lp_sampler": -2.444561004638672,
+   "lp_train": -3.5792977809906006,
+   "token": "ii",
+   "before": ")** and **d)** contradict. Thus, predictions **a), b),** and **e)** are correct. Now, we would have 3 correct predictions, matching the problem conditions.\n\n   **",
+   "after": ") Possibility that \"South\" wins**\n\n   \n  ",
+   "sampler_top": [
+    [
+     "Conclusion",
+     -0.695
+    ],
+    [
+     "Case",
+     -1.57
+    ],
+    [
+     "ii",
+     -2.445
+    ],
+    [
+     "Final",
+     -2.445
+    ]
+   ],
+   "train_top": [
+    [
+     "Conclusion",
+     -0.579
+    ],
+    [
+     "Case",
+     -1.704
+    ],
+    [
+     "Final",
+     -2.079
+    ],
+    [
+     "ii",
+     -3.579
+    ]
+   ]
+  },
+  {
+   "sample": 0,
+   "pos": 888,
+   "len": 1262,
+   "d": -1.1211328506469727,
+   "lp_sampler": -11.019886016845703,
+   "lp_train": -12.141018867492676,
+   "token": " tire",
+   "before": "   From the first equation:\n   \\[\n   T = \\frac{2V + 75,000}{5} \n   \\]\n   \n   Substituting into the second",
+   "after": " equation:\n   \n   \\[\n   2V +",
+   "sampler_top": [
+    [
+     " equation",
+     -0.02
+    ],
+    [
+     ":\n",
+     -5.145
+    ],
+    [
+     " derived",
+     -5.52
+    ],
+    [
+     " simplified",
+     -6.27
+    ]
+   ],
+   "train_top": [
+    [
+     " equation",
+     -0.016
+    ],
+    [
+     ":\n",
+     -5.016
+    ],
+    [
+     " derived",
+     -5.891
+    ],
+    [
+     " simplified",
+     -6.766
+    ]
+   ]
+  },
+  {
+   "sample": 54,
+   "pos": 202,
+   "len": 752,
+   "d": -1.1152215003967285,
+   "lp_sampler": -6.141009330749512,
+   "lp_train": -7.25623083114624,
+   "token": "5",
+   "before": "Minimum Edges to Consider:** Let's denote the number of edges by \\( n \\). We are given that the graph is 2-colored (red edges and blue edges). For a graph with ",
+   "after": " vertices, if we can find a blue edge independent of",
+   "sampler_top": [
+    [
+     "1",
+     -0.016
+    ],
+    [
+     "9",
+     -5.016
+    ],
+    [
+     "4",
+     -5.016
+    ],
+    [
+     "5",
+     -6.141
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.006
+    ],
+    [
+     "9",
+     -5.506
+    ],
+    [
+     "4",
+     -6.881
+    ],
+    [
+     "5",
+     -7.256
+    ]
+   ]
+  },
+  {
+   "sample": 69,
+   "pos": 486,
+   "len": 852,
+   "d": 1.1102235317230225,
+   "lp_sampler": -2.8150596618652344,
+   "lp_train": -1.704836130142212,
+   "token": "2",
+   "before": "c)** False (\"North\" did not win). \n- **d)** False (the match resulted in a draw, so \"North\" loses). \n- **e)** True (exactly ",
+   "after": " goals were scored). \n\nOnly **e)** is true",
+   "sampler_top": [
+    [
+     "3",
+     -0.065
+    ],
+    [
+     "2",
+     -2.815
+    ],
+    [
+     "1",
+     -5.815
+    ],
+    [
+     "4",
+     -9.94
+    ]
+   ],
+   "train_top": [
+    [
+     "3",
+     -0.205
+    ],
+    [
+     "2",
+     -1.705
+    ],
+    [
+     "1",
+     -5.705
+    ],
+    [
+     "4",
+     -10.08
+    ]
+   ]
+  },
+  {
+   "sample": 107,
+   "pos": 568,
+   "len": 954,
+   "d": -1.1084150075912476,
+   "lp_sampler": -1.7061656713485718,
+   "lp_train": -2.8145806789398193,
+   "token": " p",
+   "before": "0 \\) (1 possibility) and \\( b \\) can be anything, giving another \\( p \\) possibilities.  \n    So total:\n    \\[\n    p + p - 1 =",
+   "after": "\n    \\]\n  \n  - If \\( a =",
+   "sampler_top": [
+    [
+     " ",
+     -0.206
+    ],
+    [
+     " p",
+     -1.706
+    ],
+    [
+     " (",
+     -5.456
+    ],
+    [
+     " \\",
+     -7.831
+    ]
+   ],
+   "train_top": [
+    [
+     " ",
+     -0.065
+    ],
+    [
+     " p",
+     -2.815
+    ],
+    [
+     " (",
+     -6.065
+    ],
+    [
+     " \\",
+     -8.315
+    ]
+   ]
+  },
+  {
+   "sample": 28,
+   "pos": 115,
+   "len": 403,
+   "d": -1.0711272954940796,
+   "lp_sampler": -0.9368692636489868,
+   "lp_train": -2.0079965591430664,
+   "token": "7",
+   "before": ". **Divisibility by Small Primes:**\n   \n   a. **Divisible by 1**: Every integer is divisible by **1**.\n   \n   b. **Divisible by ",
+   "after": "**:\n   \n      \\[\n      119",
+   "sampler_top": [
+    [
+     "7",
+     -0.937
+    ],
+    [
+     "2",
+     -0.937
+    ],
+    [
+     "1",
+     -1.687
+    ],
+    [
+     "3",
+     -3.687
+    ]
+   ],
+   "train_top": [
+    [
+     "2",
+     -0.258
+    ],
+    [
+     "7",
+     -2.008
+    ],
+    [
+     "1",
+     -3.008
+    ],
+    [
+     "3",
+     -3.258
+    ]
+   ]
+  },
+  {
+   "sample": 110,
+   "pos": 942,
+   "len": 1990,
+   "d": -1.0518274307250977,
+   "lp_sampler": -4.736692428588867,
+   "lp_train": -5.788519859313965,
+   "token": "Assistant",
+   "before": " = d\\). Therefore, in order to achieve equality, all polynomials must be identical, so \\(P_i = P_j\\) for \\(1 \\le i, j \\le n\\).\n\n",
+   "after": ": To prove the inequality:\n\n\\[\n\\deg\\",
+   "sampler_top": [
+    [
+     "Thus",
+     -1.362
+    ],
+    [
+     "H",
+     -1.862
+    ],
+    [
+     "Therefore",
+     -2.362
+    ],
+    [
+     "The",
+     -2.487
+    ]
+   ],
+   "train_top": [
+    [
+     "Thus",
+     -1.289
+    ],
+    [
+     "H",
+     -1.789
+    ],
+    [
+     "Therefore",
+     -2.289
+    ],
+    [
+     "The",
+     -2.539
+    ]
+   ]
+  },
+  {
+   "sample": 144,
+   "pos": 1316,
+   "len": 1325,
+   "d": -1.0365632772445679,
+   "lp_sampler": -1.5638643503189087,
+   "lp_train": -2.6004276275634766,
+   "token": "6",
+   "before": " \\sqrt{2} = \\frac{2 \\sqrt{2}}{3}\n\\]\n\n**The radius of the inscribed sphere is \\(\\boxed{\\dfrac{2\\sqrt{",
+   "after": "}}{3}}\\).**<|endoftext|>",
+   "sampler_top": [
+    [
+     "2",
+     -0.314
+    ],
+    [
+     "6",
+     -1.564
+    ],
+    [
+     "3",
+     -2.814
+    ],
+    [
+     "5",
+     -10.314
+    ]
+   ],
+   "train_top": [
+    [
+     "2",
+     -0.1
+    ],
+    [
+     "6",
+     -2.6
+    ],
+    [
+     "3",
+     -3.85
+    ],
+    [
+     "5",
+     -11.225
+    ]
+   ]
+  },
+  {
+   "sample": 180,
+   "pos": 500,
+   "len": 740,
+   "d": -1.028078317642212,
+   "lp_sampler": -1.4289631843566895,
+   "lp_train": -2.4570415019989014,
+   "token": "2",
+   "before": " and \\( v_2 \\):\n\\[ \n\\frac{105}{d}v_1 = \\frac{312}{5d}v_1 \\implies \n5",
+   "after": "5 = 312d.\n\\]\n\nNow",
+   "sampler_top": [
+    [
+     " \\",
+     -0.429
+    ],
+    [
+     "2",
+     -1.429
+    ],
+    [
+     "(",
+     -2.679
+    ],
+    [
+     "\\",
+     -3.929
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.207
+    ],
+    [
+     "2",
+     -2.457
+    ],
+    [
+     "(",
+     -2.707
+    ],
+    [
+     "\\",
+     -4.207
+    ]
+   ]
+  },
+  {
+   "sample": 243,
+   "pos": 238,
+   "len": 1013,
+   "d": -0.9968938827514648,
+   "lp_sampler": -9.762382507324219,
+   "lp_train": -10.759276390075684,
+   "token": " only",
+   "before": "\\]\n\nSince the product is taken over terms where each \\( k_i + 1 \\) is \\( 1 \\) if \\( k_i = 0 \\), \\( 2 \\) if",
+   "after": " one of the factors is non-zero, and so on",
+   "sampler_top": [
+    [
+     " \\(",
+     -0.012
+    ],
+    [
+     " the",
+     -5.512
+    ],
+    [
+     " even",
+     -6.012
+    ],
+    [
+     " odd",
+     -6.387
+    ]
+   ],
+   "train_top": [
+    [
+     " \\(",
+     -0.009
+    ],
+    [
+     " the",
+     -5.759
+    ],
+    [
+     " even",
+     -6.259
+    ],
+    [
+     " odd",
+     -6.509
+    ]
+   ]
+  },
+  {
+   "sample": 147,
+   "pos": 174,
+   "len": 1914,
+   "d": -0.9965720176696777,
+   "lp_sampler": -5.255451202392578,
+   "lp_train": -6.252023220062256,
+   "token": " ",
+   "before": " and the distance from the center of the sphere to the base of the cone, we get:\n\n\\[\nh^2 + r^2 = (2)^2 = 4\n\\]\n\n###",
+   "after": "2. Find the Volume of the Cone\n\nThe volume",
+   "sampler_top": [
+    [
+     " **",
+     -0.005
+    ],
+    [
+     " ",
+     -5.255
+    ],
+    [
+     "**",
+     -8.755
+    ],
+    [
+     " ",
+     -11.005
+    ]
+   ],
+   "train_top": [
+    [
+     " **",
+     -0.002
+    ],
+    [
+     " ",
+     -6.252
+    ],
+    [
+     "**",
+     -9.502
+    ],
+    [
+     " ",
+     -12.002
+    ]
+   ]
+  },
+  {
+   "sample": 60,
+   "pos": 131,
+   "len": 1507,
+   "d": -0.9936342239379883,
+   "lp_sampler": -4.760470390319824,
+   "lp_train": -5.7541046142578125,
+   "token": "a",
+   "before": "[\n|\\overrightarrow{a}| = a\n\\]\n\n**1. Using the First Condition:**\n\n\\[\n|\\overrightarrow{a} + \\overrightarrow{b}| = \\sqrt{",
+   "after": "^2 + b^2 + 2ab \\",
+   "sampler_top": [
+    [
+     "2",
+     -0.01
+    ],
+    [
+     "a",
+     -4.76
+    ],
+    [
+     "(\\",
+     -6.635
+    ],
+    [
+     " (\\",
+     -8.26
+    ]
+   ],
+   "train_top": [
+    [
+     "2",
+     -0.004
+    ],
+    [
+     "a",
+     -5.754
+    ],
+    [
+     "(\\",
+     -7.254
+    ],
+    [
+     " (\\",
+     -9.254
+    ]
+   ]
+  },
+  {
+   "sample": 5,
+   "pos": 613,
+   "len": 1333,
+   "d": -0.9874129295349121,
+   "lp_sampler": -4.285399913787842,
+   "lp_train": -5.272812843322754,
+   "token": "a",
+   "before": "{b} + \\vec{c} \\):\n\\[\n\\left| \\frac{\\vec{b} + \\vec{c}}{2} \\right|^2 = \\frac{",
+   "after": "_1^2 + b_1^2 +",
+   "sampler_top": [
+    [
+     "1",
+     -0.035
+    ],
+    [
+     "a",
+     -4.285
+    ],
+    [
+     "b",
+     -4.535
+    ],
+    [
+     "c",
+     -4.66
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.023
+    ],
+    [
+     "c",
+     -4.648
+    ],
+    [
+     "b",
+     -4.898
+    ],
+    [
+     "a",
+     -5.273
+    ]
+   ]
+  },
+  {
+   "sample": 145,
+   "pos": 1848,
+   "len": 3100,
+   "d": 0.9869309663772583,
+   "lp_sampler": -2.443004846572876,
+   "lp_train": -1.4560738801956177,
+   "token": "8",
+   "before": "sqrt{2}} \\\\\n&= 2\n\\end{align*}\n\\]\n\nThus, the radius of the sphere inscribed in the cone is \\( \\boxed{ \\sqrt{\\frac{",
+   "after": "}{3}} } \\).\n\nAssistant: To find the",
+   "sampler_top": [
+    [
+     "6",
+     -0.443
+    ],
+    [
+     "2",
+     -2.193
+    ],
+    [
+     "8",
+     -2.443
+    ],
+    [
+     "3",
+     -2.443
+    ]
+   ],
+   "train_top": [
+    [
+     "6",
+     -0.956
+    ],
+    [
+     "8",
+     -1.456
+    ],
+    [
+     "2",
+     -1.706
+    ],
+    [
+     "3",
+     -2.206
+    ]
+   ]
+  },
+  {
+   "sample": 118,
+   "pos": 807,
+   "len": 1420,
+   "d": -0.9804563522338867,
+   "lp_sampler": -11.266642570495605,
+   "lp_train": -12.247098922729492,
+   "token": ":",
+   "before": " \\times 2 \\times 1 = 24\\):\n\\[\n15 \\times 24 = 360\n\\]\n\n### Step 4: Allocating the Last",
+   "after": " Result\nNow, since the total numbers for unit digit",
+   "sampler_top": [
+    [
+     " Four",
+     -0.767
+    ],
+    [
+     " Two",
+     -1.642
+    ],
+    [
+     " Three",
+     -2.767
+    ],
+    [
+     " Digit",
+     -2.892
+    ]
+   ],
+   "train_top": [
+    [
+     " Four",
+     -0.747
+    ],
+    [
+     " Two",
+     -1.622
+    ],
+    [
+     " Five",
+     -2.622
+    ],
+    [
+     " Digit",
+     -2.747
+    ]
+   ]
+  },
+  {
+   "sample": 147,
+   "pos": 819,
+   "len": 1914,
+   "d": -0.9748282432556152,
+   "lp_sampler": -3.2904725074768066,
+   "lp_train": -4.265300750732422,
+   "token": "cribed",
+   "before": " of the sphere inscribed in the cone. The radius \\(R_{\\text{ins}}\\) of the inscribed sphere can be calculated using the formula:\n\n\\[\nR_{\\text{ins",
+   "after": "}} = \\frac{V}{A}\n\\]\n\n",
+   "sampler_top": [
+    [
+     "}}",
+     -0.04
+    ],
+    [
+     "cribed",
+     -3.29
+    ],
+    [
+     "c",
+     -7.915
+    ],
+    [
+     ".",
+     -8.04
+    ]
+   ],
+   "train_top": [
+    [
+     "}}",
+     -0.015
+    ],
+    [
+     "cribed",
+     -4.265
+    ],
+    [
+     ".",
+     -8.89
+    ],
+    [
+     "c",
+     -8.89
+    ]
+   ]
+  },
+  {
+   "sample": 58,
+   "pos": 609,
+   "len": 625,
+   "d": -0.9718625545501709,
+   "lp_sampler": -3.307818651199341,
+   "lp_train": -4.279681205749512,
+   "token": "  ",
+   "before": " is \\(\\frac{2\\pi}{3}\\).\n\nThus, the angle between the vectors \\(\\overrightarrow{a}\\) and \\(\\overrightarrow{b}\\) is:\n\n\\[\n",
+   "after": " \\boxed{\\dfrac{2\\pi}{3",
+   "sampler_top": [
+    [
+     "\\",
+     -0.058
+    ],
+    [
+     "  ",
+     -3.308
+    ],
+    [
+     " \\",
+     -4.058
+    ],
+    [
+     "   ",
+     -6.933
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.03
+    ],
+    [
+     "  ",
+     -4.28
+    ],
+    [
+     " \\",
+     -4.28
+    ],
+    [
+     "   ",
+     -7.28
+    ]
+   ]
+  },
+  {
+   "sample": 119,
+   "pos": 752,
+   "len": 1505,
+   "d": -0.9667563438415527,
+   "lp_sampler": -4.584475517272949,
+   "lp_train": -5.551231861114502,
+   "token": "Assistant",
+   "before": ".\n\n\\[\n\\text{Desired permutations} = \\frac{\\text{Total number}}{2} = \\frac{600}{2} = 300\n\\]\n\n",
+   "after": ": To determine the number of six-digit numbers that can",
+   "sampler_top": [
+    [
+     "###",
+     -0.834
+    ],
+    [
+     "Thus",
+     -1.334
+    ],
+    [
+     "Therefore",
+     -2.084
+    ],
+    [
+     "H",
+     -3.084
+    ]
+   ],
+   "train_top": [
+    [
+     "###",
+     -0.926
+    ],
+    [
+     "Thus",
+     -1.176
+    ],
+    [
+     "Therefore",
+     -2.176
+    ],
+    [
+     "H",
+     -2.926
+    ]
+   ]
+  },
+  {
+   "sample": 73,
+   "pos": 250,
+   "len": 743,
+   "d": -0.9622821807861328,
+   "lp_sampler": -8.069055557250977,
+   "lp_train": -9.03133773803711,
+   "token": ":\n\n",
+   "before": " 2: Counting the Pairs\nFor each \\( x \\in B \\), there is a corresponding \\( y \\) such that \\( x + y = 2^k \\). Since",
+   "after": "\\[\n1 \\leq x \\leq ",
+   "sampler_top": [
+    [
+     " \\(",
+     -0.444
+    ],
+    [
+     " the",
+     -1.694
+    ],
+    [
+     " each",
+     -2.944
+    ],
+    [
+     " we",
+     -3.944
+    ]
+   ],
+   "train_top": [
+    [
+     " \\(",
+     -0.406
+    ],
+    [
+     " the",
+     -1.906
+    ],
+    [
+     " each",
+     -2.656
+    ],
+    [
+     " we",
+     -3.906
+    ]
+   ]
+  },
+  {
+   "sample": 57,
+   "pos": 583,
+   "len": 1276,
+   "d": -0.9588594436645508,
+   "lp_sampler": -2.9489951133728027,
+   "lp_train": -3.9078545570373535,
+   "token": "boxed",
+   "before": "frac{1}{2}\\right)\n\\]\n\nThe angle \\(\\theta\\) for which \\(\\cos \\theta = -\\frac{1}{2}\\) is:\n\n\\(\\theta = \\",
+   "after": "{\\frac{2\\pi}{3}}\\).\n\n",
+   "sampler_top": [
+    [
+     "frac",
+     -0.074
+    ],
+    [
+     "boxed",
+     -2.949
+    ],
+    [
+     "d",
+     -4.699
+    ],
+    [
+     "ar",
+     -5.199
+    ]
+   ],
+   "train_top": [
+    [
+     "frac",
+     -0.033
+    ],
+    [
+     "boxed",
+     -3.908
+    ],
+    [
+     "ar",
+     -5.408
+    ],
+    [
+     "d",
+     -5.533
+    ]
+   ]
+  },
+  {
+   "sample": 83,
+   "pos": 101,
+   "len": 640,
+   "d": -0.9471468925476074,
+   "lp_sampler": -2.8491508960723877,
+   "lp_train": -3.796297788619995,
+   "token": "**",
+   "before": " arithmetic sequence, the difference between consecutive terms is constant.\n\n\\[\nd = \\text{Second term} - \\text{First term} = 9 - 3 = 6\n\\]\n\n",
+   "after": "Verification:**\nCheck the next term to ensure it follows",
+   "sampler_top": [
+    [
+     "###",
+     -0.099
+    ],
+    [
+     "**",
+     -2.849
+    ],
+    [
+     "*",
+     -4.099
+    ],
+    [
+     "\\",
+     -4.849
+    ]
+   ],
+   "train_top": [
+    [
+     "###",
+     -0.046
+    ],
+    [
+     "**",
+     -3.796
+    ],
+    [
+     "*",
+     -5.046
+    ],
+    [
+     "\\",
+     -5.046
+    ]
+   ]
+  },
+  {
+   "sample": 72,
+   "pos": 785,
+   "len": 1441,
+   "d": -0.942469596862793,
+   "lp_sampler": -4.4019880294799805,
+   "lp_train": -5.344457626342773,
+   "token": "}",
+   "before": "cdot 2 \\cdots \\cdot 2 = 2^{2^{n} + 1}.\n\\]\n\n### Final answer:\n\nThe total number of weird subsets is \\( \\boxed{2",
+   "after": " \\).\n\nAssistant: To determine the number of **we",
+   "sampler_top": [
+    [
+     "^{",
+     -0.152
+    ],
+    [
+     "^n",
+     -2.152
+    ],
+    [
+     "}",
+     -4.402
+    ],
+    [
+     " \\",
+     -4.777
+    ]
+   ],
+   "train_top": [
+    [
+     "^{",
+     -0.094
+    ],
+    [
+     "^n",
+     -2.594
+    ],
+    [
+     " \\",
+     -4.844
+    ],
+    [
+     "}",
+     -5.344
+    ]
+   ]
+  },
+  {
+   "sample": 231,
+   "pos": 261,
+   "len": 2365,
+   "d": -0.9402070045471191,
+   "lp_sampler": -5.1322102546691895,
+   "lp_train": -6.072417259216309,
+   "token": "         ",
+   "before": ")\n   \\]\n   \n   For the odd terms:\n   \\[\n   320 = k \\left(a + \\left(a + (2k-2)d\\right)\\right)\n",
+   "after": " = k \\left(2a + (2k",
+   "sampler_top": [
+    [
+     "  ",
+     -0.132
+    ],
+    [
+     "          ",
+     -3.132
+    ],
+    [
+     "            ",
+     -4.132
+    ],
+    [
+     "      ",
+     -4.382
+    ]
+   ],
+   "train_top": [
+    [
+     "  ",
+     -0.072
+    ],
+    [
+     "          ",
+     -3.822
+    ],
+    [
+     "            ",
+     -4.572
+    ],
+    [
+     "    ",
+     -4.822
+    ]
+   ]
+  },
+  {
+   "sample": 75,
+   "pos": 272,
+   "len": 1772,
+   "d": -0.9335470199584961,
+   "lp_sampler": -5.402545928955078,
+   "lp_train": -6.336092948913574,
+   "token": "Recogn",
+   "before": " can consider the following method:\n\n1. **Identify all possible pairs** \\( (x, y) \\) such that \\( x + y \\) is a power of two.\n2. **",
+   "after": "ize that each weird subset** corresponds to a selection of",
+   "sampler_top": [
+    [
+     "For",
+     -0.903
+    ],
+    [
+     "Count",
+     -1.653
+    ],
+    [
+     "Construct",
+     -2.278
+    ],
+    [
+     "Select",
+     -3.153
+    ]
+   ],
+   "train_top": [
+    [
+     "For",
+     -0.711
+    ],
+    [
+     "Count",
+     -1.711
+    ],
+    [
+     "Construct",
+     -2.211
+    ],
+    [
+     "Select",
+     -3.211
+    ]
+   ]
+  },
+  {
+   "sample": 1,
+   "pos": 35,
+   "len": 1555,
+   "d": -0.9290924072265625,
+   "lp_sampler": -9.808396339416504,
+   "lp_train": -10.737488746643066,
+   "token": " more",
+   "before": "To determine the optimal swapping time \\( t \\) for the car's tires such that both the front and rear tires wear out at the same time, let's analyze the wear",
+   "after": " carefully.\n\n1. **Initial Conditions:**\n\n   Suppose",
+   "sampler_top": [
+    [
+     " rates",
+     -0.683
+    ],
+    [
+     " rate",
+     -1.683
+    ],
+    [
+     " of",
+     -1.933
+    ],
+    [
+     " patterns",
+     -3.058
+    ]
+   ],
+   "train_top": [
+    [
+     " rates",
+     -0.612
+    ],
+    [
+     " rate",
+     -1.862
+    ],
+    [
+     " of",
+     -1.987
+    ],
+    [
+     " patterns",
+     -2.737
+    ]
+   ]
+  },
+  {
+   "sample": 20,
+   "pos": 27,
+   "len": 1501,
+   "d": -0.9263143539428711,
+   "lp_sampler": -2.3752634525299072,
+   "lp_train": -3.3015778064727783,
+   "token": " asserts",
+   "before": "To determine the speed of the larger fragment after the explosion, we'll employ the principle of **conservation of momentum**. This principle",
+   "after": " that the total momentum of a system remains constant before and",
+   "sampler_top": [
+    [
+     " states",
+     -0.125
+    ],
+    [
+     " asserts",
+     -2.375
+    ],
+    [
+     " ensures",
+     -5.125
+    ],
+    [
+     " tells",
+     -5.25
+    ]
+   ],
+   "train_top": [
+    [
+     " states",
+     -0.052
+    ],
+    [
+     " asserts",
+     -3.302
+    ],
+    [
+     " tells",
+     -5.677
+    ],
+    [
+     " ensures",
+     -5.677
+    ]
+   ]
+  },
+  {
+   "sample": 172,
+   "pos": 1879,
+   "len": 1943,
+   "d": -0.9250088334083557,
+   "lp_sampler": -0.3928840756416321,
+   "lp_train": -1.3178929090499878,
+   "token": "5",
+   "before": "{(18\\sqrt{6})(288 + 72 + 144)}{3} \n    = \\frac{18\\sqrt{6} \\times ",
+   "after": "04}{3} \n    = 6\\",
+   "sampler_top": [
+    [
+     "5",
+     -0.393
+    ],
+    [
+     "4",
+     -1.143
+    ],
+    [
+     " ",
+     -5.768
+    ],
+    [
+     " (",
+     -7.143
+    ]
+   ],
+   "train_top": [
+    [
+     "4",
+     -0.318
+    ],
+    [
+     "5",
+     -1.318
+    ],
+    [
+     " ",
+     -6.068
+    ],
+    [
+     "3",
+     -7.318
+    ]
+   ]
+  },
+  {
+   "sample": 215,
+   "pos": 112,
+   "len": 941,
+   "d": -0.9246978759765625,
+   "lp_sampler": -4.702753067016602,
+   "lp_train": -5.627450942993164,
+   "token": " (\\",
+   "before": " on Modulo 3\n\nFirst, group the numbers \\(1, 2, 3, 4, 5, 6\\) based on their **remainder when divided by 3**",
+   "after": "(\\pmod{3}\\)):\n\n\\[\n\\",
+   "sampler_top": [
+    [
+     ":\n\n",
+     -0.203
+    ],
+    [
+     ".\n\n",
+     -2.453
+    ],
+    [
+     " (",
+     -3.203
+    ],
+    [
+     ".",
+     -3.453
+    ]
+   ],
+   "train_top": [
+    [
+     ":\n\n",
+     -0.127
+    ],
+    [
+     ".\n\n",
+     -2.877
+    ],
+    [
+     ".",
+     -3.877
+    ],
+    [
+     " (",
+     -3.877
+    ]
+   ]
+  },
+  {
+   "sample": 130,
+   "pos": 161,
+   "len": 937,
+   "d": -0.9138140678405762,
+   "lp_sampler": -4.747771263122559,
+   "lp_train": -5.661585330963135,
+   "token": " Reflection",
+   "before": " is what follows. The **law of reflection** states that the angle of incidence equals the angle of reflection with respect to the **normal vector** of the plane.\n\n---\n\n### **Step 1:",
+   "after": " Process**\nWhen a ray reflects off a plane, the",
+   "sampler_top": [
+    [
+     " Find",
+     -0.248
+    ],
+    [
+     " Normal",
+     -2.748
+    ],
+    [
+     " Understand",
+     -3.248
+    ],
+    [
+     " Reflect",
+     -3.248
+    ]
+   ],
+   "train_top": [
+    [
+     " Find",
+     -0.162
+    ],
+    [
+     " Normal",
+     -3.162
+    ],
+    [
+     " Identify",
+     -3.412
+    ],
+    [
+     " Reflect",
+     -3.912
+    ]
+   ]
+  },
+  {
+   "sample": 246,
+   "pos": 782,
+   "len": 1299,
+   "d": -0.9125289916992188,
+   "lp_sampler": -5.954801082611084,
+   "lp_train": -6.867330074310303,
+   "token": "0",
+   "before": " \\).\n\nWhen \\( t=0 \\), then the coordinates of the intersection point on \\( C_1D_1 \\) are \\(P = (0, a, a)\\).\n\n\\[\n",
+   "after": " = at \\implies 0 = a \\cdot",
+   "sampler_top": [
+    [
+     "\\",
+     -0.705
+    ],
+    [
+     "|",
+     -1.455
+    ],
+    [
+     "MN",
+     -2.205
+    ],
+    [
+     "M",
+     -3.205
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.617
+    ],
+    [
+     "|",
+     -1.617
+    ],
+    [
+     "MN",
+     -2.117
+    ],
+    [
+     "M",
+     -3.117
+    ]
+   ]
+  },
+  {
+   "sample": 243,
+   "pos": 854,
+   "len": 1013,
+   "d": -0.9007461071014404,
+   "lp_sampler": -3.0340235233306885,
+   "lp_train": -3.934769630432129,
+   "token": "lf",
+   "before": " the square roots of successive squares. We can observe that parity of the number of pairs of non-square numbers where S is odd/even.\n- Start at the first number 1 (with \\( \\",
+   "after": "loor \\sqrt{1} \\rfloor = ",
+   "sampler_top": [
+    [
+     "tau",
+     -0.159
+    ],
+    [
+     "sqrt",
+     -2.534
+    ],
+    [
+     "lf",
+     -3.034
+    ],
+    [
+     "text",
+     -4.659
+    ]
+   ],
+   "train_top": [
+    [
+     "tau",
+     -0.06
+    ],
+    [
+     "sqrt",
+     -3.56
+    ],
+    [
+     "lf",
+     -3.935
+    ],
+    [
+     "text",
+     -5.31
+    ]
+   ]
+  },
+  {
+   "sample": 102,
+   "pos": 1408,
+   "len": 2614,
+   "d": 0.8935556411743164,
+   "lp_sampler": -4.499537467956543,
+   "lp_train": -3.6059818267822266,
+   "token": "8",
+   "before": "\\[\na^{4} - b^{4} = (a^{2}+b^{2})\\cdot (a^{2}-b^{2})\n\\]\n\\[\n\\boxed{",
+   "after": "} \\text{\\text{.}}\n\nAssistant: To",
+   "sampler_top": [
+    [
+     "4",
+     -0.5
+    ],
+    [
+     "2",
+     -1.0
+    ],
+    [
+     "8",
+     -4.5
+    ],
+    [
+     " \\",
+     -5.375
+    ]
+   ],
+   "train_top": [
+    [
+     "4",
+     -0.356
+    ],
+    [
+     "2",
+     -1.356
+    ],
+    [
+     "8",
+     -3.606
+    ],
+    [
+     "1",
+     -5.356
+    ]
+   ]
+  },
+  {
+   "sample": 141,
+   "pos": 521,
+   "len": 1115,
+   "d": -0.8837723731994629,
+   "lp_sampler": -6.6559553146362305,
+   "lp_train": -7.539727687835693,
+   "token": " absolute",
+   "before": ") or \\((2 \\times 3)\\).\n\nThus, \\( n \\) can have the form of \\( p^5 \\) or \\( pq^2 \\). We'll try the smallest",
+   "after": " integer values for these forms and ensure \\(rst > ",
+   "sampler_top": [
+    [
+     " possible",
+     -0.906
+    ],
+    [
+     " values",
+     -2.031
+    ],
+    [
+     " numbers",
+     -2.656
+    ],
+    [
+     " cases",
+     -2.781
+    ]
+   ],
+   "train_top": [
+    [
+     " possible",
+     -0.79
+    ],
+    [
+     " values",
+     -2.04
+    ],
+    [
+     " cases",
+     -2.79
+    ],
+    [
+     " numbers",
+     -2.915
+    ]
+   ]
+  },
+  {
+   "sample": 135,
+   "pos": 49,
+   "len": 3676,
+   "d": -0.8810296058654785,
+   "lp_sampler": -1.8946096897125244,
+   "lp_train": -2.775639295578003,
+   "token": " hyper",
+   "before": "1 \\) such that for any two mutually perpendicular lines \\( l_{1} \\) and \\( l_{2} \\) passing through the point \\( (a, 0) \\), the",
+   "after": "bola \\( x^{2} - y^{2",
+   "sampler_top": [
+    [
+     " lengths",
+     -0.645
+    ],
+    [
+     " hyper",
+     -1.895
+    ],
+    [
+     " lines",
+     -1.895
+    ],
+    [
+     " line",
+     -2.895
+    ]
+   ],
+   "train_top": [
+    [
+     " lengths",
+     -0.401
+    ],
+    [
+     " lines",
+     -2.151
+    ],
+    [
+     " hyper",
+     -2.776
+    ],
+    [
+     " segments",
+     -3.026
+    ]
+   ]
+  },
+  {
+   "sample": 250,
+   "pos": 831,
+   "len": 2858,
+   "d": -0.8762791156768799,
+   "lp_sampler": -1.7092580795288086,
+   "lp_train": -2.5855371952056885,
+   "token": " ",
+   "before": "x^{4} - 8x^{3} - 79202x^{2} + 16x^{2} + 316808x +",
+   "after": "16x^{2} - 8x^{",
+   "sampler_top": [
+    [
+     " x",
+     -0.209
+    ],
+    [
+     " ",
+     -1.709
+    ],
+    [
+     " \\",
+     -5.209
+    ],
+    [
+     " (-",
+     -7.084
+    ]
+   ],
+   "train_top": [
+    [
+     " x",
+     -0.086
+    ],
+    [
+     " ",
+     -2.586
+    ],
+    [
+     " \\",
+     -5.586
+    ],
+    [
+     " (-",
+     -6.586
+    ]
+   ]
+  },
+  {
+   "sample": 103,
+   "pos": 1580,
+   "len": 1806,
+   "d": -0.8761260509490967,
+   "lp_sampler": -2.1041676998138428,
+   "lp_train": -2.9802937507629395,
+   "token": ")^",
+   "before": "^4 - b^4 = \\sqrt{(2a^2b^2 + 2 \\sqrt{a^4 b^4 + 1})(a^2 - b^2",
+   "after": "2}\n\\]\n\nAt the same time, because z",
+   "sampler_top": [
+    [
+     ")}\n",
+     -0.354
+    ],
+    [
+     ")}",
+     -1.854
+    ],
+    [
+     ")^",
+     -2.104
+    ],
+    [
+     ")",
+     -5.479
+    ]
+   ],
+   "train_top": [
+    [
+     ")}\n",
+     -0.23
+    ],
+    [
+     ")}",
+     -1.98
+    ],
+    [
+     ")^",
+     -2.98
+    ],
+    [
+     ")",
+     -5.48
+    ]
+   ]
+  },
+  {
+   "sample": 4,
+   "pos": 416,
+   "len": 2921,
+   "d": -0.8758175373077393,
+   "lp_sampler": -1.993680715560913,
+   "lp_train": -2.8694982528686523,
+   "token": " Given",
+   "before": ", y_3, z_3) \\) with \\( \\sqrt{x_3^2 + y_3^2 + z_3^2} = c_1 \\)\n\n  ",
+   "after": " the distances \\( AB = c \\), \\( BC =",
+   "sampler_top": [
+    [
+     " The",
+     -0.244
+    ],
+    [
+     " Given",
+     -1.994
+    ],
+    [
+     " Since",
+     -3.744
+    ],
+    [
+     " Using",
+     -4.494
+    ]
+   ],
+   "train_top": [
+    [
+     " The",
+     -0.119
+    ],
+    [
+     " Given",
+     -2.869
+    ],
+    [
+     " Since",
+     -3.869
+    ],
+    [
+     " **",
+     -4.619
+    ]
+   ]
+  },
+  {
+   "sample": 245,
+   "pos": 527,
+   "len": 1604,
+   "d": -0.8755812644958496,
+   "lp_sampler": -6.175028324127197,
+   "lp_train": -7.050609588623047,
+   "token": " p",
+   "before": ", a)\nThe line \\( MN \\) intersects \\( C_1D_1 \\) if there exists a \\( t = k \\) such that:\n\\[\nta = a(1 -",
+   "after": "\\_coord)\n\\]\nSolving for \\( p\\_",
+   "sampler_top": [
+    [
+     " k",
+     -0.3
+    ],
+    [
+     " \\",
+     -2.55
+    ],
+    [
+     " t",
+     -2.925
+    ],
+    [
+     " s",
+     -3.3
+    ]
+   ],
+   "train_top": [
+    [
+     " k",
+     -0.176
+    ],
+    [
+     " \\",
+     -2.926
+    ],
+    [
+     " t",
+     -3.176
+    ],
+    [
+     " s",
+     -4.301
+    ]
+   ]
+  },
+  {
+   "sample": 113,
+   "pos": 1094,
+   "len": 1118,
+   "d": -0.8748893737792969,
+   "lp_sampler": -10.875391006469727,
+   "lp_train": -11.750280380249023,
+   "token": " **",
+   "before": " the same degree as the first term.\n\nSince the maximum degree among each term, the smallest potential degree of \\( f(x) \\) is at least 202.\n\nThus, the smallest possible",
+   "after": "degree** of \\( f(x) \\) is:\n\n",
+   "sampler_top": [
+    [
+     " degree",
+     -0.0
+    ],
+    [
+     " value",
+     -8.25
+    ],
+    [
+     " **",
+     -10.875
+    ],
+    [
+     " integer",
+     -10.875
+    ]
+   ],
+   "train_top": [
+    [
+     " degree",
+     -0.0
+    ],
+    [
+     " value",
+     -8.5
+    ],
+    [
+     " \\",
+     -11.375
+    ],
+    [
+     " integer",
+     -11.5
+    ]
+   ]
+  },
+  {
+   "sample": 36,
+   "pos": 77,
+   "len": 951,
+   "d": -0.8734207153320312,
+   "lp_sampler": -6.128570079803467,
+   "lp_train": -7.001990795135498,
+   "token": ".",
+   "before": "\n\\[\n(f(m))^2 + 2m f(n) + f(n^2)\n\\]\nis a perfect square, we can proceed with the following steps:\n\n### **Step 1",
+   "after": " Set \\( m = 1 \\)**\nLet \\(",
+   "sampler_top": [
+    [
+     ":",
+     -0.004
+    ],
+    [
+     ".",
+     -6.129
+    ],
+    [
+     ":**",
+     -7.504
+    ],
+    [
+     "**:",
+     -7.629
+    ]
+   ],
+   "train_top": [
+    [
+     ":",
+     -0.002
+    ],
+    [
+     ".",
+     -7.002
+    ],
+    [
+     ":**",
+     -7.502
+    ],
+    [
+     "**:",
+     -7.877
+    ]
+   ]
+  },
+  {
+   "sample": 31,
+   "pos": 41,
+   "len": 604,
+   "d": -0.8680691719055176,
+   "lp_sampler": -4.887363910675049,
+   "lp_train": -5.755433082580566,
+   "token": "ne",
+   "before": " determine which number is a factor of 119, we need to identify the divisors of 119. A divisor of a number \\( n \\) is any integer \\( d \\",
+   "after": "q 0 \\) such that \\( \\frac{n",
+   "sampler_top": [
+    [
+     ")",
+     -0.012
+    ],
+    [
+     "ne",
+     -4.887
+    ],
+    [
+     "),",
+     -5.387
+    ],
+    [
+     "ge",
+     -9.512
+    ]
+   ],
+   "train_top": [
+    [
+     ")",
+     -0.005
+    ],
+    [
+     "ne",
+     -5.755
+    ],
+    [
+     "),",
+     -6.13
+    ],
+    [
+     "ge",
+     -10.255
+    ]
+   ]
+  },
+  {
+   "sample": 232,
+   "pos": 1668,
+   "len": 2405,
+   "d": -0.8670759201049805,
+   "lp_sampler": -7.175215721130371,
+   "lp_train": -8.042291641235352,
+   "token": "(\\",
+   "before": " 2\\cos{\\theta}(\\sin{\\alpha} - \\cos{\\alpha})\n\\]\nUsing the identity \\(\\cos^2{\\alpha} - \\sin^2{\\alpha} =",
+   "after": "cos{\\alpha}+\\sin{\\alpha})(\\cos",
+   "sampler_top": [
+    [
+     " \\",
+     -0.425
+    ],
+    [
+     " (\\",
+     -1.175
+    ],
+    [
+     " -",
+     -3.675
+    ],
+    [
+     " ",
+     -5.175
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.292
+    ],
+    [
+     " (\\",
+     -1.542
+    ],
+    [
+     " -",
+     -3.542
+    ],
+    [
+     " ",
+     -5.292
+    ]
+   ]
+  },
+  {
+   "sample": 159,
+   "pos": 249,
+   "len": 684,
+   "d": -0.8662071228027344,
+   "lp_sampler": -6.901095867156982,
+   "lp_train": -7.767302989959717,
+   "token": " box",
+   "before": " their initial distribution. Our task is to find the maximum possible **total coins** he can have.\n\n### Simplifying the Situation\n\nInstead of dealing with boxes of arbitrary sizes, let's abstract this into",
+   "after": " quantities \\(x\\), \\(y\\), and \\(",
+   "sampler_top": [
+    [
+     " a",
+     -0.401
+    ],
+    [
+     " **",
+     -2.026
+    ],
+    [
+     " variables",
+     -3.401
+    ],
+    [
+     " the",
+     -3.776
+    ]
+   ],
+   "train_top": [
+    [
+     " a",
+     -0.392
+    ],
+    [
+     " **",
+     -2.017
+    ],
+    [
+     " variables",
+     -3.142
+    ],
+    [
+     " the",
+     -3.892
+    ]
+   ]
+  },
+  {
+   "sample": 190,
+   "pos": 570,
+   "len": 749,
+   "d": -0.8639392852783203,
+   "lp_sampler": -7.020317077636719,
+   "lp_train": -7.884256362915039,
+   "token": "After",
+   "before": " + 10 = 15\n\\]\n\nHowever, \\( K \\) is a digit and should be between 0 through 9.\n\nSo, \\( K = 5 \\).\n\n---\n\n",
+   "after": " borrowing:\n\\[\n(K - 1 - 9",
+   "sampler_top": [
+    [
+     "###",
+     -0.02
+    ],
+    [
+     "**",
+     -4.77
+    ],
+    [
+     "Now",
+     -5.77
+    ],
+    [
+     "With",
+     -6.77
+    ]
+   ],
+   "train_top": [
+    [
+     "###",
+     -0.009
+    ],
+    [
+     "**",
+     -5.509
+    ],
+    [
+     "Now",
+     -6.509
+    ],
+    [
+     "With",
+     -7.634
+    ]
+   ]
+  },
+  {
+   "sample": 186,
+   "pos": 1689,
+   "len": 2203,
+   "d": -0.8626437187194824,
+   "lp_sampler": -4.774608135223389,
+   "lp_train": -5.637251853942871,
+   "token": "3",
+   "before": " the contact of the third sphere centered at \\(C\\) to both spheres:\n   \\[\n   \\text{Distance } = \\sqrt{a^{2} + b^{2}} = r_",
+   "after": "\n   \\]\n   Given that \\( r_3",
+   "sampler_top": [
+    [
+     "1",
+     -0.025
+    ],
+    [
+     "2",
+     -4.15
+    ],
+    [
+     "3",
+     -4.775
+    ],
+    [
+     "0",
+     -10.9
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.012
+    ],
+    [
+     "2",
+     -4.762
+    ],
+    [
+     "3",
+     -5.637
+    ],
+    [
+     "0",
+     -11.262
+    ]
+   ]
+  },
+  {
+   "sample": 73,
+   "pos": 289,
+   "len": 743,
+   "d": -0.8622803688049316,
+   "lp_sampler": -5.9228715896606445,
+   "lp_train": -6.785151958465576,
+   "token": "{x",
+   "before": " Since:\n\n\\[\n1 \\leq x \\leq 2^n \\Rightarrow x = 1, 2, ..., 2^n\n\\]\n\nwe get \\( \\lfloor \\frac",
+   "after": "}{2} \\rfloor \\). For a given",
+   "sampler_top": [
+    [
+     "{",
+     -0.048
+    ],
+    [
+     "{n",
+     -3.548
+    ],
+    [
+     " {",
+     -5.048
+    ],
+    [
+     "{\\",
+     -5.173
+    ]
+   ],
+   "train_top": [
+    [
+     "{",
+     -0.035
+    ],
+    [
+     "{n",
+     -3.785
+    ],
+    [
+     " {",
+     -5.285
+    ],
+    [
+     "{\\",
+     -5.66
+    ]
+   ]
+  },
+  {
+   "sample": 67,
+   "pos": 1163,
+   "len": 1362,
+   "d": 0.860133171081543,
+   "lp_sampler": -1.469897985458374,
+   "lp_train": -0.609764814376831,
+   "token": "1",
+   "before": "\\]\nwhich can only hold if:\n\\[\n2n = n \\implies n = 0.\n\\]\nBut we kept \\(n\\) a positive integer. Therefore, \\(n = ",
+   "after": "\\) is the only possible candidate that is an odd positive",
+   "sampler_top": [
+    [
+     "1",
+     -1.47
+    ],
+    [
+     "0",
+     -1.782
+    ],
+    [
+     "3",
+     -3.22
+    ],
+    [
+     "2",
+     -3.407
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.61
+    ],
+    [
+     "0",
+     -0.86
+    ],
+    [
+     "3",
+     -3.735
+    ],
+    [
+     "2",
+     -4.735
+    ]
+   ]
+  },
+  {
+   "sample": 132,
+   "pos": 1636,
+   "len": 2315,
+   "d": -0.8592796325683594,
+   "lp_sampler": -8.72308349609375,
+   "lp_train": -9.58236312866211,
+   "token": "-(",
+   "before": " = \\frac{4(1 + \\frac{1}{m^2} + \\frac{a^2}{m^{2}} + a^{2}m^{2})}{1",
+   "after": "\\frac{-1}{m})^{2}}\n\\",
+   "sampler_top": [
+    [
+     " +",
+     -0.598
+    ],
+    [
+     " -",
+     -0.848
+    ],
+    [
+     "+\\",
+     -4.348
+    ],
+    [
+     "-\\",
+     -5.098
+    ]
+   ],
+   "train_top": [
+    [
+     " +",
+     -0.332
+    ],
+    [
+     " -",
+     -1.332
+    ],
+    [
+     "+\\",
+     -4.332
+    ],
+    [
+     "-\\",
+     -5.582
+    ]
+   ]
+  },
+  {
+   "sample": 119,
+   "pos": 455,
+   "len": 1505,
+   "d": -0.858119010925293,
+   "lp_sampler": -3.510986804962158,
+   "lp_train": -4.369105815887451,
+   "token": " exactly",
+   "before": "(\\binom{6}{2} = \\dfrac{6!}{2!(6-2)!} = 15\\) ways to pick two different digits from the six digits. For",
+   "after": " half of these pairs, the unit digit will be less",
+   "sampler_top": [
+    [
+     " each",
+     -0.511
+    ],
+    [
+     " any",
+     -2.011
+    ],
+    [
+     " every",
+     -2.261
+    ],
+    [
+     " half",
+     -2.511
+    ]
+   ],
+   "train_top": [
+    [
+     " each",
+     -0.369
+    ],
+    [
+     " any",
+     -2.119
+    ],
+    [
+     " every",
+     -2.369
+    ],
+    [
+     " half",
+     -3.119
+    ]
+   ]
+  },
+  {
+   "sample": 169,
+   "pos": 142,
+   "len": 1164,
+   "d": -0.8550777435302734,
+   "lp_sampler": -10.548733711242676,
+   "lp_train": -11.40381145477295,
+   "token": " \\",
+   "before": " apex to the center of the base.\n\n2. **Identifying the triangle formed:**\n   In three dimensions, if you take the center \\(O\\) of the base and one of the vertices of",
+   "after": "(\\triangle SAB\\), the height \\(SO =",
+   "sampler_top": [
+    [
+     " the",
+     -0.049
+    ],
+    [
+     " a",
+     -3.799
+    ],
+    [
+     " one",
+     -4.799
+    ],
+    [
+     " an",
+     -4.799
+    ]
+   ],
+   "train_top": [
+    [
+     " the",
+     -0.029
+    ],
+    [
+     " a",
+     -4.279
+    ],
+    [
+     " an",
+     -5.279
+    ],
+    [
+     " one",
+     -5.279
+    ]
+   ]
+  },
+  {
+   "sample": 7,
+   "pos": 1090,
+   "len": 2018,
+   "d": -0.8468334674835205,
+   "lp_sampler": -2.036045551300049,
+   "lp_train": -2.8828790187835693,
+   "token": " d",
+   "before": "cdot\\vec{B} &= b^2 \\\\\n\\vec{C} \\cdot \\vec{C} &= c^2 \\\\\n\\vec{D}\\cdot\\vec{D} &=",
+   "after": "^2.\n\\end{align*}\n\\]\n",
+   "sampler_top": [
+    [
+     " c",
+     -0.286
+    ],
+    [
+     " d",
+     -2.036
+    ],
+    [
+     " {",
+     -3.536
+    ],
+    [
+     " a",
+     -3.786
+    ]
+   ],
+   "train_top": [
+    [
+     " c",
+     -0.133
+    ],
+    [
+     " d",
+     -2.883
+    ],
+    [
+     " {",
+     -3.883
+    ],
+    [
+     " a",
+     -4.383
+    ]
+   ]
+  },
+  {
+   "sample": 123,
+   "pos": 235,
+   "len": 782,
+   "d": -0.8461835384368896,
+   "lp_sampler": -1.243201494216919,
+   "lp_train": -2.0893850326538086,
+   "token": " domination",
+   "before": "### Graph Theory Approach\n\nSince the chessboard can be represented as a **grid graph**, we can use concepts from graph theory to solve the problem. Specifically, we're looking for the **independent",
+   "after": " number** of the graph, which is the smallest size",
+   "sampler_top": [
+    [
+     " set",
+     -0.618
+    ],
+    [
+     " domination",
+     -1.243
+    ],
+    [
+     " dominating",
+     -2.493
+    ],
+    [
+     " number",
+     -2.743
+    ]
+   ],
+   "train_top": [
+    [
+     " set",
+     -0.339
+    ],
+    [
+     " domination",
+     -2.089
+    ],
+    [
+     " number",
+     -2.714
+    ],
+    [
+     " dominating",
+     -2.714
+    ]
+   ]
+  },
+  {
+   "sample": 77,
+   "pos": 273,
+   "len": 1313,
+   "d": 0.8423517942428589,
+   "lp_sampler": -0.8423526287078857,
+   "lp_train": -8.344647426383744e-07,
+   "token": "\\",
+   "before": " + y^5 \\).\n\nEvaluating the partial derivatives:\n\n\\[\n\\frac{\\partial f}{\\partial x} = 5x^4, \\quad \\frac{\\partial f}{",
+   "after": "partial y} = 3y^2\n\\",
+   "sampler_top": [
+    [
+     "\\",
+     -0.842
+    ],
+    [
+     " \\",
+     -3.436
+    ],
+    [
+     "partial",
+     -4.592
+    ],
+    [
+     "\\\\",
+     -5.03
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.0
+    ],
+    [
+     "%",
+     -14.875
+    ],
+    [
+     "/\\",
+     -16.125
+    ],
+    [
+     "{\\",
+     -16.125
+    ]
+   ]
+  },
+  {
+   "sample": 186,
+   "pos": 1079,
+   "len": 2203,
+   "d": -0.8415422439575195,
+   "lp_sampler": -1.970475435256958,
+   "lp_train": -2.8120176792144775,
+   "token": " effectively",
+   "before": "}{ \\sqrt{3} } }\n\\]\n\nAssistant: To find the radius \\( R \\) of the circumcircle of triangle \\( ABC \\), we'll analyze the given information and use geometric relationships",
+   "after": ".\n\n### **Given Information:**\n1. Two spheres",
+   "sampler_top": [
+    [
+     ".\n\n",
+     -0.47
+    ],
+    [
+     " effectively",
+     -1.97
+    ],
+    [
+     " step",
+     -2.47
+    ],
+    [
+     ".",
+     -2.72
+    ]
+   ],
+   "train_top": [
+    [
+     ".\n\n",
+     -0.312
+    ],
+    [
+     " step",
+     -2.562
+    ],
+    [
+     ".",
+     -2.812
+    ],
+    [
+     " effectively",
+     -2.812
+    ]
+   ]
+  },
+  {
+   "sample": 105,
+   "pos": 459,
+   "len": 2178,
+   "d": -0.8375983238220215,
+   "lp_sampler": -3.1816744804382324,
+   "lp_train": -4.019272804260254,
+   "token": "Assistant",
+   "before": " \\[\n   a(1-a) - bc = 0.\n   \\]\n\n   Rearranged, we get:\n\n   \\[\n   bc = a - a^2.\n   \\]\n\n",
+   "after": ": To determine the number of \\(2 \\times ",
+   "sampler_top": [
+    [
+     "  ",
+     -0.432
+    ],
+    [
+     "Now",
+     -2.682
+    ],
+    [
+     "Assistant",
+     -3.182
+    ],
+    [
+     "To",
+     -3.182
+    ]
+   ],
+   "train_top": [
+    [
+     "  ",
+     -0.394
+    ],
+    [
+     "Now",
+     -2.644
+    ],
+    [
+     "To",
+     -3.144
+    ],
+    [
+     "For",
+     -3.394
+    ]
+   ]
+  },
+  {
+   "sample": 179,
+   "pos": 2429,
+   "len": 2666,
+   "d": -0.8345589637756348,
+   "lp_sampler": -5.386331558227539,
+   "lp_train": -6.220890522003174,
+   "token": " M",
+   "before": "right)\n   \\]\n\n   Simplifying the expression:\n   \n   The area \\( \\mathcal{A} \\) will mainly be given by \\( 2 \\times \\) the distance between \\(",
+   "after": " \\) and \\(N\\) times the perpendicular distance from",
+   "sampler_top": [
+    [
+     " A",
+     -0.511
+    ],
+    [
+     " AB",
+     -1.761
+    ],
+    [
+     " D",
+     -2.261
+    ],
+    [
+     " B",
+     -3.511
+    ]
+   ],
+   "train_top": [
+    [
+     " A",
+     -0.346
+    ],
+    [
+     " AB",
+     -2.096
+    ],
+    [
+     " D",
+     -2.596
+    ],
+    [
+     " B",
+     -3.596
+    ]
+   ]
+  },
+  {
+   "sample": 229,
+   "pos": 64,
+   "len": 1015,
+   "d": -0.8344936370849609,
+   "lp_sampler": -6.461895942687988,
+   "lp_train": -7.296389579772949,
+   "token": " Index",
+   "before": "[\na, a+d, a+2d, a+3d, \\ldots, a+(n-1)d\n\\]\n\nWe are given two scenarios:\n\n1. **Even Term",
+   "after": " Terms (First, Third, Fifth...):**\n\nThe",
+   "sampler_top": [
+    [
+     " Sum",
+     -0.087
+    ],
+    [
+     " Sequence",
+     -4.087
+    ],
+    [
+     " Scenario",
+     -4.712
+    ],
+    [
+     " Addition",
+     -4.837
+    ]
+   ],
+   "train_top": [
+    [
+     " Sum",
+     -0.046
+    ],
+    [
+     " Sequence",
+     -4.671
+    ],
+    [
+     " S",
+     -5.171
+    ],
+    [
+     " Addition",
+     -5.296
+    ]
+   ]
+  },
+  {
+   "sample": 118,
+   "pos": 1050,
+   "len": 1420,
+   "d": -0.8210604190826416,
+   "lp_sampler": -2.040710210800171,
+   "lp_train": -2.8617706298828125,
+   "token": "\n\n",
+   "before": ", the total number of six-digit numbers is:\n\\[\n5 \\times 5! = 5 \\times 120 = 600\n\\]\n\n### Number of Desired Numbers",
+   "after": "Given two digits \\(a\\) (unit's place)",
+   "sampler_top": [
+    [
+     ":\n\n",
+     -0.541
+    ],
+    [
+     " (",
+     -1.791
+    ],
+    [
+     "\n\n",
+     -2.041
+    ],
+    [
+     ":\n",
+     -3.541
+    ]
+   ],
+   "train_top": [
+    [
+     ":\n\n",
+     -0.362
+    ],
+    [
+     " (",
+     -1.862
+    ],
+    [
+     "\n\n",
+     -2.862
+    ],
+    [
+     ":\n",
+     -3.862
+    ]
+   ]
+  },
+  {
+   "sample": 219,
+   "pos": 1104,
+   "len": 2886,
+   "d": -0.8209447860717773,
+   "lp_sampler": -4.772059917449951,
+   "lp_train": -5.5930047035217285,
+   "token": ",",
+   "before": "2(1 + 4k)} + \\sqrt{a^2(5 + 4k)})}{a\\sqrt{1+k^2}} \\\\\n&= \\frac{2\\",
+   "after": " (a \\sqrt{1 + 4k}",
+   "sampler_top": [
+    [
+     "sqrt",
+     -0.397
+    ],
+    [
+     "left",
+     -1.272
+    ],
+    [
+     "cdot",
+     -4.147
+    ],
+    [
+     "big",
+     -4.647
+    ]
+   ],
+   "train_top": [
+    [
+     "sqrt",
+     -0.343
+    ],
+    [
+     "left",
+     -1.343
+    ],
+    [
+     "cdot",
+     -4.593
+    ],
+    [
+     "big",
+     -4.968
+    ]
+   ]
+  },
+  {
+   "sample": 119,
+   "pos": 97,
+   "len": 1505,
+   "d": -0.8187870979309082,
+   "lp_sampler": -3.2607669830322266,
+   "lp_train": -4.079554080963135,
+   "token": " (**",
+   "before": "### **1. Total Possible Six-Digit Numbers**\n\nFirst, calculate the total number of six-digit numbers without repeating any digit using the given digits (0 through 5).\n\n- **First digit**",
+   "after": "hundreds of thousands place**): Cannot be **0",
+   "sampler_top": [
+    [
+     " (",
+     -0.136
+    ],
+    [
+     " (**",
+     -3.261
+    ],
+    [
+     " (\\",
+     -3.261
+    ],
+    [
+     " cannot",
+     -3.386
+    ]
+   ],
+   "train_top": [
+    [
+     " (",
+     -0.08
+    ],
+    [
+     " cannot",
+     -3.455
+    ],
+    [
+     " (\\",
+     -3.955
+    ],
+    [
+     " (**",
+     -4.08
+    ]
+   ]
+  },
+  {
+   "sample": 91,
+   "pos": 1240,
+   "len": 1246,
+   "d": 0.8184030055999756,
+   "lp_sampler": -2.208141326904297,
+   "lp_train": -1.3897383213043213,
+   "token": ":",
+   "before": "\\]\nAfter reducing the fraction, we get:\n\\[\n\\frac{XQ}{Q Y} = \\frac{4}{3}. \n\\]\n\nFinally:\n\\[\n\\boxed{4",
+   "after": "3}\n\\]<|endoftext|>",
+   "sampler_top": [
+    [
+     "}\n",
+     -0.708
+    ],
+    [
+     "/",
+     -1.208
+    ],
+    [
+     ":",
+     -2.208
+    ],
+    [
+     "}.\n",
+     -2.708
+    ]
+   ],
+   "train_top": [
+    [
+     "}\n",
+     -0.89
+    ],
+    [
+     "/",
+     -1.39
+    ],
+    [
+     ":",
+     -1.39
+    ],
+    [
+     "}.\n",
+     -2.89
+    ]
+   ]
+  },
+  {
+   "sample": 101,
+   "pos": 1266,
+   "len": 1339,
+   "d": -0.8181016445159912,
+   "lp_sampler": -2.1382763385772705,
+   "lp_train": -2.9563779830932617,
+   "token": "ab",
+   "before": "})(a^{2} - b^{2})\n\\]\nBy separating,\n\\[\n(a^{2} - b^{2})(a^{2} + b^{2}) = \\boxed{2",
+   "after": "}\n\\]\n\nTo achieve \\(a^{4} -",
+   "sampler_top": [
+    [
+     "}\n",
+     -0.888
+    ],
+    [
+     "}.\n",
+     -1.888
+    ],
+    [
+     "ab",
+     -2.138
+    ],
+    [
+     "}",
+     -2.138
+    ]
+   ],
+   "train_top": [
+    [
+     "}\n",
+     -0.706
+    ],
+    [
+     "}.\n",
+     -1.706
+    ],
+    [
+     "}",
+     -1.956
+    ],
+    [
+     "ab",
+     -2.956
+    ]
+   ]
+  },
+  {
+   "sample": 204,
+   "pos": 713,
+   "len": 1612,
+   "d": -0.8121718168258667,
+   "lp_sampler": -1.3218599557876587,
+   "lp_train": -2.1340317726135254,
+   "token": "0",
+   "before": "- Similarly:\n  \n  As \\(c_m \\to 1^-\\),\n\n  \\[\n  \\frac{1}{1+c_m^m} \\to \\frac{1}{1+",
+   "after": "} = 1.\n  \\]\n  \n  Therefore",
+   "sampler_top": [
+    [
+     "1",
+     -0.322
+    ],
+    [
+     "0",
+     -1.322
+    ],
+    [
+     " ",
+     -4.947
+    ],
+    [
+     " (",
+     -7.572
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.134
+    ],
+    [
+     "0",
+     -2.134
+    ],
+    [
+     " ",
+     -5.134
+    ],
+    [
+     " (",
+     -7.759
+    ]
+   ]
+  },
+  {
+   "sample": 192,
+   "pos": 40,
+   "len": 647,
+   "d": -0.8094823360443115,
+   "lp_sampler": -2.2412467002868652,
+   "lp_train": -3.0507290363311768,
+   "token": " in",
+   "before": "To determine the sum of the lengths of all interior diagonals of a rectangular box, let's follow these steps:\n\n### **Given:**\n- **Total Surface Area (S):** 94",
+   "after": "²\n- **Sum of all edge lengths (E",
+   "sampler_top": [
+    [
+     " square",
+     -0.116
+    ],
+    [
+     " in",
+     -2.241
+    ],
+    [
+     " inches",
+     -6.491
+    ],
+    [
+     " sq",
+     -6.866
+    ]
+   ],
+   "train_top": [
+    [
+     " square",
+     -0.051
+    ],
+    [
+     " in",
+     -3.051
+    ],
+    [
+     " inches",
+     -6.676
+    ],
+    [
+     " sq",
+     -7.551
+    ]
+   ]
+  },
+  {
+   "sample": 146,
+   "pos": 1257,
+   "len": 1734,
+   "d": 0.8070611953735352,
+   "lp_sampler": -3.813581943511963,
+   "lp_train": -3.0065207481384277,
+   "token": "2",
+   "before": ") is the base area, and \\( h \\) is the height.\n\nRewriting the relations for the inscribed sphere's radius:\n   \\[\n   r = \\frac{R * h}{",
+   "after": " + \\sqrt{R^2 + h^2",
+   "sampler_top": [
+    [
+     "\\",
+     -0.564
+    ],
+    [
+     "R",
+     -1.564
+    ],
+    [
+     "3",
+     -2.564
+    ],
+    [
+     " \\",
+     -2.814
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.757
+    ],
+    [
+     "R",
+     -1.257
+    ],
+    [
+     "3",
+     -2.507
+    ],
+    [
+     "2",
+     -3.007
+    ]
+   ]
+  },
+  {
+   "sample": 134,
+   "pos": 105,
+   "len": 2841,
+   "d": -0.8016500473022461,
+   "lp_sampler": -4.229747295379639,
+   "lp_train": -5.031397342681885,
+   "token": "---\n\n",
+   "before": " where \\( PQ \\) and \\( RS \\) are the chords intersecting the hyperbola \\( C: x^2 - y^2 = 1 \\), proceed with the following steps.\n\n",
+   "after": "### Step 1: Equations of Lines \\( l",
+   "sampler_top": [
+    [
+     "###",
+     -0.48
+    ],
+    [
+     "1",
+     -1.73
+    ],
+    [
+     "**",
+     -1.98
+    ],
+    [
+     "First",
+     -3.73
+    ]
+   ],
+   "train_top": [
+    [
+     "###",
+     -0.531
+    ],
+    [
+     "1",
+     -1.531
+    ],
+    [
+     "**",
+     -2.031
+    ],
+    [
+     "First",
+     -3.531
+    ]
+   ]
+  },
+  {
+   "sample": 45,
+   "pos": 30,
+   "len": 2201,
+   "d": -0.7925078868865967,
+   "lp_sampler": -3.1958346366882324,
+   "lp_train": -3.988342523574829,
+   "token": " chords",
+   "before": "To find the **maximum area** of a **convex pentagon** \\( P = ABCDE \\) inscribed in a unit circle with the",
+   "after": " \\( AC \\) and \\( BD \\) perpendicular,",
+   "sampler_top": [
+    [
+     " condition",
+     -0.196
+    ],
+    [
+     " chords",
+     -3.196
+    ],
+    [
+     " **",
+     -3.321
+    ],
+    [
+     " additional",
+     -3.446
+    ]
+   ],
+   "train_top": [
+    [
+     " condition",
+     -0.113
+    ],
+    [
+     " **",
+     -3.613
+    ],
+    [
+     " additional",
+     -3.988
+    ],
+    [
+     " chords",
+     -3.988
+    ]
+   ]
+  },
+  {
+   "sample": 115,
+   "pos": 1477,
+   "len": 1600,
+   "d": -0.7918820381164551,
+   "lp_sampler": -4.84667444229126,
+   "lp_train": -5.638556480407715,
+   "token": " will",
+   "before": "ynomials' numerators. We know the degree of the denominator $g(x) = x^3 - x$, which factorizes into $x, x - 1, x + 1$",
+   "after": " be $3$:\n\nThe partial fractions' numerators",
+   "sampler_top": [
+    [
+     ".\n\n",
+     -0.472
+    ],
+    [
+     " and",
+     -2.472
+    ],
+    [
+     " with",
+     -3.722
+    ],
+    [
+     " each",
+     -3.722
+    ]
+   ],
+   "train_top": [
+    [
+     ".\n\n",
+     -0.389
+    ],
+    [
+     " and",
+     -2.514
+    ],
+    [
+     " with",
+     -3.639
+    ],
+    [
+     " each",
+     -3.764
+    ]
+   ]
+  },
+  {
+   "sample": 185,
+   "pos": 177,
+   "len": 1475,
+   "d": -0.7826206684112549,
+   "lp_sampler": -2.7757437229156494,
+   "lp_train": -3.5583643913269043,
+   "token": " triangle",
+   "before": "O}_1 = (0, 0, r_1)\n\\]\n\\[\n\\mathbf{O}_2 = (a, b, -r_2)\n\\]\nwhere the",
+   "after": " lies in the plane \\(z = 0\\).\n\n",
+   "sampler_top": [
+    [
+     " plane",
+     -0.526
+    ],
+    [
+     " coordinates",
+     -2.526
+    ],
+    [
+     " \\(",
+     -2.651
+    ],
+    [
+     " triangle",
+     -2.776
+    ]
+   ],
+   "train_top": [
+    [
+     " plane",
+     -0.433
+    ],
+    [
+     " \\(",
+     -2.433
+    ],
+    [
+     " coordinates",
+     -2.683
+    ],
+    [
+     " point",
+     -3.558
+    ]
+   ]
+  },
+  {
+   "sample": 95,
+   "pos": 296,
+   "len": 1372,
+   "d": -0.7808923721313477,
+   "lp_sampler": -2.3300371170043945,
+   "lp_train": -3.110929489135742,
+   "token": "-x",
+   "before": " follows:\n\n\\[\n\\frac{x^{4}}{\\sqrt{\\left(1 - x^{2}\\right)^{3}}} = \\frac{(1-u)^{2}}{\\sqrt{(1",
+   "after": "^2)^3}} = \\frac{(1-u",
+   "sampler_top": [
+    [
+     "-u",
+     -0.58
+    ],
+    [
+     " -",
+     -1.08
+    ],
+    [
+     "-x",
+     -2.33
+    ],
+    [
+     "-",
+     -6.33
+    ]
+   ],
+   "train_top": [
+    [
+     "-u",
+     -0.361
+    ],
+    [
+     " -",
+     -1.361
+    ],
+    [
+     "-x",
+     -3.111
+    ],
+    [
+     "-",
+     -6.736
+    ]
+   ]
+  },
+  {
+   "sample": 19,
+   "pos": 31,
+   "len": 2123,
+   "d": -0.7735819816589355,
+   "lp_sampler": -2.057969331741333,
+   "lp_train": -2.8315513134002686,
+   "token": " the",
+   "before": "To find the area of triangle \\( \\triangle GHX \\) in the given convex hexagon \\( \\text{HEXAGN} \\) with",
+   "after": " specified rotational symmetry, follow these steps:\n\n### **Given",
+   "sampler_top": [
+    [
+     " a",
+     -0.808
+    ],
+    [
+     " \\(",
+     -1.058
+    ],
+    [
+     " the",
+     -2.058
+    ],
+    [
+     " rotational",
+     -3.058
+    ]
+   ],
+   "train_top": [
+    [
+     " a",
+     -0.832
+    ],
+    [
+     " \\(",
+     -0.832
+    ],
+    [
+     " the",
+     -2.832
+    ],
+    [
+     " rotational",
+     -3.332
+    ]
+   ]
+  },
+  {
+   "sample": 23,
+   "pos": 233,
+   "len": 1048,
+   "d": -0.7734341621398926,
+   "lp_sampler": -1.805851697921753,
+   "lp_train": -2.5792858600616455,
+   "token": "---\n\n",
+   "before": "mathrm{s} \\)\n  \n- **Acceleration due to gravity, \\( g \\):**  \n  \\( 10 \\, \\mathrm{m/s}^2 \\) (downward)\n\n",
+   "after": "### **Step 1: Determine the Position and Velocity",
+   "sampler_top": [
+    [
+     "###",
+     -0.181
+    ],
+    [
+     "---\n\n",
+     -1.806
+    ],
+    [
+     "---\n",
+     -8.306
+    ],
+    [
+     "###\n\n",
+     -9.306
+    ]
+   ],
+   "train_top": [
+    [
+     "###",
+     -0.079
+    ],
+    [
+     "---\n\n",
+     -2.579
+    ],
+    [
+     "---\n",
+     -9.579
+    ],
+    [
+     "**",
+     -9.954
+    ]
+   ]
+  },
+  {
+   "sample": 25,
+   "pos": 585,
+   "len": 987,
+   "d": -0.7726850509643555,
+   "lp_sampler": -1.6135478019714355,
+   "lp_train": -2.386232852935791,
+   "token": "-x",
+   "before": "Considering the symmetry and the equilateral condition, due to the shape maintained:\n1. **Distance between \\(B\\) and \\(C\\):** \n\\[ BC = \\sqrt{(8 - (8",
+   "after": "))^2 + (y - 0)^2}",
+   "sampler_top": [
+    [
+     " -",
+     -0.364
+    ],
+    [
+     "-x",
+     -1.614
+    ],
+    [
+     "))^",
+     -2.614
+    ],
+    [
+     "))",
+     -3.614
+    ]
+   ],
+   "train_top": [
+    [
+     "))^",
+     -0.636
+    ],
+    [
+     " -",
+     -1.386
+    ],
+    [
+     "))",
+     -2.136
+    ],
+    [
+     "-x",
+     -2.386
+    ]
+   ]
+  },
+  {
+   "sample": 154,
+   "pos": 849,
+   "len": 1221,
+   "d": -0.7711138725280762,
+   "lp_sampler": -2.4629874229431152,
+   "lp_train": -3.2341012954711914,
+   "token": "^",
+   "before": " \\frac{1}{a_{n+1}}\n\\]\n\nNow, to compare \\( b_{n+1} \\) with \\( b_n \\), we can show:\n\n\\[\n(b_n",
+   "after": "2 + 2b_n a_n - \\frac",
+   "sampler_top": [
+    [
+     ")^",
+     -0.713
+    ],
+    [
+     " +",
+     -1.463
+    ],
+    [
+     " -",
+     -1.713
+    ],
+    [
+     "^",
+     -2.463
+    ]
+   ],
+   "train_top": [
+    [
+     ")^",
+     -0.734
+    ],
+    [
+     " +",
+     -1.234
+    ],
+    [
+     " -",
+     -1.734
+    ],
+    [
+     "^",
+     -3.234
+    ]
+   ]
+  },
+  {
+   "sample": 1,
+   "pos": 779,
+   "len": 1555,
+   "d": -0.7707083225250244,
+   "lp_sampler": -1.1711459159851074,
+   "lp_train": -1.9418542385101318,
+   "token": "---\n\n",
+   "before": ",000 km**.\n\n**Objective:**\nFind the swapping time \\( t \\) such that the total wear on the front tires equals the total wear on the rear tires at the end.\n\n",
+   "after": "### **1. Understanding the Wear**\n\n- **Front",
+   "sampler_top": [
+    [
+     "**",
+     -0.421
+    ],
+    [
+     "---\n\n",
+     -1.171
+    ],
+    [
+     "###",
+     -3.671
+    ],
+    [
+     "Let",
+     -4.921
+    ]
+   ],
+   "train_top": [
+    [
+     "**",
+     -0.192
+    ],
+    [
+     "---\n\n",
+     -1.942
+    ],
+    [
+     "###",
+     -3.692
+    ],
+    [
+     "Let",
+     -5.192
+    ]
+   ]
+  },
+  {
+   "sample": 207,
+   "pos": 797,
+   "len": 1559,
+   "d": 0.7606234550476074,
+   "lp_sampler": -3.309230327606201,
+   "lp_train": -2.5486068725585938,
+   "token": " -",
+   "before": " = \\frac{1}{2}\n\\]\n\nFor the second integral:\n\n\\[\n\\int_0^1 (1 - t)\\ln{t}dt\n\\]\n\nLet \\( u =",
+   "after": "\\ln (t) \\) and \\( dv =",
+   "sampler_top": [
+    [
+     " \\",
+     -0.309
+    ],
+    [
+     " ",
+     -1.559
+    ],
+    [
+     " -",
+     -3.309
+    ],
+    [
+     " (",
+     -4.309
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.299
+    ],
+    [
+     " ",
+     -1.799
+    ],
+    [
+     " -",
+     -2.549
+    ],
+    [
+     " (",
+     -4.799
+    ]
+   ]
+  },
+  {
+   "sample": 243,
+   "pos": 163,
+   "len": 1013,
+   "d": -0.7560300827026367,
+   "lp_sampler": -2.497994899749756,
+   "lp_train": -3.2540249824523926,
+   "token": " function",
+   "before": "For a positive integer \\( n = p_1^{k_1} p_2^{k_2} \\dotsm p_m^{k_m} \\), the number of positive divisors",
+   "after": " is:\n\n\\[\n\\tau(n) = (k",
+   "sampler_top": [
+    [
+     " \\(",
+     -0.748
+    ],
+    [
+     " is",
+     -0.998
+    ],
+    [
+     " function",
+     -2.498
+    ],
+    [
+     ",",
+     -3.248
+    ]
+   ],
+   "train_top": [
+    [
+     " \\(",
+     -0.504
+    ],
+    [
+     " is",
+     -1.254
+    ],
+    [
+     ",",
+     -3.254
+    ],
+    [
+     " function",
+     -3.254
+    ]
+   ]
+  },
+  {
+   "sample": 101,
+   "pos": 698,
+   "len": 1339,
+   "d": -0.7546448707580566,
+   "lp_sampler": -5.182701110839844,
+   "lp_train": -5.9373459815979,
+   "token": " ab",
+   "before": "4xy(x + y)^{2} - 4 = 0\n\\]\nBy setting \\(S = x + y\\),\n\\[\nS^{4} - 4ab \\cdot",
+   "after": " \\cdot S^{2} - 4 = ",
+   "sampler_top": [
+    [
+     " S",
+     -0.058
+    ],
+    [
+     " (",
+     -3.308
+    ],
+    [
+     " ab",
+     -5.183
+    ],
+    [
+     " x",
+     -5.433
+    ]
+   ],
+   "train_top": [
+    [
+     " S",
+     -0.062
+    ],
+    [
+     " (",
+     -3.062
+    ],
+    [
+     " x",
+     -5.562
+    ],
+    [
+     " ab",
+     -5.937
+    ]
+   ]
+  },
+  {
+   "sample": 0,
+   "pos": 935,
+   "len": 1262,
+   "d": -0.7506980895996094,
+   "lp_sampler": -7.394240379333496,
+   "lp_train": -8.144938468933105,
+   "token": "Multip",
+   "before": "   2V + 3 \\left( \\frac{2V + 75,000}{5}\\right)= 75,000\n   \\]\n   \n",
+   "after": "lying everything by 5 to clear the fraction:\n   \n",
+   "sampler_top": [
+    [
+     "  ",
+     -0.019
+    ],
+    [
+     "8",
+     -4.519
+    ],
+    [
+     "   \n",
+     -6.769
+    ],
+    [
+     "    ",
+     -7.019
+    ]
+   ],
+   "train_top": [
+    [
+     "  ",
+     -0.02
+    ],
+    [
+     "8",
+     -4.27
+    ],
+    [
+     "    ",
+     -7.145
+    ],
+    [
+     "   \n",
+     -7.145
+    ]
+   ]
+  },
+  {
+   "sample": 114,
+   "pos": 1072,
+   "len": 1190,
+   "d": -0.7497644424438477,
+   "lp_sampler": -8.50043773651123,
+   "lp_train": -9.250202178955078,
+   "token": "{-",
+   "before": ")\\) will not involve any negative powers and will be determined by the coefficients of terms with non-negative powers of \\(x\\).\n\nTherefore, the degree of \\(f(x)\\) is \\(\\boxed",
+   "after": "101}\\). The polynomial \\(f(x)\\",
+   "sampler_top": [
+    [
+     "{",
+     -0.0
+    ],
+    [
+     "{-",
+     -8.5
+    ],
+    [
+     "0",
+     -9.375
+    ],
+    [
+     " {",
+     -9.5
+    ]
+   ],
+   "train_top": [
+    [
+     "{",
+     -0.0
+    ],
+    [
+     "{-",
+     -9.25
+    ],
+    [
+     " {",
+     -10.25
+    ],
+    [
+     "0",
+     -10.375
+    ]
+   ]
+  },
+  {
+   "sample": 142,
+   "pos": 854,
+   "len": 1543,
+   "d": -0.7495870590209961,
+   "lp_sampler": -7.500826835632324,
+   "lp_train": -8.25041389465332,
+   "token": "S",
+   "before": "   Hence:\n   \\[\n   A^2 - B^2 = 4 S_1 S_2,\n   \\]\n   where exactly one of \\( S_1 \\) or \\(",
+   "after": "_2\\) is a perfect square. We know both",
+   "sampler_top": [
+    [
+     " S",
+     -0.001
+    ],
+    [
+     "S",
+     -7.501
+    ],
+    [
+     " \\(",
+     -8.751
+    ],
+    [
+     " \\",
+     -10.126
+    ]
+   ],
+   "train_top": [
+    [
+     " S",
+     -0.0
+    ],
+    [
+     "S",
+     -8.25
+    ],
+    [
+     " \\(",
+     -9.25
+    ],
+    [
+     " \\",
+     -10.625
+    ]
+   ]
+  },
+  {
+   "sample": 38,
+   "pos": 530,
+   "len": 1042,
+   "d": -0.7493144273757935,
+   "lp_sampler": -1.7325481176376343,
+   "lp_train": -2.4818625450134277,
+   "token": ")",
+   "before": ":\n\n\\[\n(f(m))^2 + 2mf(m) + f(m^2)\n\\]\n\nAgain denote this by \\( q^2 \\):\n\n\\[\nq^2 = (f(m",
+   "after": " + mf(m))^2 + f(m^2)\n",
+   "sampler_top": [
+    [
+     "))^",
+     -0.233
+    ],
+    [
+     ")",
+     -1.733
+    ],
+    [
+     "))",
+     -4.108
+    ],
+    [
+     ")+",
+     -4.608
+    ]
+   ],
+   "train_top": [
+    [
+     "))^",
+     -0.107
+    ],
+    [
+     ")",
+     -2.482
+    ],
+    [
+     "))",
+     -4.482
+    ],
+    [
+     ")+",
+     -5.482
+    ]
+   ]
+  },
+  {
+   "sample": 82,
+   "pos": 393,
+   "len": 757,
+   "d": -0.7491922378540039,
+   "lp_sampler": -6.501584529876709,
+   "lp_train": -7.250776767730713,
+   "token": ",",
+   "before": " 1 = 7\n   \\]\n   \n   The last term \\( 39 \\) is the 7th term in the sequence.\n\n3. **Identify the Positions of \\( x",
+   "after": " y \\).**\n\n   The sequence has 7 terms",
+   "sampler_top": [
+    [
+     " \\",
+     -0.002
+    ],
+    [
+     ",",
+     -6.502
+    ],
+    [
+     "\\)",
+     -10.502
+    ],
+    [
+     " and",
+     -10.877
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.001
+    ],
+    [
+     ",",
+     -7.251
+    ],
+    [
+     "\\)",
+     -10.501
+    ],
+    [
+     " and",
+     -11.251
+    ]
+   ]
+  },
+  {
+   "sample": 79,
+   "pos": 1230,
+   "len": 1930,
+   "d": -0.7489995956420898,
+   "lp_sampler": -8.627307891845703,
+   "lp_train": -9.376307487487793,
+   "token": " \\(",
+   "before": "0\\\\\n0 & 0\n\\end{pmatrix}\n\\end{aligned}\n\\]\n\nThe **Jacobian matrix at** \\( (0, 0) \\) is the zero",
+   "after": " 2 \\times 2 \\) matrix. This",
+   "sampler_top": [
+    [
+     " matrix",
+     -0.002
+    ],
+    [
+     "-m",
+     -7.002
+    ],
+    [
+     " **",
+     -7.127
+    ],
+    [
+     " \\(",
+     -8.627
+    ]
+   ],
+   "train_top": [
+    [
+     " matrix",
+     -0.001
+    ],
+    [
+     "-m",
+     -7.626
+    ],
+    [
+     " **",
+     -7.626
+    ],
+    [
+     " (",
+     -9.126
+    ]
+   ]
+  },
+  {
+   "sample": 106,
+   "pos": 567,
+   "len": 1269,
+   "d": -0.7489290237426758,
+   "lp_sampler": -6.7520270347595215,
+   "lp_train": -7.500956058502197,
+   "token": " \\",
+   "before": " number of solutions for the equation \\(bc = k\\), where \\(k = a - a^2 \\neq 0\\), is straightforward. Each non-zero \\(k = b \\times",
+   "after": "frac{k}{b}\\). Here, \\(b \\",
+   "sampler_top": [
+    [
+     " c",
+     -0.002
+    ],
+    [
+     " \\",
+     -6.752
+    ],
+    [
+     " (",
+     -7.752
+    ],
+    [
+     " ",
+     -9.377
+    ]
+   ],
+   "train_top": [
+    [
+     " c",
+     -0.001
+    ],
+    [
+     " \\",
+     -7.501
+    ],
+    [
+     " (",
+     -8.501
+    ],
+    [
+     " ",
+     -10.001
+    ]
+   ]
+  },
+  {
+   "sample": 10,
+   "pos": 564,
+   "len": 620,
+   "d": -0.7488956451416016,
+   "lp_sampler": -6.504630088806152,
+   "lp_train": -7.253525733947754,
+   "token": " off",
+   "before": "2 \\) is the correct divisor:\n   \n   \\[\n   \\frac{999}{392} \\approx 2.548\n   \\]\n   \n   When rounded",
+   "after": " to one decimal place: \n  \n   \\[\n   ",
+   "sampler_top": [
+    [
+     " to",
+     -0.005
+    ],
+    [
+     ",",
+     -6.255
+    ],
+    [
+     " off",
+     -6.505
+    ],
+    [
+     " up",
+     -8.255
+    ]
+   ],
+   "train_top": [
+    [
+     " to",
+     -0.004
+    ],
+    [
+     ",",
+     -6.254
+    ],
+    [
+     " off",
+     -7.254
+    ],
+    [
+     " up",
+     -8.504
+    ]
+   ]
+  },
+  {
+   "sample": 63,
+   "pos": 1161,
+   "len": 2483,
+   "d": -0.7479887008666992,
+   "lp_sampler": -6.1302266120910645,
+   "lp_train": -6.878215312957764,
+   "token": "left",
+   "before": " \\overrightarrow{b}|}.\n$$\nGiven that $|\\overrightarrow{a} + \\overrightarrow{b}| = \\sqrt{2} |\\overrightarrow{a}|$ and $\\",
+   "after": "|\\overrightarrow{b}\\right| = |\\over",
+   "sampler_top": [
+    [
+     "over",
+     -0.005
+    ],
+    [
+     "left",
+     -6.13
+    ],
+    [
+     "|\\",
+     -7.005
+    ],
+    [
+     "sqrt",
+     -8.38
+    ]
+   ],
+   "train_top": [
+    [
+     "over",
+     -0.003
+    ],
+    [
+     "left",
+     -6.878
+    ],
+    [
+     "|\\",
+     -7.128
+    ],
+    [
+     "text",
+     -8.753
+    ]
+   ]
+  },
+  {
+   "sample": 94,
+   "pos": 850,
+   "len": 1142,
+   "d": -0.7478351593017578,
+   "lp_sampler": -5.504111289978027,
+   "lp_train": -6.251946449279785,
+   "token": "t",
+   "before": "1 + t^{2})^2} dt\n\\]\n\n### Step 5: Simplify and Integrate\n\nUsing algebra, to simplify:\n\n\\[\n\\frac{t^{4}}{(",
+   "after": "^{2}+1)^{2}} = \\",
+   "sampler_top": [
+    [
+     "1",
+     -0.004
+    ],
+    [
+     "t",
+     -5.504
+    ],
+    [
+     " ",
+     -10.504
+    ],
+    [
+     " (",
+     -13.629
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.002
+    ],
+    [
+     "t",
+     -6.252
+    ],
+    [
+     " ",
+     -11.127
+    ],
+    [
+     "a",
+     -13.877
+    ]
+   ]
+  },
+  {
+   "sample": 28,
+   "pos": 88,
+   "len": 403,
+   "d": -0.747746467590332,
+   "lp_sampler": -7.004601955413818,
+   "lp_train": -7.75234842300415,
+   "token": " a",
+   "before": " **factors** of **119**, which are the integers that divide **119** without leaving a remainder.\n\n1. **Divisibility by Small Primes:**\n   \n  ",
+   "after": ". **Divisible by 1**: Every integer is",
+   "sampler_top": [
+    [
+     " -",
+     -0.005
+    ],
+    [
+     " Let",
+     -6.505
+    ],
+    [
+     " a",
+     -7.005
+    ],
+    [
+     " We",
+     -7.38
+    ]
+   ],
+   "train_top": [
+    [
+     " -",
+     -0.002
+    ],
+    [
+     " Let",
+     -7.252
+    ],
+    [
+     " a",
+     -7.752
+    ],
+    [
+     " We",
+     -8.002
+    ]
+   ]
+  },
+  {
+   "sample": 23,
+   "pos": 356,
+   "len": 1048,
+   "d": -0.7458500862121582,
+   "lp_sampler": -7.6409735679626465,
+   "lp_train": -8.386823654174805,
+   "token": "=",
+   "before": "1 \\, \\mathrm{s} \\) can be calculated using the equation of motion:\n\n\\[\ns = ut - \\frac{1}{2}gt^2\n\\]\n\n\\[\ns",
+   "after": " 20 \\times 1 - \\frac{",
+   "sampler_top": [
+    [
+     " =",
+     -0.016
+    ],
+    [
+     "(",
+     -4.766
+    ],
+    [
+     "_{",
+     -5.516
+    ],
+    [
+     "_",
+     -6.016
+    ]
+   ],
+   "train_top": [
+    [
+     " =",
+     -0.012
+    ],
+    [
+     "(",
+     -5.012
+    ],
+    [
+     "_{",
+     -5.762
+    ],
+    [
+     "_",
+     -6.512
+    ]
+   ]
+  },
+  {
+   "sample": 146,
+   "pos": 444,
+   "len": 1734,
+   "d": -0.7451462745666504,
+   "lp_sampler": -4.7595953941345215,
+   "lp_train": -5.504741668701172,
+   "token": " -",
+   "before": "}{4} = 4 - h^2 + 4h - 4 = h^2 - 4h\n   \\]\n   \\[\n   R^2 = 4(h",
+   "after": " 2)(h)\n   \\]\n   \n7.",
+   "sampler_top": [
+    [
+     "^",
+     -0.01
+    ],
+    [
+     " -",
+     -4.76
+    ],
+    [
+     "^{",
+     -7.635
+    ],
+    [
+     "-",
+     -8.385
+    ]
+   ],
+   "train_top": [
+    [
+     "^",
+     -0.005
+    ],
+    [
+     " -",
+     -5.505
+    ],
+    [
+     "^{",
+     -8.005
+    ],
+    [
+     "-",
+     -8.88
+    ]
+   ]
+  },
+  {
+   "sample": 231,
+   "pos": 570,
+   "len": 2365,
+   "d": -0.7444496154785156,
+   "lp_sampler": -6.010180473327637,
+   "lp_train": -6.754630088806152,
+   "token": "=(",
+   "before": " = (m+1) \\left(a + \\frac{3md}{2} \\right).\n   \\]\n   Rewriting this, we get:\n   \\[\n   224",
+   "after": "m+1)a + \\frac{(m+1",
+   "sampler_top": [
+    [
+     " =",
+     -0.01
+    ],
+    [
+     "=",
+     -5.76
+    ],
+    [
+     "=(",
+     -6.01
+    ],
+    [
+     " \\",
+     -6.01
+    ]
+   ],
+   "train_top": [
+    [
+     " =",
+     -0.005
+    ],
+    [
+     "=",
+     -6.505
+    ],
+    [
+     "=(",
+     -6.755
+    ],
+    [
+     " \\",
+     -7.005
+    ]
+   ]
+  },
+  {
+   "sample": 187,
+   "pos": 575,
+   "len": 1397,
+   "d": -0.7442359924316406,
+   "lp_sampler": -16.29912567138672,
+   "lp_train": -17.04336166381836,
+   "token": "ens",
+   "before": "305} \\):\n   \\[\n   \\sqrt{(a - c)^2 + (b - d)^2 + 81} = \\sqrt{305}\n   \\",
+   "after": "pace\n   \\rightarrow \n   \\enspace (",
+   "sampler_top": [
+    [
+     "]\n",
+     -0.049
+    ],
+    [
+     "]\n\n",
+     -3.049
+    ],
+    [
+     "]",
+     -7.799
+    ],
+    [
+     "Rightarrow",
+     -10.174
+    ]
+   ],
+   "train_top": [
+    [
+     "]\n",
+     -0.043
+    ],
+    [
+     "]\n\n",
+     -3.168
+    ],
+    [
+     "]",
+     -8.293
+    ],
+    [
+     "Rightarrow",
+     -10.293
+    ]
+   ]
+  },
+  {
+   "sample": 48,
+   "pos": 133,
+   "len": 679,
+   "d": -0.742835521697998,
+   "lp_sampler": -5.046273231506348,
+   "lp_train": -5.789108753204346,
+   "token": " ",
+   "before": " each with area 1. Hence their total area is:\n     \\[\n     2019 \\times 1 = 2019\n     \\]\n   \n   - Let the",
+   "after": "2020th square have an area \\( a",
+   "sampler_top": [
+    [
+     " area",
+     -0.046
+    ],
+    [
+     " side",
+     -3.546
+    ],
+    [
+     " ",
+     -5.046
+    ],
+    [
+     " remaining",
+     -5.546
+    ]
+   ],
+   "train_top": [
+    [
+     " area",
+     -0.039
+    ],
+    [
+     " side",
+     -3.539
+    ],
+    [
+     " ",
+     -5.789
+    ],
+    [
+     " remaining",
+     -6.039
+    ]
+   ]
+  },
+  {
+   "sample": 204,
+   "pos": 1516,
+   "len": 1612,
+   "d": -0.7423105239868164,
+   "lp_sampler": -6.901674747467041,
+   "lp_train": -7.643985271453857,
+   "token": " c",
+   "before": " 1\\), let \\(c_k = (1 - \\epsilon_k)\\) and \\( c_k^k = 1 - \\epsilon_k^k\\).\n\nThus:\n\n\\[\n\\lim",
+   "after": "_k^k = 1 \\implies \\epsilon",
+   "sampler_top": [
+    [
+     "_{",
+     -0.027
+    ],
+    [
+     " k",
+     -4.527
+    ],
+    [
+     " \\",
+     -5.527
+    ],
+    [
+     "\\",
+     -6.027
+    ]
+   ],
+   "train_top": [
+    [
+     "_{",
+     -0.019
+    ],
+    [
+     " k",
+     -4.769
+    ],
+    [
+     " \\",
+     -5.769
+    ],
+    [
+     "\\",
+     -6.394
+    ]
+   ]
+  },
+  {
+   "sample": 26,
+   "pos": 1031,
+   "len": 1195,
+   "d": -0.7421302795410156,
+   "lp_sampler": -5.277195453643799,
+   "lp_train": -6.0193257331848145,
+   "token": "(",
+   "before": "{28}{3} = 4x^2 - 32x + 64\n   \\]\n\n   We also know:\n    \\[\n   s=8 - 2",
+   "after": "4/3) = 8 - \\frac{",
+   "sampler_top": [
+    [
+     "x",
+     -0.027
+    ],
+    [
+     " \\",
+     -4.777
+    ],
+    [
+     " x",
+     -4.777
+    ],
+    [
+     "(",
+     -5.277
+    ]
+   ],
+   "train_top": [
+    [
+     "x",
+     -0.019
+    ],
+    [
+     " x",
+     -5.019
+    ],
+    [
+     " \\",
+     -5.019
+    ],
+    [
+     "(",
+     -6.019
+    ]
+   ]
+  },
+  {
+   "sample": 151,
+   "pos": 788,
+   "len": 1457,
+   "d": -0.7407736778259277,
+   "lp_sampler": -4.2683234214782715,
+   "lp_train": -5.009097099304199,
+   "token": " (\\",
+   "before": " = a(1 \\pm \\sqrt{2})\n   \\]\n   \n   Let the roots be:\n   \\[\n   x_1 = a(1 - \\sqrt{2}) \\quad",
+   "after": "text{smaller root})\n   \\]\n   \\",
+   "sampler_top": [
+    [
+     " \\",
+     -0.018
+    ],
+    [
+     " (\\",
+     -4.268
+    ],
+    [
+     " (",
+     -5.643
+    ],
+    [
+     "\\",
+     -8.518
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.009
+    ],
+    [
+     " (\\",
+     -5.009
+    ],
+    [
+     " (",
+     -6.259
+    ],
+    [
+     "\\",
+     -8.759
+    ]
+   ]
+  },
+  {
+   "sample": 33,
+   "pos": 39,
+   "len": 917,
+   "d": -0.7404470443725586,
+   "lp_sampler": -4.018192291259766,
+   "lp_train": -4.758639335632324,
+   "token": "^{",
+   "before": "To find the value of \\( a \\) such that the minimum value of the function\n\\[\nf(x) = \\sqrt{3} \\sin 2x + 2 \\cos",
+   "after": "2} x + a\n\\]\non the interval",
+   "sampler_top": [
+    [
+     "^",
+     -0.018
+    ],
+    [
+     "^{",
+     -4.018
+    ],
+    [
+     "²",
+     -10.518
+    ],
+    [
+     " ^",
+     -11.768
+    ]
+   ],
+   "train_top": [
+    [
+     "^",
+     -0.009
+    ],
+    [
+     "^{",
+     -4.759
+    ],
+    [
+     "²",
+     -11.009
+    ],
+    [
+     " ^",
+     -12.134
+    ]
+   ]
+  },
+  {
+   "sample": 77,
+   "pos": 331,
+   "len": 1313,
+   "d": -0.7403531074523926,
+   "lp_sampler": -4.283553600311279,
+   "lp_train": -5.023906707763672,
+   "token": " is",
+   "before": "partial g}{\\partial x} = 3x^2, \\quad \\frac{\\partial g}{\\partial y} = 5y^4\n\\]\n\nThus, the Jacobian",
+   "after": ":\n\n\\[\nJ(x, y) = \\begin",
+   "sampler_top": [
+    [
+     " matrix",
+     -0.034
+    ],
+    [
+     " is",
+     -4.284
+    ],
+    [
+     " at",
+     -4.284
+    ],
+    [
+     " becomes",
+     -5.534
+    ]
+   ],
+   "train_top": [
+    [
+     " matrix",
+     -0.024
+    ],
+    [
+     " at",
+     -4.274
+    ],
+    [
+     " is",
+     -5.024
+    ],
+    [
+     " becomes",
+     -6.274
+    ]
+   ]
+  },
+  {
+   "sample": 232,
+   "pos": 2010,
+   "len": 2405,
+   "d": -0.7397360801696777,
+   "lp_sampler": -4.019596576690674,
+   "lp_train": -4.759332656860352,
+   "token": "^{",
+   "before": " + \\cos^2{\\alpha} = 4\\cos^2{\\theta}\n\\]\n\\[\n1 + 2\\sin{\\alpha}\\cos{\\alpha} = 4\\cos",
+   "after": "2}{\\theta}\n\\]\n\\[\n2\\",
+   "sampler_top": [
+    [
+     "^",
+     -0.02
+    ],
+    [
+     "^{",
+     -4.02
+    ],
+    [
+     "{\\",
+     -6.77
+    ],
+    [
+     "{",
+     -8.645
+    ]
+   ],
+   "train_top": [
+    [
+     "^",
+     -0.009
+    ],
+    [
+     "^{",
+     -4.759
+    ],
+    [
+     "{\\",
+     -7.509
+    ],
+    [
+     "{",
+     -9.384
+    ]
+   ]
+  },
+  {
+   "sample": 55,
+   "pos": 632,
+   "len": 1637,
+   "d": -0.7393941879272461,
+   "lp_sampler": -5.5305962562561035,
+   "lp_train": -6.26999044418335,
+   "token": "(",
+   "before": " Turán’s Theorem for \\( K_3 \\)-free graphs gives an upper bound:\n\n\\[\n\\text{max edges} = \\left\\lfloor \\frac{10^2",
+   "after": "3 - 2)}{2 \\times 3",
+   "sampler_top": [
+    [
+     "}{",
+     -0.031
+    ],
+    [
+     " -",
+     -4.531
+    ],
+    [
+     " \\",
+     -5.281
+    ],
+    [
+     " (",
+     -5.281
+    ]
+   ],
+   "train_top": [
+    [
+     "}{",
+     -0.02
+    ],
+    [
+     " -",
+     -4.77
+    ],
+    [
+     " \\",
+     -5.77
+    ],
+    [
+     " (",
+     -6.02
+    ]
+   ]
+  },
+  {
+   "sample": 116,
+   "pos": 470,
+   "len": 477,
+   "d": -0.7393307685852051,
+   "lp_sampler": -4.650232315063477,
+   "lp_train": -5.389563083648682,
+   "token": "boxed",
+   "before": " by using the digits 0, 1, 2, 3, 4, 5 exactly once, with the unit digit being strictly less than the ten's digit, is:\n\n\\",
+   "after": "{300}<|endoftext|>",
+   "sampler_top": [
+    [
+     "[\n",
+     -0.025
+    ],
+    [
+     "boxed",
+     -4.65
+    ],
+    [
+     "(\\",
+     -4.775
+    ],
+    [
+     "[\\",
+     -5.025
+    ]
+   ],
+   "train_top": [
+    [
+     "[\n",
+     -0.015
+    ],
+    [
+     "[\\",
+     -5.265
+    ],
+    [
+     "(\\",
+     -5.39
+    ],
+    [
+     "boxed",
+     -5.39
+    ]
+   ]
+  },
+  {
+   "sample": 243,
+   "pos": 148,
+   "len": 1013,
+   "d": -0.738969087600708,
+   "lp_sampler": -1.614187479019165,
+   "lp_train": -2.353156566619873,
+   "token": "m",
+   "before": " \\( \\tau(n) \\) and \\( S(n) \\)**\n\nFor a positive integer \\( n = p_1^{k_1} p_2^{k_2} \\dots",
+   "after": " p_m^{k_m} \\), the number of",
+   "sampler_top": [
+    [
+     " p",
+     -0.239
+    ],
+    [
+     "m",
+     -1.614
+    ],
+    [
+     "b",
+     -4.364
+    ],
+    [
+     "i",
+     -7.989
+    ]
+   ],
+   "train_top": [
+    [
+     " p",
+     -0.103
+    ],
+    [
+     "m",
+     -2.353
+    ],
+    [
+     "b",
+     -5.978
+    ],
+    [
+     "i",
+     -8.853
+    ]
+   ]
+  },
+  {
+   "sample": 102,
+   "pos": 739,
+   "len": 2614,
+   "d": -0.7383284568786621,
+   "lp_sampler": -7.424025058746338,
+   "lp_train": -8.162353515625,
+   "token": "Root",
+   "before": " roots will add up to the coefficient of \\( x \\), which is \\( 4a^{2}b^{2} \\). Let the other root \\( x_{2} \\). Then:\n\n",
+   "after": " Sum:\n\\[\nx_{1} + x_{",
+   "sampler_top": [
+    [
+     "\\",
+     -0.049
+    ],
+    [
+     "By",
+     -3.799
+    ],
+    [
+     "Sum",
+     -5.049
+    ],
+    [
+     "Using",
+     -5.049
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.037
+    ],
+    [
+     "By",
+     -4.037
+    ],
+    [
+     "Using",
+     -5.287
+    ],
+    [
+     "Sum",
+     -5.537
+    ]
+   ]
+  },
+  {
+   "sample": 64,
+   "pos": 188,
+   "len": 1069,
+   "d": -0.7381362915039062,
+   "lp_sampler": -6.795257568359375,
+   "lp_train": -7.533393859863281,
+   "token": ":\n\n",
+   "before": " \\):\n\n\\[\n2^{n+1} = 0\n\\]\n\nThis is impossible because \\( 2^{n+1} \\) is always positive for integer \\( n \\). Thus",
+   "after": "\\[\n\\text{No solution when} \\ x",
+   "sampler_top": [
+    [
+     ",",
+     -0.045
+    ],
+    [
+     " \\(",
+     -3.295
+    ],
+    [
+     ",\n\n",
+     -6.295
+    ],
+    [
+     ",\n",
+     -6.545
+    ]
+   ],
+   "train_top": [
+    [
+     ",",
+     -0.033
+    ],
+    [
+     " \\(",
+     -3.533
+    ],
+    [
+     ",\n",
+     -7.033
+    ],
+    [
+     ",\n\n",
+     -7.033
+    ]
+   ]
+  },
+  {
+   "sample": 220,
+   "pos": 449,
+   "len": 986,
+   "d": -0.7379055023193359,
+   "lp_sampler": -3.7841339111328125,
+   "lp_train": -4.522039413452148,
+   "token": ",",
+   "before": " sum, we should select the smallest possible \\( 2021 \\) distinct numbers out of \\( \\{2, 3, 4, \\ldots, 2022",
+   "after": " 2023\\} \\). These are",
+   "sampler_top": [
+    [
+     "\\",
+     -0.034
+    ],
+    [
+     ",",
+     -3.784
+    ],
+    [
+     " \\",
+     -4.534
+    ],
+    [
+     ",\\",
+     -10.159
+    ]
+   ],
+   "train_top": [
+    [
+     "\\",
+     -0.022
+    ],
+    [
+     ",",
+     -4.522
+    ],
+    [
+     " \\",
+     -4.522
+    ],
+    [
+     ",\\",
+     -10.647
+    ]
+   ]
+  },
+  {
+   "sample": 6,
+   "pos": 627,
+   "len": 1335,
+   "d": -0.7375259399414062,
+   "lp_sampler": -3.774085521697998,
+   "lp_train": -4.511611461639404,
+   "token": "{",
+   "before": " Compute the Expression\nWe have:\n\n\\[\n\\left( \\frac{\\mathbf{B} + \\mathbf{C}}{2} - \\mathbf{D} \\right)^",
+   "after": "2}\n\\]\n\n\\[\n\\frac{\\left(\\",
+   "sampler_top": [
+    [
+     "2",
+     -0.024
+    ],
+    [
+     "{",
+     -3.774
+    ],
+    [
+     "T",
+     -7.649
+    ],
+    [
+     "{\\",
+     -8.399
+    ]
+   ],
+   "train_top": [
+    [
+     "2",
+     -0.012
+    ],
+    [
+     "{",
+     -4.512
+    ],
+    [
+     "T",
+     -8.012
+    ],
+    [
+     "{\\",
+     -8.762
+    ]
+   ]
+  },
+  {
+   "sample": 16,
+   "pos": 264,
+   "len": 1645,
+   "d": -0.7368831634521484,
+   "lp_sampler": -5.27984619140625,
+   "lp_train": -6.016729354858398,
+   "token": ")",
+   "before": " PX = 1 \\).\n\n### **Establishing a Coordinate System**\n\nFor clarity, let's use a complex plane to represent the hexagon, with \\( P \\) as the origin \\( (0",
+   "after": " \\).\n\n1. Place point \\( P \\) at",
+   "sampler_top": [
+    [
+     ",",
+     -0.03
+    ],
+    [
+     " +",
+     -4.03
+    ],
+    [
+     ")",
+     -5.28
+    ],
+    [
+     "+",
+     -5.28
+    ]
+   ],
+   "train_top": [
+    [
+     ",",
+     -0.017
+    ],
+    [
+     " +",
+     -4.517
+    ],
+    [
+     ")",
+     -6.017
+    ],
+    [
+     "+",
+     -6.017
+    ]
+   ]
+  },
+  {
+   "sample": 53,
+   "pos": 111,
+   "len": 1004,
+   "d": -0.7365822792053223,
+   "lp_sampler": -3.3233070373535156,
+   "lp_train": -4.059889316558838,
+   "token": " m",
+   "before": " concepts from Ramsey Theory, specifically looking at the Ramsey numbers \\( R(3,4) \\). \n\nIn this context, \\( R(3, 4) \\) represents the smallest number \\(",
+   "after": " \\) such that any 2-coloring of the",
+   "sampler_top": [
+    [
+     " n",
+     -0.573
+    ],
+    [
+     " N",
+     -1.823
+    ],
+    [
+     " R",
+     -1.823
+    ],
+    [
+     " r",
+     -3.073
+    ]
+   ],
+   "train_top": [
+    [
+     " n",
+     -0.435
+    ],
+    [
+     " R",
+     -1.935
+    ],
+    [
+     " N",
+     -1.935
+    ],
+    [
+     " r",
+     -3.685
+    ]
+   ]
+  },
+  {
+   "sample": 175,
+   "pos": 23,
+   "len": 746,
+   "d": -0.7361302375793457,
+   "lp_sampler": -4.558038234710693,
+   "lp_train": -5.294168472290039,
+   "token": "  \n",
+   "before": "To find the volume of the given solid, let's analyze and break down the problem:\n\n1. **Base**:",
+   "after": "   The solid has a square base of side length \\(",
+   "sampler_top": [
+    [
+     " The",
+     -0.058
+    ],
+    [
+     " A",
+     -3.808
+    ],
+    [
+     "  \n",
+     -4.558
+    ],
+    [
+     " It",
+     -4.808
+    ]
+   ],
+   "train_top": [
+    [
+     " The",
+     -0.044
+    ],
+    [
+     " A",
+     -4.044
+    ],
+    [
+     " It",
+     -5.044
+    ],
+    [
+     " We",
+     -5.044
+    ]
+   ]
+  },
+  {
+   "sample": 122,
+   "pos": 32,
+   "len": 763,
+   "d": -0.7348594665527344,
+   "lp_sampler": -5.01724910736084,
+   "lp_train": -5.752108573913574,
+   "token": " marked",
+   "before": "To determine the minimum number of cells \\( k \\) that can be marked on a chessboard while ensuring:\n1. **No marked cells are adjacent**, meaning",
+   "after": " cells do not share a side (edge) or corner",
+   "sampler_top": [
+    [
+     " no",
+     -0.517
+    ],
+    [
+     " they",
+     -1.267
+    ],
+    [
+     " none",
+     -2.767
+    ],
+    [
+     ":\n",
+     -4.267
+    ]
+   ],
+   "train_top": [
+    [
+     " no",
+     -0.502
+    ],
+    [
+     " they",
+     -1.252
+    ],
+    [
+     " none",
+     -2.752
+    ],
+    [
+     ":\n",
+     -4.377
+    ]
+   ]
+  },
+  {
+   "sample": 230,
+   "pos": 2089,
+   "len": 3510,
+   "d": 0.7332239151000977,
+   "lp_sampler": -5.005430221557617,
+   "lp_train": -4.2722063064575195,
+   "token": "9",
+   "before": "45d=224\n\\]\n\\[\n240 - 42d +45d=224.\\]\n\\[240-224 = ",
+   "after": "d,\\]\n\\[16= 9d,\\",
+   "sampler_top": [
+    [
+     "3",
+     -0.255
+    ],
+    [
+     "4",
+     -1.755
+    ],
+    [
+     "2",
+     -3.88
+    ],
+    [
+     "7",
+     -4.755
+    ]
+   ],
+   "train_top": [
+    [
+     "3",
+     -0.272
+    ],
+    [
+     "4",
+     -1.772
+    ],
+    [
+     "2",
+     -3.897
+    ],
+    [
+     "9",
+     -4.272
+    ]
+   ]
+  },
+  {
+   "sample": 237,
+   "pos": 32,
+   "len": 792,
+   "d": -0.7328276634216309,
+   "lp_sampler": -6.0722126960754395,
+   "lp_train": -6.80504035949707,
+   "token": " coincide",
+   "before": "To determine if it's possible to select 1000 points in a plane such that at least 6000 distinct distances between any two points",
+   "after": ", let's analyze the problem using some combinatorial",
+   "sampler_top": [
+    [
+     " are",
+     -0.072
+    ],
+    [
+     " exist",
+     -3.822
+    ],
+    [
+     " among",
+     -3.822
+    ],
+    [
+     " occur",
+     -4.072
+    ]
+   ],
+   "train_top": [
+    [
+     " are",
+     -0.055
+    ],
+    [
+     " among",
+     -3.805
+    ],
+    [
+     " exist",
+     -4.055
+    ],
+    [
+     " occur",
+     -4.805
+    ]
+   ]
+  },
+  {
+   "sample": 55,
+   "pos": 903,
+   "len": 1637,
+   "d": -0.7319736480712891,
+   "lp_sampler": -4.406043529510498,
+   "lp_train": -5.138017177581787,
+   "token": " natural",
+   "before": " we can use theorems from extremal graph theory, specifically Ramsey Theory.\n\nRamsey's Theorem states that for any given integers \\( r \\) and \\( s \\), there exists a minimum",
+   "after": " number \\( R(r,s) \\) such that any",
+   "sampler_top": [
+    [
+     " number",
+     -0.406
+    ],
+    [
+     " integer",
+     -1.156
+    ],
+    [
+     " natural",
+     -4.406
+    ],
+    [
+     " \\(",
+     -5.906
+    ]
+   ],
+   "train_top": [
+    [
+     " number",
+     -0.263
+    ],
+    [
+     " integer",
+     -1.513
+    ],
+    [
+     " natural",
+     -5.138
+    ],
+    [
+     " \\(",
+     -6.013
+    ]
+   ]
+  },
+  {
+   "sample": 79,
+   "pos": 1461,
+   "len": 1930,
+   "d": -0.7307028770446777,
+   "lp_sampler": -5.782461166381836,
+   "lp_train": -6.513164043426514,
+   "token": "Alternatively",
+   "before": "dy}{dt} \\) are both always positive or both always negative when both \\( x \\) and \\( y \\) are similarly nonzero. This means that trajectories move further away from the equilibrium.\n\n",
+   "after": ", we can employ Lyapunov's Theorem",
+   "sampler_top": [
+    [
+     "###",
+     -0.407
+    ],
+    [
+     "To",
+     -2.157
+    ],
+    [
+     "However",
+     -3.782
+    ],
+    [
+     "Thus",
+     -3.907
+    ]
+   ],
+   "train_top": [
+    [
+     "###",
+     -0.263
+    ],
+    [
+     "To",
+     -2.763
+    ],
+    [
+     "Thus",
+     -4.013
+    ],
+    [
+     "Therefore",
+     -4.263
+    ]
+   ]
+  },
+  {
+   "sample": 151,
+   "pos": 34,
+   "len": 1457,
+   "d": 0.7305749654769897,
+   "lp_sampler": -1.7129348516464233,
+   "lp_train": -0.9823598861694336,
+   "token": " any",
+   "before": "To determine the range of the real number \\( a \\) such that the inequality \\( f(x + a) \\geq 2 f(x) \\) holds for",
+   "after": " \\( x \\in [a, a + 2",
+   "sampler_top": [
+    [
+     " all",
+     -0.213
+    ],
+    [
+     " any",
+     -1.713
+    ],
+    [
+     " **",
+     -4.713
+    ],
+    [
+     " every",
+     -6.213
+    ]
+   ],
+   "train_top": [
+    [
+     " all",
+     -0.482
+    ],
+    [
+     " any",
+     -0.982
+    ],
+    [
+     " **",
+     -5.232
+    ],
+    [
+     " every",
+     -5.982
+    ]
+   ]
+  },
+  {
+   "sample": 188,
+   "pos": 292,
+   "len": 596,
+   "d": 0.7302086353302002,
+   "lp_sampler": -4.020443916320801,
+   "lp_train": -3.2902352809906006,
+   "token": " +",
+   "before": " the tens place, we see:\n\\[\n(0 + 10) - N - 9 = 1 \n\\]\nAfter borrowing, the equation simplifies to:\n\\[\n10",
+   "after": " 10 - N = 11\n\\",
+   "sampler_top": [
+    [
+     " -",
+     -0.02
+    ],
+    [
+     " +",
+     -4.02
+    ],
+    [
+     " =",
+     -7.645
+    ],
+    [
+     " \\",
+     -7.77
+    ]
+   ],
+   "train_top": [
+    [
+     " -",
+     -0.04
+    ],
+    [
+     " +",
+     -3.29
+    ],
+    [
+     "-",
+     -7.665
+    ],
+    [
+     " =",
+     -7.665
+    ]
+   ]
+  },
+  {
+   "sample": 31,
+   "pos": 78,
+   "len": 604,
+   "d": -0.7300646305084229,
+   "lp_sampler": -3.28814959526062,
+   "lp_train": -4.018214225769043,
+   "token": "8",
+   "before": " \\( d \\neq 0 \\) such that \\( \\frac{n}{d} \\) is also an integer. We can achieve this by checking each number from 1 through 11",
+   "after": " to see if it is a factor of 11",
+   "sampler_top": [
+    [
+     "9",
+     -0.038
+    ],
+    [
+     "8",
+     -3.288
+    ],
+    [
+     "7",
+     -9.913
+    ],
+    [
+     "6",
+     -11.413
+    ]
+   ],
+   "train_top": [
+    [
+     "9",
+     -0.018
+    ],
+    [
+     "8",
+     -4.018
+    ],
+    [
+     "7",
+     -10.393
+    ],
+    [
+     "6",
+     -12.018
+    ]
+   ]
+  },
+  {
+   "sample": 65,
+   "pos": 1000,
+   "len": 1288,
+   "d": -0.7300283908843994,
+   "lp_sampler": -3.288233995437622,
+   "lp_train": -4.0182623863220215,
+   "token": "1",
+   "before": ").**\n\nFor \\( x = -2 \\):\n\n\\[\n(-2)^{n} + (2 - 2)^{n} + (2 + 2)^{n} = (-",
+   "after": ")^{n} \\times 2^{n}",
+   "sampler_top": [
+    [
+     "2",
+     -0.038
+    ],
+    [
+     "1",
+     -3.288
+    ],
+    [
+     " ",
+     -9.288
+    ],
+    [
+     "\\",
+     -10.038
+    ]
+   ],
+   "train_top": [
+    [
+     "2",
+     -0.018
+    ],
+    [
+     "1",
+     -4.018
+    ],
+    [
+     " ",
+     -9.893
+    ],
+    [
+     "\\",
+     -10.518
+    ]
+   ]
+  },
+  {
+   "sample": 45,
+   "pos": 89,
+   "len": 2201,
+   "d": -0.7298915386199951,
+   "lp_sampler": -3.541395902633667,
+   "lp_train": -4.271287441253662,
+   "token": " is",
+   "before": ":\n\n### **Understanding the Problem**\n\n- **Unit Circle**: The pentagon is inscribed in a circle with radius \\( 1 \\).\n  \n- **Perpendicular Chords**: \\( AC \\)",
+   "after": " perpendicular to \\( BD \\).\n\nOur goal is to maximize",
+   "sampler_top": [
+    [
+     " and",
+     -0.041
+    ],
+    [
+     " is",
+     -3.541
+    ],
+    [
+     " (",
+     -4.541
+    ],
+    [
+     " \\",
+     -8.041
+    ]
+   ],
+   "train_top": [
+    [
+     " and",
+     -0.021
+    ],
+    [
+     " is",
+     -4.271
+    ],
+    [
+     " (",
+     -5.021
+    ],
+    [
+     " \\",
+     -8.521
+    ]
+   ]
+  },
+  {
+   "sample": 59,
+   "pos": 265,
+   "len": 621,
+   "d": -0.728846549987793,
+   "lp_sampler": -8.191408157348633,
+   "lp_train": -8.920254707336426,
+   "token": "4",
+   "before": " magnitudes,\n\n\\begin{align*}\n|\\overrightarrow{a} + \\overrightarrow{b}|^2 & = ( \\sqrt{3} )^2 = 3, \\\\\n",
+   "after": " + 1 + 2\\,(\\overrightarrow",
+   "sampler_top": [
+    [
+     "|\\",
+     -0.066
+    ],
+    [
+     "\\",
+     -3.566
+    ],
+    [
+     "2",
+     -4.816
+    ],
+    [
+     "&",
+     -5.316
+    ]
+   ],
+   "train_top": [
+    [
+     "|\\",
+     -0.045
+    ],
+    [
+     "\\",
+     -4.045
+    ],
+    [
+     "2",
+     -5.045
+    ],
+    [
+     "|",
+     -5.42
+    ]
+   ]
+  },
+  {
+   "sample": 207,
+   "pos": 946,
+   "len": 1559,
+   "d": -0.7274637222290039,
+   "lp_sampler": -4.579937934875488,
+   "lp_train": -5.307401657104492,
+   "token": " \\",
+   "before": "2}}{-\\ln t} dt = -1 - \\frac 1 2 \\int_0^1 \\frac{t - \\frac{t^2}{2}}{\\ln",
+   "after": "frac 1 t} dt\n\\]\n\nUsing this",
+   "sampler_top": [
+    [
+     " t",
+     -0.08
+    ],
+    [
+     " (",
+     -3.83
+    ],
+    [
+     "(t",
+     -4.08
+    ],
+    [
+     " \\",
+     -4.58
+    ]
+   ],
+   "train_top": [
+    [
+     " t",
+     -0.057
+    ],
+    [
+     " (",
+     -4.057
+    ],
+    [
+     "(t",
+     -4.307
+    ],
+    [
+     "{",
+     -4.557
+    ]
+   ]
+  },
+  {
+   "sample": 252,
+   "pos": 446,
+   "len": 1908,
+   "d": -0.7274219989776611,
+   "lp_sampler": -3.168304204940796,
+   "lp_train": -3.895726203918457,
+   "token": "left",
+   "before": "a^2}{2} + h^2}\n\\]\n\nSince \\(\\overline{OA} = \\overline{OB} = \\text{length}\\):\n\n\\[\n\\sqrt{\\",
+   "after": "(-\\frac{a}{2}\\right)^2",
+   "sampler_top": [
+    [
+     "frac",
+     -0.043
+    ],
+    [
+     "left",
+     -3.168
+    ],
+    [
+     "d",
+     -9.043
+    ],
+    [
+     "t",
+     -9.668
+    ]
+   ],
+   "train_top": [
+    [
+     "frac",
+     -0.021
+    ],
+    [
+     "left",
+     -3.896
+    ],
+    [
+     "d",
+     -9.646
+    ],
+    [
+     "t",
+     -10.271
+    ]
+   ]
+  },
+  {
+   "sample": 184,
+   "pos": 740,
+   "len": 1074,
+   "d": -0.7273344993591309,
+   "lp_sampler": -6.808335781097412,
+   "lp_train": -7.535670280456543,
+   "token": "CO",
+   "before": " externally touches the two spheres. Hence, the distance between centers \\(O_1C = r_1 + r_3 = r_1 + 7\\).\n   \n   The distance between \\(",
+   "after": "_2 = r_2 + r_3 =",
+   "sampler_top": [
+    [
+     "O",
+     -0.058
+    ],
+    [
+     "C",
+     -3.058
+    ],
+    [
+     "OC",
+     -5.058
+    ],
+    [
+     " O",
+     -6.683
+    ]
+   ],
+   "train_top": [
+    [
+     "O",
+     -0.036
+    ],
+    [
+     "C",
+     -3.536
+    ],
+    [
+     "OC",
+     -5.536
+    ],
+    [
+     " O",
+     -7.036
+    ]
+   ]
+  },
+  {
+   "sample": 166,
+   "pos": 762,
+   "len": 1896,
+   "d": -0.7269136905670166,
+   "lp_sampler": -3.3271772861480713,
+   "lp_train": -4.054090976715088,
+   "token": "[",
+   "before": " &\\equiv 1 \\pmod{101} &&\\text{(since } 10000= 101 \\times 99 + 1)\\\\",
+   "after": "6pt]\n2011 \\times 1",
+   "sampler_top": [
+    [
+     "\n",
+     -0.077
+    ],
+    [
+     "[",
+     -3.327
+    ],
+    [
+     " \n",
+     -3.577
+    ],
+    [
+     " \\\\\n",
+     -4.827
+    ]
+   ],
+   "train_top": [
+    [
+     "\n",
+     -0.054
+    ],
+    [
+     " \n",
+     -3.554
+    ],
+    [
+     "[",
+     -4.054
+    ],
+    [
+     " \\\\\n",
+     -5.304
+    ]
+   ]
+  },
+  {
+   "sample": 117,
+   "pos": 33,
+   "len": 665,
+   "d": -0.7268967628479004,
+   "lp_sampler": -3.5483603477478027,
+   "lp_train": -4.275257110595703,
+   "token": " such",
+   "before": "To determine the number of six-digit numbers formed using the digits **0, 1, 2, 3, 4, 5** without repetition,",
+   "after": " that the **unit digit (U)** is **less",
+   "sampler_top": [
+    [
+     " where",
+     -0.048
+    ],
+    [
+     " such",
+     -3.548
+    ],
+    [
+     " and",
+     -4.548
+    ],
+    [
+     " **",
+     -5.548
+    ]
+   ],
+   "train_top": [
+    [
+     " where",
+     -0.025
+    ],
+    [
+     " such",
+     -4.275
+    ],
+    [
+     " and",
+     -5.275
+    ],
+    [
+     " **",
+     -5.775
+    ]
+   ]
+  },
+  {
+   "sample": 6,
+   "pos": 211,
+   "len": 1335,
+   "d": -0.7263131141662598,
+   "lp_sampler": -3.5591092109680176,
+   "lp_train": -4.285422325134277,
+   "token": "BM",
+   "before": "} \\cdot \\mathbf{DM}\n\\]\n\n### Step 3: Express \\( M \\)\nSince \\( M \\) is the midpoint of \\( BC \\):\n\n\\[\n\\mathbf{",
+   "after": "} = \\frac{1}{2}\\mathbf",
+   "sampler_top": [
+    [
+     "M",
+     -0.059
+    ],
+    [
+     "BM",
+     -3.559
+    ],
+    [
+     "OM",
+     -4.059
+    ],
+    [
+     "DM",
+     -4.809
+    ]
+   ],
+   "train_top": [
+    [
+     "M",
+     -0.035
+    ],
+    [
+     "OM",
+     -4.285
+    ],
+    [
+     "BM",
+     -4.285
+    ],
+    [
+     "DM",
+     -5.285
+    ]
+   ]
+  },
+  {
+   "sample": 72,
+   "pos": 486,
+   "len": 1441,
+   "d": -0.7258007526397705,
+   "lp_sampler": -3.9367263317108154,
+   "lp_train": -4.662527084350586,
+   "token": " numbers",
+   "before": "b_2}+\\ldots+\\overline{b_n} = 2^n - x) \\). The key idea is that if \\( x \\) and \\( y \\) are such",
+   "after": ", then their combination in the weird set cannot simultaneously have",
+   "sampler_top": [
+    [
+     " that",
+     -0.062
+    ],
+    [
+     " pairs",
+     -3.812
+    ],
+    [
+     " numbers",
+     -3.937
+    ],
+    [
+     " a",
+     -5.062
+    ]
+   ],
+   "train_top": [
+    [
+     " that",
+     -0.038
+    ],
+    [
+     " pairs",
+     -4.163
+    ],
+    [
+     " numbers",
+     -4.663
+    ],
+    [
+     " a",
+     -5.538
+    ]
+   ]
+  },
+  {
+   "sample": 18,
+   "pos": 315,
+   "len": 1129,
+   "d": -0.7241165637969971,
+   "lp_sampler": -3.3041627407073975,
+   "lp_train": -4.0282793045043945,
+   "token": ".\n",
+   "before": " - Given \\(PX = 1\\).\n\n### **Visualizing Triangle \\(\\triangle{GHX}\\):**\n- Points \\(H\\), \\(G\\), and \\(X\\) form the vertices",
+   "after": "  \n### **Using Symmetry to Find Coordinates:**\n",
+   "sampler_top": [
+    [
+     " of",
+     -0.054
+    ],
+    [
+     ".\n",
+     -3.304
+    ],
+    [
+     ".",
+     -4.804
+    ],
+    [
+     " for",
+     -6.054
+    ]
+   ],
+   "train_top": [
+    [
+     " of",
+     -0.028
+    ],
+    [
+     ".\n",
+     -4.028
+    ],
+    [
+     ".",
+     -5.278
+    ],
+    [
+     " for",
+     -6.403
+    ]
+   ]
+  },
+  {
+   "sample": 105,
+   "pos": 745,
+   "len": 2178,
+   "d": -0.7232074737548828,
+   "lp_sampler": -3.559515953063965,
+   "lp_train": -4.282723426818848,
+   "token": ":\n",
+   "before": "a\\)**: \\(a\\) can be any element of \\(\\mathbb{F}_{p}\\). \n   There are \\(p\\) possible values.\n\n2. **Select \\(b\\)**",
+   "after": "   The variable \\(b\\) can also take any of",
+   "sampler_top": [
+    [
+     ":",
+     -0.06
+    ],
+    [
+     ":\n",
+     -3.56
+    ],
+    [
+     " and",
+     -3.81
+    ],
+    [
+     ".",
+     -5.935
+    ]
+   ],
+   "train_top": [
+    [
+     ":",
+     -0.033
+    ],
+    [
+     " and",
+     -4.283
+    ],
+    [
+     ":\n",
+     -4.283
+    ],
+    [
+     ".",
+     -6.408
+    ]
+   ]
+  },
+  {
+   "sample": 234,
+   "pos": 5,
+   "len": 2597,
+   "d": -0.7227005958557129,
+   "lp_sampler": -1.4264225959777832,
+   "lp_train": -2.149123191833496,
+   "token": "We",
+   "before": "### **Solution:**\n\n",
+   "after": " are given the quadratic function:\n\\[\nf(x)",
+   "sampler_top": [
+    [
+     "####",
+     -0.676
+    ],
+    [
+     "We",
+     -1.426
+    ],
+    [
+     "---\n\n",
+     -1.801
+    ],
+    [
+     "**(",
+     -3.551
+    ]
+   ],
+   "train_top": [
+    [
+     "####",
+     -0.399
+    ],
+    [
+     "---\n\n",
+     -2.024
+    ],
+    [
+     "We",
+     -2.149
+    ],
+    [
+     "**(",
+     -3.399
+    ]
+   ]
+  },
+  {
+   "sample": 131,
+   "pos": 649,
+   "len": 1751,
+   "d": -0.7223551273345947,
+   "lp_sampler": -3.321214437484741,
+   "lp_train": -4.043569564819336,
+   "token": " =",
+   "before": " = A + 2 \\times d \\times \\mathbf{n} \n   \\]\n\n   Calculate \\( 2 \\times d \\times \\mathbf{n} \\):\n\n   \\[\n  ",
+   "after": " 2 \\times \\left(\\frac{5\\",
+   "sampler_top": [
+    [
+     " ",
+     -0.071
+    ],
+    [
+     " =",
+     -3.321
+    ],
+    [
+     " \\",
+     -3.821
+    ],
+    [
+     " d",
+     -5.321
+    ]
+   ],
+   "train_top": [
+    [
+     " ",
+     -0.044
+    ],
+    [
+     " =",
+     -4.044
+    ],
+    [
+     " \\",
+     -4.044
+    ],
+    [
+     " d",
+     -5.794
+    ]
+   ]
+  },
+  {
+   "sample": 185,
+   "pos": 36,
+   "len": 1475,
+   "d": -0.7214767932891846,
+   "lp_sampler": -3.8500254154205322,
+   "lp_train": -4.571502208709717,
+   "token": " lying",
+   "before": "Let's tackle the problem step by step.\n\n**Given:**\n- Two spheres touch the plane of triangle \\(ABC\\) at points \\(A\\) and \\(B\\), respectively,",
+   "after": " on opposite sides of the plane.\n- The sum of",
+   "sampler_top": [
+    [
+     " and",
+     -0.1
+    ],
+    [
+     " on",
+     -3.1
+    ],
+    [
+     " lying",
+     -3.85
+    ],
+    [
+     " located",
+     -4.35
+    ]
+   ],
+   "train_top": [
+    [
+     " and",
+     -0.072
+    ],
+    [
+     " on",
+     -3.322
+    ],
+    [
+     " with",
+     -4.572
+    ],
+    [
+     " located",
+     -4.572
+    ]
+   ]
+  },
+  {
+   "sample": 2,
+   "pos": 281,
+   "len": 1001,
+   "d": -0.7201642990112305,
+   "lp_sampler": -6.6236252784729,
+   "lp_train": -7.343789577484131,
+   "token": " ⇒",
+   "before": " as a front tire.\n\n### **Calculating Wear:**\n\n1. **Front Tire Wear:**\n   - Initially as front tire, and it wears out in 25,000 km",
+   "after": " \\( \\frac{1}{25,00",
+   "sampler_top": [
+    [
+     ".\n",
+     -0.124
+    ],
+    [
+     ":",
+     -3.124
+    ],
+    [
+     ".",
+     -3.374
+    ],
+    [
+     ",",
+     -4.374
+    ]
+   ],
+   "train_top": [
+    [
+     ".\n",
+     -0.094
+    ],
+    [
+     ":",
+     -3.344
+    ],
+    [
+     ".",
+     -3.594
+    ],
+    [
+     ",",
+     -4.719
+    ]
+   ]
+  },
+  {
+   "sample": 95,
+   "pos": 409,
+   "len": 1372,
+   "d": -0.7190687656402588,
+   "lp_sampler": -3.074260711669922,
+   "lp_train": -3.7933294773101807,
+   "token": " x",
+   "before": "}{2}}\n\\]\n\nSubstituting \\( dx = -\\frac{du}{2x} \\):\n\n\\[\nI = \\int (1-u)^{-\\frac{1}{2}}",
+   "after": "^{4} \\, \\left| \\frac{",
+   "sampler_top": [
+    [
+     " \\",
+     -0.074
+    ],
+    [
+     " x",
+     -3.074
+    ],
+    [
+     " dx",
+     -4.824
+    ],
+    [
+     " (",
+     -5.074
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.043
+    ],
+    [
+     " x",
+     -3.793
+    ],
+    [
+     " dx",
+     -5.043
+    ],
+    [
+     " (-",
+     -5.293
+    ]
+   ]
+  },
+  {
+   "sample": 210,
+   "pos": 17,
+   "len": 602,
+   "d": -0.7189552783966064,
+   "lp_sampler": -2.942016839981079,
+   "lp_train": -3.6609721183776855,
+   "token": "###",
+   "before": "To determine the length of the line formed by arranging smaller cubes, follow these steps:\n\n",
+   "after": " **1. Calculate the Volume of the Large Cube**\n\n",
+   "sampler_top": [
+    [
+     "1",
+     -0.067
+    ],
+    [
+     "###",
+     -2.942
+    ],
+    [
+     "**",
+     -4.442
+    ],
+    [
+     "---\n\n",
+     -9.192
+    ]
+   ],
+   "train_top": [
+    [
+     "1",
+     -0.036
+    ],
+    [
+     "###",
+     -3.661
+    ],
+    [
+     "**",
+     -4.661
+    ],
+    [
+     "---\n\n",
+     -9.786
+    ]
+   ]
+  },
+  {
+   "sample": 10,
+   "pos": 611,
+   "len": 620,
+   "d": -0.7182292938232422,
+   "lp_sampler": -3.6878018379211426,
+   "lp_train": -4.406031131744385,
+   "token": "[\\",
+   "before": "   \\[\n   2.5\n   \\]\n   \n   Hence, the smallest integer divisor is indeed **392**.\n\nThus, the smallest divisor \\( d \\) is:\n\n\\",
+   "after": "boxed{392}\\]<|endoftext|>",
+   "sampler_top": [
+    [
+     "[\n",
+     -0.063
+    ],
+    [
+     "[\\",
+     -3.688
+    ],
+    [
+     "(\\",
+     -3.688
+    ],
+    [
+     "boxed",
+     -4.563
+    ]
+   ],
+   "train_top": [
+    [
+     "[\n",
+     -0.031
+    ],
+    [
+     "[\\",
+     -4.406
+    ],
+    [
+     "(\\",
+     -4.531
+    ],
+    [
+     "boxed",
+     -4.906
+    ]
+   ]
+  },
+  {
+   "sample": 23,
+   "pos": 806,
+   "len": 1048,
+   "d": -0.7177596092224121,
+   "lp_sampler": -2.813661575317383,
+   "lp_train": -3.531421184539795,
+   "token": "0",
+   "before": " The initial vertical momentum, along with the components after the explosion, should be conserved. Thus,\n\n  \\[\n  (m)\\times(10) + (2m) \\times (",
+   "after": ") = (m) \\times (0) +",
+   "sampler_top": [
+    [
+     "v",
+     -0.064
+    ],
+    [
+     "0",
+     -2.814
+    ],
+    [
+     " v",
+     -7.314
+    ],
+    [
+     "V",
+     -7.314
+    ]
+   ],
+   "train_top": [
+    [
+     "v",
+     -0.031
+    ],
+    [
+     "0",
+     -3.531
+    ],
+    [
+     "V",
+     -7.281
+    ],
+    [
+     " v",
+     -7.281
+    ]
+   ]
+  },
+  {
+   "sample": 183,
+   "pos": 776,
+   "len": 1668,
+   "d": 0.7172935009002686,
+   "lp_sampler": -3.5309901237487793,
+   "lp_train": -2.8136966228485107,
+   "token": "/",
+   "before": " equations, we can calculate the ratios between the speeds:\n\n\\[\n\\frac{v_2}{v_1} = \\frac{\\frac{105}{4}}{\\frac{D",
+   "after": "2}{t_{1,\\text{half}}}},",
+   "sampler_top": [
+    [
+     "}{",
+     -0.031
+    ],
+    [
+     "/",
+     -3.531
+    ],
+    [
+     " /",
+     -7.031
+    ],
+    [
+     "}",
+     -8.656
+    ]
+   ],
+   "train_top": [
+    [
+     "}{",
+     -0.064
+    ],
+    [
+     "/",
+     -2.814
+    ],
+    [
+     " /",
+     -6.564
+    ],
+    [
+     "}",
+     -8.939
+    ]
+   ]
+  },
+  {
+   "sample": 65,
+   "pos": 448,
+   "len": 1288,
+   "d": -0.714379072189331,
+   "lp_sampler": -3.2901413440704346,
+   "lp_train": -4.004520416259766,
+   "token": " f",
+   "before": "#### **Case 2: \\( n \\) is odd.**\n\nIf \\( n \\) is odd, then \\( (-a)^{n} = -a^{n} \\).\n\nLet \\(",
+   "after": "(x) = x^{n} + (2 +",
+   "sampler_top": [
+    [
+     " x",
+     -0.79
+    ],
+    [
+     " k",
+     -0.79
+    ],
+    [
+     " f",
+     -3.29
+    ],
+    [
+     " n",
+     -3.79
+    ]
+   ],
+   "train_top": [
+    [
+     " k",
+     -0.755
+    ],
+    [
+     " x",
+     -0.755
+    ],
+    [
+     " f",
+     -4.005
+    ],
+    [
+     " n",
+     -4.005
+    ]
+   ]
+  },
+  {
+   "sample": 176,
+   "pos": 618,
+   "len": 2965,
+   "d": -0.7116532325744629,
+   "lp_sampler": -2.7376303672790527,
+   "lp_train": -3.4492835998535156,
+   "token": ":\n\n",
+   "before": " on the ellipse such that \\( |AD| = |BD| \\), i.e., \\( D \\) is equidistant from \\( A \\) and \\( B \\).\n\nWe need to determine",
+   "after": "- **Does the area** of \\( \\triangle A",
+   "sampler_top": [
+    [
+     " if",
+     -0.238
+    ],
+    [
+     " whether",
+     -1.988
+    ],
+    [
+     ":\n\n",
+     -2.738
+    ],
+    [
+     " **",
+     -4.988
+    ]
+   ],
+   "train_top": [
+    [
+     " if",
+     -0.199
+    ],
+    [
+     " whether",
+     -1.949
+    ],
+    [
+     ":\n\n",
+     -3.449
+    ],
+    [
+     " **",
+     -5.449
+    ]
+   ]
+  },
+  {
+   "sample": 43,
+   "pos": 1199,
+   "len": 1355,
+   "d": -0.7114636898040771,
+   "lp_sampler": -3.32716965675354,
+   "lp_train": -4.038633346557617,
+   "token": "(k",
+   "before": "4k+3) =2(k+1)-((2k+1) \\Rightarrow 2k + 2 - (2k + 1) = 1 \\Rightarrow (2",
+   "after": "+1)) = 2k + 2\n",
+   "sampler_top": [
+    [
+     "k",
+     -0.077
+    ],
+    [
+     "(k",
+     -3.327
+    ],
+    [
+     "(",
+     -3.577
+    ],
+    [
+     " k",
+     -6.077
+    ]
+   ],
+   "train_top": [
+    [
+     "k",
+     -0.039
+    ],
+    [
+     "(k",
+     -4.039
+    ],
+    [
+     "(",
+     -4.289
+    ],
+    [
+     " k",
+     -6.289
+    ]
+   ]
+  },
+  {
+   "sample": 175,
+   "pos": 682,
+   "len": 746,
+   "d": -0.7111063003540039,
+   "lp_sampler": -9.789591789245605,
+   "lp_train": -10.50069808959961,
+   "token": "h",
+   "before": " \\text{height} = 72 \\times s \\implies 72 \\times 6\\sqrt{2}\n\\]\n\nThus, the volume can be calculated as:\n\n\\[\n",
+   "after": " = s\n\\]\n\nPut together, the volume:\n\n",
+   "sampler_top": [
+    [
+     "V",
+     -0.29
+    ],
+    [
+     "7",
+     -1.79
+    ],
+    [
+     "\\",
+     -2.54
+    ],
+    [
+     " V",
+     -6.915
+    ]
+   ],
+   "train_top": [
+    [
+     "V",
+     -0.251
+    ],
+    [
+     "7",
+     -2.001
+    ],
+    [
+     "\\",
+     -2.501
+    ],
+    [
+     " V",
+     -7.001
+    ]
+   ]
+  },
+  {
+   "sample": 28,
+   "pos": 279,
+   "len": 403,
+   "d": -0.7083883285522461,
+   "lp_sampler": -2.5801188945770264,
+   "lp_train": -3.2885072231292725,
+   "token": " Conclusion",
+   "before": " small primes, both **7** and **17** are prime numbers. Hence, the **prime factors** of **119** are **7** and **17**.\n\n###",
+   "after": "\n\nThe integer **119** is a multiple",
+   "sampler_top": [
+    [
+     " Step",
+     -0.08
+    ],
+    [
+     " Conclusion",
+     -2.58
+    ],
+    [
+     " Final",
+     -7.08
+    ],
+    [
+     " Summary",
+     -8.705
+    ]
+   ],
+   "train_top": [
+    [
+     " Step",
+     -0.039
+    ],
+    [
+     " Conclusion",
+     -3.289
+    ],
+    [
+     " Final",
+     -8.039
+    ],
+    [
+     " Summary",
+     -9.789
+    ]
+   ]
+  },
+  {
+   "sample": 57,
+   "pos": 704,
+   "len": 1276,
+   "d": -0.7066037654876709,
+   "lp_sampler": -3.342050790786743,
+   "lp_train": -4.048654556274414,
+   "token": "We",
+   "before": "{b}| = 1\\) (magnitude of \\(\\overrightarrow{b}\\))\n- \\(|\\overrightarrow{a} + \\overrightarrow{b}| = \\sqrt{3}\\)\n\n",
+   "after": " know the formula for the magnitude of the sum of two",
+   "sampler_top": [
+    [
+     "**",
+     -0.092
+    ],
+    [
+     "We",
+     -3.342
+    ],
+    [
+     "---\n\n",
+     -3.592
+    ],
+    [
+     "###",
+     -4.842
+    ]
+   ],
+   "train_top": [
+    [
+     "**",
+     -0.049
+    ],
+    [
+     "We",
+     -4.049
+    ],
+    [
+     "---\n\n",
+     -4.549
+    ],
+    [
+     "###",
+     -4.799
+    ]
+   ]
+  },
+  {
+   "sample": 235,
+   "pos": 3901,
+   "len": 4096,
+   "d": -0.705869197845459,
+   "lp_sampler": -2.5874812602996826,
+   "lp_train": -3.2933504581451416,
+   "token": " follows",
+   "before": "{\\alpha}\\) are the roots of the equation:\n\\[\nf(x) = \\frac{1}{4} + \\cos{\\theta}\n\\]\nThe given equation can be reorganized as",
+   "after": ":\n\\[\nx^2 - 2\\cos",
+   "sampler_top": [
+    [
+     ":\n",
+     -0.087
+    ],
+    [
+     " follows",
+     -2.587
+    ],
+    [
+     ":\n\n",
+     -5.587
+    ],
+    [
+     " a",
+     -6.337
+    ]
+   ],
+   "train_top": [
+    [
+     ":\n",
+     -0.043
+    ],
+    [
+     " follows",
+     -3.293
+    ],
+    [
+     ":\n\n",
+     -6.043
+    ],
+    [
+     " a",
+     -6.793
+    ]
+   ]
+  },
+  {
+   "sample": 146,
+   "pos": 1181,
+   "len": 1734,
+   "d": -0.7058315277099609,
+   "lp_sampler": -5.805455207824707,
+   "lp_train": -6.511286735534668,
+   "token": " B",
+   "before": " the same height as the height \\( h \\) of the cone, ensuring the maximized volume. Using the relation for an inscribed sphere, its radius \\( r = \\frac{1/2",
+   "after": " h}{A + \\sqrt{A𝐴^{2",
+   "sampler_top": [
+    [
+     " \\",
+     -0.555
+    ],
+    [
+     "}{",
+     -2.68
+    ],
+    [
+     " (",
+     -3.055
+    ],
+    [
+     " R",
+     -3.055
+    ]
+   ],
+   "train_top": [
+    [
+     " \\",
+     -0.511
+    ],
+    [
+     "}{",
+     -2.636
+    ],
+    [
+     " R",
+     -3.011
+    ],
+    [
+     " (",
+     -3.136
+    ]
+   ]
+  },
+  {
+   "sample": 48,
+   "pos": 45,
+   "len": 679,
+   "d": -0.7056865692138672,
+   "lp_sampler": -3.0851998329162598,
+   "lp_train": -3.790886402130127,
+   "token": " large",
+   "before": " of the area of the 2020th square, let's break down the problem step by step.\n\n1. **Total Area Calculation:**\n   \n   - Let the side length of the",
+   "after": " square be \\( n \\).\n   - Therefore, its",
+   "sampler_top": [
+    [
+     " original",
+     -0.085
+    ],
+    [
+     " large",
+     -3.085
+    ],
+    [
+     " **",
+     -3.585
+    ],
+    [
+     " larger",
+     -6.085
+    ]
+   ],
+   "train_top": [
+    [
+     " original",
+     -0.041
+    ],
+    [
+     " large",
+     -3.791
+    ],
+    [
+     " **",
+     -4.291
+    ],
+    [
+     " larger",
+     -6.666
+    ]
+   ]
+  },
+  {
+   "sample": 172,
+   "pos": 1358,
+   "len": 1943,
+   "d": -0.7053494453430176,
+   "lp_sampler": -5.0541887283325195,
+   "lp_train": -5.759538173675537,
+   "token": " base",
+   "before": "}^2.\n\\]\n### Step 3: Find the height \\(h\\)\n\nGiven each lateral edge = \\(s = 6\\sqrt{2}\\):\nThe height \\(h\\),",
+   "after": " sides and the right triangle formed look like:\n\n\\[\n",
+   "sampler_top": [
+    [
+     " the",
+     -1.179
+    ],
+    [
+     " can",
+     -1.804
+    ],
+    [
+     " when",
+     -2.929
+    ],
+    [
+     " using",
+     -3.054
+    ]
+   ],
+   "train_top": [
+    [
+     " the",
+     -1.385
+    ],
+    [
+     " can",
+     -1.635
+    ],
+    [
+     " when",
+     -2.885
+    ],
+    [
+     " using",
+     -2.885
+    ]
+   ]
+  },
+  {
+   "sample": 160,
+   "pos": 357,
+   "len": 2201,
+   "d": -0.7052059173583984,
+   "lp_sampler": -2.589707136154175,
+   "lp_train": -3.2949130535125732,
+   "token": "begin",
+   "before": "5, \\\\\ne + a &= (n+2) + (n+4) = 2n + 6.\n\\end{align*}\n\\]\n\nTherefore, \n\n\\[\n\\",
+   "after": "{align*}\n\\text{LHS} &=",
+   "sampler_top": [
+    [
+     "text",
+     -0.09
+    ],
+    [
+     "begin",
+     -2.59
+    ],
+    [
+     "mathrm",
+     -4.84
+    ],
+    [
+     "operator",
+     -6.965
+    ]
+   ],
+   "train_top": [
+    [
+     "text",
+     -0.045
+    ],
+    [
+     "begin",
+     -3.295
+    ],
+    [
+     "mathrm",
+     -5.295
+    ],
+    [
+     "operator",
+     -7.42
+    ]
+   ]
+  },
+  {
+   "sample": 77,
+   "pos": 511,
+   "len": 1313,
+   "d": 0.7051992416381836,
+   "lp_sampler": -3.1711044311523438,
+   "lp_train": -2.46590518951416,
+   "token": "###",
+   "before": "0\n\\end{pmatrix}\n\\]\n\nHere, the Jacobian matrix is the zero matrix, and the **linearization** method is inconclusive because the eigenvalues cannot be determined directly.\n\n",
+   "after": " Step 3: Investigate the Behavior in Higher Orders",
+   "sampler_top": [
+    [
+     "---\n\n",
+     -0.046
+    ],
+    [
+     "###",
+     -3.171
+    ],
+    [
+     "---\n",
+     -7.546
+    ],
+    [
+     "Assistant",
+     -7.671
+    ]
+   ],
+   "train_top": [
+    [
+     "---\n\n",
+     -0.091
+    ],
+    [
+     "###",
+     -2.466
+    ],
+    [
+     "---\n",
+     -7.966
+    ],
+    [
+     "---",
+     -8.341
+    ]
+   ]
+  },
+  {
+   "sample": 238,
+   "pos": 283,
+   "len": 636,
+   "d": -0.703773021697998,
+   "lp_sampler": -1.623464822769165,
+   "lp_train": -2.327237844467163,
+   "token": " N",
+   "before": " we want at least 6000 instances where some distance \\( d \\) occurs.\n\n### Applying the Pigeonhole Principle\n\nThe **pigeonhole principle** states that if \\(",
+   "after": " \\) items are put into \\( k \\) containers",
+   "sampler_top": [
+    [
+     " n",
+     -0.623
+    ],
+    [
+     " N",
+     -1.623
+    ],
+    [
+     " k",
+     -1.998
+    ],
+    [
+     " m",
+     -2.373
+    ]
+   ],
+   "train_top": [
+    [
+     " n",
+     -0.327
+    ],
+    [
+     " N",
+     -2.327
+    ],
+    [
+     " k",
+     -2.452
+    ],
+    [
+     " m",
+     -2.577
+    ]
+   ]
+  },
+  {
+   "sample": 225,
+   "pos": 73,
+   "len": 1233,
+   "d": -0.7031779289245605,
+   "lp_sampler": -6.100286483764648,
+   "lp_train": -6.803464412689209,
+   "token": " both",
+   "before": " Details:**\n   \n   - There are **14 terms** in the sequence.\n   - The house numbers range from **500 to 599**.\n   - The sequence has",
+   "after": " **even and odd numbers alternating**: **7 even terms",
+   "sampler_top": [
+    [
+     " **",
+     -0.1
+    ],
+    [
+     " an",
+     -2.85
+    ],
+    [
+     " exactly",
+     -4.1
+    ],
+    [
+     ":\n",
+     -4.35
+    ]
+   ],
+   "train_top": [
+    [
+     " **",
+     -0.053
+    ],
+    [
+     " an",
+     -3.553
+    ],
+    [
+     " exactly",
+     -4.553
+    ],
+    [
+     ":\n",
+     -4.803
+    ]
+   ]
+  },
+  {
+   "sample": 15,
+   "pos": 533,
+   "len": 1060,
+   "d": -0.7006711959838867,
+   "lp_sampler": -2.858287811279297,
+   "lp_train": -3.5589590072631836,
+   "token": " for",
+   "before": "   \\]\n   \\[\n   \\left(x - \\frac{1}{15}\\right) \\times 70 = D\n   \\]\n\n7. **Solving the Equations",
+   "after": " \\( x \\):**\n   \n   Set them equal to",
+   "sampler_top": [
+    [
+     ":",
+     -0.108
+    ],
+    [
+     " for",
+     -2.858
+    ],
+    [
+     " Sim",
+     -4.358
+    ],
+    [
+     " Equ",
+     -4.483
+    ]
+   ],
+   "train_top": [
+    [
+     ":",
+     -0.059
+    ],
+    [
+     " for",
+     -3.559
+    ],
+    [
+     " Sim",
+     -4.934
+    ],
+    [
+     " Equ",
+     -4.934
+    ]
+   ]
+  }
+ ]
+}

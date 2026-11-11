@@ -1,0 +1,58 @@
+# Score sampled responses with the validation scorer (math_verify math_metric, boxed GT, 1 s timeout -> 0).
+import glob, json, os, pickle, signal, sys
+from multiprocessing import Pool
+
+
+class _Timeout(Exception):
+    pass
+
+
+def _alarm(signum, frame):
+    raise _Timeout()
+
+
+_verify = None
+
+
+def _init():
+    global _verify
+    from math_verify.metric import math_metric
+    from math_verify.parser import ExprExtractionConfig, LatexExtractionConfig
+    _verify = math_metric(gold_extraction_target=(LatexExtractionConfig(),), pred_extraction_target=(ExprExtractionConfig(), LatexExtractionConfig()))
+    signal.signal(signal.SIGALRM, _alarm)
+
+
+def _score(args):
+    text, gt = args
+    signal.alarm(1)
+    try:
+        s, _ = _verify([f"\\boxed{{{gt}}}"], [text])
+        return float(s)
+    except Exception:
+        return 0.0
+    finally:
+        signal.alarm(0)
+
+
+def main():
+    out_dir = sys.argv[1]
+    with Pool(96, initializer=_init) as pool:
+        for f in sorted(glob.glob(f"{out_dir}/*.pkl")):
+            dst = f.replace(".pkl", ".scores.json")
+            if os.path.exists(dst):
+                continue
+            data = pickle.load(open(f, "rb"))
+            flat = [(t, r["gt"]) for r in data for t in r["texts"]]
+            scores = pool.map(_score, flat, chunksize=64)
+            k, res = 0, []
+            for r in data:
+                n = len(r["texts"])
+                res.append({"set": r["set"], "idx": r["idx"], "n": n, "correct": int(sum(s > 0.5 for s in scores[k:k + n])),
+                            "mean_len": sum(r["lens"]) / n, "clip": sum(l >= 4096 for l in r["lens"]) / n})
+                k += n
+            json.dump(res, open(dst, "w"))
+            print("scored", os.path.basename(f), sum(x["correct"] for x in res) / sum(x["n"] for x in res), flush=True)
+
+
+if __name__ == "__main__":
+    main()

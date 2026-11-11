@@ -1,0 +1,124 @@
+diff --git a/aiter/jit/core.py b/aiter/jit/core.py
+index 8f8a73fd0..e672a7b31 100644
+--- a/aiter/jit/core.py
++++ b/aiter/jit/core.py
+@@ -159,7 +159,7 @@ def hip_flag_checker(flag_hip: str):
+ 
+ def check_and_set_ninja_worker():
+     max_num_jobs_cores = int(max(1, os.cpu_count() * 0.8))
+-    if int(os.environ.get("MAX_JOBS", "1")) < max_num_jobs_cores:
++    if "MAX_JOBS" not in os.environ and int(os.environ.get("MAX_JOBS", "1")) < max_num_jobs_cores:
+         import psutil
+ 
+         # calculate the maximum allowed NUM_JOBS based on free memory
+@@ -277,7 +277,7 @@ def build_module(
+ 
+         sources = rename_cpp_to_cu(srcs, src_dir)
+ 
+-        flags_cc = ["-O3", "-std=c++17"]
++        flags_cc = ["-O3", "-std=c++20"]
+         flags_hip = [
+             "-DLEGACY_HIPBLAS_DIRECT",
+             "-DUSE_PROF_API=1",
+@@ -581,7 +581,7 @@ def compile_ops(
+                         "Optional": Optional,
+                         "torch": torch,
+                     }
+-                    exec(f"from aiter import*\ndef {doc_str}: pass", namespace)
++                    exec(f"import typing\nfrom aiter import*\ndef {doc_str}: pass", namespace)
+                     foo = namespace[doc_str.split("(")[0]]
+                     sig = inspect.signature(foo)
+                     func.__signature__ = sig
+@@ -607,7 +607,7 @@ def compile_ops(
+                                 raise TypeError(
+                                     f"{el} needs to be List[{sub_t}] but got {arg}"
+                                 )
+-                        elif origin is typing.Union:
++                        elif origin is typing.Union or str(origin) == "<class 'types.UnionType'>":  # pybind11>=3 emits X | Y
+                             if arg is not None and not isinstance(arg, sub_t):
+                                 raise TypeError(
+                                     f"{el} needs to be Optional[{sub_t}] but got {arg}"
+diff --git a/aiter/jit/utils/cpp_extension.py b/aiter/jit/utils/cpp_extension.py
+index 0e5c12e4a..56bb4c38d 100644
+--- a/aiter/jit/utils/cpp_extension.py
++++ b/aiter/jit/utils/cpp_extension.py
+@@ -491,7 +491,7 @@ class BuildExtension(build_ext):
+                 "/{}:" if self.compiler.compiler_type == "msvc" else "-{}="
+             )
+             cpp_flag_prefix = cpp_format_prefix.format("std")
+-            cpp_flag = cpp_flag_prefix + "c++17"
++            cpp_flag = cpp_flag_prefix + "c++20"
+             if not any(flag.startswith(cpp_flag_prefix) for flag in cflags):
+                 cflags.append(cpp_flag)
+ 
+@@ -1083,7 +1083,7 @@ def _get_pybind11_abi_build_flags():
+ 
+     abi_cflags = []
+     for pname in ["COMPILER_TYPE", "STDLIB", "BUILD_ABI"]:
+-        pval = getattr(torch._C, f"_PYBIND11_{pname}")
++        pval = getattr(torch._C, f"_PYBIND11_{pname}", None)
+         if pval is not None:
+             abi_cflags.append(f'-DPYBIND11_{pname}=\\"{pval}\\"')
+     return abi_cflags
+@@ -1569,7 +1569,7 @@ def _write_ninja_file_to_build_library(
+     common_cflags += [f"-I{shlex.quote(include)}" for include in user_includes]
+     common_cflags += [f"-isystem {shlex.quote(include)}" for include in system_includes]
+ 
+-    cflags = common_cflags + ["-fPIC", "-std=c++17"] + extra_cflags
++    cflags = common_cflags + ["-fPIC", "-std=c++20"] + extra_cflags
+ 
+     if with_cuda and IS_HIP_EXTENSION:
+         cuda_flags = ["-DWITH_HIP"] + cflags + COMMON_HIP_FLAGS + COMMON_HIPCC_FLAGS
+diff --git a/aiter/ops/mha.py b/aiter/ops/mha.py
+index 44bbf60cd..5e9ddf03d 100644
+--- a/aiter/ops/mha.py
++++ b/aiter/ops/mha.py
+@@ -670,7 +670,7 @@ class FlashAttnFunc(torch.autograd.Function):
+             window_size_right=int(window_size[1]),
+             bias=bias,
+             alibi_slopes=alibi_slopes,
+-            return_lse=return_lse,
++            return_lse=return_lse or is_grad,  # bwd needs softmax_lse; without it bwd reads a null ptr
+             return_softmax=return_softmax and dropout_p > 0,
+         )
+         if is_grad:
+@@ -1258,7 +1258,7 @@ class FlashAttnVarlenFunc(torch.autograd.Function):
+             window_size_right=window_size[1],
+             bias=bias,
+             alibi_slopes=alibi_slopes,
+-            return_lse=return_lse,
++            return_lse=return_lse or is_grad,  # bwd needs softmax_lse; without it bwd reads a null ptr
+             return_softmax=return_softmax and dropout_p > 0,
+             block_table=block_table,
+             out=out,
+diff --git a/csrc/cpp_itfs/utils.py b/csrc/cpp_itfs/utils.py
+index 315e3c324..e63d813fa 100644
+--- a/csrc/cpp_itfs/utils.py
++++ b/csrc/cpp_itfs/utils.py
+@@ -20,7 +20,7 @@ if os.path.exists(os.path.join(AITER_CORE_DIR, "aiter_meta")):
+     AITER_CORE_DIR = os.path.join(AITER_CORE_DIR, "aiter_meta")
+ DEFAULT_GPU_ARCH = (
+     subprocess.run(
+-        "/opt/rocm/llvm/bin/amdgpu-arch", shell=True, capture_output=True, text=True
++        os.environ.get("ROCM_PATH", "/opt/rocm") + "/llvm/bin/amdgpu-arch", shell=True, capture_output=True, text=True
+     )
+     .stdout.strip()
+     .split("\n")[0]
+@@ -88,7 +88,7 @@ def mp_lock(
+ 
+ def get_hip_version():
+     version = subprocess.run(
+-        "/opt/rocm/bin/hipconfig --version", shell=True, capture_output=True, text=True
++        os.environ.get("ROCM_PATH", "/opt/rocm") + "/bin/hipconfig --version", shell=True, capture_output=True, text=True
+     )
+     return parse(version.stdout.split()[-1].rstrip("-").replace("-", "+"))
+ 
+@@ -190,7 +190,7 @@ def compile_lib(src_file, folder, includes=None, sources=None, cxxflags=None):
+                 "-mllvm -amdgpu-early-inline-all=true",
+                 "-mllvm -amdgpu-function-calls=false",
+             ]
+-        if hip_version > Version("6.2.41133"):
++        if hip_version > Version("6.2.41133") and os.environ.get("AITER_COERCE_ILLEGAL_TYPES", "0") == "1":  # flag removed in newer LLVM
+             cxxflags += ["-mllvm -amdgpu-coerce-illegal-types=1"]
+         archs = validate_and_update_archs()
+         cxxflags += [f"--offload-arch={arch}" for arch in archs]

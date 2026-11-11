@@ -1,0 +1,376 @@
+INFO 10-29 09:41:57 [__init__.py:216] Automatically detected platform rocm.
+example prompt:
+ <|im_start|>user
+Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$
+Please reason step by step, and put your final answer within \boxed{{}}.<|im_end|>
+<|im_start|>assistant
+
+INFO 10-29 09:41:59 [utils.py:233] non-default args: {'dtype': 'bfloat16', 'max_model_len': 3072, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.35, 'disable_log_stats': True, 'enforce_eager': True, 'model': 'Qwen/Qwen3-4B-Base'}
+INFO 10-29 09:41:59 [model.py:547] Resolved architecture: Qwen3ForCausalLM
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO 10-29 09:41:59 [model.py:1510] Using max model len 3072
+:3:rocdevice.cpp            :478 : 638342567165 us:  Initalizing runtime stack, Enumerated GPU agents = 1
+:3:rocdevice.cpp            :215 : 638342567251 us:  Numa selects cpu agent[1]=0x1cc6c890(fine=0x1963e480,coarse=0x1cca07e0) for gpu agent=0x1bf11940 CPU<->GPU XGMI=0
+:3:comgrctx.cpp             :88  : 638342567291 us:  Loaded COMGR library version 3.5.
+:3:rocdevice.cpp            :1734: 638342567412 us:  addressableNumVGPRs=512, totalNumVGPRs=512, vGPRAllocGranule=8, availableRegistersPerCU_=131072
+:3:rocdevice.cpp            :1756: 638342567426 us:  sgprAllocGranule=16, sgprTrapHandlerReserve=16
+:3:rocdevice.cpp            :1761: 638342567431 us:  imageSupport=0
+:3:rocdevice.cpp            :1808: 638342567433 us:  Gfx Major/Minor/Stepping: 9/5/0, Device ID: 0x75a3
+:3:rocdevice.cpp            :1809: 638342567434 us:  Using dev kernel arg wa = 2
+:3:rocdevice.cpp            :1811: 638342567435 us:  HMM support: 0, XNACK: 0, Direct host access: 0
+:3:rocdevice.cpp            :1813: 638342567436 us:  Max SDMA Read Mask: 0xffff, Max SDMA Write Mask: 0xffff
+:3:device.cpp               :891 : 638342568232 us:  ROCr backend initialized
+:3:runtime.cpp              :70  : 638342568241 us:  ROCclr version: 7da43026
+:3:hip_context.cpp          :42  : 638342568243 us:  HIP Version: 7.16.26385, Direct Dispatch: 1
+:3:os_posix.cpp             :1048: 638342568250 us:  Runtime Library Path: /usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+:3:hip_device_runtime.cpp   :713 : 638342584440 us:  [32m hipGetDeviceCount ( 0x7ffc7af40570 ) [0m
+:3:hip_device_runtime.cpp   :715 : 638342584449 us:  hipGetDeviceCount: Returned hipSuccess : 
+:3:hip_device.cpp           :832 : 638342584461 us:  [32m hipGetDevicePropertiesR0600 ( 0x1bc57170, 0 ) [0m
+:3:hip_device.cpp           :834 : 638342584464 us:  hipGetDevicePropertiesR0600: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :713 : 638342584472 us:  [32m hipGetDeviceCount ( 0x7ffc7af4039c ) [0m
+:3:hip_device_runtime.cpp   :715 : 638342584473 us:  hipGetDeviceCount: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :713 : 638342584519 us:  [32m hipGetDeviceCount ( 0x7ffc7af4052c ) [0m
+:3:hip_device_runtime.cpp   :715 : 638342584520 us:  hipGetDeviceCount: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638342584540 us:  [32m hipGetDevice ( 0x7ffc7af3ffdc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638342584542 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638342584972 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7ffc7af3fff4, 0x7ffc7af3fff8 ) [0m
+:3:hip_context.cpp          :350 : 638342584975 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638342584978 us:  [32m hipGetDevice ( 0x7ffc7af3fffc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638342584979 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638342584980 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7ffc7af40014, 0x7ffc7af40018 ) [0m
+:3:hip_context.cpp          :350 : 638342584982 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638342584989 us:  [32m hipGetDevice ( 0x7ffc7af4032c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638342584990 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638342585012 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7ffc7af40344, 0x7ffc7af40348 ) [0m
+:3:hip_context.cpp          :350 : 638342585014 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device.cpp           :832 : 638342585451 us:  [32m hipGetDevicePropertiesR0600 ( 0x7ffc7af3fc20, 0 ) [0m
+:3:hip_device.cpp           :834 : 638342585453 us:  hipGetDevicePropertiesR0600: Returned hipSuccess : 
+INFO 10-29 09:42:00 [scheduler.py:205] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 10-29 09:42:00 [__init__.py:381] Cudagraph is disabled under eager mode
+WARNING 10-29 09:42:01 [__init__.py:3036] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+INFO 10-29 09:42:03 [__init__.py:216] Automatically detected platform rocm.
+[1;36m(EngineCore_DP0 pid=51283)[0;0m INFO 10-29 09:42:04 [core.py:644] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=51283)[0;0m INFO 10-29 09:42:04 [core.py:77] Initializing a V1 LLM engine (v0.11.1.dev0+gb8b302cde.d20261029) with config: model='Qwen/Qwen3-4B-Base', speculative_config=None, tokenizer='Qwen/Qwen3-4B-Base', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=3072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=Qwen/Qwen3-4B-Base, enable_prefix_caching=True, chunked_prefill_enabled=True, pooler_config=None, compilation_config={"level":0,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":null,"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":0,"use_cudagraph":true,"cudagraph_num_of_warmups":0,"cudagraph_capture_sizes":[],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"use_inductor_graph_partition":false,"pass_config":{},"max_capture_size":0,"local_cache_dir":null}
+:3:rocdevice.cpp            :478 : 638346855732 us:  Initalizing runtime stack, Enumerated GPU agents = 1
+:3:rocdevice.cpp            :215 : 638346856016 us:  Numa selects cpu agent[1]=0x383c92e0(fine=0x35978450,coarse=0x38411e70) for gpu agent=0x388dbd10 CPU<->GPU XGMI=0
+:3:comgrctx.cpp             :88  : 638346856048 us:  Loaded COMGR library version 3.5.
+:3:rocdevice.cpp            :1734: 638346856134 us:  addressableNumVGPRs=512, totalNumVGPRs=512, vGPRAllocGranule=8, availableRegistersPerCU_=131072
+:3:rocdevice.cpp            :1756: 638346856148 us:  sgprAllocGranule=16, sgprTrapHandlerReserve=16
+:3:rocdevice.cpp            :1761: 638346856154 us:  imageSupport=0
+:3:rocdevice.cpp            :1808: 638346856156 us:  Gfx Major/Minor/Stepping: 9/5/0, Device ID: 0x75a3
+:3:rocdevice.cpp            :1809: 638346856157 us:  Using dev kernel arg wa = 2
+:3:rocdevice.cpp            :1811: 638346856158 us:  HMM support: 0, XNACK: 0, Direct host access: 0
+:3:rocdevice.cpp            :1813: 638346856159 us:  Max SDMA Read Mask: 0xffff, Max SDMA Write Mask: 0xffff
+:3:device.cpp               :891 : 638346856937 us:  ROCr backend initialized
+:3:runtime.cpp              :70  : 638346856940 us:  ROCclr version: 7da43026
+:3:hip_context.cpp          :42  : 638346856943 us:  HIP Version: 7.16.26385, Direct Dispatch: 1
+:3:os_posix.cpp             :1048: 638346856948 us:  Runtime Library Path: /usr/local/lib/python3.12/dist-packages/_rocm_sdk_core/lib/libamdhip64.so.7
+:3:hip_device_runtime.cpp   :713 : 638346873490 us:  [32m hipGetDeviceCount ( 0x7fffef975a50 ) [0m
+:3:hip_device_runtime.cpp   :715 : 638346873495 us:  hipGetDeviceCount: Returned hipSuccess : 
+:3:hip_device.cpp           :832 : 638346873506 us:  [32m hipGetDevicePropertiesR0600 ( 0x38ebf810, 0 ) [0m
+:3:hip_device.cpp           :834 : 638346873508 us:  hipGetDevicePropertiesR0600: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :713 : 638346873515 us:  [32m hipGetDeviceCount ( 0x7fffef97587c ) [0m
+:3:hip_device_runtime.cpp   :715 : 638346873516 us:  hipGetDeviceCount: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :713 : 638346873556 us:  [32m hipGetDeviceCount ( 0x7fffef975a0c ) [0m
+:3:hip_device_runtime.cpp   :715 : 638346873557 us:  hipGetDeviceCount: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638346873567 us:  [32m hipGetDevice ( 0x7fffef9754bc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638346873569 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638346873852 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef9754d4, 0x7fffef9754d8 ) [0m
+:3:hip_context.cpp          :350 : 638346873855 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638346873857 us:  [32m hipGetDevice ( 0x7fffef9754dc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638346873858 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638346873859 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef9754f4, 0x7fffef9754f8 ) [0m
+:3:hip_context.cpp          :350 : 638346873860 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638346873866 us:  [32m hipGetDevice ( 0x7fffef97580c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638346873867 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638346873868 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef975824, 0x7fffef975828 ) [0m
+:3:hip_context.cpp          :350 : 638346873869 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device.cpp           :832 : 638346874149 us:  [32m hipGetDevicePropertiesR0600 ( 0x7fffef975100, 0 ) [0m
+:3:hip_device.cpp           :834 : 638346874153 us:  hipGetDevicePropertiesR0600: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :783 : 638347753825 us:  [32m hipSetDevice ( 0 ) [0m
+:3:hip_device_runtime.cpp   :796 : 638347753848 us:  hipSetDevice: Returned hipSuccess : 
+[rank0]:[W1029 09:42:05.806282966 ProcessGroupGloo.cpp:527] Warning: Unable to resolve hostname to a (local) address. Using the loopback address as fallback. Manually set the network interface to bind to with GLOO_SOCKET_IFNAME. (function operator())
+[1;36m(EngineCore_DP0 pid=51283)[0;0m INFO 10-29 09:42:05 [parallel_state.py:1208] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+:3:hip_device_runtime.cpp   :697 : 638347895395 us:  [32m hipGetDevice ( 0x7fffef977fbc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638347895401 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638347895407 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef977fd4, 0x7fffef977fd8 ) [0m
+:3:hip_context.cpp          :350 : 638347895410 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_stream.cpp           :353 : 638347895417 us:  [32m hipDeviceGetStreamPriorityRange ( 0x7fffef977f90, 0x7fffef977fb0 ) [0m
+:3:hip_stream.cpp           :361 : 638347895418 us:  hipDeviceGetStreamPriorityRange: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638347895423 us:  [32m hipGetDevice ( 0x7fffef977f9c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638347895424 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_graph.cpp            :2205: 638347895439 us:  [32m hipStreamGetCaptureInfo_v2 ( char array:<null>, 0x7fffef9781cc, 0x7fffef9781d0, 0x7fffef9781d8, char array:<null>, char array:<null> ) [0m
+:3:hip_graph.cpp            :2207: 638347895442 us:  hipStreamGetCaptureInfo_v2: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348168799 us:  [32m hipGetDevice ( 0x7fffef977d6c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348168844 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348168946 us:  [32m hipGetDevice ( 0x7fffef977d6c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348168948 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348168954 us:  [32m hipGetDevice ( 0x7fffef977a9c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348168955 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_memory.cpp           :1044: 638348168967 us:  [32m hipMemGetInfo ( 0x7fffef977cd0, 0x7fffef977cd8 ) [0m
+:3:hip_memory.cpp           :1046: 638348168980 us:  hipMemGetInfo: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348168982 us:  [32m hipGetDevice ( 0x7fffef977a10 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348168983 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348168992 us:  [32m hipGetDevice ( 0x7fffef977d6c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348168993 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348169181 us:  [32m hipGetDevice ( 0x7fffef9777cc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348169183 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348169187 us:  [32m hipGetDevice ( 0x7fffef9777ac ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348169187 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175835 us:  [32m hipGetDevice ( 0x7fffef97610c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175844 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175848 us:  [32m hipGetDevice ( 0x7fffef975fcc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175849 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175852 us:  [32m hipGetDevice ( 0x7fffef9761ec ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175853 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175859 us:  [32m hipGetDevice ( 0x7fffef976310 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175860 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175861 us:  [32m hipGetDevice ( 0x7fffef976450 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175862 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175888 us:  [32m hipGetDevice ( 0x7fffef97610c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175889 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175890 us:  [32m hipGetDevice ( 0x7fffef975fcc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175891 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175892 us:  [32m hipGetDevice ( 0x7fffef9761ec ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175893 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175894 us:  [32m hipGetDevice ( 0x7fffef976310 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175895 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175896 us:  [32m hipGetDevice ( 0x7fffef976450 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175896 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175919 us:  [32m hipGetDevice ( 0x7fffef9762ac ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175920 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175921 us:  [32m hipGetDevice ( 0x7fffef97616c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175922 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175923 us:  [32m hipGetDevice ( 0x7fffef97638c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175924 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175925 us:  [32m hipGetDevice ( 0x7fffef9764b0 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175925 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175930 us:  [32m hipGetDevice ( 0x7fffef9765f0 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175930 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175934 us:  [32m hipGetDevice ( 0x7fffef9762ac ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175935 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175936 us:  [32m hipGetDevice ( 0x7fffef97616c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175936 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175938 us:  [32m hipGetDevice ( 0x7fffef97638c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175938 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175939 us:  [32m hipGetDevice ( 0x7fffef9764b0 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175940 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175941 us:  [32m hipGetDevice ( 0x7fffef9765f0 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175942 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348175972 us:  [32m hipGetDevice ( 0x7fffef976a7c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175973 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638348175977 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef976a94, 0x7fffef976a98 ) [0m
+:3:hip_context.cpp          :350 : 638348175978 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348175979 us:  [32m hipGetDevice ( 0x7fffef9768bc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348175980 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_memory.cpp           :867 : 638348175988 us:  [32m hipHostMalloc ( 0x7fffef976df8, 4096, 0 ) [0m
+:3:hip_memory.cpp           :873 : 638348176145 us:  hipHostMalloc: Returned hipSuccess : 0x7e1f97a9f000: duration: 157 us
+:3:hip_device_runtime.cpp   :697 : 638348176150 us:  [32m hipGetDevice ( 0x7fffef976b30 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176151 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348176205 us:  [32m hipGetDevice ( 0x7fffef976eec ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176207 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348176209 us:  [32m hipGetDevice ( 0x7fffef976dec ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176210 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348176211 us:  [32m hipGetDevice ( 0x7fffef976eac ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176212 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_error.cpp            :22  : 638348176219 us:  [32m hipGetLastError (  ) [0m
+:3:hip_device_runtime.cpp   :697 : 638348176221 us:  [32m hipGetDevice ( 0x7fffef97619c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176222 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_graph.cpp            :1160: 638348176227 us:  [32m hipStreamIsCapturing ( char array:<null>, 0x7fffef976400 ) [0m
+:3:hip_graph.cpp            :1161: 638348176229 us:  hipStreamIsCapturing: Returned hipSuccess : 
+:3:hip_memory.cpp           :861 : 638348176231 us:  [32m hipMalloc ( 0x7fffef976508, 2097152 ) [0m
+:3:rocdevice.cpp            :2560: 638348176308 us:  Device=0x38980f50, freeMem_ = 0x47fee00000
+:3:hip_memory.cpp           :863 : 638348176311 us:  hipMalloc: Returned hipSuccess : 0x7dfebc400000: duration: 80 us
+:3:hip_device_runtime.cpp   :697 : 638348176321 us:  [32m hipGetDevice ( 0x7fffef977130 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176322 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348176323 us:  [32m hipGetDevice ( 0x7fffef977230 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176323 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348176327 us:  [32m hipGetDevice ( 0x7fffef97727c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176328 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348176367 us:  [32m hipGetDevice ( 0x7fffef977590 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348176368 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183138 us:  [32m hipGetDevice ( 0x7fffef976d9c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183147 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638348183152 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef976db4, 0x7fffef976db8 ) [0m
+:3:hip_context.cpp          :350 : 638348183155 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348183157 us:  [32m hipGetDevice ( 0x7fffef976bdc ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183159 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_memory.cpp           :867 : 638348183162 us:  [32m hipHostMalloc ( 0x7fffef977118, 4096, 0 ) [0m
+:3:hip_memory.cpp           :873 : 638348183243 us:  hipHostMalloc: Returned hipSuccess : 0x7e1ef181d000: duration: 81 us
+:3:hip_device_runtime.cpp   :697 : 638348183246 us:  [32m hipGetDevice ( 0x7fffef976e50 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183247 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183274 us:  [32m hipGetDevice ( 0x7fffef97641c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183276 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638348183278 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef976434, 0x7fffef976438 ) [0m
+:3:hip_context.cpp          :350 : 638348183280 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348183281 us:  [32m hipGetDevice ( 0x7fffef97625c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183282 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_memory.cpp           :867 : 638348183285 us:  [32m hipHostMalloc ( 0x7fffef976798, 1048576, 0 ) [0m
+:3:hip_memory.cpp           :873 : 638348183504 us:  hipHostMalloc: Returned hipSuccess : 0x7dfebc200000: duration: 219 us
+:3:hip_device_runtime.cpp   :697 : 638348183508 us:  [32m hipGetDevice ( 0x7fffef9764d0 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183510 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183554 us:  [32m hipGetDevice ( 0x7fffef975c5c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183556 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183557 us:  [32m hipGetDevice ( 0x7fffef975b1c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183559 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183561 us:  [32m hipGetDevice ( 0x7fffef975d3c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183562 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183570 us:  [32m hipGetDevice ( 0x7fffef975e60 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183571 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183573 us:  [32m hipGetDevice ( 0x7fffef975fa0 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183574 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183585 us:  [32m hipGetDevice ( 0x7fffef9759ac ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183586 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_device_runtime.cpp   :697 : 638348183588 us:  [32m hipGetDevice ( 0x7fffef975b8c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183589 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_context.cpp          :336 : 638348183591 us:  [32m hipDevicePrimaryCtxGetState ( 0, 0x7fffef975ba4, 0x7fffef975ba8 ) [0m
+:3:hip_context.cpp          :350 : 638348183592 us:  hipDevicePrimaryCtxGetState: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348183594 us:  [32m hipGetDevice ( 0x7fffef975b6c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183595 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_graph.cpp            :1160: 638348183600 us:  [32m hipStreamIsCapturing ( char array:<null>, 0x7fffef975d90 ) [0m
+:3:hip_graph.cpp            :1161: 638348183605 us:  hipStreamIsCapturing: Returned hipSuccess : 
+:3:hip_device_runtime.cpp   :697 : 638348183611 us:  [32m hipGetDevice ( 0x7fffef975b6c ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348183612 us:  hipGetDevice: Returned hipSuccess : 0
+:3:hip_memory.cpp           :911 : 638348183619 us:  [32m hipMemcpyWithStream ( 0x7dfebc401000, 0x7dfebc200000, 786432, hipMemcpyHostToDevice, char array:<null> ) [0m
+:3:rocdevice.cpp            :3433: 638348183626 us:  Number of allocated hardware queues with low priority: 0, with normal priority: 0, with high priority: 0, maximum per priority is: 4
+:3:rocdevice.cpp            :3573: 638348245568 us:  Created SWq=0x7e1ef180e000 HWq=0x7dfeb0300000 size 16384 priority 1 cooperative 0 flags 0x0 device_mem_ring_buf 0
+:3:rocdevice.cpp            :3637: 638348245593 us:  acquireQueue refCount: 0x7dfeb0300000 (1) 
+:1:devprogram.cpp           :1357: 638348246327 us:  Error: Failed to compile source (from CL or HIP source to LLVM IR).
+
+:1:rocdevice.cpp            :811 : 638348246341 us:  Couldn't create blit kernels!
+:1:rocvirtual.cpp           :2543: 638348246342 us:  Could not create BlitManager!
+:3:rocdevice.cpp            :3686: 638348246345 us:  releaseQueue refCount:0x7dfeb0300000 (0)
+:1:hip_device.cpp           :35  : 638348246745 us:  Cannot create new Stream object
+:3:hip_memory.cpp           :925 : 638348246751 us:  hipMemcpyWithStream: Returned hipErrorInvalidValue : 
+:3:hip_error.cpp            :22  : 638348246756 us:  [32m hipGetLastError (  ) [0m
+:3:hip_device_runtime.cpp   :697 : 638348247006 us:  [32m hipGetDevice ( 0x7fffef975940 ) [0m
+:3:hip_device_runtime.cpp   :709 : 638348247011 us:  hipGetDevice: Returned hipSuccess : 0
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708] EngineCore failed to start.
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708] Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/engine/core.py", line 699, in run_engine_core
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     engine_core = EngineCoreProc(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/engine/core.py", line 498, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     super().__init__(vllm_config, executor_class, log_stats,
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/engine/core.py", line 83, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.model_executor = executor_class(vllm_config)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/executor/executor_base.py", line 54, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self._init_executor()
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/executor/uniproc_executor.py", line 54, in _init_executor
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.collective_rpc("init_device")
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/executor/uniproc_executor.py", line 83, in collective_rpc
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     return [run_method(self.driver_worker, method, args, kwargs)]
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/utils/__init__.py", line 3122, in run_method
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     return func(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]            ^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/worker/worker_base.py", line 259, in init_device
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.worker.init_device()  # type: ignore
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     ^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/worker/gpu_worker.py", line 201, in init_device
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.model_runner: GPUModelRunner = GPUModelRunner(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                                         ^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/worker/gpu_model_runner.py", line 310, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.input_batch = InputBatch(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                        ^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/worker/gpu_input_batch.py", line 139, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.block_table = MultiGroupBlockTable(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                        ^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/worker/block_table.py", line 167, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     BlockTable(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/worker/block_table.py", line 34, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.block_table = self._make_buffer(max_num_reqs,
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/worker/block_table.py", line 139, in _make_buffer
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     return CpuGpuBuffer(*size,
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]            ^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]   File "/root/work/vllm/vllm/v1/utils.py", line 120, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]     self.gpu = self.cpu.to(device)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708]                ^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708] torch.AcceleratorError: CUDA error: invalid argument
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708] Search for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+[1;36m(EngineCore_DP0 pid=51283)[0;0m ERROR 10-29 09:42:05 [core.py:708] Device-side assertion tracking was not enabled by user.
+[1;36m(EngineCore_DP0 pid=51283)[0;0m Process EngineCore_DP0:
+[1;36m(EngineCore_DP0 pid=51283)[0;0m Traceback (most recent call last):
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.run()
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self._target(*self._args, **self._kwargs)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/engine/core.py", line 712, in run_engine_core
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     raise e
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/engine/core.py", line 699, in run_engine_core
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     engine_core = EngineCoreProc(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/engine/core.py", line 498, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     super().__init__(vllm_config, executor_class, log_stats,
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/engine/core.py", line 83, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.model_executor = executor_class(vllm_config)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/executor/executor_base.py", line 54, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self._init_executor()
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/executor/uniproc_executor.py", line 54, in _init_executor
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.collective_rpc("init_device")
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/executor/uniproc_executor.py", line 83, in collective_rpc
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     return [run_method(self.driver_worker, method, args, kwargs)]
+[1;36m(EngineCore_DP0 pid=51283)[0;0m             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/utils/__init__.py", line 3122, in run_method
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     return func(*args, **kwargs)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m            ^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/worker/worker_base.py", line 259, in init_device
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.worker.init_device()  # type: ignore
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     ^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/worker/gpu_worker.py", line 201, in init_device
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.model_runner: GPUModelRunner = GPUModelRunner(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                                         ^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/worker/gpu_model_runner.py", line 310, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.input_batch = InputBatch(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                        ^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/worker/gpu_input_batch.py", line 139, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.block_table = MultiGroupBlockTable(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                        ^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/worker/block_table.py", line 167, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     BlockTable(
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/worker/block_table.py", line 34, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.block_table = self._make_buffer(max_num_reqs,
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/worker/block_table.py", line 139, in _make_buffer
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     return CpuGpuBuffer(*size,
+[1;36m(EngineCore_DP0 pid=51283)[0;0m            ^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m   File "/root/work/vllm/vllm/v1/utils.py", line 120, in __init__
+[1;36m(EngineCore_DP0 pid=51283)[0;0m     self.gpu = self.cpu.to(device)
+[1;36m(EngineCore_DP0 pid=51283)[0;0m                ^^^^^^^^^^^^^^^^^^^
+[1;36m(EngineCore_DP0 pid=51283)[0;0m torch.AcceleratorError: CUDA error: invalid argument
+[1;36m(EngineCore_DP0 pid=51283)[0;0m Search for `hipErrorInvalidValue' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+[1;36m(EngineCore_DP0 pid=51283)[0;0m Device-side assertion tracking was not enabled by user.
+:3:runtime.cpp              :114 : 638349520122 us:  Begin runtime teardown
+Traceback (most recent call last):
+  File "/root/work/run/standalone_eval.py", line 33, in <module>
+    main()
+  File "/root/work/run/standalone_eval.py", line 16, in main
+    llm = LLM(model=model, dtype="bfloat16", gpu_memory_utilization=float(os.environ.get("UTIL", "0.35")),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/vllm/vllm/entrypoints/llm.py", line 297, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/vllm/vllm/v1/engine/llm_engine.py", line 177, in from_engine_args
+    return cls(vllm_config=vllm_config,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/vllm/vllm/v1/engine/llm_engine.py", line 114, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/vllm/vllm/v1/engine/core_client.py", line 80, in make_client
+    return SyncMPClient(vllm_config, executor_class, log_stats)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/work/vllm/vllm/v1/engine/core_client.py", line 602, in __init__
+    super().__init__(
+  File "/root/work/vllm/vllm/v1/engine/core_client.py", line 448, in __init__
+    with launch_core_engines(vllm_config, executor_class,
+  File "/usr/lib/python3.12/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/root/work/vllm/vllm/v1/engine/utils.py", line 732, in launch_core_engines
+    wait_for_engine_startup(
+  File "/root/work/vllm/vllm/v1/engine/utils.py", line 785, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+:3:runtime.cpp              :114 : 638350755724 us:  Begin runtime teardown

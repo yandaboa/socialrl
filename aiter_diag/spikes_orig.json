@@ -1,0 +1,12 @@
+{
+ "summary": {
+  "tokens": 325953,
+  "frac_absd_gt_0_7": 0.0,
+  "frac_absd_gt_1": 0.0,
+  "frac_w_gt_2": 0.0,
+  "frac_w_lt_half": 0.0,
+  "mean_w": 1.000030279159546,
+  "E_w_minus_1_sq": 0.001249323831871152
+ },
+ "spikes": []
+}

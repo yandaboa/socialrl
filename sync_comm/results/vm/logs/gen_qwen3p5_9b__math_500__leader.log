@@ -1,0 +1,3 @@
+[leader] round 1 done in 18s: tool=982, raw_tool=0, none=9, truncated=9, error=0
+[leader] solve done in 349s, errors=0
+saved /root/work/sync_comm/out/qwen3p5_9b__math_500__leader.pkl 500 problems x 2 teams

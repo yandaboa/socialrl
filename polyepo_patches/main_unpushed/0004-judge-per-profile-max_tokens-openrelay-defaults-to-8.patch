@@ -1,0 +1,114 @@
+From 75926ab1b88771d347a67f39f7cc0ae161d26b46 Mon Sep 17 00:00:00 2001
+From: Yanda Bao <yandabaodav@gmail.com>
+Date: Mon, 2 Nov 2026 23:37:22 -0800
+Subject: [PATCH 4/5] judge: per-profile max_tokens; openrelay defaults to 8192
+ tokens / 32 concurrent
+
+Measured on 128 real-size calls (12.3k prompt tokens): DeepSeek spends ~1.2k
+reasoning tokens per call, which count against max_tokens, and 1/128 calls hit
+the 4096 cap and lost its JSON.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+---
+ scripts/judge/README.md                       | 8 ++++----
+ scripts/judge/openrelay.env.example           | 4 ++--
+ tests/trainer/ppo/test_judge_client_on_cpu.py | 2 +-
+ verl/trainer/ppo/judge_client.py              | 8 ++++++--
+ 4 files changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/scripts/judge/README.md b/scripts/judge/README.md
+index f8ab828..02a9150 100644
+--- a/scripts/judge/README.md
++++ b/scripts/judge/README.md
+@@ -34,8 +34,8 @@ same setting applies on the driver and on every Ray rollout worker.
+    "every response is its own cluster".
+ 
+ 3. Launch training as usual with `JUDGE_PROFILE=openrelay` in the environment. The
+-   `openrelay` profile sets the base URL, model, `json_object` response format and a
+-   concurrency of 16; any `JUDGE_*` variable overrides the profile.
++   `openrelay` profile sets the base URL, model, `json_object` response format, an 8192-token
++   completion budget and a concurrency of 32; any `JUDGE_*` variable overrides the profile.
+ 
+ If the endpoint rejects `response_format`, set `JUDGE_RESPONSE_FORMAT=none`; the parser
+ already tolerates ```` ```json ```` fences and `<think>` blocks in the reply.
+@@ -49,8 +49,8 @@ already tolerates ```` ```json ```` fences and `<think>` blocks in the reply.
+ | `JUDGE_BASE_URL` | `https://inference.openrelay.inc/v1` | Comma-separated OpenAI-compatible base URLs, round-robin |
+ | `JUDGE_MODEL` | `openrelay/deepseek-v4.1-flash-abliterated` | Model id |
+ | `JUDGE_RESPONSE_FORMAT` | `json_object` | `json_object`, `json_schema` (vLLM structured output), `none` |
+-| `JUDGE_MAX_TOKENS` | `4096` | Completion budget per clustering call |
+-| `JUDGE_MAX_CONCURRENCY` | `16` | In-flight requests per process |
++| `JUDGE_MAX_TOKENS` | `8192` | Completion budget per call; DeepSeek reasoning tokens count against it |
++| `JUDGE_MAX_CONCURRENCY` | `32` | In-flight requests per process |
+ | `JUDGE_TIMEOUT` | `600` | Per-request timeout (s) |
+ | `JUDGE_DISABLE_THINKING` | `0` | Sends `chat_template_kwargs.enable_thinking=false` (vLLM Qwen3) |
+ 
+diff --git a/scripts/judge/openrelay.env.example b/scripts/judge/openrelay.env.example
+index e63bfda..f323340 100644
+--- a/scripts/judge/openrelay.env.example
++++ b/scripts/judge/openrelay.env.example
+@@ -16,7 +16,7 @@ JUDGE_PROFILE=openrelay
+ # JUDGE_BASE_URL=https://inference.openrelay.inc/v1
+ # JUDGE_MODEL=openrelay/deepseek-v4.1-flash-abliterated
+ # JUDGE_RESPONSE_FORMAT=json_object      # json_object | json_schema | none
+-# JUDGE_MAX_TOKENS=4096
+-# JUDGE_MAX_CONCURRENCY=16
++# JUDGE_MAX_TOKENS=8192                 # reasoning tokens count against this
++# JUDGE_MAX_CONCURRENCY=32
+ # JUDGE_TIMEOUT=600
+ # JUDGE_DISABLE_THINKING=0
+diff --git a/tests/trainer/ppo/test_judge_client_on_cpu.py b/tests/trainer/ppo/test_judge_client_on_cpu.py
+index b3fc77b..389fe51 100644
+--- a/tests/trainer/ppo/test_judge_client_on_cpu.py
++++ b/tests/trainer/ppo/test_judge_client_on_cpu.py
+@@ -63,7 +63,7 @@ def test_build_chat_kwargs_formats(monkeypatch):
+     monkeypatch.setenv("JUDGE_PROFILE", "openrelay")
+     cfg = jc.get_judge_config()
+     kw = jc.build_chat_kwargs(cfg, 4)
+-    assert kw["model"] == cfg.model and kw["temperature"] == 0.0 and kw["max_tokens"] == 4096
++    assert kw["model"] == cfg.model and kw["temperature"] == 0.0 and kw["max_tokens"] == 8192
+     assert kw["response_format"] == {"type": "json_object"}
+     assert "extra_body" not in kw
+ 
+diff --git a/verl/trainer/ppo/judge_client.py b/verl/trainer/ppo/judge_client.py
+index d868ebc..1bf841a 100644
+--- a/verl/trainer/ppo/judge_client.py
++++ b/verl/trainer/ppo/judge_client.py
+@@ -46,7 +46,9 @@ JUDGE_PROFILES: Dict[str, Dict[str, Any]] = {
+         "model": "openrelay/deepseek-v4.1-flash-abliterated",
+         "api_key_env": "OPENRELAY_API_KEY",
+         "response_format": "json_object",
+-        "max_concurrency": 16,
++        # DeepSeek's reasoning tokens count against max_tokens (~1.2k per call at 8 responses).
++        "max_tokens": 8192,
++        "max_concurrency": 32,
+         "timeout": 600.0,
+     },
+     # Original Gemini setup from the paper.
+@@ -55,6 +57,7 @@ JUDGE_PROFILES: Dict[str, Dict[str, Any]] = {
+         "model": "gemini-2.0-flash",
+         "api_key_env": "GEMINI_API_KEY",
+         "response_format": "json_object",
++        "max_tokens": 4096,
+         "max_concurrency": 32,
+         "timeout": 600.0,
+     },
+@@ -64,6 +67,7 @@ JUDGE_PROFILES: Dict[str, Dict[str, Any]] = {
+         "model": "Qwen/Qwen3-8B",
+         "api_key_env": None,
+         "response_format": "json_object",
++        "max_tokens": 4096,
+         "max_concurrency": 32,
+         "timeout": 600.0,
+     },
+@@ -130,7 +134,7 @@ def get_judge_config() -> JudgeConfig:
+         api_key=api_key,
+         api_key_source=source,
+         response_format=response_format,
+-        max_tokens=int(os.environ.get("JUDGE_MAX_TOKENS", "4096")),
++        max_tokens=int(os.environ.get("JUDGE_MAX_TOKENS", str(profile["max_tokens"]))),
+         max_concurrency=int(os.environ.get("JUDGE_MAX_CONCURRENCY", str(profile["max_concurrency"]))),
+         timeout=float(os.environ.get("JUDGE_TIMEOUT", str(profile["timeout"]))),
+         disable_thinking=os.environ.get("JUDGE_DISABLE_THINKING", "0") == "1",
+-- 
+2.34.1
+

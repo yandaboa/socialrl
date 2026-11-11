@@ -1,0 +1,86 @@
+2026-11-03T08:26:52Z qwen3p5_4b servers up
+2026-11-03T08:29:16Z qwen3p5_4b aime25 sync ok [sync] round 1 done in 13s: tool=1900, raw_tool=0, none=0, truncated=20, error=0
+2026-11-03T08:31:44Z qwen3p5_4b aime25 private ok [private] round 1 done in 14s: tool=1899, raw_tool=0, none=0, truncated=21, error=0
+2026-11-03T08:31:49Z qwen3p5_4b aime25 indep FAILED 
+2026-11-03T08:33:23Z qwen3p5_4b math_500 sync FAILED [sync] round 1 done in 88s: tool=15848, raw_tool=0, none=13, truncated=137, error=2
+2026-11-03T08:43:07Z qwen3p5_4b math_500 private ok [private] round 1 done in 77s: tool=15923, raw_tool=1, none=21, truncated=55, error=0
+2026-11-03T08:53:33Z qwen3p5_4b math_500 indep ok 
+2026-11-03T08:53:36Z qwen3p5_4b done
+2026-11-03T08:55:27Z qwen3p5_4b servers up
+2026-11-03T08:57:46Z qwen3p5_4b aime25 indep ok 
+2026-11-03T09:11:16Z qwen3p5_4b math_500 sync ok [sync] round 1 done in 126s: tool=15922, raw_tool=1, none=20, truncated=57, error=0
+2026-11-03T09:11:19Z qwen3p5_4b done
+2026-11-03T09:12:49Z qwen3p5_4b servers up
+2026-11-03T09:15:51Z qwen3p5_4b aime25 sync2 ok [sync2] round 1 done in 17s: tool=1899, raw_tool=0, none=2, truncated=19, error=0
+2026-11-03T09:18:28Z qwen3p5_4b aime25 leader ok [leader] round 1 done in 10s: tool=234, raw_tool=0, none=1, truncated=5, error=0
+2026-11-03T09:21:17Z qwen3p5_4b aime25 insight ok [insight] round 1 done in 23s: tool=1764, raw_tool=0, none=5, truncated=151, error=0
+2026-11-03T09:25:24Z qwen3p5_4b aime25 critique ok 
+2026-11-03T09:33:32Z qwen3p5_4b math_500 sync2 ok [sync2] round 1 done in 61s: tool=7964, raw_tool=0, none=11, truncated=25, error=0
+2026-11-03T09:39:54Z qwen3p5_4b math_500 leader ok [leader] round 1 done in 17s: tool=977, raw_tool=0, none=7, truncated=16, error=0
+2026-11-03T09:46:43Z qwen3p5_4b math_500 insight ok [insight] round 1 done in 85s: tool=7802, raw_tool=1, none=13, truncated=184, error=0
+2026-11-03T09:55:57Z qwen3p5_4b math_500 critique ok 
+2026-11-03T09:56:00Z qwen3p5_4b done
+2026-11-03T09:57:47Z qwen3p5_4b servers up
+2026-11-03T09:57:50Z qwen3p5_4b done
+2026-11-03T09:59:21Z qwen3p5_4b servers up
+2026-11-03T09:59:24Z qwen3p5_4b done
+2026-11-03T10:01:14Z qwen3p5_4b_8k servers up
+2026-11-03T10:05:20Z qwen3p5_4b_8k aime25 indep ok 
+2026-11-03T10:09:39Z qwen3p5_4b_8k aime25 sync ok [sync] round 1 done in 17s: tool=1903, raw_tool=0, none=2, truncated=15, error=0
+2026-11-03T10:13:45Z qwen3p5_4b_8k aime25 private ok [private] round 1 done in 16s: tool=1900, raw_tool=0, none=2, truncated=18, error=0
+2026-11-03T10:18:17Z qwen3p5_4b_8k aime25 sync2 ok [sync2] round 1 done in 16s: tool=1904, raw_tool=0, none=3, truncated=13, error=0
+2026-11-03T10:22:36Z qwen3p5_4b_8k aime25 leader ok [leader] round 1 done in 9s: tool=234, raw_tool=0, none=1, truncated=5, error=0
+2026-11-03T10:27:06Z qwen3p5_4b_8k aime25 insight ok [insight] round 1 done in 25s: tool=1769, raw_tool=0, none=3, truncated=148, error=0
+2026-11-03T10:33:24Z qwen3p5_4b_8k aime25 critique ok 
+2026-11-03T10:33:27Z qwen3p5_4b_8k done
+2026-11-03T10:34:07Z qwen3_4b servers up
+2026-11-03T10:36:24Z qwen3_4b aime25 sync ok [sync] round 1 done in 13s: tool=1877, raw_tool=33, none=10, truncated=0, error=0
+2026-11-03T10:38:26Z qwen3_4b aime25 private ok [private] round 1 done in 12s: tool=1880, raw_tool=30, none=10, truncated=0, error=0
+2026-11-03T10:41:05Z qwen3_4b aime25 indep ok 
+2026-11-03T10:48:51Z qwen3_4b math_500 sync ok [sync] round 1 done in 71s: tool=15302, raw_tool=642, none=56, truncated=0, error=0
+2026-11-03T10:55:38Z qwen3_4b math_500 private ok [private] round 1 done in 74s: tool=15290, raw_tool=656, none=54, truncated=0, error=0
+2026-11-03T11:02:25Z qwen3_4b math_500 indep ok 
+2026-11-03T11:02:28Z qwen3_4b done
+2026-11-03T11:03:09Z qwen3_4b servers up
+2026-11-03T11:05:42Z qwen3_4b aime25 sync2 ok [sync2] round 1 done in 12s: tool=1879, raw_tool=31, none=10, truncated=0, error=0
+2026-11-03T11:08:26Z qwen3_4b aime25 leader ok [leader] round 1 done in 4s: tool=232, raw_tool=8, none=0, truncated=0, error=0
+2026-11-03T11:11:23Z qwen3_4b aime25 insight ok [insight] round 1 done in 38s: tool=761, raw_tool=85, none=644, truncated=430, error=0
+2026-11-03T11:16:01Z qwen3_4b aime25 critique ok 
+2026-11-03T11:21:27Z qwen3_4b math_500 sync2 ok [sync2] round 1 done in 42s: tool=7640, raw_tool=332, none=28, truncated=0, error=0
+2026-11-03T11:25:50Z qwen3_4b math_500 leader ok [leader] round 1 done in 11s: tool=989, raw_tool=10, none=1, truncated=0, error=0
+2026-11-03T11:31:40Z qwen3_4b math_500 insight ok [insight] round 1 done in 94s: tool=3040, raw_tool=501, none=3937, truncated=522, error=0
+2026-11-03T11:39:01Z qwen3_4b math_500 critique ok 
+2026-11-03T11:39:04Z qwen3_4b done
+2026-11-03T11:40:44Z qwen3p5_4b_base servers up
+2026-11-03T11:43:50Z qwen3p5_4b_base aime25 sync ok [sync] round 1 done in 37s: tool=212, raw_tool=0, none=8, truncated=1700, error=0
+2026-11-03T11:46:58Z qwen3p5_4b_base aime25 private ok [private] round 1 done in 40s: tool=219, raw_tool=0, none=4, truncated=1697, error=0
+2026-11-03T11:49:26Z qwen3p5_4b_base aime25 indep ok 
+2026-11-03T11:52:15Z qwen3p5_4b_base aime25 leader ok [leader] round 1 done in 15s: tool=41, raw_tool=0, none=2, truncated=197, error=0
+2026-11-03T11:55:27Z qwen3p5_4b_base aime25 insight ok [insight] round 1 done in 42s: tool=43, raw_tool=0, none=5, truncated=1872, error=0
+2026-11-03T12:08:11Z qwen3p5_4b_base math_500 sync ok [sync] round 1 done in 188s: tool=4368, raw_tool=0, none=186, truncated=3446, error=0
+2026-11-03T12:18:52Z qwen3p5_4b_base math_500 private ok [private] round 1 done in 194s: tool=4395, raw_tool=0, none=182, truncated=3423, error=0
+2026-11-03T12:25:06Z qwen3p5_4b_base math_500 indep ok 
+2026-11-03T12:33:21Z qwen3p5_4b_base math_500 leader ok [leader] round 1 done in 34s: tool=526, raw_tool=0, none=34, truncated=440, error=0
+2026-11-03T12:45:04Z qwen3p5_4b_base math_500 insight ok [insight] round 1 done in 192s: tool=3182, raw_tool=0, none=360, truncated=4458, error=0
+2026-11-03T12:45:07Z qwen3p5_4b_base done
+2026-11-03T12:47:18Z qwen3p5_9b servers up
+2026-11-03T12:49:55Z qwen3p5_9b aime25 sync ok [sync] round 1 done in 16s: tool=1908, raw_tool=0, none=2, truncated=10, error=0
+2026-11-03T12:52:15Z qwen3p5_9b aime25 indep ok 
+2026-11-03T12:54:49Z qwen3p5_9b aime25 leader ok [leader] round 1 done in 11s: tool=232, raw_tool=0, none=3, truncated=5, error=0
+2026-11-03T13:01:03Z qwen3p5_9b math_500 sync ok [sync] round 1 done in 56s: tool=7967, raw_tool=0, none=4, truncated=29, error=0
+2026-11-03T13:06:04Z qwen3p5_9b math_500 indep ok 
+2026-11-03T13:11:59Z qwen3p5_9b math_500 leader ok [leader] round 1 done in 18s: tool=982, raw_tool=0, none=9, truncated=9, error=0
+2026-11-03T13:12:02Z qwen3p5_9b done
+2026-11-03T13:14:03Z qwen3p5_4b_think servers up
+2026-11-03T13:23:55Z qwen3p5_4b_think aime25 sync ok [sync] round 1 done in 140s: tool=1132, raw_tool=0, none=4, truncated=784, error=0
+2026-11-03T13:31:32Z qwen3p5_4b_think aime25 indep ok 
+2026-11-03T13:40:18Z qwen3p5_4b_think aime25 leader ok [leader] round 1 done in 55s: tool=224, raw_tool=0, none=0, truncated=16, error=0
+2026-11-03T13:40:21Z qwen3p5_4b_think done
+2026-11-03T14:45:17Z qwen3p5_4b_base_nt servers up
+2026-11-03T14:49:43Z qwen3p5_4b_base_nt aime25 sync ok [sync] round 1 done in 50s: tool=1854, raw_tool=0, none=32, truncated=34, error=0
+2026-11-03T14:53:18Z qwen3p5_4b_base_nt aime25 indep ok 
+2026-11-03T14:56:42Z qwen3p5_4b_base_nt aime25 leader ok [leader] round 1 done in 18s: tool=221, raw_tool=0, none=13, truncated=6, error=0
+2026-11-03T15:06:04Z qwen3p5_4b_base_nt math_500 sync ok [sync] round 1 done in 171s: tool=7822, raw_tool=1, none=127, truncated=50, error=0
+2026-11-03T15:12:10Z qwen3p5_4b_base_nt math_500 indep ok 
+2026-11-03T15:19:43Z qwen3p5_4b_base_nt math_500 leader ok [leader] round 1 done in 25s: tool=912, raw_tool=0, none=82, truncated=6, error=0
+2026-11-03T15:19:46Z qwen3p5_4b_base_nt done

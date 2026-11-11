@@ -1,0 +1,12 @@
+Loading the math-ai/minervamath dataset from huggingface...
+Generating test split:   0%|          | 0/272 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 272/272 [00:00<00:00, 127640.49 examples/s]
+Map:   0%|          | 0/272 [00:00<?, ? examples/s]Question:  Each of the two Magellan telescopes has a diameter of $6.5 \mathrm{~m}$. In one configuration the effective focal length is $72 \mathrm{~m}$. Find the diameter of the image of a planet (in $\mathrm{cm}$ ) at this focus if the angular diameter of the planet at the time of the observation is $45^{\prime \prime}$.
+Please reason step by step, and put your final answer within \boxed{{}}.
+Answer:  <class 'str'>   1.6
+Map: 100%|██████████| 272/272 [00:00<00:00, 45157.17 examples/s]
+Map:   0%|          | 0/272 [00:00<?, ? examples/s]Question:  Each of the two Magellan telescopes has a diameter of $6.5 \mathrm{~m}$. In one configuration the effective focal length is $72 \mathrm{~m}$. Find the diameter of the image of a planet (in $\mathrm{cm}$ ) at this focus if the angular diameter of the planet at the time of the observation is $45^{\prime \prime}$.
+Please reason step by step, and put your final answer within \boxed{{}}.
+Answer:  <class 'str'>   1.6
+Map: 100%|██████████| 272/272 [00:00<00:00, 55580.76 examples/s]
+Creating parquet from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 948.94ba/s]
+Creating parquet from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 2089.84ba/s]

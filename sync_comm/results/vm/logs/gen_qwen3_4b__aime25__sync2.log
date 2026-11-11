@@ -1,0 +1,4 @@
+[sync2] round 1 done in 12s: tool=1879, raw_tool=31, none=10, truncated=0, error=0
+[sync2] round 1b done in 24s: tool=1825, raw_tool=84, none=11, truncated=0, error=0
+[sync2] solve done in 148s, errors=0
+saved /root/work/sync_comm/out/qwen3_4b__aime25__sync2.pkl 30 problems x 8 teams

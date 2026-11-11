@@ -1,0 +1,149 @@
+diff --git a/verl/trainer/main_ppo.py b/verl/trainer/main_ppo.py
+index 432b437..59dd6e2 100644
+--- a/verl/trainer/main_ppo.py
++++ b/verl/trainer/main_ppo.py
+@@ -46,6 +46,7 @@ def run_ppo(config) -> None:
+                     "NCCL_DEBUG": "WARN", 
+                     "VLLM_LOGGING_LEVEL": "WARN", 
+                     "VLLM_ALLOW_RUNTIME_LORA_UPDATING": "true",
++                    **{k: v for k, v in os.environ.items() if k.startswith(("JUDGE_", "VERL_", "VLLM_", "FLASH_ATTENTION", "HF_", "HUGGINGFACE", "RAY_EXPERIMENTAL", "TRITON", "HSA_", "POLYEPO_"))},
+                 } 
+             },
+             "num_cpus": config.ray_init.num_cpus,
+diff --git a/verl/trainer/ppo/core_algos.py b/verl/trainer/ppo/core_algos.py
+index 237a95e..a67c500 100644
+--- a/verl/trainer/ppo/core_algos.py
++++ b/verl/trainer/ppo/core_algos.py
+@@ -302,7 +302,8 @@ def compute_grpo_outcome_advantage(
+         }
+         for idx in sorted(id2indices)
+     ]
+-    if api_jobs:
++    # (GRPO path) the judge is only used for logging diversity metrics here; allow skipping it to save compute.
++    if api_jobs and os.environ.get("POLYEPO_SKIP_JUDGE_METRICS", "0") != "1":
+         with torch.no_grad():
+             all_cluster_assignments = asyncio.run(fetch_all_cluster_assignments_async(api_jobs))
+         metrics.update(cluster_diversity_metrics(api_jobs, all_cluster_assignments, id2indices, raw_scores))
+diff --git a/verl/trainer/ppo/diversity_judge.py b/verl/trainer/ppo/diversity_judge.py
+index 38265a5..6bacd86 100644
+--- a/verl/trainer/ppo/diversity_judge.py
++++ b/verl/trainer/ppo/diversity_judge.py
+@@ -130,11 +130,24 @@ async def async_get_cluster_assignments(
+         try:
+             # Use the client passed from fetch_all_cluster_assignments_async
+             # LLM Judge Call 
++            extra_body = {}
++            if os.environ.get("JUDGE_DISABLE_THINKING", "0") == "1":
++                extra_body["chat_template_kwargs"] = {"enable_thinking": False}
++            # Optional strict JSON schema (vLLM structured outputs) guaranteeing keys "1".."n" exist.
++            response_format = {"type": "json_object"}
++            if os.environ.get("JUDGE_JSON_SCHEMA", "0") == "1":
++                item = {"type": "object", "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}},
++                        "required": ["chain_of_thought", "cluster_id"]}
++                schema = {"type": "object", "properties": {str(i): item for i in range(1, num_responses + 1)},
++                          "required": [str(i) for i in range(1, num_responses + 1)]}
++                response_format = {"type": "json_schema", "json_schema": {"name": "clusters", "schema": schema}}
+             completion = await client.chat.completions.create(
+-                model="gemini-2.0-flash", # or your preferred model
++                model=os.environ.get("JUDGE_MODEL", "gemini-2.0-flash"), # or your preferred model
+                 messages=[{"role": "user", "content": full_prompt}],
+-                response_format={"type": "json_object"},
++                response_format=response_format,
+                 temperature=0.0,
++                max_tokens=int(os.environ.get("JUDGE_MAX_TOKENS", "4096")),
++                extra_body=extra_body,
+             )
+             
+             response_text = completion.choices[0].message.content
+@@ -160,12 +173,13 @@ async def fetch_all_cluster_assignments_async(groups_data: list[dict]) -> list[L
+     # )
+     
+     # FOR GEMINI JUDGE:
++    # Judge endpoint is configurable via env (defaults preserve the original Gemini setup).
+     client = AsyncOpenAI(
+-        base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+-        api_key=os.environ.get('GEMINI_API_KEY'),
++        base_url=os.environ.get("JUDGE_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
++        api_key=os.environ.get("JUDGE_API_KEY", os.environ.get('GEMINI_API_KEY', "EMPTY")),
+     )
+     
+-    MAX_CONCURRENT_REQUESTS = 32
++    MAX_CONCURRENT_REQUESTS = int(os.environ.get("JUDGE_MAX_CONCURRENCY", "32"))
+     semaphore = asyncio.Semaphore(MAX_CONCURRENT_REQUESTS)
+ 
+     try:
+diff --git a/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py b/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
+index 28cc0f2..0ca1c64 100644
+--- a/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
++++ b/verl/workers/rollout/vllm_rollout/vllm_rollout_spmd.py
+@@ -96,7 +96,7 @@ class vLLMRollout(BaseRollout):
+ 
+         if kwargs.get("train_tp") is not None:
+             # deployed with megatron
+-            import os
++            pass  # os imported at module level
+ 
+             os.environ["CUDA_TIMER_STREAM_KAFKA_ENABLE"] = "0"
+             os.environ["MEGATRON_IMPORT_TIMERS"] = "0"
+@@ -149,7 +149,7 @@ class vLLMRollout(BaseRollout):
+ 
+         self.inference_engine = LLM(
+             model=model_path,
+-            enable_sleep_mode=True,
++            enable_sleep_mode=(os.environ.get("VERL_VLLM_SLEEP", "1") == "1"),
+             tensor_parallel_size=tensor_parallel_size,
+             distributed_executor_backend="external_launcher",
+             dtype=config.dtype,
+@@ -170,7 +170,8 @@ class vLLMRollout(BaseRollout):
+         )
+ 
+         # Offload vllm model to reduce peak memory usage
+-        self.inference_engine.sleep(level=1)
++        if os.environ.get("VERL_VLLM_SLEEP", "1") == "1":
++            self.inference_engine.sleep(level=1)
+ 
+         kwargs = dict(
+             n=1,
+diff --git a/verl/workers/sharding_manager/fsdp_vllm.py b/verl/workers/sharding_manager/fsdp_vllm.py
+index 0df3dde..bd6b217 100644
+--- a/verl/workers/sharding_manager/fsdp_vllm.py
++++ b/verl/workers/sharding_manager/fsdp_vllm.py
+@@ -43,6 +43,8 @@ from verl.utils.vllm_utils import TensorLoRARequest, VLLMHijack, is_version_ge,
+ 
+ from .base import BaseShardingManager
+ 
++_SLEEP_ENABLED = os.environ.get("VERL_VLLM_SLEEP", "1") == "1"
++
+ logger = logging.getLogger(__file__)
+ logger.setLevel(os.getenv("VERL_LOGGING_LEVEL", "WARN"))
+ 
+@@ -180,9 +182,9 @@ class FSDPVLLMShardingManager(BaseShardingManager):
+                 log_gpu_memory_usage("After sync model weights in sharding manager", logger=logger)
+                 del params
+             else:
+-                if "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
++                if _SLEEP_ENABLED and "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
+                     self.inference_engine.wake_up(tags=["weights"])
+-                else:
++                elif _SLEEP_ENABLED:
+                     self.inference_engine.wake_up()
+ 
+                 # update model params
+@@ -193,7 +195,7 @@ class FSDPVLLMShardingManager(BaseShardingManager):
+                     offload_fsdp_model_to_cpu(self.module)
+                 get_torch_device().empty_cache()
+ 
+-                if "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
++                if _SLEEP_ENABLED and "tags" in inspect.signature(self.inference_engine.wake_up).parameters:
+                     self.inference_engine.wake_up(tags=["kv_cache"])
+ 
+             log_gpu_memory_usage("After del state_dict and empty_cache in sharding manager", logger=logger)
+@@ -211,7 +213,7 @@ class FSDPVLLMShardingManager(BaseShardingManager):
+             "0.6.3",
+         ):
+             self.inference_engine.offload_model_weights()
+-        else:
++        elif _SLEEP_ENABLED:
+             self.inference_engine.sleep(level=1)
+ 
+         self.module.train()

@@ -1,0 +1,17 @@
+Obtaining file:///root/work/polyepo
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: verl
+  Building editable for verl (pyproject.toml): started
+  Building editable for verl (pyproject.toml): finished with status 'done'
+  Created wheel for verl: filename=verl-0.4.0.dev0-0.editable-py3-none-any.whl size=11108 sha256=e7a6f5dd52ac286a5dfbab985c4c9019b8d530c153e6d85c3b91a1aaba8aff80
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ir9qxwrg/wheels/ac/14/f2/a06616743fa58efd6d6f0a41af536d1ce51639d08a48ad4771
+Successfully built verl
+Installing collected packages: verl
+Successfully installed verl-0.4.0.dev0

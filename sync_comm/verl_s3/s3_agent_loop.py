@@ -1,0 +1,298 @@
+"""s^3 team rollouts + Poly-EPO reward as a verl (0.9.1) agent loop.
+
+verl hands every agent-loop worker a chunk of the batch in which each prompt appears n times (one sample per team member,
+same `uid`).  The first sample of a uid to arrive starts the whole team (S3Rollout.run_agent / final_answer from
+async_rl/s3_rollout.py, unchanged harness), the other n-1 samples await the same task and each takes one member's trajectory.
+As soon as a team finishes it is graded (math_verify) and clustered by the judge, and every member gets its Poly-EPO
+advantage as its reward_score.  The trainer is run with adv_estimator=grpo and norm_adv_by_std_in_grpo=False: the Poly-EPO
+advantages already have zero mean within a team, so grpo's mean subtraction leaves them unchanged.
+So judging is streamed (overlaps the other teams' rollouts) and the policy update / old-log-prob passes are verl's FSDP ones.
+
+Generation goes through verl's LLMServerClient (vLLM replicas, weights synced by verl); a per-agent request id keeps an
+agent's pieces on one replica for prefix caching.  verl runs the n sessions of a prompt in one worker, so a team never
+spans workers.
+
+Trainer modes (trainer.v1.trainer_mode): the loop is the same for sync, colocate_async and separate_async.  The async
+trainers hand out a FullyAsyncLLMServerClient and abort / pause the servers around weight updates, so there
+  - every streamed request first passes verl's admission gate (a 1-token request through the client: it parks while the
+    servers are paused, is re-routed when a replica left the rotation, and returns the replica's policy version),
+  - an aborted or stalled stream is resumed from the tokens already received (S3Rollout.complete_stream),
+  - each agent records the range of policy versions that generated its tokens (min/max_global_steps, used by the replay
+    buffer's staleness control); the team record carries ver_min / ver_max / submit_step / resumes.
+"""
+import asyncio, concurrent.futures, itertools, json, multiprocessing as mp, os, random, sys, time
+from typing import Any
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SYNC = os.path.dirname(HERE)
+for p in (SYNC, os.path.join(SYNC, "async_rl")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from verl.experimental.agent_loop.agent_loop import AgentLoopBase, AgentLoopOutput, AgentLoopMetrics  # noqa: E402
+
+from s3_rollout import S3Rollout, NAME_POOL  # noqa: E402
+from gen_s3 import Board  # noqa: E402
+from gen_sync import SUFFIX  # noqa: E402
+
+TEAM_N = int(os.environ.get("S3_TEAM_N", "8"))
+ALLOWANCE = int(os.environ.get("S3_ALLOWANCE", "6144"))
+RESP_MAX = int(os.environ.get("S3_RESP_MAX", "12288"))
+MAXLEN = int(os.environ.get("S3_MAXLEN", "16384"))
+JUDGE_URL = os.environ.get("JUDGE_URL", "http://127.0.0.1:8100/v1")
+LOG_DIR = os.environ.get("S3_LOG_DIR", "/workspace/ckpt/s3verl/teams")
+EARLY_FINAL = os.environ.get("S3_EARLY_FINAL", "1") == "1"
+STALL_S = float(os.environ.get("S3_STALL_S", "60"))   # async trainers only: a stream with no data for this long is resubmitted
+SAMPLES_PER_STEP = int(os.environ.get("S3_SAMPLES_PER_STEP", "2"))   # full team transcripts saved per worker per step
+
+_TEAMS: dict[str, dict] = {}
+_POOL = None
+_JUDGE = None
+_JSEM = None
+_SAVED: dict = {}
+_ADDR: dict = {}   # server id -> (httpx client, served model name)
+_ADDR_OF: dict = {}  # request id -> server id
+
+
+def _pool():
+    global _POOL
+    if _POOL is None:   # math_verify uses SIGALRM, which only works in a process's main thread
+        _POOL = concurrent.futures.ProcessPoolExecutor(8, mp_context=mp.get_context("spawn"))
+    return _POOL
+
+
+_JRR = [0]
+
+
+def _judge():
+    """(client, semaphore) for the next judge replica, round-robin over JUDGE_URL (comma-separated)."""
+    global _JUDGE, _JSEM
+    if _JUDGE is None:
+        from openai import AsyncOpenAI
+        _JUDGE = [AsyncOpenAI(base_url=u.strip(), api_key="EMPTY", timeout=900) for u in JUDGE_URL.split(",") if u.strip()]
+        _JSEM = asyncio.Semaphore(64)
+    _JRR[0] += 1
+    return _JUDGE[(_JRR[0] + os.getpid()) % len(_JUDGE)], _JSEM
+
+
+def polyepo_adv(scores, clusters, n_set=4):
+    """per-response Poly-EPO advantage (mean over the n_set-subsets containing it of set score - mean set score); set score
+    = mean correctness x (#distinct non-degenerate clusters) / n_set.  Same as async_rl/rl_train.py and the repro's core_algos."""
+    n = len(scores)
+    subsets = list(itertools.combinations(range(n), n_set))
+    adv = np.zeros(n); cnt = np.zeros(n)
+    ss = np.array([np.mean([scores[i] for i in s]) * len({clusters[i] for i in s if clusters[i] != 100}) / n_set for s in subsets])
+    base = ss.mean()
+    for s, v in zip(subsets, ss):
+        for i in s:
+            adv[i] += v - base; cnt[i] += 1
+    return adv / cnt, float(base)
+
+
+class VerlS3(S3Rollout):
+    """S3Rollout whose completion call goes to verl's LLMServerClient instead of an HTTP vLLM server."""
+
+    def __init__(self, server_manager, tok):
+        self.tok, self.sm = tok, server_manager
+        self.allowance, self.resp_max, self.piece, self.final_tokens, self.maxlen = ALLOWANCE, RESP_MAX, 1024, 1024, MAXLEN
+        self.rng = random.Random()
+        self.eos = tok.convert_tokens_to_ids("<|im_end|>")
+        self.eos_ids = {self.eos, tok.convert_tokens_to_ids("<|endoftext|>")}
+        self.enc_cache = {}
+        self.global_step = -1
+        self.lps = {}   # request id (one per agent) -> rollout logprobs of its generated tokens, in order
+        self.ver = {}   # request id -> [min, max] policy version (verl global step) that generated its tokens
+        self.start_step = None
+        # async trainers (colocate_async / separate_async) pause and abort the servers around weight updates
+        self.is_async = type(server_manager).__name__ == "FullyAsyncLLMServerClient"
+        self.stall_s = STALL_S if self.is_async else 0.0
+        self.n_resumed = 0
+
+    def note_version(self, rid, *steps):
+        steps = [int(g) for g in steps if g is not None]
+        if not steps:
+            return
+        self.global_step = max(steps)
+        if self.start_step is None:
+            self.start_step = min(steps)
+        v = self.ver.setdefault(rid, [min(steps), max(steps)])
+        v[0], v[1] = min(v[0], *steps), max(v[1], *steps)
+
+    async def before_stream(self, rid):
+        if self.is_async:
+            await self.probe_step(rid)
+
+    async def complete(self, cl, ids, max_tokens, seed, stop):
+        sp = {"temperature": 1.0, "top_p": 1.0, "top_k": -1, "max_tokens": int(max_tokens), "seed": int(seed) % (2**31), "logprobs": True}
+        if stop:
+            sp.update(stop=list(stop), include_stop_str_in_output=True)
+        err = None
+        for attempt in range(4):
+            try:
+                out = await self.sm.generate(request_id=cl, prompt_ids=list(ids), sampling_params=dict(sp))
+                if out.stop_reason in ("aborted", "abort"):
+                    raise RuntimeError("aborted")
+                break
+            except Exception as e:
+                err = e
+                await asyncio.sleep(2 + 3 * attempt)
+        else:
+            raise RuntimeError(f"completion failed: {err!r}")
+        ef = out.extra_fields
+        self.note_version(cl, ef.get("global_steps"), ef.get("min_global_steps"), ef.get("max_global_steps"))
+        tids = list(out.token_ids)
+        self.lps.setdefault(cl, []).extend(out.log_probs if out.log_probs is not None else [0.0] * len(tids))
+        text = self.tok.decode(tids, skip_special_tokens=True)
+        if tids and tids[-1] in self.eos_ids:
+            return tids, text, "stop", None
+        if stop and any(s in text[-48:] for s in stop):
+            return tids, text, "stop", next(s for s in stop if s in text[-48:])
+        return tids, text, ("length" if len(tids) >= max_tokens else "stop"), None
+
+    async def stream_target(self, rid):
+        """Sticky replica for this agent from verl's load balancer -> its OpenAI-compatible HTTP endpoint."""
+        import httpx
+        sid, handle = await self.sm._acquire_server(rid)
+        if sid not in _ADDR:
+            host, port = await handle.get_server_address.remote()
+            base = f"http://{host}:{port}"
+            cl = httpx.AsyncClient(base_url=base, timeout=httpx.Timeout(3600, connect=60), limits=httpx.Limits(max_connections=2048, max_keepalive_connections=512))
+            model = (await cl.get("/v1/models")).json()["data"][0]["id"]
+            _ADDR[sid] = (cl, model)
+        cl, model = _ADDR[sid]
+        _ADDR_OF[rid] = sid
+        return cl, "/v1/completions", model, (lambda: self.sm._release_server(sid, request_id=rid))
+
+    def record_logprobs(self, cl, tids, lps):
+        self.lps.setdefault(cl, []).extend(lps if len(lps) == len(tids) else [0.0] * len(tids))
+
+    async def probe_step(self, rid):
+        """policy version (verl global step) of the replica serving `rid`, via one 1-token generate through verl's client;
+        with an async trainer this is also the admission gate (the call returns once the replica accepts work)"""
+        out = await self.sm.generate(request_id=rid, prompt_ids=[self.eos], sampling_params={"max_tokens": 1, "temperature": 1.0, "logprobs": False})
+        self.note_version(rid, out.extra_fields.get("global_steps"))
+
+    async def spec_counters(self, rid):
+        """cumulative (accepted, drafted) MTP tokens of the replica serving `rid` (for acceptance-rate tracking)"""
+        import re
+        try:
+            cl, _, _, release = await self.stream_target(rid)
+            release()
+            t = (await cl.get("/metrics", timeout=10)).text
+            g = lambda k: float(re.search(r"^" + k + r"\{[^}]*\} ([0-9.e+]+)", t, re.M)[1])
+            return g("vllm:spec_decode_num_accepted_tokens(?:_total)?"), g("vllm:spec_decode_num_draft_tokens(?:_total)?")
+        except Exception:
+            return None, None
+
+    async def cluster(self, context, responses):
+        from rl_judge import cluster_one
+        client, sem = _judge()
+        return await cluster_one(client, sem, context, responses, "judge")
+
+    async def team(self, uid, problem, gt, n):
+        t0 = time.time()
+        names = self.rng.sample(NAME_POOL, n)
+        board = Board(names)
+        if self.stream_pieces and not self.is_async:      # async: every stream is gated/probed per agent
+            await self.probe_step(f"{uid}-probe")
+        seed = self.rng.randrange(1 << 30)
+        ends = {}
+
+        async def timed_agent(j, me):
+            st = await self.run_agent(f"{uid}-{me}", board, names, me, problem, seed + 13 * j)
+            ends[me] = time.time() - t0
+            if EARLY_FINAL and st["answer"] is None and st["finish"] in ("spent", "context"):
+                # an agent out of allowance/context can never act again and the final-answer request does not depend on
+                # the team state, so asking now is identical to asking once the team is quiet (idle agents still wait)
+                await self.final_answer(f"{uid}-{me}", st, seed + 13 * j)
+                st["early_final"] = True
+            return st
+        res = await asyncio.gather(*(timed_agent(j, me) for j, me in enumerate(names)))
+        t_agents = time.time() - t0
+        await asyncio.gather(*(self.final_answer(f"{uid}-{names[j]}", st, seed + 13 * j) for j, st in enumerate(res)
+                               if st["answer"] is None and st["finish"] != "error" and not st.get("early_final")))
+        t_roll = time.time() - t0
+        slowest = max(res, key=lambda st: ends[st["agent_id"]])
+        timing = {"t_agents": t_agents, "t_final": t_roll - t_agents, "n_final": sum(st.get("final_used") is not None for st in res), "n_early_final": sum(bool(st.get("early_final")) for st in res),
+                  "agent_end_p50": sorted(ends.values())[len(ends) // 2], "slowest_used": slowest["used"], "slowest_finish": slowest["finish"],
+                  "slowest_waits": slowest["n_wait"], "slowest_pieces": slowest["pieces"], "slowest_seq": len(slowest["seq"]),
+                  "t_start_abs": t0, "agent_ends": sorted(round(v, 2) for v in ends.values())}
+        spec_acc, spec_draft = await self.spec_counters(f"{uid}-{names[0]}") if self.stream_pieces else (None, None)
+        texts = ["\n\n".join(st["segs"]) for st in res]
+        from rl_judge import correct
+        loop = asyncio.get_running_loop()
+        sc_f = [loop.run_in_executor(_pool(), correct, t, gt) for t in texts]
+        cl = await self.cluster(problem + "\n" + SUFFIX, texts)
+        sc = [int(x) for x in await asyncio.gather(*sc_f)]
+        adv, base = polyepo_adv(sc, cl)
+        uniq = len({c for c in cl if c != 100})
+        t_all = time.time() - t0
+        vs = [v for k, v in self.ver.items() if not k.endswith("-probe")] or list(self.ver.values()) or [[self.global_step, self.global_step]]
+        ver_min, ver_max = min(v[0] for v in vs), max(v[1] for v in vs)
+        # step = policy version the team started on (sync: the only one); ver_min..ver_max = versions that generated its tokens
+        rec = {"step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
+               "resumes": self.n_resumed, "mixed_agents": sum(v[0] != v[1] for v in vs), "uid": uid, "acc": float(np.mean(sc)), "clusters": uniq, "set_score": base, "deg100": float(np.mean([c == 100 for c in cl])),
+               "sends": float(np.mean([st["n_send"] for st in res])), "recv": float(np.mean([st["n_recv"] for st in res])), "pushes": float(np.mean([st["n_push"] for st in res])),
+               "waits": float(np.mean([st["n_wait"] for st in res])), "bad_tool": float(np.mean([st["n_bad"] for st in res])),
+               "stop": float(np.mean([st["finish"] == "stop" for st in res])), "err": float(np.mean([st["finish"] == "error" for st in res])),
+               "gen_tokens": float(np.mean([st["used"] + st.get("final_used", 0) for st in res])), "resp_tokens": float(np.mean([len(st["seq"]) - st["prompt_len"] for st in res])),
+               "t_rollout": t_roll, "t_judge": t_all - t_roll, "t_done": time.time(), "spec_acc": spec_acc, "spec_draft": spec_draft, **timing,
+               "replica": (str(_ADDR_OF.get(f"{uid}-{names[0]}")) if _ADDR_OF else None)}
+        for st, me in zip(res, names):
+            st["lps"] = self.lps.get(f"{uid}-{me}", [])
+            st["ver"] = self.ver.get(f"{uid}-{me}", [ver_min, ver_max])
+        return {"res": res, "sc": sc, "cl": cl, "adv": adv, "rec": rec, "names": names, "log": board.log, "texts": texts}
+
+
+def _write(kind, rec, team, problem, gt):
+    os.makedirs(LOG_DIR, exist_ok=True)
+    with open(os.path.join(LOG_DIR, f"{kind}_teams.jsonl"), "a") as f:
+        f.write(json.dumps({"kind": kind, **rec}) + "\n")
+    key = (kind, rec["step"], os.getpid())
+    if _SAVED.get(key, 0) < SAMPLES_PER_STEP:
+        _SAVED[key] = _SAVED.get(key, 0) + 1
+        d = os.path.join(LOG_DIR, "samples"); os.makedirs(d, exist_ok=True)
+        agents = [{"agent_id": st["agent_id"], "text": t, "answer": st["answer"], "finish": st["finish"], "correct": s, "cluster": c, "adv": float(a),
+                   "events": st["events"], "transcript": st["transcript"], "n_send": st["n_send"], "n_recv": st["n_recv"], "n_push": st["n_push"]}
+                  for st, t, s, c, a in zip(team["res"], team["texts"], team["sc"], team["cl"], team["adv"])]
+        json.dump({"problem": problem, "gt": gt, **rec, "log": team["log"], "agents": agents},
+                  open(os.path.join(d, f"{kind}_step{rec['step']}_{rec['uid'][:8]}.json"), "w"), ensure_ascii=False)
+
+
+class S3TeamAgentLoop(AgentLoopBase):
+    async def run(self, sampling_params: dict[str, Any], **kwargs) -> AgentLoopOutput:
+        uid = str(kwargs["uid"])
+        info = kwargs.get("extra_info") or {}
+        problem = info["problem"]
+        gt = str((kwargs.get("reward_model") or {}).get("ground_truth", info.get("answer")))
+        kind = "val" if kwargs.get("data_source") == "math_500" else "train"
+        ent = _TEAMS.get(uid)
+        if ent is None:
+            runner = VerlS3(self.server_manager, self.tokenizer)
+            ent = _TEAMS[uid] = {"task": asyncio.ensure_future(runner.team(uid, problem, gt, TEAM_N)), "next": 0, "done": 0}
+        k = ent["next"]; ent["next"] += 1
+        team = await ent["task"]
+        ent["done"] += 1
+        if ent["done"] >= TEAM_N:
+            _TEAMS.pop(uid, None)
+        if k == 0:
+            team["rec"]["submit_step"] = int(kwargs["global_steps"]) if kwargs.get("global_steps") is not None else None
+            _write(kind, team["rec"], team, problem, gt)
+        st = team["res"][k % TEAM_N]
+        rl = self.rollout_config.response_length
+        pl = st["prompt_len"]
+        resp, mask = st["seq"][pl:][:rl], st["mask"][pl:][:rl]
+        it = iter(st["lps"])
+        full_lp = [next(it, 0.0) if m else 0.0 for m in st["mask"][pl:]]
+        lps = full_lp[:rl]
+        if st["finish"] == "error" or sum(mask) == 0:
+            mask = [0] * len(resp)   # contributes nothing to the loss
+        rec = team["rec"]
+        extra = {"acc": float(team["sc"][k % TEAM_N]), "team_acc": rec["acc"], "clusters": float(rec["clusters"]), "set_score": rec["set_score"],
+                 "sends": float(st["n_send"]), "recv": float(st["n_recv"]), "pushes": float(st["n_push"]), "stop": float(st["finish"] == "stop"),
+                 "gen_tokens": float(st["used"] + st.get("final_used", 0))}
+        return AgentLoopOutput(prompt_ids=st["seq"][:pl], response_ids=resp, response_mask=mask, response_logprobs=lps, reward_score=float(team["adv"][k % TEAM_N]),
+                               num_turns=1 + len(st["transcript"]), metrics=AgentLoopMetrics(generate_sequences=rec["t_rollout"], compute_score=rec["t_judge"]),
+                               extra_fields={"reward_extra_info": extra, "turn_scores": [], "tool_rewards": [], "min_global_steps": int(st["ver"][0] if st["ver"][0] is not None else 0), "max_global_steps": int(st["ver"][1] if st["ver"][1] is not None else 0)})

@@ -1,0 +1,107 @@
+From b30f023a018841700790a4a0a4c5fffdcc53861a Mon Sep 17 00:00:00 2001
+From: Yanda Bao <yandabaodav@gmail.com>
+Date: Mon, 2 Nov 2026 23:15:21 -0800
+Subject: [PATCH 3/5] judge: count failed calls explicitly; smoke test keys off
+ real failures
+
+A judge that legitimately returns all-distinct clusters was being reported as a
+failed call. diversity_judge now keeps per-process judge_stats and the smoke test
+fails only when a call actually errored.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+---
+ scripts/judge/smoke_test.py         | 28 +++++++++++++++-------------
+ verl/trainer/ppo/diversity_judge.py |  6 ++++++
+ 2 files changed, 21 insertions(+), 13 deletions(-)
+
+diff --git a/scripts/judge/smoke_test.py b/scripts/judge/smoke_test.py
+index da6a70b..2794bc1 100644
+--- a/scripts/judge/smoke_test.py
++++ b/scripts/judge/smoke_test.py
+@@ -15,8 +15,8 @@ Options:
+     --try-formats   Run the clustering job once per JUDGE_RESPONSE_FORMAT value
+                     (json_object, none, json_schema) and report which the endpoint accepts.
+ 
+-Exit code is non-zero if the judge fell back to the all-distinct default (that is what
+-training silently does on a failing judge, so it is worth catching here).
++Exit code is non-zero if any judge call errored. Training silently falls back to
++"every response is its own cluster" on a failed call, so this is worth catching here.
+ """
+ 
+ from __future__ import annotations
+@@ -43,7 +43,7 @@ except ImportError:
+         mod.__path__ = [str(_REPO / rel)]
+         sys.modules[name] = mod
+ 
+-from verl.trainer.ppo.diversity_judge import fetch_all_cluster_assignments_async  # noqa: E402
++from verl.trainer.ppo.diversity_judge import fetch_all_cluster_assignments_async, judge_stats  # noqa: E402
+ from verl.trainer.ppo.judge_client import extract_json, get_judge_config, make_async_clients  # noqa: E402
+ 
+ CONTEXT = "Compute the sum 1 + 2 + 3 + ... + 100. Put the final answer in \\boxed{}."
+@@ -91,20 +91,22 @@ def cluster_check(n_jobs: int) -> bool:
+     cfg = get_judge_config()
+     print(f"[cluster] {cfg.describe()}")
+     groups = [{"context": CONTEXT, "responses": RESPONSES} for _ in range(n_jobs)]
++    before = judge_stats["failures"]
+     t0 = time.time()
+     results = asyncio.run(fetch_all_cluster_assignments_async(groups))
+     dt = time.time() - t0
+-    ok = True
++    failures = judge_stats["failures"] - before
+     for i, r in enumerate(results):
+-        fell_back = r == EXPECTED_DISTINCT
+-        print(f"[cluster] job {i}: clusters={r}{'  <-- all-distinct fallback (judge call failed?)' if fell_back else ''}")
+-        ok &= not fell_back
+-    print(f"[cluster] {n_jobs} job(s) in {dt:.1f}s ({dt / n_jobs:.1f}s/job amortised)")
+-    if ok and results and results[0][0] == results[0][1]:
+-        print("[cluster] responses 1 and 2 share a cluster, as expected (same Gauss-pairing strategy).")
+-    elif ok:
+-        print("[cluster] note: responses 1 and 2 landed in different clusters; the judge ran but disagreed with the expected grouping.")
+-    return ok
++        print(f"[cluster] job {i}: clusters={r}")
++    print(f"[cluster] {n_jobs} job(s) in {dt:.1f}s ({dt / n_jobs:.1f}s/job amortised), {failures} failed call(s)")
++    if failures:
++        print("[cluster] FAILED: see the 'LLM-judge call failed' warnings above; training would silently use the all-distinct fallback.")
++        return False
++    if results[0][0] == results[0][1]:
++        print("[cluster] responses 1 and 2 share a cluster (same Gauss-pairing strategy).")
++    else:
++        print("[cluster] note: judge put responses 1 and 2 in different clusters; the call succeeded, this is a judgement call.")
++    return True
+ 
+ 
+ def main() -> int:
+diff --git a/verl/trainer/ppo/diversity_judge.py b/verl/trainer/ppo/diversity_judge.py
+index a963b73..666f91f 100644
+--- a/verl/trainer/ppo/diversity_judge.py
++++ b/verl/trainer/ppo/diversity_judge.py
+@@ -20,6 +20,10 @@ from verl.trainer.ppo.judge_client import (
+ # Module-level cluster prompt function - set once during initialization
+ _active_cluster_prompt_fn = None
+ 
++# Per-process judge call counters (a failed call silently falls back to all-distinct,
++# so this is the only way to tell "judge disagreed" from "judge errored").
++judge_stats = {"calls": 0, "failures": 0}
++
+ def load_cluster_prompt_fn_from_file(prompt_file_path: str, prompt_fn_name: str) -> Callable[[str, List[str]], tuple[str, str]]:
+     """
+     Load cluster prompt text from a file and return a function that uses it.
+@@ -131,6 +135,7 @@ async def async_get_cluster_assignments(
+     """
+     cfg = cfg or get_judge_config()
+     async with semaphore:
++        judge_stats["calls"] += 1
+         system_prompt, user_prompt = cluster_prompt(context, responses)
+         num_responses = len(responses)
+         full_prompt = f"{system_prompt}\n\n{user_prompt}"
+@@ -158,6 +163,7 @@ async def async_get_cluster_assignments(
+             return cluster_ids
+ 
+         except Exception as e:
++            judge_stats["failures"] += 1
+             print(f"Warning: LLM-judge call failed. Error: {e}. Defaulting to distinct.")
+             return list(range(1, num_responses + 1))
+         
+-- 
+2.34.1
+

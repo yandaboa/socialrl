@@ -1,0 +1,2 @@
+- name: s3_team
+  _target_: s3_agent_loop.S3TeamAgentLoop

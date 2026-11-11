@@ -1,0 +1,4 @@
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 13 files:  23%|██▎       | 3/13 [00:00<00:00, 28.03it/s]Fetching 13 files:  62%|██████▏   | 8/13 [00:00<00:00, 37.07it/s]Fetching 13 files:  92%|█████████▏| 12/13 [00:03<00:00,  2.40it/s]Fetching 13 files: 100%|██████████| 13/13 [00:04<00:00,  2.74it/s]
+[32m✓ Downloaded[0m
+  path: /root/work/hf_cache/hub/models--Qwen--Qwen3-4B-Base/snapshots/906bfd4b4dc7f14ee4320094d8b41684abff8539

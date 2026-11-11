@@ -1,0 +1,4 @@
+[sync2] round 1 done in 42s: tool=7640, raw_tool=332, none=28, truncated=0, error=0
+[sync2] round 1b done in 82s: tool=7522, raw_tool=463, none=15, truncated=0, error=0
+[sync2] solve done in 320s, errors=0
+saved /root/work/sync_comm/out/qwen3_4b__math_500__sync2.pkl 500 problems x 2 teams

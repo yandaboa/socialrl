@@ -1,0 +1,12 @@
+Loading the math-ai/aime26 dataset from huggingface...
+Generating test split:   0%|          | 0/30 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 30/30 [00:00<00:00, 12910.85 examples/s]
+Map:   0%|          | 0/30 [00:00<?, ? examples/s]Question:  Patrick started walking at a constant rate along a straight road from school to the park. One hour after Patrick left, Tanya started running along the same road from school to the park. One hour after Tanya left, Jose started bicycling along the same road from school to the park. Tanya ran at a constant rate of $2$ miles per hour faster than Patrick walked, Jose bicycled at a constant rate of $7$ miles per hour faster than Tanya ran, and all three arrived at the park at the same time. The distance from the school to the park is $\frac{m}{n}$ miles, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+Please reason step by step, and put your final answer within \boxed{{}}.
+Answer:  <class 'str'>   277
+Map: 100%|██████████| 30/30 [00:00<00:00, 8893.15 examples/s]
+Map:   0%|          | 0/30 [00:00<?, ? examples/s]Question:  Patrick started walking at a constant rate along a straight road from school to the park. One hour after Patrick left, Tanya started running along the same road from school to the park. One hour after Tanya left, Jose started bicycling along the same road from school to the park. Tanya ran at a constant rate of $2$ miles per hour faster than Patrick walked, Jose bicycled at a constant rate of $7$ miles per hour faster than Tanya ran, and all three arrived at the park at the same time. The distance from the school to the park is $\frac{m}{n}$ miles, where $m$ and $n$ are relatively prime positive integers. Find $m + n$.
+Please reason step by step, and put your final answer within \boxed{{}}.
+Answer:  <class 'str'>   277
+Map: 100%|██████████| 30/30 [00:00<00:00, 12909.52 examples/s]
+Creating parquet from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 1934.64ba/s]
+Creating parquet from Arrow format:   0%|          | 0/1 [00:00<?, ?ba/s]Creating parquet from Arrow format: 100%|██████████| 1/1 [00:00<00:00, 3975.64ba/s]
