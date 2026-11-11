@@ -10,13 +10,15 @@
 # Speed settings (see SPEEDUPS in README_S3VERL.md): streamed pieces, aiter unified attention, MTP x2 drafts, fla varlen conv,
 # fused linear+logprob, 64k-token micro-batches.
 # Same optimisation as async_rl/run_rl_pod.sh: 64 teams x 8, 2 mini-batches, lr 1e-6, clip 0.2/0.28, dual clip 3, grad clip 0.3,
-# seq-mean-token-sum-norm over 12288, allowance 6144, response cap 12288; eval = 100 MATH-500 problems x 1 team of 8.
+# seq-mean-token-sum-norm over the response cap, allowance 6144, response cap RESP_CAP=8192 (was 12288 up to step 260); eval = 100 MATH-500 problems x 1 team of 8.
 S=/workspace/sync_comm; V=$S/verl_s3; OUT=${OUT:-/workspace/ckpt/s3verl}; mkdir -p $OUT/teams
 source /workspace/s3verl/venv/bin/activate
 export HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export PYTHONPATH=$V:$S:$S/async_rl CLUSTER_PROMPTS=$S/cluster_prompts.py S3_LOG_DIR=$OUT/teams
 export VERL_FORCE_SHM=1 VERL_DROP_TIED_LMHEAD=1 VERL_FLA_CONV=${FLA_CONV:-1} RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES=1 VLLM_ROCM_USE_AITER=${AITER:-1} S3_STREAM=${STREAM:-1} S3_EARLY_LOGPROB=${EARLY_LOGPROB:-0} S3_EARLY_CHUNK=${EARLY_CHUNK:-8} VERL_PIN_SHM=${PIN_SHM:-0} TOKENIZERS_PARALLELISM=false VERL_FSDP_STRATEGY=${FSDP_STRATEGY:-}
 MODE=${MODE:-sync}; NGPU=${NGPU:-4}; PROMPTS=${PROMPTS:-64}; MINI=${MINI:-32}; TEAM_N=${TEAM_N:-8}; export S3_TEAM_N=$TEAM_N
+# response cap = generated + injected tokens after the prompt; the harness stops an agent before it (no truncation in training)
+RESP_CAP=${RESP_CAP:-8192}; export S3_RESP_MAX=$RESP_CAP
 ASYNC_ARGS="trainer.v1.sampler.max_off_policy_threshold=${MAX_STALE:-4} trainer.v1.sampler.max_off_policy_strategy=${STALE_STRATEGY:-drop}"
 case $MODE in
   sync) TRAIN_GPUS=$NGPU; MODE_ARGS="trainer.v1.trainer_mode=sync" ;;
@@ -50,7 +52,7 @@ cd $OUT
 python3 -m verl.trainer.main_ppo \
   algorithm.adv_estimator=grpo algorithm.norm_adv_by_std_in_grpo=False algorithm.use_kl_in_reward=False \
   data.train_files=$OUT/data/train.parquet data.val_files=$OUT/data/val.parquet \
-  data.train_batch_size=$PROMPTS data.val_batch_size=100 data.max_prompt_length=2048 data.max_response_length=12288 \
+  data.train_batch_size=$PROMPTS data.val_batch_size=100 data.max_prompt_length=2048 data.max_response_length=$RESP_CAP \
   data.filter_overlong_prompts=False data.truncation=error data.shuffle=True data.seed=1 data.dataloader_num_workers=2 \
   actor_rollout_ref.model.path=$MODEL actor_rollout_ref.model.use_remove_padding=True actor_rollout_ref.model.enable_gradient_checkpointing=${GRAD_CKPT:-True} \
   actor_rollout_ref.model.use_fused_kernels=${FUSED:-True} actor_rollout_ref.model.fused_kernel_options.impl_backend=triton \
@@ -59,7 +61,7 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.actor.ppo_max_token_len_per_gpu=${ACTOR_MAX_TOK:-65536} \
   actor_rollout_ref.actor.clip_ratio_low=0.2 actor_rollout_ref.actor.clip_ratio_high=0.28 actor_rollout_ref.actor.clip_ratio_c=3.0 \
   actor_rollout_ref.actor.grad_clip=0.3 actor_rollout_ref.actor.ppo_epochs=1 \
-  actor_rollout_ref.actor.loss_agg_mode=seq-mean-token-sum-norm actor_rollout_ref.actor.loss_scale_factor=12288 \
+  actor_rollout_ref.actor.loss_agg_mode=seq-mean-token-sum-norm actor_rollout_ref.actor.loss_scale_factor=$RESP_CAP \
   actor_rollout_ref.actor.use_kl_loss=False actor_rollout_ref.actor.entropy_coeff=0 actor_rollout_ref.actor.use_torch_compile=${COMPILE:-False} \
   actor_rollout_ref.actor.fsdp_config.param_offload=False actor_rollout_ref.actor.fsdp_config.optimizer_offload=False \
   actor_rollout_ref.actor.fsdp_config.reshard_after_forward=${RESHARD:-True} actor_rollout_ref.actor.fsdp_config.forward_prefetch=${PREFETCH:-False} \
