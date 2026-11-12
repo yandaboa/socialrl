@@ -209,7 +209,7 @@ class VerlS3(S3Rollout):
         async def timed_agent(j, me):
             st = await self.run_agent(f"{uid}-{me}", board, names, me, problem, seed + 13 * j)
             ends[me] = time.time() - t0
-            if EARLY_FINAL and st["answer"] is None and st["finish"] in ("spent", "context"):
+            if EARLY_FINAL and st["answer"] is None and (st["finish"] in ("spent", "context") or (self.no_comm and st["finish"] == "idle")):
                 # an agent out of allowance/context can never act again and the final-answer request does not depend on
                 # the team state, so asking now is identical to asking once the team is quiet (idle agents still wait)
                 await self.final_answer(f"{uid}-{me}", st, seed + 13 * j)

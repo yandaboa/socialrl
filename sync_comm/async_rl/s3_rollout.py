@@ -14,7 +14,7 @@ n_wait = idle episodes).
 import asyncio, json, os, random, sys, time
 import httpx
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from gen_s3 import Board, notice, parse_to, TASK, COORD_MIN, NOTIF_RULES, IDLE_RULES, TOOLS, FINAL_USER
+from gen_s3 import Board, notice, parse_to, TASK, COORD_MIN, NOCOMM, NOTIF_RULES, IDLE_RULES, TOOLS, FINAL_USER
 from gen_async import parse_tool_call
 from gen_sync import SUFFIX, boxed
 
@@ -26,7 +26,10 @@ FINAL_AFTER_EOS = "\n<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n<th
 EXTRAS = {"coord_min": ""}
 
 
-def system_prompt(me, allowance, maxlen):
+def system_prompt(me, allowance, maxlen, no_comm=False):
+    if no_comm:   # same wording as the eval's s3_nocomm arm (gen_s3.py): no tools, no notification / idleness rules
+        return (NOCOMM + "\n\n" + TASK[: TASK.index(" If you end a response")]
+                + f"\n\nYou are {me}. Your generation allowance is {allowance} tokens; your context window is {maxlen} tokens, including observations.")
     return (TASK + " " + COORD_MIN + f"\n\nYou are {me}. Your generation allowance is {allowance} tokens; your context window is {maxlen} tokens, including observations."
             + "\n\n" + NOTIF_RULES + " " + IDLE_RULES)
 
@@ -63,6 +66,9 @@ class S3Rollout:
         raise RuntimeError(f"completion failed: {err!r}")
 
     stream_pieces = os.environ.get("S3_STREAM", "1") == "1"
+    # S3_NO_COMM=1: control arm without communication. No tools in the prompt; each agent works alone until it answers,
+    # spends its allowance or ends its response, then gets the usual final-answer request.  Everything else is unchanged.
+    no_comm = os.environ.get("S3_NO_COMM", "0") == "1"
 
     async def stream_target(self, cl):
         """(httpx client, url, model, release callback) for a streamed completion; cl is an httpx client here."""
@@ -173,8 +179,9 @@ class S3Rollout:
         pass
 
     async def run_agent(self, cl, board, names, me, problem, seed):
-        prompt = self.tok.apply_chat_template([{"role": "system", "content": system_prompt(me, self.allowance, self.maxlen)}, {"role": "user", "content": f"{problem}\n\n{SUFFIX}"}],
-                                              tokenize=False, add_generation_prompt=True, enable_thinking=False, tools=TOOLS)
+        prompt = self.tok.apply_chat_template([{"role": "system", "content": system_prompt(me, self.allowance, self.maxlen, self.no_comm)}, {"role": "user", "content": f"{problem}\n\n{SUFFIX}"}],
+                                              tokenize=False, add_generation_prompt=True, enable_thinking=False, **({} if self.no_comm else {"tools": TOOLS}))
+        stops = [] if self.no_comm else ["</tool_call>"]
         pids = self.enc(prompt)
         st = {"seq": list(pids), "mask": [0] * len(pids), "prompt_len": len(pids), "segs": [], "transcript": [], "events": [], "used": 0, "pieces": 0,
               "after_eos": False, "answer": None, "finish": "spent", "err": None, "agent_id": me,
@@ -199,16 +206,16 @@ class S3Rollout:
                     def cut(t, turn=turn):   # end the piece here iff a notification is pending and no tool call is open
                         full = turn + t
                         return board.pending(me) and full.rfind("<tool_call>") <= full.rfind("</tool_call>")
-                    tids, text, fin, stop_reason = await self.complete_stream(cl, st["seq"], max_new, seed + 7919 * st["pieces"], ["</tool_call>"], cut)
+                    tids, text, fin, stop_reason = await self.complete_stream(cl, st["seq"], max_new, seed + 7919 * st["pieces"], stops, cut)
                 else:
                     max_new = min(self.piece, self.allowance - st["used"], work_limit - len(st["seq"]))
-                    tids, text, fin, stop_reason = await self.complete(cl, st["seq"], max_new, seed + 7919 * st["pieces"], ["</tool_call>"])
+                    tids, text, fin, stop_reason = await self.complete(cl, st["seq"], max_new, seed + 7919 * st["pieces"], stops)
             except Exception as e:
                 st["finish"], st["err"] = "error", str(e)[:200]
                 break
             st["seq"] += tids; st["mask"] += [1] * len(tids); st["used"] += len(tids); st["after_eos"] = False
             turn += text
-            if stop_reason == "</tool_call>" and "<tool_call>" in turn:
+            if not self.no_comm and stop_reason == "</tool_call>" and "<tool_call>" in turn:
                 k = turn.rfind("<tool_call>")
                 flush(turn[:k]); call = turn[k:]; turn = ""
                 st["transcript"].append({"role": "tool_call", "content": call})
@@ -241,7 +248,7 @@ class S3Rollout:
             if fin == "length":
                 if st["used"] >= self.allowance or len(st["seq"]) >= work_limit:
                     break
-                if "<tool_call>" in turn:          # a tool call cut by the piece limit: let it finish first
+                if self.no_comm or "<tool_call>" in turn:   # no notifications without communication / a tool call cut by the piece limit: let it finish first
                     continue
                 if board.pending(me):              # notification at the piece boundary, as a tool output
                     c = board.counts(me); board.last_notified[me] = dict(c); st["n_push"] += 1
@@ -255,6 +262,8 @@ class S3Rollout:
             if boxed(whole):
                 st["answer"], st["finish"] = boxed(whole), "stop"; board.state[me] = "finished"
                 break
+            if self.no_comm:                       # nobody can wake this agent: it is done, the final-answer request follows
+                st["finish"] = "idle"; break
             st["n_wait"] += 1; board.state[me] = "idle"; st["events"].append({"type": "idle", "t": st["used"]})
             while True:
                 if board.pending(me):
