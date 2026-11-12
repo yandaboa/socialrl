@@ -54,7 +54,8 @@ async def ask(cl, sem, messages, max_tokens=4000):
         for attempt in range(4):
             try:
                 r = await cl.chat.completions.create(model=MODEL, messages=messages, temperature=0.0, max_tokens=max_tokens)
-                return r.choices[0].message.content or ""
+                m = r.choices[0].message
+                return m.content or getattr(m, "reasoning_content", None) or ""   # reasoning models can spend the whole budget before answering
             except Exception as e:
                 err = e; await asyncio.sleep(3 + 4 * attempt)
         return f"ERROR {err!r}"
@@ -106,10 +107,14 @@ async def main():
              f"- judged teams: mean correctness {sum(r['acc'] for r in rows) / max(len(rows), 1):.2f}, mean distinct clusters {sum(r['clusters'] for r in rows) / max(len(rows), 1):.2f}")
     digest = "\n".join(f"{i}. [acc {r['acc']:.2f}, clusters {r['clusters']}, {r['n_messages']} msgs, division {r['judge'].get('division_of_labor')}, reacted {r['judge'].get('receivers_reacted')}, effect {r['judge'].get('effect')}] "
                        f"{r['judge'].get('summary', '')} {r['judge'].get('reaction_note', '')}" for i, r in enumerate(rows))
-    overall = await ask(cl, sem, [{"role": "system", "content": "You summarize an audit of multi-agent math-solving transcripts for the researchers training the agents. Be concrete and plain; no hype."},
-                                 {"role": "user", "content": f"Label statistics over {len(rows)} teams:\n{stats}\n\nPer-team audit notes:\n{digest}\n\nWrite: (1) 'What is being communicated' - the 3-5 main kinds of message "
-                                  "content with rough shares; (2) 'When and to whom'; (3) 'What it does' - whether messages change teammates' work, split approaches, or just spread one answer; "
-                                  "(4) 'Failure patterns' - recurring problems; (5) 'Bottom line' in two sentences. Use short bullets. Refer to teams by their number when citing evidence."}], max_tokens=1800)
+    ask_overall = ("You summarize an audit of multi-agent math-solving transcripts for the researchers training the agents. Be concrete and plain; no hype.\n\n"
+                   f"Label statistics over {len(rows)} teams:\n{stats}\n\nPer-team audit notes:\n{digest}\n\nWrite five short bulleted sections: (1) What is being communicated - the main kinds "
+                   "of message content with rough shares; (2) When and to whom; (3) What it does - whether messages change teammates' work, split approaches, or just spread one answer; "
+                   "(4) Failure patterns; (5) Bottom line in two sentences. Cite teams by their number.")
+    overall = await ask(cl, sem, [{"role": "user", "content": ask_overall}], max_tokens=6000)
+    if not overall.strip():
+        print("WARNING: empty summary from the judge; prompt chars", len(ask_overall))
+        overall = "(the judge returned no summary; see the statistics and the per-team notes in the .jsonl)"
     ex = sorted(rows, key=lambda r: (r["judge"].get("receivers_reacted") == "clear", r["judge"].get("division_of_labor") == "followed", r["n_messages"]), reverse=True)[:4] + \
          [r for r in rows if r["judge"].get("answer_adoption") is True][:2]
     with open(a.out, "w") as f:
