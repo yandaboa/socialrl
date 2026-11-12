@@ -52,6 +52,14 @@ IDLE_RULES = ("A complete tool call runs immediately and you receive its result.
 NOCOMM = "You explore independently. No messaging or shared notes are available."
 COORD = "Coordinate approaches with your teammates."
 COORD_MIN = "Coordinate approaches with your teammates; the message tools are the only way to talk to them."
+# s3_goal: same free-form protocol and tools; the system prompt only states the team's actual objective (mean correctness x
+# distinct approaches / team size) and asks the team to maximize it.  No rules about how or when to communicate.
+TASK_GOAL = ("You are solving a math problem with teammates. Every teammate has the same problem and works in its own private context; "
+             "nothing is shared except messages. Your team's score is the average correctness of its agents' final answers multiplied by "
+             "the number of different solution approaches the team used, divided by the team size. Work with your teammates to make "
+             "that score as high as you can; the message tools are the only way to talk to them. Only your token allowance limits how "
+             "much you can do. When you are done, end your response with your final answer within \\boxed{}. If you end a response "
+             "without a tool call and without a final answer, you wait until a partner sends you a message.")
 FINAL_USER = "Submit your final answer now. Reply with your solution's final answer within \\boxed{}. The messaging phase has ended."
 TOOLS = [
     {"type": "function", "function": {"name": "message", "description": "Send plans, questions, tentative ideas, dead ends, or checked results to one available teammate or all available teammates. Label uncertainty and verification status. Delivery is immediate. Sending does not read incoming messages or wait for replies; use read_messages when notified.",
@@ -118,7 +126,7 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
     comm = args.cond != "s3_nocomm"
     mates = [n for n in names if n != me]; random.Random(seed).shuffle(mates)
     task = TASK if comm else TASK[: TASK.index(" If you end a response")]
-    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
+    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
     sysm = head + f"\n\nYou are {me}." + \
            f" Your generation allowance is {args.allowance} tokens; your context window is {args.maxlen} tokens, including observations." + \
            (("\n\n" + NOTIF_RULES + " " + IDLE_RULES) if comm else "")
@@ -314,7 +322,7 @@ if __name__ == "__main__":
     ap.add_argument("--urls", required=True)
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--set", required=True)
-    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min"], default="s3")
+    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal"], default="s3")
     ap.add_argument("--teams", type=int, default=2)
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--out", required=True)

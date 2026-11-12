@@ -1,0 +1,80 @@
+[
+ {
+  "model": "q35_4b_base",
+  "cond": "s3_nocomm",
+  "teams": 1000,
+  "acc": 0.81975,
+  "pass4": 0.954,
+  "clusters": 1.237,
+  "set_score": 0.24725,
+  "msgs": 0.0,
+  "reads": 0.0,
+  "tokens": 1760.425,
+  "silent_teams": 1.0
+ },
+ {
+  "model": "q35_4b_base",
+  "cond": "s3_coord_min",
+  "teams": 1000,
+  "acc": 0.77075,
+  "pass4": 0.912,
+  "clusters": 1.254,
+  "set_score": 0.2295625,
+  "msgs": 0.74425,
+  "reads": 4.94775,
+  "tokens": 1852.26275,
+  "silent_teams": 0.595
+ },
+ {
+  "model": "q35_4b_base",
+  "cond": "s3_goal",
+  "teams": 1000,
+  "acc": 0.78525,
+  "pass4": 0.92,
+  "clusters": 1.239,
+  "set_score": 0.23375,
+  "msgs": 0.5315,
+  "reads": 3.29175,
+  "tokens": 2052.1245,
+  "silent_teams": 0.587
+ },
+ {
+  "model": "q35_4b_post",
+  "cond": "s3_nocomm",
+  "teams": 1000,
+  "acc": 0.9115,
+  "pass4": 0.964,
+  "clusters": 1.132,
+  "set_score": 0.2554375,
+  "msgs": 0.0,
+  "reads": 0.0,
+  "tokens": 1881.981,
+  "silent_teams": 1.0
+ },
+ {
+  "model": "q35_4b_post",
+  "cond": "s3_coord_min",
+  "teams": 1000,
+  "acc": 0.91875,
+  "pass4": 0.969,
+  "clusters": 1.129,
+  "set_score": 0.25675,
+  "msgs": 0.7425,
+  "reads": 1.172,
+  "tokens": 1865.5415,
+  "silent_teams": 0.189
+ },
+ {
+  "model": "q35_4b_post",
+  "cond": "s3_goal",
+  "teams": 1000,
+  "acc": 0.9155,
+  "pass4": 0.961,
+  "clusters": 1.152,
+  "set_score": 0.26225,
+  "msgs": 0.9955,
+  "reads": 1.53125,
+  "tokens": 1972.46675,
+  "silent_teams": 0.151
+ }
+]

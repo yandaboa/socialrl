@@ -2,7 +2,7 @@
 # mi355x-4 pod (native vLLM, 4 GPUs): sample jobs, then judge + score.  JOBS items: cond:set:teams:n:allowance:suffix (cond indep -> gen_sync)
 S=/workspace/sync_comm; OUT=$S/out; LOGS=$S/logs; LOG=$LOGS/run_s3.log; mkdir -p $OUT $LOGS
 export HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1
-TAG=${TAG:-qwen3p5_4b_pod}; MODEL=Qwen/Qwen3.5-4B; PROMPTS=$S/prompts.json
+TAG=${TAG:-qwen3p5_4b_pod}; MODEL=${MODEL:-Qwen/Qwen3.5-4B}; PROMPTS=$S/prompts.json
 log() { echo "$(date -u +%FT%TZ) $*" >> $LOG; }
 killsrv() { pkill -f "vllm serve"; sleep 3; pkill -9 -f "EngineCore"; sleep 2; }
 killsrv
