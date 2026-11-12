@@ -8,7 +8,9 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 LOGS = os.path.expanduser("~/socialrl/node_archive/logs")
-KEYS = ["critic/score/mean", "response_length/mean", "actor/entropy", "clusters/avg_unique_clusters_across_prompts", "diversity/avg_of_set_avg_scores"]
+# repro: diversity/avg_of_set_avg_scores is the mean DIVERSITY of the 4-subsets (distinct clusters / 4), not the set score;
+# the set score (mean correctness x diversity) is only logged as critic/returns/mean (token-weighted mean over responses).
+KEYS = ["critic/score/mean", "response_length/mean", "actor/entropy", "clusters/avg_unique_clusters_across_prompts", "diversity/avg_of_set_avg_scores", "critic/returns/mean"]
 def parse(paths):
     out = {}
     for p in paths:
@@ -36,8 +38,8 @@ def ma(y, w=9):
     h = w // 2; return np.array([y[max(0, i - h):i + h + 1].mean() for i in range(len(y))])   # window shrinks at the ends
 PANELS = [
     ("mean correctness in training", {"repro": lambda r: r["critic/score/mean"], "set": lambda r: r["acc"], "acc": lambda r: r["acc"]}),
-    ("set score as each run logs it (definitions differ)", {"repro": lambda r: r["diversity/avg_of_set_avg_scores"], "set": lambda r: r["set_score"], "acc": lambda r: r["set_score"]}),
-    ("distinct clusters ÷ group size (repro: of 8, ours: of 4)", {"repro": lambda r: r["clusters/avg_unique_clusters_across_prompts"] / 8, "set": lambda r: r["clusters"] / 4, "acc": lambda r: r["clusters"] / 4}),
+    ("set score: correctness × distinct clusters ÷ 4, sets of 4", {"repro": lambda r: r["critic/returns/mean"], "set": lambda r: r["set_score"], "acc": lambda r: r["set_score"]}),
+    ("diversity of a set of 4: distinct clusters ÷ 4", {"repro": lambda r: r["diversity/avg_of_set_avg_scores"], "set": lambda r: r["clusters"] / 4, "acc": lambda r: r["clusters"] / 4}),
     ("response length (tokens after the prompt)", {"repro": lambda r: r["response_length/mean"], "set": lambda r: r["response_length/mean"], "acc": lambda r: r["response_length/mean"]}),
     ("policy entropy per generated token (nats)", {"repro": lambda r: r["actor/entropy"] / r["response_length/mean"], "set": lambda r: r["actor/entropy"], "acc": lambda r: r["actor/entropy"]}),
     ("messages sent per agent (ours only)", {"set": lambda r: r["sends"], "acc": lambda r: r["sends"]}),
