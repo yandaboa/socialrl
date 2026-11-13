@@ -14,7 +14,7 @@ n_wait = idle episodes).
 import asyncio, json, os, random, sys, time
 import httpx
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from gen_s3 import Board, notice, parse_to, TASK, COORD_MIN, NOCOMM, NOTIF_RULES, IDLE_RULES, TOOLS, FINAL_USER
+from gen_s3 import Board, notice, parse_to, TASK, COORD_MIN, NOCOMM, NOTIF_RULES, IDLE_RULES, TOOLS, FINAL_USER, WHO_TEAM, COORD_TEAM, OPEN_RULE, GOAL_TAIL
 from gen_async import parse_tool_call
 from gen_sync import SUFFIX, boxed
 
@@ -26,7 +26,14 @@ FINAL_AFTER_EOS = "\n<|im_start|>user\n{q}<|im_end|>\n<|im_start|>assistant\n<th
 EXTRAS = {"coord_min": ""}
 
 
-def system_prompt(me, allowance, maxlen, no_comm=False):
+TEAM_PROMPTS = {"who": WHO_TEAM, "coord": COORD_TEAM}     # S3_PROMPT: team-strategy prompts of the merged protocol (gen_s3.py s3o_who / s3o_coord)
+
+
+def system_prompt(me, allowance, maxlen, no_comm=False, prompt="coord_min", n=4):
+    if prompt in TEAM_PROMPTS and not no_comm:   # identical to the eval client's s3o_* system prompt
+        return (" ".join((TEAM_PROMPTS[prompt], OPEN_RULE, GOAL_TAIL)).replace("{n}", str(n))
+                + f"\n\nYou are {me}. Your generation allowance is {allowance} tokens; your context window is {maxlen} tokens, including observations."
+                + "\n\n" + NOTIF_RULES + " " + IDLE_RULES)
     if no_comm:   # same wording as the eval's s3_nocomm arm (gen_s3.py): no tools, no notification / idleness rules
         return (NOCOMM + "\n\n" + TASK[: TASK.index(" If you end a response")]
                 + f"\n\nYou are {me}. Your generation allowance is {allowance} tokens; your context window is {maxlen} tokens, including observations.")
@@ -69,6 +76,11 @@ class S3Rollout:
     # S3_NO_COMM=1: control arm without communication. No tools in the prompt; each agent works alone until it answers,
     # spends its allowance or ends its response, then gets the usual final-answer request.  Everything else is unchanged.
     no_comm = os.environ.get("S3_NO_COMM", "0") == "1"
+    # Merged protocol (S3_OPENING=1): every agent's first step is one message to all with its plan (at most S3_OPEN_TOKENS); when all
+    # teammates have posted or declined, each sees the others' plans with its delivery result; then free-form messaging as before.
+    opening = os.environ.get("S3_OPENING", "0") == "1"
+    open_tokens = int(os.environ.get("S3_OPEN_TOKENS", "384"))
+    prompt_name = os.environ.get("S3_PROMPT", "coord_min")
 
     async def stream_target(self, cl):
         """(httpx client, url, model, release callback) for a streamed completion; cl is an httpx client here."""
@@ -179,7 +191,7 @@ class S3Rollout:
         pass
 
     async def run_agent(self, cl, board, names, me, problem, seed):
-        prompt = self.tok.apply_chat_template([{"role": "system", "content": system_prompt(me, self.allowance, self.maxlen, self.no_comm)}, {"role": "user", "content": f"{problem}\n\n{SUFFIX}"}],
+        prompt = self.tok.apply_chat_template([{"role": "system", "content": system_prompt(me, self.allowance, self.maxlen, self.no_comm, self.prompt_name, len(names))}, {"role": "user", "content": f"{problem}\n\n{SUFFIX}"}],
                                               tokenize=False, add_generation_prompt=True, enable_thinking=False, **({} if self.no_comm else {"tools": TOOLS}))
         stops = [] if self.no_comm else ["</tool_call>"]
         pids = self.enc(prompt)
@@ -197,41 +209,58 @@ class S3Rollout:
             if text.strip():
                 st["segs"].append(text.strip()); st["transcript"].append({"role": "assistant", "content": text.strip()})
 
+        first = self.opening and not self.no_comm
         while st["used"] < self.allowance and len(st["seq"]) < work_limit:
             st["pieces"] += 1
+            was_first, first = first, False
             try:
                 if self.stream_pieces:
-                    max_new = min(self.allowance - st["used"], work_limit - len(st["seq"]))
+                    max_new = min(self.allowance - st["used"], work_limit - len(st["seq"]), self.open_tokens if was_first else 10**9)
 
                     def cut(t, turn=turn):   # end the piece here iff a notification is pending and no tool call is open
                         full = turn + t
                         return board.pending(me) and full.rfind("<tool_call>") <= full.rfind("</tool_call>")
-                    tids, text, fin, stop_reason = await self.complete_stream(cl, st["seq"], max_new, seed + 7919 * st["pieces"], stops, cut)
+                    tids, text, fin, stop_reason = await self.complete_stream(cl, st["seq"], max_new, seed + 7919 * st["pieces"], stops, (lambda t: False) if was_first else cut)
                 else:
-                    max_new = min(self.piece, self.allowance - st["used"], work_limit - len(st["seq"]))
+                    max_new = min(self.open_tokens if was_first else self.piece, self.allowance - st["used"], work_limit - len(st["seq"]))
                     tids, text, fin, stop_reason = await self.complete(cl, st["seq"], max_new, seed + 7919 * st["pieces"], stops)
             except Exception as e:
+                board.open_register(me)
                 st["finish"], st["err"] = "error", str(e)[:200]
                 break
             st["seq"] += tids; st["mask"] += [1] * len(tids); st["used"] += len(tids); st["after_eos"] = False
             turn += text
-            if not self.no_comm and stop_reason == "</tool_call>" and "<tool_call>" in turn:
+            is_call = not self.no_comm and stop_reason == "</tool_call>" and "<tool_call>" in turn
+            if was_first and not is_call:          # no opening message: do not hold the team up; the plans arrive as a notification
+                board.open_register(me); st["events"].append({"type": "no_opening", "t": st["used"]})
+            if is_call:
                 k = turn.rfind("<tool_call>")
                 flush(turn[:k]); call = turn[k:]; turn = ""
                 st["transcript"].append({"role": "tool_call", "content": call})
                 pc = parse_tool_call(call); name = pc[0] if pc else None
+                if was_first and name != "message":
+                    board.open_register(me)
+                    if pc is not None:
+                        await board.open_wait()     # e.g. read_messages first: it then returns the teammates' plans
                 if pc is None:
                     st["n_bad"] += 1; res = "Unknown tool."
                     st["events"].append({"type": "bad_tool", "t": st["used"]})
                 elif name == "message":
                     a = pc[1]; to = parse_to(a.get("to"), names, me); txt = str(a.get("text", "")).strip()
                     if to == "bad" or not txt:
+                        if was_first:
+                            board.open_register(me)
                         st["n_bad"] += 1
                         res = "Delivery failed: unknown recipient; use a teammate's name or all." if to == "bad" else "Delivery failed: empty text."
                     else:
                         rc = board.send(me, to, txt, st["used"]); st["n_send"] += 1
                         res = f"Delivered to {'all teammates' if to is None else to} ({len(rc)} recipient{'s' if len(rc) != 1 else ''}). Sending does not read incoming messages."
-                        st["events"].append({"type": "send", "t": st["used"], "to": "all" if to is None else to, "text": txt})
+                        st["events"].append({"type": "send", "t": st["used"], "to": "all" if to is None else to, "text": txt, **({"opening": True} if was_first else {})})
+                        if was_first:               # opening barrier: wait for everyone's plan, then show them with this result
+                            board.open_register(me); await board.open_wait()
+                            ms = board.read(me)
+                            res += "\nOpening messages from your teammates:\n" + ("\n".join(f"[{m['from']}]: {m['text']}" for m in ms) if ms else "(none of your teammates sent an opening message)")
+                            st["events"].append({"type": "opening_read", "t": st["used"], "n": len(ms), "from": [m["from"] for m in ms]})
                 elif name == "read_messages":
                     ms = board.read(me); st["n_recv"] += 1
                     res = "\n".join(f"[{m['from']}]: {m['text']}" for m in ms) if ms else "(no unread messages)"

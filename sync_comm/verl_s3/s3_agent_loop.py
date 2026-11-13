@@ -102,7 +102,7 @@ class VerlS3(S3Rollout):
 
     def __init__(self, server_manager, tok):
         self.tok, self.sm = tok, server_manager
-        self.allowance, self.resp_max, self.piece, self.final_tokens, self.maxlen = ALLOWANCE, RESP_MAX, 1024, 1024, MAXLEN
+        self.allowance, self.resp_max, self.piece, self.final_tokens, self.maxlen = ALLOWANCE, RESP_MAX, int(os.environ.get("S3_PIECE", "1024")), 1024, MAXLEN
         self.rng = random.Random()
         self.eos = tok.convert_tokens_to_ids("<|im_end|>")
         self.eos_ids = {self.eos, tok.convert_tokens_to_ids("<|endoftext|>")}
@@ -264,7 +264,7 @@ def _write(kind, rec, team, problem, gt):
                    "events": st["events"], "transcript": st["transcript"], "n_send": st["n_send"], "n_recv": st["n_recv"], "n_push": st["n_push"]}
                   for st, t, s, c, a in zip(team["res"], team["texts"], team["sc"], team["cl"], team["adv"])]
         json.dump({"problem": problem, "gt": gt, **rec, "log": team["log"], "agents": agents},
-                  open(os.path.join(d, f"{kind}_step{rec['step']}_{rec['uid'][:8]}.json"), "w"), ensure_ascii=False)
+                  open(os.path.join(d, f"{kind}_step{rec['step']}_{rec['uid'][:8]}{rec['uid'][36:]}.json"), "w"), ensure_ascii=False)
 
 
 async def _group(tasks):

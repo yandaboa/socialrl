@@ -102,6 +102,11 @@ COORD_TEAM = ("You are one of a team of {n} agents. All {n} agents receive the s
               "Coordinate with your teammates so that between you the team covers several different approaches. When two of you are "
               "heading the same way, work out between you who keeps that approach and who takes another, so that a good method is "
               "never dropped by everyone and no two of you switch to the same thing.")
+# s3o_who: the team framing plus one short sentence; nothing about overlaps or how to settle them.
+WHO_TEAM = ("You are one of a team of {n} agents. All {n} agents receive the same math problem and solve it in parallel, each in its own "
+            "private context; nothing is shared except messages. The team's score is highest when its agents reach correct solutions by "
+            "DIFFERENT approaches, so the team wants to spread its bets across methods rather than have everyone try the same one. "
+            "Work out with your teammates who uses which approach.")
 OPEN_AFTER = {"s3o_old": OLD_STEP2}      # appended to the opening tool result, after the teammates' plans
 FINAL_USER = "Submit your final answer now. Reply with your solution's final answer within \\boxed{}. The messaging phase has ended."
 TOOLS = [
@@ -182,7 +187,7 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
     opening = args.cond.startswith("s3o_")      # first step = opening message to all, then a barrier, then free-form
     mates = [n for n in names if n != me]; random.Random(seed).shuffle(mates)
     task = TASK if comm else TASK[: TASK.index(" If you end a response")]
-    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, **{k: " ".join(x for x in (GOAL_CORE, v, OPEN_RULE, GOAL_TAIL) if x) for k, v in ENCOURAGE.items()}, "s3o_old": " ".join((OLD_TEAM, OLD_RULES, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_new": " ".join((NEW_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_coord": " ".join((COORD_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
+    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, **{k: " ".join(x for x in (GOAL_CORE, v, OPEN_RULE, GOAL_TAIL) if x) for k, v in ENCOURAGE.items()}, "s3o_old": " ".join((OLD_TEAM, OLD_RULES, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_new": " ".join((NEW_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_coord": " ".join((COORD_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_who": " ".join((WHO_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
     sysm = head + f"\n\nYou are {me}." + \
            f" Your generation allowance is {args.allowance} tokens; your context window is {args.maxlen} tokens, including observations." + \
            (("\n\n" + NOTIF_RULES + " " + IDLE_RULES) if comm else "")
@@ -401,7 +406,7 @@ if __name__ == "__main__":
     ap.add_argument("--urls", required=True)
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--set", required=True)
-    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal", "s3o_goal", "s3o_talk", "s3o_pair", "s3o_old", "s3o_new", "s3o_coord"], default="s3")
+    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal", "s3o_goal", "s3o_talk", "s3o_pair", "s3o_old", "s3o_new", "s3o_coord", "s3o_who"], default="s3")
     ap.add_argument("--teams", type=int, default=2)
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--out", required=True)

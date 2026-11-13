@@ -24,6 +24,9 @@ PROMPTS=${PROMPTS:-32}; MINI=${MINI:-16}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS
 export S3_TEAM_SCORE=${TEAM_SCORE:-set}
 # NO_COMM=1: control without communication (no message tools; a "team" is TEAM_N independent samples). Same reward and batch shape.
 export S3_NO_COMM=${NO_COMM:-0}
+# Protocol: OPENING=1 adds the opening round (each agent posts its plan, then sees the others'); PIECE = tokens between notification
+# checks; PROMPT = coord_min (runs up to Nov 12) | who | coord (team-strategy prompts, see gen_s3.py)
+export S3_OPENING=${OPENING:-0} S3_PIECE=${PIECE:-1024} S3_PROMPT=${PROMPT:-coord_min}
 # response cap = generated + injected tokens after the prompt; the harness stops an agent before it (no truncation in training)
 RESP_CAP=${RESP_CAP:-8192}; export S3_RESP_MAX=$RESP_CAP
 ASYNC_ARGS="trainer.v1.sampler.max_off_policy_threshold=${MAX_STALE:-4} trainer.v1.sampler.max_off_policy_strategy=${STALE_STRATEGY:-drop}"

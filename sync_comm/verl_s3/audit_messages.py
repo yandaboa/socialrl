@@ -49,7 +49,7 @@ def team_prompt(d):
             f"Return JSON with exactly this shape (one entry in \"messages\" per message index 0..{i - 1}):\n{SCHEMA}"), i
 
 
-async def ask(cl, sem, messages, max_tokens=4000):
+async def ask(cl, sem, messages, max_tokens=14000):
     async with sem:
         for attempt in range(4):
             try:
