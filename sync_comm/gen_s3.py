@@ -78,6 +78,31 @@ ENCOURAGE = {
     "s3o_pair": ("Treat the opening plans as a starting point, not a commitment. If your plan overlaps with a teammate's, sort it out with that "
                  "teammate directly, and keep checking in with individual teammates as you go: you can message one teammate by name as well as all."),
 }
+# s3o_old: the Nov 3 forced sharing-round prompt (gen_sync.py TEAM + TOOL_RULES + R2_USER) carried into the merged protocol.
+# s3o_new: same team strategy stated once, with no protocol steps and nothing about how or when to communicate.
+OLD_TEAM = ("You are one of a team of {n} agents. All {n} agents receive the same math problem and solve it in parallel, each in its own "
+            "private context; nothing is shared except messages. The team's score is highest when its agents reach correct solutions by "
+            "DIFFERENT approaches, so the team wants to spread its bets across methods rather than have everyone try the same one.")
+OLD_RULES = ("Protocol: (1) think briefly about the problem and decide which approach you will take; (2) send one message to all with your "
+             "intended approach in at most 60 words, naming the method and its key idea. Do NOT solve the problem before sending it. After "
+             "every agent has shared, you will see your teammates' messages and then write your full solution. You can keep messaging "
+             "teammates while you work.")
+OLD_STEP2 = ("Now write your full solution to the problem. Make your approach as unique as possible relative to your teammates' strategies: "
+             "keep the approach you announced if nobody else claimed it, otherwise switch to a method the team has not covered.")
+NEW_TEAM = ("You are one of a team of {n} agents. All {n} agents receive the same math problem and solve it in parallel, each in its own "
+            "private context; nothing is shared except messages. The team's score is highest when its agents reach correct solutions by "
+            "DIFFERENT approaches, so the team wants to spread its bets across methods rather than have everyone try the same one. A method "
+            "a teammate is already pursuing adds little to the team; a method nobody else is trying adds a lot. Once you know what your "
+            "teammates are doing, take the approach that is still uncovered, even if it is not the first one you thought of.")
+# s3o_coord: the same team strategy, framed as something the team works out together (agents can talk back and forth), so that two
+# agents do not both abandon a good method or both jump to the same new one.
+COORD_TEAM = ("You are one of a team of {n} agents. All {n} agents receive the same math problem and solve it in parallel, each in its own "
+              "private context; nothing is shared except messages. The team's score is highest when its agents reach correct solutions by "
+              "DIFFERENT approaches, so the team wants to spread its bets across methods rather than have everyone try the same one. "
+              "Coordinate with your teammates so that between you the team covers several different approaches. When two of you are "
+              "heading the same way, work out between you who keeps that approach and who takes another, so that a good method is "
+              "never dropped by everyone and no two of you switch to the same thing.")
+OPEN_AFTER = {"s3o_old": OLD_STEP2}      # appended to the opening tool result, after the teammates' plans
 FINAL_USER = "Submit your final answer now. Reply with your solution's final answer within \\boxed{}. The messaging phase has ended."
 TOOLS = [
     {"type": "function", "function": {"name": "message", "description": "Send plans, questions, tentative ideas, dead ends, or checked results to one available teammate or all available teammates. Label uncertainty and verification status. Delivery is immediate. Sending does not read incoming messages or wait for replies; use read_messages when notified.",
@@ -157,7 +182,7 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
     opening = args.cond.startswith("s3o_")      # first step = opening message to all, then a barrier, then free-form
     mates = [n for n in names if n != me]; random.Random(seed).shuffle(mates)
     task = TASK if comm else TASK[: TASK.index(" If you end a response")]
-    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, **{k: " ".join(x for x in (GOAL_CORE, v, OPEN_RULE, GOAL_TAIL) if x) for k, v in ENCOURAGE.items()}, "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
+    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, **{k: " ".join(x for x in (GOAL_CORE, v, OPEN_RULE, GOAL_TAIL) if x) for k, v in ENCOURAGE.items()}, "s3o_old": " ".join((OLD_TEAM, OLD_RULES, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_new": " ".join((NEW_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3o_coord": " ".join((COORD_TEAM, OPEN_RULE, GOAL_TAIL)).replace("{n}", str(args.n)), "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
     sysm = head + f"\n\nYou are {me}." + \
            f" Your generation allowance is {args.allowance} tokens; your context window is {args.maxlen} tokens, including observations." + \
            (("\n\n" + NOTIF_RULES + " " + IDLE_RULES) if comm else "")
@@ -233,6 +258,8 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
                             board.open_register(me); await board.open_wait()
                             ms = board.read(me)
                             res += "\nOpening messages from your teammates:\n" + ("\n".join(f"[{m['from']}]: {m['text']}" for m in ms) if ms else "(none of your teammates sent an opening message)")
+                            if args.cond in OPEN_AFTER:
+                                res += "\n\n" + OPEN_AFTER[args.cond]
                             events.append({"type": "opening_read", "t": used, "n": len(ms), "from": [m["from"] for m in ms]})
                 elif name == "read_messages":
                     ms = board.read(me); n_read += 1
@@ -374,7 +401,7 @@ if __name__ == "__main__":
     ap.add_argument("--urls", required=True)
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--set", required=True)
-    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal", "s3o_goal", "s3o_talk", "s3o_pair"], default="s3")
+    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal", "s3o_goal", "s3o_talk", "s3o_pair", "s3o_old", "s3o_new", "s3o_coord"], default="s3")
     ap.add_argument("--teams", type=int, default=2)
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--out", required=True)
