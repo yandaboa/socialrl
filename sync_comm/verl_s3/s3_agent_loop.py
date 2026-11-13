@@ -42,7 +42,8 @@ TEAMS_PER = int(os.environ.get("S3_TEAMS_PER_PROBLEM", "1"))     # training: tea
 # member   = Poly-EPO per-agent advantage inside one team (zero-sum within the team; needs TEAM_N > 4)
 # team_loo = every member gets its team's set score minus the mean set score of the OTHER teams on the same problem
 OBJECTIVE = os.environ.get("S3_OBJECTIVE", "team_loo" if TEAMS_PER > 1 else "member")
-# team_loo score f: "set" = mean correctness x distinct clusters / team size (Poly-EPO set score); "acc" = mean correctness only (baseline)
+# team_loo score f: "set" = mean correctness x distinct clusters / team size (Poly-EPO set score); "acc" = mean correctness only (baseline);
+# "correct_div" = distinct approaches among the correct solutions / team size (a wrong or unfinished solution earns nothing)
 TEAM_SCORE = os.environ.get("S3_TEAM_SCORE", "set")
 ALLOWANCE = int(os.environ.get("S3_ALLOWANCE", "6144"))
 RESP_MAX = int(os.environ.get("S3_RESP_MAX", "12288"))
@@ -234,11 +235,12 @@ class VerlS3(S3Rollout):
         sc = [int(x) for x in await asyncio.gather(*sc_f)]
         adv, base = polyepo_adv(sc, cl)
         uniq = len({c for c in cl if c != 100})
+        uniq_correct = len({c for c, s_ in zip(cl, sc) if s_ and c != 100})     # distinct approaches among the CORRECT solutions
         t_all = time.time() - t0
         vs = [v for k, v in self.ver.items() if not k.endswith("-probe")] or list(self.ver.values()) or [[self.global_step, self.global_step]]
         ver_min, ver_max = min(v[0] for v in vs), max(v[1] for v in vs)
         # step = policy version the team started on (sync: the only one); ver_min..ver_max = versions that generated its tokens
-        rec = {"step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
+        rec = {"clusters_correct": uniq_correct, "correct_div": uniq_correct / n, "step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
                "resumes": self.n_resumed, "mixed_agents": sum(v[0] != v[1] for v in vs), "uid": uid, "acc": float(np.mean(sc)), "clusters": uniq, "set_score": base, "deg100": float(np.mean([c == 100 for c in cl])),
                "sends": float(np.mean([st["n_send"] for st in res])), "recv": float(np.mean([st["n_recv"] for st in res])), "pushes": float(np.mean([st["n_push"] for st in res])),
                "waits": float(np.mean([st["n_wait"] for st in res])), "bad_tool": float(np.mean([st["n_bad"] for st in res])),
@@ -271,7 +273,7 @@ async def _group(tasks):
     """All teams of one problem; with the team_loo objective the reward of every member of team k is
     f_k - mean_{j != k} f_j, f = the team's set score (mean correctness x distinct clusters / team size)."""
     teams = await asyncio.gather(*tasks)
-    f = [float(t["rec"]["acc" if TEAM_SCORE == "acc" else "set_score"]) for t in teams]
+    f = [float(t["rec"][{"acc": "acc", "correct_div": "correct_div"}.get(TEAM_SCORE, "set_score")]) for t in teams]
     for k, t in enumerate(teams):
         t["rec"].update(team_idx=k, teams_per_problem=len(teams), objective=OBJECTIVE if len(teams) > 1 else "member")
         if OBJECTIVE == "team_loo" and len(teams) > 1:

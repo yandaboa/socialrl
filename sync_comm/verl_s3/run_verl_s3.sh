@@ -22,6 +22,8 @@ MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams
 PROMPTS=${PROMPTS:-32}; MINI=${MINI:-16}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
 # TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
 export S3_TEAM_SCORE=${TEAM_SCORE:-set}
+# JUDGE_VIEW: which 8k characters of an over-long solution the clustering judge sees: head (default) | tail
+export S3_JUDGE_VIEW=${JUDGE_VIEW:-head}
 # NO_COMM=1: control without communication (no message tools; a "team" is TEAM_N independent samples). Same reward and batch shape.
 export S3_NO_COMM=${NO_COMM:-0}
 # Protocol: OPENING=1 adds the opening round (each agent posts its plan, then sees the others'); PIECE = tokens between notification
