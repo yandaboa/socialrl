@@ -60,6 +60,24 @@ TASK_GOAL = ("You are solving a math problem with teammates. Every teammate has 
              "that score as high as you can; the message tools are the only way to talk to them. Only your token allowance limits how "
              "much you can do. When you are done, end your response with your final answer within \\boxed{}. If you end a response "
              "without a tool call and without a final answer, you wait until a partner sends you a message.")
+# Merged protocol (--cond s3o_*): one opening round, then the usual free-form messaging.  Every agent's first step is one message
+# to all with its plan; when all four have posted (or declined) each agent sees the others' plans and carries on.  The prompts
+# below differ only in how they encourage talking afterwards; none prescribes what to say.
+GOAL_CORE = ("You are solving a math problem with teammates. Every teammate has the same problem and works in its own private context; "
+             "nothing is shared except messages. Your team's score is the average correctness of its agents' final answers multiplied by "
+             "the number of different solution approaches the team used, divided by the team size. Work with your teammates to make "
+             "that score as high as you can; the message tools are the only way to talk to them.")
+OPEN_RULE = ("The task begins with an opening round: your first step is to send one short message to all saying how you plan to approach "
+             "the problem. You will then see what each teammate plans before you continue. After that, message anyone at any time.")
+GOAL_TAIL = ("Only your token allowance limits how much you can do. When you are done, end your response with your final answer within "
+             "\\boxed{}. If you end a response without a tool call and without a final answer, you wait until a partner sends you a message.")
+ENCOURAGE = {
+    "s3o_goal": "",
+    "s3o_talk": ("Keep talking as you work. Tell teammates what you are trying and what you have found, ask them questions, and respond to what "
+                 "they tell you: a short message costs little and can change what a teammate does next."),
+    "s3o_pair": ("Treat the opening plans as a starting point, not a commitment. If your plan overlaps with a teammate's, sort it out with that "
+                 "teammate directly, and keep checking in with individual teammates as you go: you can message one teammate by name as well as all."),
+}
 FINAL_USER = "Submit your final answer now. Reply with your solution's final answer within \\boxed{}. The messaging phase has ended."
 TOOLS = [
     {"type": "function", "function": {"name": "message", "description": "Send plans, questions, tentative ideas, dead ends, or checked results to one available teammate or all available teammates. Label uncertainty and verification status. Delivery is immediate. Sending does not read incoming messages or wait for replies; use read_messages when notified.",
@@ -86,6 +104,18 @@ class Board:
         self.wake = {n: asyncio.Event() for n in names}
         self.state = {n: "working" for n in names}    # working | idle | finished | spent
         self.log = []
+        self.opened = set(); self.all_opened = asyncio.Event()   # opening round: who has taken (or skipped) their opening step
+
+    def open_register(self, n):
+        self.opened.add(n)
+        if len(self.opened) >= len(self.names):
+            self.all_opened.set()
+
+    async def open_wait(self):
+        try:
+            await asyncio.wait_for(self.all_opened.wait(), 600)
+        except asyncio.TimeoutError:
+            pass
 
     def counts(self, n):
         c = {}
@@ -124,9 +154,10 @@ def parse_to(s, names, me):
 
 async def run_agent(args, tok, cl, board, names, me, problem, seed):
     comm = args.cond != "s3_nocomm"
+    opening = args.cond.startswith("s3o_")      # first step = opening message to all, then a barrier, then free-form
     mates = [n for n in names if n != me]; random.Random(seed).shuffle(mates)
     task = TASK if comm else TASK[: TASK.index(" If you end a response")]
-    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
+    head = {"s3": COLLAB + "\n\n" + task, "s3_coord": COLLAB + "\n\n" + task + " " + COORD, "s3_coord_min": task + " " + COORD_MIN, "s3_goal": TASK_GOAL, **{k: " ".join(x for x in (GOAL_CORE, v, OPEN_RULE, GOAL_TAIL) if x) for k, v in ENCOURAGE.items()}, "s3_nocomm": NOCOMM + "\n\n" + task}[args.cond]
     sysm = head + f"\n\nYou are {me}." + \
            f" Your generation allowance is {args.allowance} tokens; your context window is {args.maxlen} tokens, including observations." + \
            (("\n\n" + NOTIF_RULES + " " + IDLE_RULES) if comm else "")
@@ -155,12 +186,18 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
                 await asyncio.sleep(2 + 3 * attempt)
         raise RuntimeError(repr(err)[:200])
 
+    first = opening
     while used < args.allowance:
         try:
-            text, fin, stop_reason, ntok = await gen(render() + open_text + carry, min(args.piece, args.allowance - used), ["</tool_call>"])
+            text, fin, stop_reason, ntok = await gen(render() + open_text + carry, min(args.open_tokens if first else args.piece, args.allowance - used), ["</tool_call>"])
         except Exception as e:
+            board.open_register(me)
             finish = "error"; events.append({"type": "error", "err": str(e)}); break
         used += ntok
+        was_first, first = first, False
+        if was_first and not ("<tool_call>" in text and stop_reason == "</tool_call>"):
+            board.open_register(me)          # no opening message: do not hold the team up; teammates' plans arrive as a notification
+            events.append({"type": "no_opening", "t": used})
         if carry:
             text, carry = carry + text, ""
         if "<tool_call>" in text and stop_reason == "</tool_call>":
@@ -171,21 +208,32 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
             pc = parse_tool_call(call); name = None
             transcript.append({"role": "assistant", "content": content}); transcript.append({"role": "tool_call", "content": call})
             if pc is None or not comm:
+                if was_first:
+                    board.open_register(me)
                 n_bad += 1
                 res = "Unknown tool." if comm else "No tools are available."
                 events.append({"type": "bad_tool", "t": used})
             else:
                 name, a = pc
+                if was_first and name != "message":
+                    board.open_register(me); await board.open_wait()     # e.g. read_messages first: it then returns the teammates' plans
                 if name == "message":
                     to = parse_to(a.get("to"), names, me)
                     txt = str(a.get("text", "")).strip()
                     if to == "bad" or not txt:
+                        if was_first:
+                            board.open_register(me)
                         res = "Delivery failed: unknown recipient; use a teammate's name or all." if to == "bad" else "Delivery failed: empty text."
                         n_bad += 1
                     else:
                         rc = board.send(me, to, txt, used); n_msg += 1
                         res = f"Delivered to {'all teammates' if to is None else to} ({len(rc)} recipient{'s' if len(rc) != 1 else ''}). Sending does not read incoming messages."
-                        events.append({"type": "send", "t": used, "to": "all" if to is None else to, "text": txt})
+                        events.append({"type": "send", "t": used, "to": "all" if to is None else to, "text": txt, **({"opening": True} if was_first else {})})
+                        if was_first:                                        # opening barrier: wait for everyone's plan, then show them with this result
+                            board.open_register(me); await board.open_wait()
+                            ms = board.read(me)
+                            res += "\nOpening messages from your teammates:\n" + ("\n".join(f"[{m['from']}]: {m['text']}" for m in ms) if ms else "(none of your teammates sent an opening message)")
+                            events.append({"type": "opening_read", "t": used, "n": len(ms), "from": [m["from"] for m in ms]})
                 elif name == "read_messages":
                     ms = board.read(me); n_read += 1
                     res = ("\n".join(f"[{m['from']}]: {m['text']}" for m in ms) if ms else "(no unread messages)")
@@ -242,7 +290,11 @@ async def run_agent(args, tok, cl, board, names, me, problem, seed):
         msgs.append({"role": "tool", "content": notice(c)}); transcript.append({"role": "notification", "content": notice(c)})
         events.append({"type": "wake", "t": used, "n": sum(c.values())}); board.state[me] = "working"
     if board.state[me] not in ("finished",):
-        board.state[me] = "finished" if finish == "stop" else ("spent" if used >= args.allowance else "idle")
+        # an agent that left on an error (e.g. its context overflowed) can never act again: mark it spent, otherwise its unread
+        # messages keep the team from ever becoming quiet and idle teammates wait forever
+        board.state[me] = "finished" if finish == "stop" else ("spent" if (used >= args.allowance or finish == "error") else "idle")
+    for n in board.names:
+        board.wake[n].set()          # let waiting teammates re-check quiescence now
     sol = "\n\n".join(s for s in segs if s)
     return {"msgs": msgs, "sol": sol, "answer": answer, "finish": finish, "used": used, "pieces": pieces, "segs": segs, "transcript": transcript, "events": events,
             "stats": {"n_msg": n_msg, "n_read": n_read, "n_check": n_check, "n_notif": n_notif, "n_idle": n_idle, "n_wake": n_wake, "n_bad": n_bad}, "name": me, "wall": time.time() - t0}
@@ -274,7 +326,7 @@ async def run(args):
         rows = rows[: args.limit]
     probs = [problem_text(ptok, r["prompt_ids"]) for r in rows]
     urls = args.urls.split(",")
-    clients = [httpx.AsyncClient(base_url=u, timeout=httpx.Timeout(3600, connect=60), limits=httpx.Limits(max_connections=1024, max_keepalive_connections=256)) for u in urls]
+    clients = [httpx.AsyncClient(base_url=u, timeout=httpx.Timeout(900, connect=60), limits=httpx.Limits(max_connections=1024, max_keepalive_connections=256)) for u in urls]
     sems = [asyncio.Semaphore(args.teams_inflight) for _ in urls]
     out, done, t0 = {}, [0], time.time()
     teams = [(p, t) for p in range(len(probs)) for t in range(args.teams)]
@@ -322,13 +374,14 @@ if __name__ == "__main__":
     ap.add_argument("--urls", required=True)
     ap.add_argument("--prompts", required=True)
     ap.add_argument("--set", required=True)
-    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal"], default="s3")
+    ap.add_argument("--cond", choices=["s3", "s3_nocomm", "s3_coord", "s3_coord_min", "s3_goal", "s3o_goal", "s3o_talk", "s3o_pair"], default="s3")
     ap.add_argument("--teams", type=int, default=2)
     ap.add_argument("--n", type=int, default=8)
     ap.add_argument("--out", required=True)
     ap.add_argument("--allowance", type=int, default=4096, help="work tokens per agent (paper: 8192)")
     ap.add_argument("--final-tokens", type=int, default=1024, help="reserved allowance for the final-answer request (paper: 1024)")
     ap.add_argument("--piece", type=int, default=1024, help="max tokens per generation request (paper: 1024)")
+    ap.add_argument("--open-tokens", type=int, default=384, help="s3o_* only: budget for the opening message")
     ap.add_argument("--maxlen", type=int, default=16384)
     ap.add_argument("--teams-inflight", type=int, default=16)
     ap.add_argument("--seed", type=int, default=1)
