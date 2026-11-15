@@ -1,0 +1,550 @@
+{"id": "c4_two_claims_same:73544a0f-00f", "groups": [1, 1, 2, 2], "pair_same": null, "t": 93.1542820930481, "tin": 4627, "tout": 4810, "calls": 1, "fails": 0}
+{"id": "train_step2_44dac725-t1.json", "groups": [100, 1, 100, 1], "pair_same": null, "t": 359.50503754615784, "tin": 25046, "tout": 18407, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:b28d2c38-fbf", "groups": [1, 1, 1, 1], "pair_same": null, "t": 72.63671517372131, "tin": 3390, "tout": 3777, "calls": 1, "fails": 0}
+{"id": "train_step156_613d1039-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 18.053975582122803, "tin": 10885, "tout": 816, "calls": 1, "fails": 0}
+{"id": "train_step5_f7d3afdd-t1.json", "groups": null, "pair_same": null, "t": 362.1330897808075, "tin": 23538, "tout": 18539, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c1_same_claims_differ:2c5a188c-0ed", "groups": [1, 1, 1, 1], "pair_same": null, "t": 114.58091020584106, "tin": 4034, "tout": 5896, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:e6bc2897-092", "groups": [1, 1, 1, 1], "pair_same": null, "t": 75.08941626548767, "tin": 3334, "tout": 3883, "calls": 1, "fails": 0}
+{"id": "val_step140_498fcbdc.json", "groups": [1, 1, 2, 1], "pair_same": null, "t": 42.837732553482056, "tin": 11870, "tout": 2150, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:81d3f69b-e41", "groups": [1, 1, 1, 1], "pair_same": null, "t": 83.2405366897583, "tin": 3484, "tout": 4320, "calls": 1, "fails": 0}
+{"id": "train_step6_c5413fd6-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 36.28026223182678, "tin": 10461, "tout": 1806, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:5944c4a3-cef", "groups": [1, 2, 1, 2], "pair_same": null, "t": 91.36935520172119, "tin": 3136, "tout": 4733, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:5944c4a3-cef", "groups": [1, 1, 1, 1], "pair_same": null, "t": 55.34133791923523, "tin": 3056, "tout": 2829, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:7b0183bb-b7a", "groups": [1, 1, 2, 2], "pair_same": null, "t": 376.20982217788696, "tin": 6642, "tout": 19256, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "val_step0_aab910c2.json", "groups": null, "pair_same": null, "t": 589.9116988182068, "tin": 15332, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step44_fbb6905d-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 34.65158677101135, "tin": 9407, "tout": 1725, "calls": 1, "fails": 0}
+{"id": "train_step155_1aea73a7-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 75.51199889183044, "tin": 10629, "tout": 3907, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:b299c793-af3", "groups": [1, 1, 2, 2], "pair_same": null, "t": 520.235800743103, "tin": 7140, "tout": 26587, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step151_f280f5cd-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 401.83733582496643, "tin": 26932, "tout": 20539, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:22c1c4fc-0a4", "groups": [1, 1, 1, 1], "pair_same": null, "t": 85.47578072547913, "tin": 3221, "tout": 4427, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:5cf4b85e-df5", "groups": [1, 1, 1, 1], "pair_same": null, "t": 121.95657277107239, "tin": 4113, "tout": 6284, "calls": 1, "fails": 0}
+{"id": "train_step8_78381640-t1.json", "groups": [1, 100, 100, 100], "pair_same": null, "t": 45.39501166343689, "tin": 9015, "tout": 2293, "calls": 1, "fails": 0}
+{"id": "train_step47_738feabc-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 15.899648427963257, "tin": 8963, "tout": 704, "calls": 1, "fails": 0}
+{"id": "train_step41_41ee9a9d-t1.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 58.5787513256073, "tin": 14712, "tout": 3013, "calls": 1, "fails": 0}
+{"id": "train_step155_26c94234-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 53.870373487472534, "tin": 11655, "tout": 2762, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:b299c793-af3", "groups": [1, 1, 1, 1], "pair_same": null, "t": 93.90007257461548, "tin": 3320, "tout": 4850, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:740e0269-05e", "groups": [1, 1, 1, 1], "pair_same": null, "t": 103.5320155620575, "tin": 3736, "tout": 5332, "calls": 1, "fails": 0}
+{"id": "train_step9_9f333399-t0.json", "groups": null, "pair_same": null, "t": 589.9099621772766, "tin": 8158, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:4a15a972-344", "groups": [1, 2, 2, 1], "pair_same": null, "t": 387.6015989780426, "tin": 9742, "tout": 19822, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:9d205c66-cab", "groups": [1, 2, 1, 2], "pair_same": null, "t": 102.34373497962952, "tin": 4287, "tout": 5274, "calls": 1, "fails": 0}
+{"id": "train_step47_c06ab420-t1.json", "groups": [1, 2, 3, 3], "pair_same": null, "t": 39.16022086143494, "tin": 10293, "tout": 1959, "calls": 1, "fails": 0}
+{"id": "train_step155_2733efa6-t1.json", "groups": [1, 1, 1, 100], "pair_same": null, "t": 497.6758441925049, "tin": 21550, "tout": 25410, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:2854d8e1-2ea", "groups": [1, 1, 2, 2], "pair_same": null, "t": 96.07319784164429, "tin": 3693, "tout": 4962, "calls": 1, "fails": 0}
+{"id": "train_step43_735263b2-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 50.92354607582092, "tin": 11587, "tout": 2600, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:10b4d000-ef9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 96.75259184837341, "tin": 5023, "tout": 4993, "calls": 1, "fails": 0}
+{"id": "val_step160_6f5b26ba.json", "groups": null, "pair_same": null, "t": 589.93035364151, "tin": 19536, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:48d0e280-5ef", "groups": [1, 1, 1, 1], "pair_same": null, "t": 93.91552352905273, "tin": 3933, "tout": 4851, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:9575dc4b-505", "groups": [1, 2, 2, 1], "pair_same": null, "t": 212.53281927108765, "tin": 9040, "tout": 10896, "calls": 2, "fails": 1, "err": "JSONDecodeError('Invalid \\\\escape: line 3 column 104 (char 116)')"}
+{"id": "c3_two_claims_differ:e6bc2897-092", "groups": null, "pair_same": null, "t": 589.9286179542542, "tin": 7204, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:e8673bdb-cc7", "groups": [1, 1, 1, 1], "pair_same": null, "t": 72.82627177238464, "tin": 3773, "tout": 3786, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:dba1f7fd-3ea", "groups": [1, 2, 1, 2], "pair_same": null, "t": 108.044438123703, "tin": 4889, "tout": 5558, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:bd2fd058-8eb", "groups": [1, 2, 2, 1], "pair_same": null, "t": 156.56754803657532, "tin": 3987, "tout": 8071, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:951e0671-2f4", "groups": [1, 1, 1, 1], "pair_same": null, "t": 81.83180499076843, "tin": 3369, "tout": 4252, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:d7172bc1-62a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 99.6764075756073, "tin": 3688, "tout": 5149, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:9d205c66-cab", "groups": [1, 2, 2, 1], "pair_same": null, "t": 117.71698474884033, "tin": 4289, "tout": 6052, "calls": 1, "fails": 0}
+{"id": "val_step140_0d923105.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 41.50381851196289, "tin": 12719, "tout": 2086, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:ef688e3c-4c5", "groups": [1, 1, 1, 1], "pair_same": null, "t": 100.05610704421997, "tin": 3194, "tout": 5163, "calls": 1, "fails": 0}
+{"id": "train_step151_dd6d46bc-t0.json", "groups": null, "pair_same": null, "t": 589.9281311035156, "tin": 22610, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:2c5a188c-0ed", "groups": [1, 1, 1, 1], "pair_same": null, "t": 73.848562002182, "tin": 3929, "tout": 3837, "calls": 1, "fails": 0}
+{"id": "val_step150_614b53ef.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 27.797407865524292, "tin": 10430, "tout": 1340, "calls": 1, "fails": 0}
+{"id": "train_step154_803f6c9b-t0.json", "groups": null, "pair_same": null, "t": 590.0215203762054, "tin": 20586, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step156_613d1039-t0.json", "groups": null, "pair_same": null, "t": 590.0224688053131, "tin": 21656, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:0b2aa4f4-ef9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 232.69204354286194, "tin": 3792, "tout": 11942, "calls": 1, "fails": 0}
+{"id": "train_step47_738feabc-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 18.774341344833374, "tin": 9359, "tout": 850, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:ef688e3c-4c5", "groups": [1, 1, 2, 2], "pair_same": null, "t": 138.34788703918457, "tin": 3404, "tout": 7127, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:f3f0a9bd-30c", "groups": [1, 1, 1, 1], "pair_same": null, "t": 83.68199872970581, "tin": 3487, "tout": 4343, "calls": 1, "fails": 0}
+{"id": "train_step46_41f3aff5-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 112.46548676490784, "tin": 10406, "tout": 5788, "calls": 1, "fails": 0}
+{"id": "train_step40_ba3ac376-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 28.289303302764893, "tin": 9710, "tout": 1358, "calls": 1, "fails": 0}
+{"id": "train_step157_06db7a96-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 114.69563007354736, "tin": 9836, "tout": 5901, "calls": 1, "fails": 0}
+{"id": "val_step160_b7f6a012.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 26.591894388198853, "tin": 11390, "tout": 1276, "calls": 1, "fails": 0}
+{"id": "train_step49_b6d0fd25-t0.json", "groups": [1, 2, 2, 2], "pair_same": null, "t": 58.8406126499176, "tin": 10451, "tout": 3017, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:22c1c4fc-0a4", "groups": [1, 2, 1, 2], "pair_same": null, "t": 86.26431465148926, "tin": 3363, "tout": 4454, "calls": 1, "fails": 0}
+{"id": "train_step158_53671213-t0.json", "groups": [1, 2, 1, 3], "pair_same": null, "t": 18.969360828399658, "tin": 10903, "tout": 851, "calls": 1, "fails": 0}
+{"id": "train_step43_3d860673-t0.json", "groups": [100, 100, 100, 1], "pair_same": null, "t": 37.93072533607483, "tin": 9215, "tout": 1892, "calls": 1, "fails": 0}
+{"id": "train_step5_f7d3afdd-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 21.71216583251953, "tin": 10377, "tout": 1000, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:e3a19272-091", "groups": [1, 2, 2, 1], "pair_same": null, "t": 172.85199427604675, "tin": 3697, "tout": 8987, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:5cf4b85e-df5", "groups": [1, 2, 1, 2], "pair_same": null, "t": 114.30805397033691, "tin": 4308, "tout": 5981, "calls": 1, "fails": 0}
+{"id": "train_step49_dbae1e67-t1.json", "groups": [2, 1, 3, 1], "pair_same": null, "t": 43.65277814865112, "tin": 9110, "tout": 2366, "calls": 1, "fails": 0}
+{"id": "train_step8_ba510d5d-t1.json", "groups": [100, 1, 1, 2], "pair_same": null, "t": 123.8786723613739, "tin": 15468, "tout": 6494, "calls": 1, "fails": 0}
+{"id": "train_step159_d561eac9-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 109.03098750114441, "tin": 10429, "tout": 5715, "calls": 1, "fails": 0}
+{"id": "val_step10_3da1b8f5.json", "groups": [1, 2, 1, 1], "pair_same": null, "t": 77.3642749786377, "tin": 7070, "tout": 4062, "calls": 1, "fails": 0}
+{"id": "train_step153_689bfbfe-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 36.280317068099976, "tin": 12910, "tout": 1955, "calls": 1, "fails": 0}
+{"id": "train_step45_ef688e3c-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 35.17175912857056, "tin": 9821, "tout": 1908, "calls": 1, "fails": 0}
+{"id": "train_step159_c5369c29-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 446.224408864975, "tin": 20352, "tout": 22845, "calls": 2, "fails": 1, "err": "JSONDecodeError('Extra data: line 1 column 3 (char 2)')"}
+{"id": "c3_two_claims_differ:d7172bc1-62a", "groups": [1, 2, 2, 1], "pair_same": null, "t": 106.12860465049744, "tin": 3807, "tout": 5521, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:a2c4a7e4-f43", "groups": [1, 1, 1, 1], "pair_same": null, "t": 89.21795296669006, "tin": 4119, "tout": 4651, "calls": 1, "fails": 0}
+{"id": "val_step140_1e5f9137.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 153.02986478805542, "tin": 12080, "tout": 7890, "calls": 1, "fails": 0}
+{"id": "train_step154_44557b30-t0.json", "groups": [1, 1, 2, 2], "pair_same": null, "t": 136.4596300125122, "tin": 10744, "tout": 7082, "calls": 1, "fails": 0}
+{"id": "train_step49_dbae1e67-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 49.78446698188782, "tin": 8581, "tout": 2633, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:689bfbfe-03d", "groups": [1, 1, 1, 1], "pair_same": null, "t": 107.42431497573853, "tin": 3920, "tout": 5580, "calls": 1, "fails": 0}
+{"id": "val_step160_4d6ee7c9.json", "groups": null, "pair_same": null, "t": 590.5007116794586, "tin": 20704, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step152_9575dc4b-t1.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 25.8593111038208, "tin": 13627, "tout": 1375, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:ac4bed6a-1fc", "groups": null, "pair_same": null, "t": 590.6009397506714, "tin": 6186, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step6_7239e60c-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 58.56343054771423, "tin": 11115, "tout": 3012, "calls": 1, "fails": 0}
+{"id": "train_step7_2962cd97-t1.json", "groups": [1, 2, 1, 1], "pair_same": null, "t": 26.589550018310547, "tin": 10881, "tout": 1399, "calls": 1, "fails": 0}
+{"id": "train_step46_41f3aff5-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 12.100852966308594, "tin": 11469, "tout": 644, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:5c307288-bf0", "groups": [1, 2, 2, 1], "pair_same": null, "t": 129.62615728378296, "tin": 3588, "tout": 6619, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:0ce1a296-2ff", "groups": [1, 1, 1, 1], "pair_same": null, "t": 102.20137929916382, "tin": 3236, "tout": 5284, "calls": 1, "fails": 0}
+{"id": "train_step40_0e6e058f-t0.json", "groups": [100, 100, 1, 100], "pair_same": null, "t": 38.877429246902466, "tin": 9845, "tout": 1959, "calls": 1, "fails": 0}
+{"id": "train_step44_f49015e8-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 12.084550619125366, "tin": 9090, "tout": 612, "calls": 1, "fails": 0}
+{"id": "val_step0_0c25524f.json", "groups": null, "pair_same": null, "t": 592.2994296550751, "tin": 19038, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c4_two_claims_same:0b2aa4f4-ef9", "groups": null, "pair_same": null, "t": 592.3580455780029, "tin": 7576, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step3_9c2cdb7a-t1.json", "groups": null, "pair_same": null, "t": 17.157232999801636, "tin": 14144, "tout": 885, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:f1142891-3ef", "groups": [1, 1, 2, 2], "pair_same": null, "t": 128.6334319114685, "tin": 3320, "tout": 6560, "calls": 1, "fails": 0}
+{"id": "val_step140_f133133c.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 22.056734323501587, "tin": 12305, "tout": 1104, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:116100fa-86f", "groups": [1, 2, 2, 1], "pair_same": null, "t": 190.30431842803955, "tin": 3624, "tout": 9714, "calls": 1, "fails": 0}
+{"id": "train_step46_67a36945-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 40.343724489212036, "tin": 9707, "tout": 2037, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:951e0671-2f4", "groups": [1, 2, 1, 2], "pair_same": null, "t": 75.13701820373535, "tin": 3651, "tout": 3847, "calls": 1, "fails": 0}
+{"id": "train_step48_a8ab4d81-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 43.18739199638367, "tin": 10220, "tout": 2189, "calls": 1, "fails": 0}
+{"id": "train_step154_c4d23c49-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 435.17137122154236, "tin": 23368, "tout": 22171, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step49_0c729c4b-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 54.71913146972656, "tin": 9983, "tout": 2793, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:ba8369ae-7e8", "groups": [1, 1, 2, 2], "pair_same": null, "t": 117.51248860359192, "tin": 4231, "tout": 5993, "calls": 1, "fails": 0}
+{"id": "train_step0_5f3e1196-t1.json", "groups": [100, 1, 100, 100], "pair_same": null, "t": 488.7601971626282, "tin": 24358, "tout": 24918, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:5944c4a3-cef", "groups": [1, 1, 1, 1], "pair_same": null, "t": 73.59797978401184, "tin": 3169, "tout": 3786, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:5b035835-151", "groups": [1, 1, 1, 1], "pair_same": null, "t": 121.1459310054779, "tin": 3244, "tout": 6162, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:9c349caa-872", "groups": [1, 2, 2, 1], "pair_same": null, "t": 76.6452989578247, "tin": 3697, "tout": 3943, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:48d0e280-5ef", "groups": [1, 2, 2, 1], "pair_same": null, "t": 80.30006980895996, "tin": 4162, "tout": 4128, "calls": 1, "fails": 0}
+{"id": "train_step3_9529f6c9-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 49.4455783367157, "tin": 7124, "tout": 2514, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:b6703bf2-ccf", "groups": [1, 1, 1, 1], "pair_same": null, "t": 71.52503776550293, "tin": 3538, "tout": 3684, "calls": 1, "fails": 0}
+{"id": "train_step46_fa040e78-t1.json", "groups": null, "pair_same": null, "t": 10.912287712097168, "tin": 18314, "tout": 545, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:db02def8-afd", "groups": [1, 1, 1, 1], "pair_same": null, "t": 72.62888145446777, "tin": 3664, "tout": 3738, "calls": 1, "fails": 0}
+{"id": "train_step45_116100fa-t0.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 30.25702929496765, "tin": 10879, "tout": 1543, "calls": 1, "fails": 0}
+{"id": "train_step151_dd6d46bc-t1.json", "groups": null, "pair_same": null, "t": 593.3261153697968, "tin": 22794, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step3_bd2fd058-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 422.61627531051636, "tin": 17704, "tout": 21537, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step6_7239e60c-t0.json", "groups": [100, 1, 2, 100], "pair_same": null, "t": 324.48389315605164, "tin": 18944, "tout": 16524, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step152_9aa9bb85-t0.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 73.13110709190369, "tin": 12289, "tout": 3784, "calls": 1, "fails": 0}
+{"id": "train_step6_f88bf699-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 17.80789279937744, "tin": 9838, "tout": 916, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:80775f20-a4e", "groups": [1, 2, 1, 2], "pair_same": null, "t": 446.6828947067261, "tin": 7292, "tout": 22790, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:dbae1e67-f39", "groups": [1, 1, 1, 1], "pair_same": null, "t": 192.85443544387817, "tin": 2948, "tout": 9840, "calls": 1, "fails": 0}
+{"id": "train_step41_6bee1eb4-t0.json", "groups": [1, 2, 2, 1], "pair_same": null, "t": 43.89352631568909, "tin": 10474, "tout": 2272, "calls": 1, "fails": 0}
+{"id": "train_step151_f280f5cd-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 428.56643199920654, "tin": 23352, "tout": 21853, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step48_9219b264-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 72.84430813789368, "tin": 10191, "tout": 3738, "calls": 1, "fails": 0}
+{"id": "train_step7_89017490-t1.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 495.70219802856445, "tin": 20592, "tout": 25264, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:d7172bc1-62a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 73.7134530544281, "tin": 3583, "tout": 3766, "calls": 1, "fails": 0}
+{"id": "train_step7_2962cd97-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 62.856417417526245, "tin": 8033, "tout": 3237, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:dca9bbaf-68a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 109.37440037727356, "tin": 4247, "tout": 5581, "calls": 1, "fails": 0}
+{"id": "val_step150_22c1c4fc.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 62.42872428894043, "tin": 10224, "tout": 3190, "calls": 1, "fails": 0}
+{"id": "train_step159_1988723d-t1.json", "groups": [1, 1, 1, 100], "pair_same": null, "t": 21.06928014755249, "tin": 11595, "tout": 1076, "calls": 1, "fails": 0}
+{"id": "train_step42_d792c34f-t1.json", "groups": [1, 1, 2, 1], "pair_same": null, "t": 106.23722124099731, "tin": 10444, "tout": 5418, "calls": 1, "fails": 0}
+{"id": "train_step49_b6d0fd25-t1.json", "groups": [100, 1, 100, 100], "pair_same": null, "t": 55.60377478599548, "tin": 10167, "tout": 2860, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:689bfbfe-03d", "groups": [1, 1, 2, 2], "pair_same": null, "t": 128.61053776741028, "tin": 4238, "tout": 6595, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:69fa01af-d98", "groups": [1, 1, 1, 1], "pair_same": null, "t": 100.10270857810974, "tin": 3700, "tout": 5129, "calls": 1, "fails": 0}
+{"id": "train_step1_a45eba3c-t1.json", "groups": [100, 1, 1, 100], "pair_same": null, "t": 50.770151138305664, "tin": 15694, "tout": 2574, "calls": 1, "fails": 0}
+{"id": "train_step7_0780d50e-t1.json", "groups": [100, 1, 1, 100], "pair_same": null, "t": 430.79984951019287, "tin": 24694, "tout": 21962, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step10_e2c94793.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 36.939687967300415, "tin": 9377, "tout": 1902, "calls": 1, "fails": 0}
+{"id": "train_step2_ba8369ae-t0.json", "groups": null, "pair_same": null, "t": 47.20654010772705, "tin": 31378, "tout": 2391, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:81d3f69b-e41", "groups": [1, 1, 1, 1], "pair_same": null, "t": 92.00319647789001, "tin": 3376, "tout": 4695, "calls": 1, "fails": 0}
+{"id": "train_step2_ba8369ae-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 47.43598651885986, "tin": 13355, "tout": 2392, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:03889366-9d8", "groups": [1, 1, 1, 1], "pair_same": null, "t": 427.4184355735779, "tin": 6664, "tout": 21784, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:9d205c66-cab", "groups": [1, 1, 1, 1], "pair_same": null, "t": 80.76730561256409, "tin": 3760, "tout": 4084, "calls": 1, "fails": 0}
+{"id": "train_step157_e3b3e8a7-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 67.04720640182495, "tin": 11217, "tout": 3398, "calls": 1, "fails": 0}
+{"id": "train_step153_b8010182-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 25.39084005355835, "tin": 10895, "tout": 1304, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:22c1c4fc-0a4", "groups": [1, 1, 1, 1], "pair_same": null, "t": 96.24153017997742, "tin": 3329, "tout": 4888, "calls": 1, "fails": 0}
+{"id": "train_step156_3747533d-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 20.72553515434265, "tin": 12075, "tout": 1033, "calls": 1, "fails": 0}
+{"id": "val_step140_5244d16c.json", "groups": null, "pair_same": null, "t": 595.4571537971497, "tin": 21302, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step46_0239e09c-t0.json", "groups": [100, 100, 1, 100], "pair_same": null, "t": 40.07810974121094, "tin": 12640, "tout": 1997, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:dba1f7fd-3ea", "groups": [1, 2, 1, 2], "pair_same": null, "t": 117.91268134117126, "tin": 4889, "tout": 5993, "calls": 1, "fails": 0}
+{"id": "train_step158_53671213-t1.json", "groups": null, "pair_same": null, "t": 595.3113873004913, "tin": 23702, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:4f690461-615", "groups": [1, 2, 2, 1], "pair_same": null, "t": 121.14147448539734, "tin": 3541, "tout": 6142, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:689bfbfe-03d", "groups": [1, 1, 2, 2], "pair_same": null, "t": 114.75609493255615, "tin": 4242, "tout": 5839, "calls": 1, "fails": 0}
+{"id": "train_step152_bb9b6adc-t1.json", "groups": [1, 1, 1, 100], "pair_same": null, "t": 43.22522234916687, "tin": 10233, "tout": 2181, "calls": 1, "fails": 0}
+{"id": "val_step0_da963880.json", "groups": [1, 1, 100, 1], "pair_same": null, "t": 118.17085146903992, "tin": 3055, "tout": 5988, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:48d0e280-5ef", "groups": [1, 1, 1, 1], "pair_same": null, "t": 97.63525772094727, "tin": 3822, "tout": 4977, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:dca9bbaf-68a", "groups": null, "pair_same": null, "t": 205.3219439983368, "tin": 8538, "tout": 10422, "calls": 2, "fails": 2, "err": "JSONDecodeError('Invalid \\\\escape: line 11 column 77 (char 561)')"}
+{"id": "c4_two_claims_same:116100fa-86f", "groups": [1, 2, 1, 2], "pair_same": null, "t": 466.01772475242615, "tin": 7252, "tout": 23696, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 3 (char 2)')"}
+{"id": "train_step3_bd2fd058-t0.json", "groups": null, "pair_same": null, "t": 595.6679534912109, "tin": 23268, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step43_3d860673-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 19.397409677505493, "tin": 9508, "tout": 969, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:e3a19272-091", "groups": [1, 1, 1, 1], "pair_same": null, "t": 49.57291626930237, "tin": 3387, "tout": 2512, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:dbae1e67-f39", "groups": [1, 1, 1, 1], "pair_same": null, "t": 92.79171562194824, "tin": 2764, "tout": 4767, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:e3cc1f57-ec0", "groups": [1, 1, 1, 1], "pair_same": null, "t": 93.8704788684845, "tin": 3397, "tout": 4815, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:4f690461-615", "groups": [1, 2, 1, 2], "pair_same": null, "t": 103.4019296169281, "tin": 3539, "tout": 5274, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:ac4bed6a-1fc", "groups": [1, 1, 1, 1], "pair_same": null, "t": 72.3454761505127, "tin": 2921, "tout": 3726, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:4a15a972-344", "groups": [1, 1, 1, 1], "pair_same": null, "t": 412.001975774765, "tin": 8986, "tout": 21006, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step154_803f6c9b-t1.json", "groups": null, "pair_same": null, "t": 595.4666647911072, "tin": 19996, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:81d3f69b-e41", "groups": [1, 2, 2, 1], "pair_same": null, "t": 118.97140598297119, "tin": 3407, "tout": 6086, "calls": 1, "fails": 0}
+{"id": "train_step1_776af9ac-t0.json", "groups": null, "pair_same": null, "t": 319.70677614212036, "tin": 18174, "tout": 16290, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c2_same_no_claims:7b0183bb-b7a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 60.44577360153198, "tin": 3229, "tout": 3111, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:74d2a14b-5af", "groups": null, "pair_same": null, "t": 595.6623878479004, "tin": 8304, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step158_1960e252-t0.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 138.54168915748596, "tin": 10722, "tout": 7089, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:e3cc1f57-ec0", "groups": [1, 1, 2, 2], "pair_same": null, "t": 125.16626572608948, "tin": 3504, "tout": 6403, "calls": 1, "fails": 0}
+{"id": "train_step4_7f9fe6d5-t0.json", "groups": null, "pair_same": null, "t": 597.1042773723602, "tin": 23400, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c4_two_claims_same:36446690-4a9", "groups": [1, 1, 2, 2], "pair_same": null, "t": 84.55614399909973, "tin": 3838, "tout": 4311, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:5cf4b85e-df5", "groups": [1, 1, 1, 1], "pair_same": null, "t": 86.48536515235901, "tin": 4217, "tout": 4405, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:80775f20-a4e", "groups": [1, 1, 1, 1], "pair_same": null, "t": 67.92921805381775, "tin": 3724, "tout": 3452, "calls": 1, "fails": 0}
+{"id": "train_step156_3747533d-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 140.46695184707642, "tin": 12642, "tout": 7180, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:af161b47-b9c", "groups": [1, 2, 2, 1], "pair_same": null, "t": 93.74957060813904, "tin": 3451, "tout": 4797, "calls": 1, "fails": 0}
+{"id": "train_step153_ec8ad756-t0.json", "groups": null, "pair_same": null, "t": 597.2367923259735, "tin": 23690, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:69fa01af-d98", "groups": [1, 2, 1, 2], "pair_same": null, "t": 93.16414833068848, "tin": 3966, "tout": 4769, "calls": 1, "fails": 0}
+{"id": "train_step153_b8010182-t1.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 411.50146675109863, "tin": 21844, "tout": 20960, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step156_3cc03231-t0.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 27.96184778213501, "tin": 10419, "tout": 1417, "calls": 1, "fails": 0}
+{"id": "train_step1_1a03ca73-t1.json", "groups": [1, 100, 1, 100], "pair_same": null, "t": 443.5502498149872, "tin": 17386, "tout": 22447, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:3747533d-a71", "groups": [1, 2, 1, 2], "pair_same": null, "t": 93.88804507255554, "tin": 3772, "tout": 4780, "calls": 1, "fails": 0}
+{"id": "train_step153_689bfbfe-t1.json", "groups": null, "pair_same": null, "t": 597.6304247379303, "tin": 21780, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c3_two_claims_differ:dbae1e67-f39", "groups": [1, 1, 1, 1], "pair_same": null, "t": 165.40536189079285, "tin": 2950, "tout": 8382, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:e6bc2897-092", "groups": [1, 1, 1, 1], "pair_same": null, "t": 95.8485677242279, "tin": 3442, "tout": 4844, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:db02def8-afd", "groups": [1, 1, 1, 1], "pair_same": null, "t": 94.9274833202362, "tin": 3770, "tout": 4805, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:309e9cbd-84d", "groups": [1, 1, 1, 1], "pair_same": null, "t": 127.46437335014343, "tin": 3596, "tout": 6452, "calls": 1, "fails": 0}
+{"id": "train_step40_dba1f7fd-t0.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 338.4871230125427, "tin": 20406, "tout": 17209, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c2_same_no_claims:17a52618-1c2", "groups": [1, 1, 1, 1], "pair_same": null, "t": 88.77750277519226, "tin": 3360, "tout": 4493, "calls": 1, "fails": 0}
+{"id": "train_step4_fc599f5b-t1.json", "groups": [100, 1, 1, 2], "pair_same": null, "t": 18.081045627593994, "tin": 12174, "tout": 899, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:0ae5923e-011", "groups": [1, 1, 1, 1], "pair_same": null, "t": 455.06876397132874, "tin": 6380, "tout": 23026, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step0_5f3e1196-t0.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 35.33419489860535, "tin": 8068, "tout": 1815, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:d5d27a5b-525", "groups": [1, 1, 1, 1], "pair_same": null, "t": 75.37560176849365, "tin": 3365, "tout": 3851, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:b59d0947-3fa", "groups": [1, 2, 1, 2], "pair_same": null, "t": 88.51783514022827, "tin": 3805, "tout": 4501, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:ef688e3c-4c5", "groups": [1, 1, 1, 1], "pair_same": null, "t": 104.5128424167633, "tin": 3304, "tout": 5313, "calls": 1, "fails": 0}
+{"id": "train_step6_f88bf699-t0.json", "groups": null, "pair_same": null, "t": 597.7465283870697, "tin": 19180, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:9529f6c9-6cf", "groups": [1, 1, 1, 1], "pair_same": null, "t": 82.20647239685059, "tin": 3285, "tout": 4167, "calls": 1, "fails": 0}
+{"id": "train_step47_8d18524a-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 14.943948745727539, "tin": 9581, "tout": 752, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:fe38ce27-b4a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 93.8635458946228, "tin": 3554, "tout": 4747, "calls": 1, "fails": 0}
+{"id": "train_step44_5f1224fb-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 13.44442105293274, "tin": 9616, "tout": 676, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:bf9b2989-7b9", "groups": [1, 2, 2, 1], "pair_same": null, "t": 104.89710307121277, "tin": 4125, "tout": 5308, "calls": 1, "fails": 0}
+{"id": "train_step44_fbb6905d-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 21.609776735305786, "tin": 9596, "tout": 1100, "calls": 1, "fails": 0}
+{"id": "train_step150_e245967d-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 121.1048800945282, "tin": 9998, "tout": 6151, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:d792c34f-cce", "groups": [1, 1, 1, 1], "pair_same": null, "t": 86.27209186553955, "tin": 3182, "tout": 4368, "calls": 1, "fails": 0}
+{"id": "train_step45_ef688e3c-t1.json", "groups": [1, 100, 1, 1], "pair_same": null, "t": 33.65653586387634, "tin": 10264, "tout": 1717, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:17a52618-1c2", "groups": [1, 1, 1, 1], "pair_same": null, "t": 430.0077817440033, "tin": 6984, "tout": 21696, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:dca9bbaf-68a", "groups": [1, 1, 2, 2], "pair_same": null, "t": 89.22177743911743, "tin": 4263, "tout": 4505, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:80775f20-a4e", "groups": [1, 1, 2, 2], "pair_same": null, "t": 447.66424655914307, "tin": 7292, "tout": 22564, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step154_1e246ef4-t1.json", "groups": null, "pair_same": null, "t": 296.8721387386322, "tin": 10077, "tout": 15072, "calls": 1, "fails": 0}
+{"id": "train_step157_0792410c-t0.json", "groups": [1, 100, 100, 100], "pair_same": null, "t": 533.3325464725494, "tin": 20616, "tout": 26856, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step48_9219b264-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 48.31933259963989, "tin": 10368, "tout": 2419, "calls": 1, "fails": 0}
+{"id": "train_step41_b88aeacb-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 50.30188608169556, "tin": 11426, "tout": 2518, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:f1142891-3ef", "groups": [1, 1, 1, 1], "pair_same": null, "t": 82.60646271705627, "tin": 2902, "tout": 4185, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:dda62035-93f", "groups": [1, 2, 2, 1], "pair_same": null, "t": 114.61755180358887, "tin": 4068, "tout": 5807, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:0ae5923e-011", "groups": [1, 1, 1, 1], "pair_same": null, "t": 81.93037128448486, "tin": 3138, "tout": 4156, "calls": 1, "fails": 0}
+{"id": "train_step152_7761228a-t0.json", "groups": null, "pair_same": null, "t": 598.0060267448425, "tin": 23332, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step6_e7cf22e0-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 296.8451609611511, "tin": 13694, "tout": 15072, "calls": 1, "fails": 0}
+{"id": "train_step157_42cf5650-t1.json", "groups": [1, 1, 100, 100], "pair_same": null, "t": 175.2421474456787, "tin": 10314, "tout": 8942, "calls": 1, "fails": 0}
+{"id": "train_step1_3ad5a3c8-t0.json", "groups": null, "pair_same": null, "t": 598.2550344467163, "tin": 18482, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step0_7117a24c-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 90.28719925880432, "tin": 13522, "tout": 4596, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:73544a0f-00f", "groups": [1, 1, 1, 1], "pair_same": null, "t": 79.01583051681519, "tin": 4464, "tout": 4019, "calls": 1, "fails": 0}
+{"id": "val_step10_a1f42564.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 199.50103878974915, "tin": 4788, "tout": 10187, "calls": 1, "fails": 0}
+{"id": "train_step5_bb8088eb-t0.json", "groups": [1, 2, 1, 2], "pair_same": null, "t": 333.60818552970886, "tin": 27296, "tout": 16839, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step159_5646e5f3-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 575.5938405990601, "tin": 20784, "tout": 29003, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step41_005377e7-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 37.67920637130737, "tin": 9381, "tout": 1931, "calls": 1, "fails": 0}
+{"id": "train_step150_e245967d-t1.json", "groups": [1, 2, 1, 2], "pair_same": null, "t": 60.76108908653259, "tin": 9891, "tout": 3088, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:36446690-4a9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 60.931944847106934, "tin": 3641, "tout": 3090, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:2854d8e1-2ea", "groups": [1, 1, 2, 2], "pair_same": null, "t": 111.57030963897705, "tin": 3691, "tout": 5701, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:755d43d8-b2b", "groups": [1, 1, 1, 1], "pair_same": null, "t": 254.50652194023132, "tin": 3331, "tout": 12916, "calls": 1, "fails": 0}
+{"id": "train_step151_602d2fe7-t1.json", "groups": null, "pair_same": null, "t": 598.7178583145142, "tin": 21376, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step4_7f9fe6d5-t1.json", "groups": null, "pair_same": null, "t": 598.7185306549072, "tin": 29044, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step8_8da30528-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 20.681809425354004, "tin": 7574, "tout": 1054, "calls": 1, "fails": 0}
+{"id": "train_step157_e3b3e8a7-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 17.239688873291016, "tin": 12147, "tout": 863, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:309e9cbd-84d", "groups": [1, 1, 1, 1], "pair_same": null, "t": 94.68010234832764, "tin": 3394, "tout": 4840, "calls": 1, "fails": 0}
+{"id": "train_step155_2733efa6-t0.json", "groups": null, "pair_same": null, "t": 599.4216554164886, "tin": 22236, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step155_81d5f383-t0.json", "groups": null, "pair_same": null, "t": 599.3735952377319, "tin": 28920, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step44_f49015e8-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 28.950822353363037, "tin": 9049, "tout": 1457, "calls": 1, "fails": 0}
+{"id": "train_step159_5646e5f3-t1.json", "groups": null, "pair_same": null, "t": 599.6440951824188, "tin": 19838, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting value: line 4 column 23 (char 122)')"}
+{"id": "train_step8_c66413cc-t1.json", "groups": [1, 2, 100, 100], "pair_same": null, "t": 432.7848060131073, "tin": 15286, "tout": 21778, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step0_7117a24c-t1.json", "groups": [100, 100, 1, 2], "pair_same": null, "t": 139.02268624305725, "tin": 12581, "tout": 7078, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:350fb59a-d45", "groups": [1, 1, 1, 1], "pair_same": null, "t": 90.88267970085144, "tin": 3385, "tout": 4654, "calls": 1, "fails": 0}
+{"id": "train_step150_9cdd780c-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 80.6200385093689, "tin": 10731, "tout": 4123, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:b59d0947-3fa", "groups": [1, 1, 1, 1], "pair_same": null, "t": 101.27321290969849, "tin": 3532, "tout": 5195, "calls": 1, "fails": 0}
+{"id": "train_step159_d561eac9-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 135.27972292900085, "tin": 10885, "tout": 6891, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:689bfbfe-03d", "groups": [1, 1, 1, 1], "pair_same": null, "t": 104.95476007461548, "tin": 4028, "tout": 5382, "calls": 1, "fails": 0}
+{"id": "train_step45_cb6d9761-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 18.40757131576538, "tin": 11968, "tout": 964, "calls": 1, "fails": 0}
+{"id": "val_step150_f8ed5b05.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 37.2323522567749, "tin": 9821, "tout": 1903, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:b299c793-af3", "groups": [1, 1, 1, 1], "pair_same": null, "t": 480.22466564178467, "tin": 7150, "tout": 24121, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step152_9575dc4b-t0.json", "groups": null, "pair_same": null, "t": 600.5993793010712, "tin": 27052, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step9_2412f778-t0.json", "groups": null, "pair_same": null, "t": 600.7707149982452, "tin": 21470, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step9_d3946553-t0.json", "groups": [1, 100, 100, 2], "pair_same": null, "t": 77.07486152648926, "tin": 12941, "tout": 3943, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:80775f20-a4e", "groups": [1, 1, 1, 1], "pair_same": null, "t": 66.71701192855835, "tin": 3615, "tout": 3402, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:b59d0947-3fa", "groups": [1, 1, 2, 2], "pair_same": null, "t": 409.90700507164, "tin": 7610, "tout": 20561, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step160_2f64ba8e.json", "groups": null, "pair_same": null, "t": 601.7564668655396, "tin": 24220, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step49_ccdc0e9c-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 34.9149968624115, "tin": 10337, "tout": 1775, "calls": 1, "fails": 0}
+{"id": "train_step3_bf9e83a1-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 4.233055353164673, "tin": 8021, "tout": 211, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:d69d6e51-1b6", "groups": [1, 1, 1, 1], "pair_same": null, "t": 62.070249795913696, "tin": 3365, "tout": 3141, "calls": 1, "fails": 0}
+{"id": "train_step6_c5413fd6-t1.json", "groups": [1, 100, 100, 1], "pair_same": null, "t": 108.5394299030304, "tin": 6810, "tout": 5476, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:d792c34f-cce", "groups": [1, 2, 1, 2], "pair_same": null, "t": 76.52439093589783, "tin": 3350, "tout": 3889, "calls": 1, "fails": 0}
+{"id": "val_step150_73d4cf52.json", "groups": [100, 1, 100, 1], "pair_same": null, "t": 34.51195049285889, "tin": 11045, "tout": 1728, "calls": 1, "fails": 0}
+{"id": "train_step43_9631e581-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 36.978466272354126, "tin": 10576, "tout": 1860, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:9c349caa-872", "groups": [1, 1, 1, 1], "pair_same": null, "t": 77.70277237892151, "tin": 3471, "tout": 3894, "calls": 1, "fails": 0}
+{"id": "train_step150_9cdd780c-t1.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 36.201478242874146, "tin": 10810, "tout": 1812, "calls": 1, "fails": 0}
+{"id": "train_step156_f0ed0351-t1.json", "groups": [100, 1, 100, 1], "pair_same": null, "t": 28.78908348083496, "tin": 10191, "tout": 1443, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:03889366-9d8", "groups": [1, 1, 1, 1], "pair_same": null, "t": 108.90225076675415, "tin": 3399, "tout": 5431, "calls": 1, "fails": 0}
+{"id": "train_step0_d4df22f2-t1.json", "groups": null, "pair_same": null, "t": 602.561181306839, "tin": 19440, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:bf9b2989-7b9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 92.99037742614746, "tin": 3876, "tout": 4648, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:d3905211-51b", "groups": [1, 1, 1, 1], "pair_same": null, "t": 86.73304629325867, "tin": 3050, "tout": 4343, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:5c307288-bf0", "groups": [1, 1, 1, 1], "pair_same": null, "t": 88.16832375526428, "tin": 3668, "tout": 4414, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:dda62035-93f", "groups": [1, 1, 2, 2], "pair_same": null, "t": 119.6930890083313, "tin": 4070, "tout": 5950, "calls": 1, "fails": 0}
+{"id": "train_step3_9c2cdb7a-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 431.78828978538513, "tin": 23392, "tout": 21633, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:740e0269-05e", "groups": [1, 2, 2, 1], "pair_same": null, "t": 98.79588747024536, "tin": 3852, "tout": 4934, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:d792c34f-cce", "groups": [1, 1, 2, 2], "pair_same": null, "t": 105.42154860496521, "tin": 3351, "tout": 5245, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:67a36945-cb7", "groups": [1, 1, 2, 2], "pair_same": null, "t": 99.47874689102173, "tin": 3445, "tout": 4946, "calls": 1, "fails": 0}
+{"id": "val_step10_f351d782.json", "groups": [1, 1, 1, 100], "pair_same": null, "t": 125.34017992019653, "tin": 3950, "tout": 6216, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:e3a19272-091", "groups": [1, 1, 1, 1], "pair_same": null, "t": 86.06036067008972, "tin": 3494, "tout": 4275, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:ba8369ae-7e8", "groups": [1, 1, 1, 1], "pair_same": null, "t": 122.71350932121277, "tin": 4179, "tout": 6089, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:3747533d-a71", "groups": [1, 1, 2, 2], "pair_same": null, "t": 73.2823691368103, "tin": 3773, "tout": 3669, "calls": 1, "fails": 0}
+{"id": "val_step160_0fa5ad3a.json", "groups": [100, 1, 2, 1], "pair_same": null, "t": 21.546637296676636, "tin": 11285, "tout": 1087, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:af161b47-b9c", "groups": [1, 2, 1, 2], "pair_same": null, "t": 75.6060700416565, "tin": 3451, "tout": 3770, "calls": 1, "fails": 0}
+{"id": "train_step40_0e6e058f-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 58.11286377906799, "tin": 9582, "tout": 2914, "calls": 1, "fails": 0}
+{"id": "train_step46_67a36945-t1.json", "groups": null, "pair_same": null, "t": 602.0807178020477, "tin": 21060, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c1_same_claims_differ:951e0671-2f4", "groups": [1, 1, 1, 1], "pair_same": null, "t": 99.05115461349487, "tin": 3476, "tout": 4898, "calls": 1, "fails": 0}
+{"id": "train_step158_a6eb3de9-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 31.332262754440308, "tin": 11150, "tout": 1582, "calls": 1, "fails": 0}
+{"id": "train_step40_ba3ac376-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 161.3944706916809, "tin": 7322, "tout": 8032, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:755d43d8-b2b", "groups": [1, 1, 1, 1], "pair_same": null, "t": 72.9272391796112, "tin": 3259, "tout": 3626, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:ba8369ae-7e8", "groups": [1, 1, 1, 1], "pair_same": null, "t": 88.32978248596191, "tin": 4073, "tout": 4352, "calls": 1, "fails": 0}
+{"id": "train_step155_81d5f383-t1.json", "groups": null, "pair_same": null, "t": 603.0860719680786, "tin": 30310, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:e8673bdb-cc7", "groups": [1, 2, 2, 1], "pair_same": null, "t": 147.5301489830017, "tin": 4064, "tout": 7327, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:f3f0a9bd-30c", "groups": [1, 1, 1, 1], "pair_same": null, "t": 183.64227938652039, "tin": 7204, "tout": 9084, "calls": 2, "fails": 1, "err": "JSONDecodeError('Invalid \\\\escape: line 3 column 128 (char 140)')"}
+{"id": "train_step154_44557b30-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 65.00640749931335, "tin": 10294, "tout": 3178, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:a2c4a7e4-f43", "groups": [1, 1, 1, 1], "pair_same": null, "t": 405.0971176624298, "tin": 8028, "tout": 20267, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step44_d4f6b75f-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 32.28177046775818, "tin": 9779, "tout": 1593, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:17a52618-1c2", "groups": [1, 1, 1, 1], "pair_same": null, "t": 105.7056565284729, "tin": 3466, "tout": 5265, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:309e9cbd-84d", "groups": [1, 1, 1, 1], "pair_same": null, "t": 113.94394874572754, "tin": 3504, "tout": 5676, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:9575dc4b-505", "groups": [1, 1, 1, 1], "pair_same": null, "t": 114.159095287323, "tin": 4166, "tout": 5670, "calls": 1, "fails": 0}
+{"id": "train_step42_bd813766-t1.json", "groups": [1, 1, 2, 2], "pair_same": null, "t": 43.79056930541992, "tin": 9196, "tout": 2126, "calls": 1, "fails": 0}
+{"id": "train_step0_4a4efa8a-t0.json", "groups": null, "pair_same": null, "t": 602.7790467739105, "tin": 28742, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:9aa9bb85-6c5", "groups": null, "pair_same": null, "t": 602.7943444252014, "tin": 7424, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step156_f0ed0351-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 53.044206619262695, "tin": 10405, "tout": 2584, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:d792c34f-cce", "groups": [1, 1, 1, 1], "pair_same": null, "t": 96.553142786026, "tin": 3287, "tout": 4813, "calls": 1, "fails": 0}
+{"id": "train_step150_46dc4b5a-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 27.870651483535767, "tin": 11840, "tout": 1349, "calls": 1, "fails": 0}
+{"id": "train_step8_ba510d5d-t0.json", "groups": null, "pair_same": null, "t": 602.4481220245361, "tin": 27734, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c3_two_claims_differ:0ce1a296-2ff", "groups": [1, 1, 1, 1], "pair_same": null, "t": 445.2578091621399, "tin": 6696, "tout": 22279, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:4a15a972-344", "groups": [1, 1, 1, 1], "pair_same": null, "t": 106.632976770401, "tin": 4387, "tout": 5300, "calls": 1, "fails": 0}
+{"id": "train_step152_bb9b6adc-t0.json", "groups": null, "pair_same": null, "t": 602.4057378768921, "tin": 22456, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step10_12ec3fa8.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 28.13708996772766, "tin": 6162, "tout": 1366, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:a2c4a7e4-f43", "groups": [1, 2, 2, 1], "pair_same": null, "t": 126.89728260040283, "tin": 4223, "tout": 6300, "calls": 1, "fails": 0}
+{"id": "train_step8_c66413cc-t0.json", "groups": [1, 100, 1, 100], "pair_same": null, "t": 165.55331301689148, "tin": 10459, "tout": 8249, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:dda62035-93f", "groups": [1, 1, 1, 1], "pair_same": null, "t": 117.45287036895752, "tin": 4113, "tout": 5829, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:9aa9bb85-6c5", "groups": [1, 2, 2, 1], "pair_same": null, "t": 456.52184104919434, "tin": 7424, "tout": 22848, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:5cf4b85e-df5", "groups": [1, 2, 1, 2], "pair_same": null, "t": 79.82176542282104, "tin": 4308, "tout": 3994, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:3747533d-a71", "groups": [1, 1, 1, 1], "pair_same": null, "t": 76.47629809379578, "tin": 3603, "tout": 3834, "calls": 1, "fails": 0}
+{"id": "train_step5_bb8088eb-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 183.28189945220947, "tin": 6495, "tout": 9162, "calls": 1, "fails": 0}
+{"id": "train_step159_c5369c29-t0.json", "groups": null, "pair_same": null, "t": 601.2767660617828, "tin": 20230, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c2_same_no_claims:5c307288-bf0", "groups": [1, 1, 1, 1], "pair_same": null, "t": 101.571702003479, "tin": 3564, "tout": 5073, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:03889366-9d8", "groups": [1, 1, 1, 1], "pair_same": null, "t": 89.91065454483032, "tin": 3294, "tout": 4500, "calls": 1, "fails": 0}
+{"id": "train_step9_d3946553-t1.json", "groups": null, "pair_same": null, "t": 376.4078769683838, "tin": 17700, "tout": 18865, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c1_same_claims_differ:0b2aa4f4-ef9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 101.27191233634949, "tin": 3794, "tout": 5043, "calls": 1, "fails": 0}
+{"id": "train_step155_1aea73a7-t0.json", "groups": null, "pair_same": null, "t": 600.9503076076508, "tin": 20602, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:ac4bed6a-1fc", "groups": [1, 1, 1, 1], "pair_same": null, "t": 114.81739950180054, "tin": 3026, "tout": 5711, "calls": 1, "fails": 0}
+{"id": "train_step150_46dc4b5a-t1.json", "groups": [1, 1, 2, 3], "pair_same": null, "t": 52.239564657211304, "tin": 13915, "tout": 2658, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:bf9b2989-7b9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 89.81507182121277, "tin": 3985, "tout": 4467, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:4f690461-615", "groups": [1, 1, 1, 1], "pair_same": null, "t": 70.66400504112244, "tin": 3526, "tout": 3552, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:9aa9bb85-6c5", "groups": [1, 1, 1, 1], "pair_same": null, "t": 82.91575503349304, "tin": 3652, "tout": 4147, "calls": 1, "fails": 0}
+{"id": "val_step0_a3bb60fc.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 122.31917238235474, "tin": 4229, "tout": 6118, "calls": 1, "fails": 0}
+{"id": "train_step0_d4df22f2-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 91.68002724647522, "tin": 9731, "tout": 4529, "calls": 1, "fails": 0}
+{"id": "train_step41_41ee9a9d-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 46.7627055644989, "tin": 13268, "tout": 2294, "calls": 1, "fails": 0}
+{"id": "train_step158_56df8aeb-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 47.337615728378296, "tin": 11152, "tout": 2329, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:d7172bc1-62a", "groups": [1, 2, 2, 1], "pair_same": null, "t": 239.64735746383667, "tin": 7612, "tout": 12018, "calls": 2, "fails": 1, "err": "JSONDecodeError('Invalid \\\\escape: line 3 column 98 (char 108)')"}
+{"id": "train_step7_59948414-t1.json", "groups": [1, 2, 1, 1], "pair_same": null, "t": 57.86626720428467, "tin": 8508, "tout": 2835, "calls": 1, "fails": 0}
+{"id": "train_step46_0239e09c-t1.json", "groups": [100, 100, 1, 100], "pair_same": null, "t": 35.17252063751221, "tin": 10017, "tout": 1729, "calls": 1, "fails": 0}
+{"id": "val_step160_2d98d3af.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 103.5254008769989, "tin": 10519, "tout": 5149, "calls": 1, "fails": 0}
+{"id": "train_step152_7761228a-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 93.47626566886902, "tin": 10131, "tout": 4643, "calls": 1, "fails": 0}
+{"id": "train_step40_81d3f69b-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 105.29544711112976, "tin": 9007, "tout": 5250, "calls": 1, "fails": 0}
+{"id": "train_step40_81d3f69b-t0.json", "groups": [1, 2, 1, 3], "pair_same": null, "t": 58.84859538078308, "tin": 10002, "tout": 2880, "calls": 1, "fails": 0}
+{"id": "train_step3_bf9e83a1-t0.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 12.109757661819458, "tin": 16479, "tout": 581, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:d69d6e51-1b6", "groups": [1, 1, 1, 1], "pair_same": null, "t": 439.10288763046265, "tin": 7212, "tout": 22018, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step40_dba1f7fd-t1.json", "groups": null, "pair_same": null, "t": 599.3320436477661, "tin": 21920, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c2_same_no_claims:74d2a14b-5af", "groups": [1, 1, 1, 1], "pair_same": null, "t": 83.11418676376343, "tin": 3970, "tout": 4139, "calls": 1, "fails": 0}
+{"id": "val_step0_76dc82f8.json", "groups": null, "pair_same": null, "t": 599.2921266555786, "tin": 6978, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step153_662acfdc-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 136.34929633140564, "tin": 10458, "tout": 6850, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:fe38ce27-b4a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 87.93456053733826, "tin": 3446, "tout": 4408, "calls": 1, "fails": 0}
+{"id": "train_step42_e816e27a-t1.json", "groups": [1, 2, 3, 4], "pair_same": null, "t": 72.27439832687378, "tin": 9063, "tout": 3607, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:7b0183bb-b7a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 89.32661867141724, "tin": 3333, "tout": 4472, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:7c1d3309-bab", "groups": [1, 1, 1, 1], "pair_same": null, "t": 99.94987916946411, "tin": 3633, "tout": 5009, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:2c5a188c-0ed", "groups": [1, 1, 2, 2], "pair_same": null, "t": 109.08957362174988, "tin": 4010, "tout": 5477, "calls": 1, "fails": 0}
+{"id": "train_step2_a2c4a7e4-t1.json", "groups": [100, 1, 1, 100], "pair_same": null, "t": 345.01474952697754, "tin": 30220, "tout": 17295, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step0_170d060f.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 31.280415773391724, "tin": 7729, "tout": 1540, "calls": 1, "fails": 0}
+{"id": "val_step140_482109c7.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 39.21001172065735, "tin": 10088, "tout": 1938, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:740e0269-05e", "groups": [1, 1, 2, 2], "pair_same": null, "t": 137.96546697616577, "tin": 3850, "tout": 6952, "calls": 1, "fails": 0}
+{"id": "train_step41_6bee1eb4-t1.json", "groups": [1, 2, 3, 4], "pair_same": null, "t": 18.66211175918579, "tin": 10501, "tout": 909, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:bd2fd058-8eb", "groups": [1, 1, 1, 1], "pair_same": null, "t": 109.3967056274414, "tin": 3724, "tout": 5528, "calls": 1, "fails": 0}
+{"id": "train_step152_9aa9bb85-t1.json", "groups": [100, 1, 1, 100], "pair_same": null, "t": 39.67137861251831, "tin": 11149, "tout": 1987, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:b6703bf2-ccf", "groups": [1, 1, 1, 1], "pair_same": null, "t": 113.43979048728943, "tin": 3643, "tout": 5720, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:0b2aa4f4-ef9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 76.01713514328003, "tin": 3685, "tout": 3839, "calls": 1, "fails": 0}
+{"id": "train_step4_f0a76380-t1.json", "groups": [100, 1, 100, 100], "pair_same": null, "t": 49.8524489402771, "tin": 11827, "tout": 2527, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:b28d2c38-fbf", "groups": [1, 1, 1, 1], "pair_same": null, "t": 107.3655526638031, "tin": 3496, "tout": 5419, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:9529f6c9-6cf", "groups": [1, 1, 2, 2], "pair_same": null, "t": 123.46653294563293, "tin": 3409, "tout": 6252, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:e8673bdb-cc7", "groups": [1, 1, 1, 1], "pair_same": null, "t": 93.23518586158752, "tin": 3878, "tout": 4729, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:d5d27a5b-525", "groups": [1, 2, 2, 1], "pair_same": null, "t": 112.07179117202759, "tin": 3528, "tout": 5678, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:b59d0947-3fa", "groups": null, "pair_same": null, "t": 594.33655834198, "tin": 6846, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step157_0792410c-t1.json", "groups": null, "pair_same": null, "t": 593.7322156429291, "tin": 21578, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c3_two_claims_differ:8f15df3a-a0e", "groups": [1, 1, 2, 2], "pair_same": null, "t": 96.46235775947571, "tin": 3472, "tout": 4891, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:db02def8-afd", "groups": [1, 2, 2, 1], "pair_same": null, "t": 112.08833885192871, "tin": 3833, "tout": 5685, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:0ae5923e-011", "groups": [1, 1, 1, 1], "pair_same": null, "t": 164.1315507888794, "tin": 3191, "tout": 8293, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:d5d27a5b-525", "groups": [1, 2, 2, 1], "pair_same": null, "t": 103.35655665397644, "tin": 3528, "tout": 5228, "calls": 1, "fails": 0}
+{"id": "train_step43_735263b2-t0.json", "groups": [1, 2, 2, 2], "pair_same": null, "t": 427.3561339378357, "tin": 22388, "tout": 21427, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step0_e0105e4f.json", "groups": [2, 1, 1, 2], "pair_same": null, "t": 474.0442280769348, "tin": 14802, "tout": 23809, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:5c307288-bf0", "groups": [1, 2, 1, 2], "pair_same": null, "t": 442.3939025402069, "tin": 7176, "tout": 22205, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:116100fa-86f", "groups": [1, 1, 1, 1], "pair_same": null, "t": 131.5777096748352, "tin": 3497, "tout": 6632, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:fe38ce27-b4a", "groups": [1, 2, 1, 2], "pair_same": null, "t": 105.86113786697388, "tin": 3567, "tout": 5342, "calls": 1, "fails": 0}
+{"id": "train_step42_d792c34f-t0.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 57.66101360321045, "tin": 9227, "tout": 2905, "calls": 1, "fails": 0}
+{"id": "train_step1_3ad5a3c8-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 152.26947951316833, "tin": 9286, "tout": 7676, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:7b0183bb-b7a", "groups": [1, 2, 2, 1], "pair_same": null, "t": 123.43290209770203, "tin": 3321, "tout": 6239, "calls": 1, "fails": 0}
+{"id": "train_step2_7b0183bb-t1.json", "groups": null, "pair_same": null, "t": 586.1344082355499, "tin": 19694, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:73544a0f-00f", "groups": [1, 2, 1, 2], "pair_same": null, "t": 95.52867126464844, "tin": 4626, "tout": 4818, "calls": 1, "fails": 0}
+{"id": "train_step153_ec8ad756-t1.json", "groups": [100, 1, 100, 1], "pair_same": null, "t": 25.153687715530396, "tin": 10836, "tout": 1271, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:b28d2c38-fbf", "groups": null, "pair_same": null, "t": 584.1025769710541, "tin": 7064, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:4f690461-615", "groups": [1, 1, 1, 1], "pair_same": null, "t": 71.4444055557251, "tin": 3420, "tout": 3609, "calls": 1, "fails": 0}
+{"id": "train_step7_89017490-t0.json", "groups": [100, 1, 100, 100], "pair_same": null, "t": 156.84101796150208, "tin": 9890, "tout": 7890, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:48d0e280-5ef", "groups": [1, 1, 2, 2], "pair_same": null, "t": 386.3716952800751, "tin": 8306, "tout": 19348, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:2854d8e1-2ea", "groups": [1, 1, 1, 1], "pair_same": null, "t": 92.7066445350647, "tin": 3793, "tout": 4679, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:fe38ce27-b4a", "groups": [1, 1, 2, 2], "pair_same": null, "t": 103.77285385131836, "tin": 3563, "tout": 5228, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:45ae0890-ffd", "groups": [1, 2, 2, 1], "pair_same": null, "t": 125.35879731178284, "tin": 3103, "tout": 6296, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:af161b47-b9c", "groups": [1, 1, 1, 1], "pair_same": null, "t": 108.49117159843445, "tin": 3328, "tout": 5461, "calls": 1, "fails": 0}
+{"id": "train_step1_776af9ac-t1.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 41.17407846450806, "tin": 8454, "tout": 2068, "calls": 1, "fails": 0}
+{"id": "train_step4_fc599f5b-t0.json", "groups": null, "pair_same": null, "t": 575.1525883674622, "tin": 19552, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Extra data: line 1 column 3 (char 2)')"}
+{"id": "c3_two_claims_differ:350fb59a-d45", "groups": [1, 2, 2, 1], "pair_same": null, "t": 142.73404264450073, "tin": 3483, "tout": 7168, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:d69d6e51-1b6", "groups": [1, 1, 1, 1], "pair_same": null, "t": 65.82692551612854, "tin": 3471, "tout": 3331, "calls": 1, "fails": 0}
+{"id": "val_step160_4b50e958.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 79.87331008911133, "tin": 11120, "tout": 4035, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:45ae0890-ffd", "groups": [1, 2, 2, 1], "pair_same": null, "t": 104.67361235618591, "tin": 3105, "tout": 5262, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:74d2a14b-5af", "groups": [1, 1, 1, 1], "pair_same": null, "t": 453.5746417045593, "tin": 8300, "tout": 22825, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step3_9529f6c9-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 28.01216411590576, "tin": 10839, "tout": 1422, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:73544a0f-00f", "groups": [1, 1, 1, 1], "pair_same": null, "t": 101.67755174636841, "tin": 4572, "tout": 5104, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:22c1c4fc-0a4", "groups": [1, 2, 2, 1], "pair_same": null, "t": 122.69229125976562, "tin": 3363, "tout": 6125, "calls": 1, "fails": 0}
+{"id": "train_step9_9f333399-t1.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 195.5075237751007, "tin": 6265, "tout": 9776, "calls": 1, "fails": 0}
+{"id": "train_step6_e7cf22e0-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 348.65608167648315, "tin": 17934, "tout": 17475, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step4_120c62ef-t0.json", "groups": null, "pair_same": null, "t": 564.2819509506226, "tin": 23934, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step157_42cf5650-t0.json", "groups": [1, 100, 2, 2], "pair_same": null, "t": 416.0645480155945, "tin": 24358, "tout": 20932, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:d3905211-51b", "groups": [1, 2, 2, 1], "pair_same": null, "t": 134.25210285186768, "tin": 3322, "tout": 6704, "calls": 1, "fails": 0}
+{"id": "train_step41_005377e7-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 13.934117078781128, "tin": 9278, "tout": 693, "calls": 1, "fails": 0}
+{"id": "train_step154_1e246ef4-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 411.461688041687, "tin": 19394, "tout": 20690, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step44_5f1224fb-t1.json", "groups": [1, 2, 3, 2], "pair_same": null, "t": 71.69142723083496, "tin": 9698, "tout": 3597, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:ef688e3c-4c5", "groups": [1, 1, 2, 2], "pair_same": null, "t": 84.64762926101685, "tin": 3402, "tout": 4232, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:2854d8e1-2ea", "groups": [1, 1, 1, 1], "pair_same": null, "t": 74.00972890853882, "tin": 3687, "tout": 3684, "calls": 1, "fails": 0}
+{"id": "train_step47_8d18524a-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 17.27444076538086, "tin": 9636, "tout": 869, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:b299c793-af3", "groups": [1, 1, 1, 1], "pair_same": null, "t": 96.9637393951416, "tin": 3427, "tout": 4829, "calls": 1, "fails": 0}
+{"id": "train_step1_1a03ca73-t0.json", "groups": [1, 2, 1, 1], "pair_same": null, "t": 64.71998763084412, "tin": 6028, "tout": 3216, "calls": 1, "fails": 0}
+{"id": "train_step45_eab9cd79-t1.json", "groups": [1, 2, 1, 3], "pair_same": null, "t": 27.605664491653442, "tin": 10763, "tout": 1367, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:755d43d8-b2b", "groups": [1, 2, 1, 2], "pair_same": null, "t": 191.98793506622314, "tin": 3328, "tout": 9576, "calls": 1, "fails": 0}
+{"id": "train_step151_e250a6da-t1.json", "groups": [1, 2, 2, 2], "pair_same": null, "t": 74.41791343688965, "tin": 11201, "tout": 3712, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:45ae0890-ffd", "groups": [1, 1, 1, 1], "pair_same": null, "t": 119.84771919250488, "tin": 2911, "tout": 6001, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:d3905211-51b", "groups": [1, 1, 1, 1], "pair_same": null, "t": 91.53928995132446, "tin": 3156, "tout": 4554, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:755d43d8-b2b", "groups": [1, 1, 1, 1], "pair_same": null, "t": 64.9182403087616, "tin": 3148, "tout": 3232, "calls": 1, "fails": 0}
+{"id": "train_step7_59948414-t0.json", "groups": null, "pair_same": null, "t": 548.057986497879, "tin": 6912, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:e8673bdb-cc7", "groups": [1, 2, 2, 1], "pair_same": null, "t": 115.98280763626099, "tin": 4065, "tout": 5791, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:951e0671-2f4", "groups": [1, 2, 2, 1], "pair_same": null, "t": 105.43568325042725, "tin": 3648, "tout": 5274, "calls": 1, "fails": 0}
+{"id": "train_step5_f19c536e-t1.json", "groups": null, "pair_same": null, "t": 543.9496073722839, "tin": 23200, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Extra data: line 19 column 1 (char 763)')"}
+{"id": "train_step153_662acfdc-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 23.790501832962036, "tin": 10680, "tout": 1191, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:5b035835-151", "groups": [1, 1, 1, 1], "pair_same": null, "t": 123.4417335987091, "tin": 3354, "tout": 6175, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:10b4d000-ef9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 114.27309799194336, "tin": 4911, "tout": 5722, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:5944c4a3-cef", "groups": [1, 1, 2, 2], "pair_same": null, "t": 110.0775215625763, "tin": 3136, "tout": 5502, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:e3cc1f57-ec0", "groups": [1, 2, 2, 1], "pair_same": null, "t": 110.62619733810425, "tin": 3506, "tout": 5531, "calls": 1, "fails": 0}
+{"id": "val_step10_ecc8cb84.json", "groups": [1, 100, 100, 1], "pair_same": null, "t": 139.08152389526367, "tin": 3903, "tout": 6952, "calls": 1, "fails": 0}
+{"id": "train_step159_1988723d-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 425.22997546195984, "tin": 20362, "tout": 22018, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step47_d5e12e4c-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 62.14389944076538, "tin": 9578, "tout": 3092, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:69fa01af-d98", "groups": [1, 2, 1, 2], "pair_same": null, "t": 106.84139227867126, "tin": 3971, "tout": 5315, "calls": 1, "fails": 0}
+{"id": "train_step157_06db7a96-t0.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 28.547624349594116, "tin": 10104, "tout": 1403, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:36446690-4a9", "groups": [1, 1, 1, 1], "pair_same": null, "t": 71.10282278060913, "tin": 3753, "tout": 3550, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:f3f0a9bd-30c", "groups": [1, 1, 2, 2], "pair_same": null, "t": 52.81918716430664, "tin": 3892, "tout": 2621, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:9529f6c9-6cf", "groups": [1, 1, 1, 1], "pair_same": null, "t": 68.15665650367737, "tin": 3390, "tout": 3390, "calls": 1, "fails": 0}
+{"id": "train_step43_9631e581-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 20.2368426322937, "tin": 10570, "tout": 981, "calls": 1, "fails": 0}
+{"id": "train_step45_116100fa-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 16.330009937286377, "tin": 10886, "tout": 815, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:67a36945-cb7", "groups": [1, 1, 1, 1], "pair_same": null, "t": 80.1414167881012, "tin": 3354, "tout": 4021, "calls": 1, "fails": 0}
+{"id": "val_step150_cb8fd790.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 84.02162218093872, "tin": 10060, "tout": 4202, "calls": 1, "fails": 0}
+{"id": "train_step47_d5e12e4c-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 17.88501238822937, "tin": 10024, "tout": 859, "calls": 1, "fails": 0}
+{"id": "val_step150_d5d27a5b.json", "groups": null, "pair_same": null, "t": 524.9063589572906, "tin": 19706, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:e3cc1f57-ec0", "groups": [1, 1, 1, 1], "pair_same": null, "t": 93.69476699829102, "tin": 3291, "tout": 4674, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:ba8369ae-7e8", "groups": [1, 2, 2, 1], "pair_same": null, "t": 118.08544731140137, "tin": 4229, "tout": 5882, "calls": 1, "fails": 0}
+{"id": "train_step155_26c94234-t0.json", "groups": [2, 1, 1, 1], "pair_same": null, "t": 78.08713293075562, "tin": 14414, "tout": 3896, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:350fb59a-d45", "groups": [1, 2, 1, 2], "pair_same": null, "t": 179.00893211364746, "tin": 3480, "tout": 8960, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:b6703bf2-ccf", "groups": [1, 2, 2, 1], "pair_same": null, "t": 130.61132907867432, "tin": 3558, "tout": 6541, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:36446690-4a9", "groups": [1, 2, 1, 2], "pair_same": null, "t": 91.03846144676208, "tin": 3838, "tout": 4564, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:7c1d3309-bab", "groups": [1, 1, 1, 1], "pair_same": null, "t": 96.23203539848328, "tin": 3739, "tout": 4825, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:bf9b2989-7b9", "groups": [1, 2, 2, 1], "pair_same": null, "t": 137.09986329078674, "tin": 4124, "tout": 6871, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:dba1f7fd-3ea", "groups": [1, 1, 1, 1], "pair_same": null, "t": 83.95614671707153, "tin": 4532, "tout": 4214, "calls": 1, "fails": 0}
+{"id": "train_step2_a2c4a7e4-t0.json", "groups": [1, 2, 100, 2], "pair_same": null, "t": 41.672595262527466, "tin": 16443, "tout": 2108, "calls": 1, "fails": 0}
+{"id": "train_step9_cd82e643-t1.json", "groups": null, "pair_same": null, "t": 513.6238610744476, "tin": 13266, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step8_8da30528-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 81.05279517173767, "tin": 10030, "tout": 4038, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:dca9bbaf-68a", "groups": [1, 1, 1, 1], "pair_same": null, "t": 92.28621459007263, "tin": 4133, "tout": 4609, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:350fb59a-d45", "groups": [1, 1, 1, 1], "pair_same": null, "t": 68.67485165596008, "tin": 3278, "tout": 3423, "calls": 1, "fails": 0}
+{"id": "train_step5_f87e0c1e-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 58.57920694351196, "tin": 8804, "tout": 2917, "calls": 1, "fails": 0}
+{"id": "train_step4_f0a76380-t0.json", "groups": null, "pair_same": null, "t": 504.24030327796936, "tin": 27476, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step0_b6703bf2.json", "groups": [1, 1, 100, 1], "pair_same": null, "t": 39.74516844749451, "tin": 6369, "tout": 1979, "calls": 1, "fails": 0}
+{"id": "train_step46_fa040e78-t0.json", "groups": [100, 100, 1, 1], "pair_same": null, "t": 63.272220611572266, "tin": 9191, "tout": 3158, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:309e9cbd-84d", "groups": [1, 1, 1, 1], "pair_same": null, "t": 115.33377432823181, "tin": 3594, "tout": 5774, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:9575dc4b-505", "groups": null, "pair_same": null, "t": 231.8354549407959, "tin": 9042, "tout": 11668, "calls": 2, "fails": 2, "err": "JSONDecodeError('Invalid \\\\escape: line 3 column 104 (char 116)')"}
+{"id": "train_step2_44dac725-t0.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 362.63096857070923, "tin": 24608, "tout": 19352, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c1_same_claims_differ:bd2fd058-8eb", "groups": [1, 1, 1, 1], "pair_same": null, "t": 88.90296959877014, "tin": 3832, "tout": 4421, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:ac4bed6a-1fc", "groups": [1, 1, 1, 1], "pair_same": null, "t": 433.5532023906708, "tin": 6186, "tout": 24849, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step42_12d73dad-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 27.7755606174469, "tin": 9567, "tout": 1371, "calls": 1, "fails": 0}
+{"id": "train_step41_b88aeacb-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 19.194907665252686, "tin": 12134, "tout": 943, "calls": 1, "fails": 0}
+{"id": "train_step48_bdf8d6be-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 50.78096127510071, "tin": 9728, "tout": 2509, "calls": 1, "fails": 0}
+{"id": "train_step45_eab9cd79-t0.json", "groups": [1, 2, 2, 2], "pair_same": null, "t": 114.36479139328003, "tin": 11036, "tout": 5702, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:69fa01af-d98", "groups": [1, 1, 1, 1], "pair_same": null, "t": 177.10153102874756, "tin": 7618, "tout": 8875, "calls": 2, "fails": 1, "err": "JSONDecodeError('Invalid \\\\escape: line 7 column 115 (char 384)')"}
+{"id": "train_step150_c7bb04b3-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 203.05936312675476, "tin": 10596, "tout": 10225, "calls": 1, "fails": 0}
+{"id": "train_step154_c4d23c49-t1.json", "groups": null, "pair_same": null, "t": 490.23350524902344, "tin": 22164, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c2_same_no_claims:9c349caa-872", "groups": [1, 1, 1, 1], "pair_same": null, "t": 70.89169383049011, "tin": 3365, "tout": 3564, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:e6bc2897-092", "groups": [1, 1, 1, 1], "pair_same": null, "t": 408.83280658721924, "tin": 7196, "tout": 23318, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:8f15df3a-a0e", "groups": [1, 1, 1, 1], "pair_same": null, "t": 96.42147278785706, "tin": 3389, "tout": 4831, "calls": 1, "fails": 0}
+{"id": "train_step158_56df8aeb-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 24.598305702209473, "tin": 13197, "tout": 1237, "calls": 1, "fails": 0}
+{"id": "train_step48_a8ab4d81-t1.json", "groups": [1, 1, 2, 3], "pair_same": null, "t": 20.927721738815308, "tin": 10541, "tout": 1042, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:f3f0a9bd-30c", "groups": [1, 2, 1, 2], "pair_same": null, "t": 101.86093163490295, "tin": 3891, "tout": 5083, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:d3905211-51b", "groups": [1, 2, 1, 2], "pair_same": null, "t": 143.20238995552063, "tin": 3320, "tout": 7185, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:17a52618-1c2", "groups": [1, 1, 1, 1], "pair_same": null, "t": 417.3738913536072, "tin": 6980, "tout": 24450, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:5b035835-151", "groups": [1, 2, 2, 1], "pair_same": null, "t": 77.53627133369446, "tin": 3360, "tout": 3884, "calls": 1, "fails": 0}
+{"id": "train_step43_2600fe0a-t1.json", "groups": [100, 100, 1, 100], "pair_same": null, "t": 24.213408708572388, "tin": 9739, "tout": 1198, "calls": 1, "fails": 0}
+{"id": "val_step160_7c1d3309.json", "groups": [100, 1, 1, 100], "pair_same": null, "t": 330.0570557117462, "tin": 21352, "tout": 18054, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c3_two_claims_differ:4a15a972-344", "groups": [1, 2, 1, 2], "pair_same": null, "t": 72.02692675590515, "tin": 4869, "tout": 3590, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:67a36945-cb7", "groups": null, "pair_same": null, "t": 475.7200839519501, "tin": 6890, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step151_e250a6da-t0.json", "groups": [1, 2, 2, 2], "pair_same": null, "t": 59.69108533859253, "tin": 12783, "tout": 2986, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:f1142891-3ef", "groups": [1, 1, 2, 2], "pair_same": null, "t": 135.12816405296326, "tin": 3324, "tout": 6778, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:9d205c66-cab", "groups": [1, 1, 1, 1], "pair_same": null, "t": 104.4819540977478, "tin": 3870, "tout": 5231, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:7c1d3309-bab", "groups": [1, 1, 2, 2], "pair_same": null, "t": 93.60762906074524, "tin": 3840, "tout": 4673, "calls": 1, "fails": 0}
+{"id": "train_step48_bdf8d6be-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 40.62799835205078, "tin": 9428, "tout": 2035, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:dbae1e67-f39", "groups": [1, 1, 1, 1], "pair_same": null, "t": 67.00200748443604, "tin": 2870, "tout": 3358, "calls": 1, "fails": 0}
+{"id": "train_step49_ccdc0e9c-t0.json", "groups": null, "pair_same": null, "t": 468.9574749469757, "tin": 21244, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step7_0780d50e-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 203.51033759117126, "tin": 4994, "tout": 10337, "calls": 1, "fails": 0}
+{"id": "val_step10_ad53dd1c.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 347.44272899627686, "tin": 8976, "tout": 19799, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:d69d6e51-1b6", "groups": [1, 1, 1, 1], "pair_same": null, "t": 144.78509640693665, "tin": 3604, "tout": 7314, "calls": 1, "fails": 0}
+{"id": "val_step140_b0a01631.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 21.21640706062317, "tin": 11015, "tout": 1070, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:e3a19272-091", "groups": [1, 1, 1, 1], "pair_same": null, "t": 415.4063084125519, "tin": 7400, "tout": 25679, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step150_c7bb04b3-t1.json", "groups": null, "pair_same": null, "t": 454.8224585056305, "tin": 22760, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c2_same_no_claims:0ae5923e-011", "groups": [1, 1, 1, 1], "pair_same": null, "t": 86.08326411247253, "tin": 3033, "tout": 4308, "calls": 1, "fails": 0}
+{"id": "train_step5_f87e0c1e-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 311.3590579032898, "tin": 34284, "tout": 17737, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "train_step158_a6eb3de9-t1.json", "groups": null, "pair_same": null, "t": 451.6710262298584, "tin": 23284, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:f1142891-3ef", "groups": [1, 1, 1, 1], "pair_same": null, "t": 87.8444037437439, "tin": 3007, "tout": 4415, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:a2c4a7e4-f43", "groups": [1, 2, 2, 1], "pair_same": null, "t": 126.90001368522644, "tin": 4220, "tout": 6419, "calls": 1, "fails": 0}
+{"id": "train_step9_2412f778-t1.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 141.6332688331604, "tin": 12691, "tout": 7192, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:8f15df3a-a0e", "groups": [1, 1, 1, 1], "pair_same": null, "t": 78.85102272033691, "tin": 3282, "tout": 3953, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:3747533d-a71", "groups": [1, 1, 1, 1], "pair_same": null, "t": 106.39231729507446, "tin": 3496, "tout": 5377, "calls": 1, "fails": 0}
+{"id": "train_step45_cb6d9761-t1.json", "groups": [1, 1, 1, 2], "pair_same": null, "t": 36.17453479766846, "tin": 13299, "tout": 1802, "calls": 1, "fails": 0}
+{"id": "train_step44_d4f6b75f-t0.json", "groups": [1, 2, 1, 100], "pair_same": null, "t": 165.01816749572754, "tin": 10298, "tout": 8469, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:74d2a14b-5af", "groups": [1, 1, 1, 1], "pair_same": null, "t": 98.0623414516449, "tin": 4080, "tout": 4970, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:2c5a188c-0ed", "groups": [1, 1, 2, 2], "pair_same": null, "t": 86.39791250228882, "tin": 4009, "tout": 4383, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:dda62035-93f", "groups": [1, 1, 1, 1], "pair_same": null, "t": 171.82565093040466, "tin": 8438, "tout": 8907, "calls": 2, "fails": 1, "err": "JSONDecodeError('Invalid \\\\escape: line 3 column 124 (char 136)')"}
+{"id": "train_step4_120c62ef-t1.json", "groups": null, "pair_same": null, "t": 431.1020612716675, "tin": 23726, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c4_two_claims_same:10b4d000-ef9", "groups": null, "pair_same": null, "t": 429.27125215530396, "tin": 9730, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c3_two_claims_differ:7c1d3309-bab", "groups": [1, 1, 2, 2], "pair_same": null, "t": 129.84046602249146, "tin": 3842, "tout": 6638, "calls": 1, "fails": 0}
+{"id": "train_step151_602d2fe7-t0.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 44.370993852615356, "tin": 10784, "tout": 2234, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:db02def8-afd", "groups": [1, 1, 2, 2], "pair_same": null, "t": 84.49009704589844, "tin": 3831, "tout": 4297, "calls": 1, "fails": 0}
+{"id": "val_step10_ac2729fb.json", "groups": null, "pair_same": null, "t": 418.7135627269745, "tin": 7062, "tout": 30144, "calls": 2, "fails": 2, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "c4_two_claims_same:0ce1a296-2ff", "groups": [1, 1, 1, 1], "pair_same": null, "t": 118.41304540634155, "tin": 3345, "tout": 6080, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:b28d2c38-fbf", "groups": [1, 1, 2, 2], "pair_same": null, "t": 107.32638478279114, "tin": 3530, "tout": 5493, "calls": 1, "fails": 0}
+{"id": "train_step0_4a4efa8a-t1.json", "groups": [1, 1, 2, 100], "pair_same": null, "t": 20.68121027946472, "tin": 10209, "tout": 1065, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:5b035835-151", "groups": [1, 2, 2, 1], "pair_same": null, "t": 139.66240239143372, "tin": 3365, "tout": 7304, "calls": 1, "fails": 0}
+{"id": "train_step42_12d73dad-t0.json", "groups": [1, 1, 100, 1], "pair_same": null, "t": 22.714367151260376, "tin": 9726, "tout": 1146, "calls": 1, "fails": 0}
+{"id": "train_step1_a45eba3c-t0.json", "groups": null, "pair_same": null, "t": 410.9222300052643, "tin": 29928, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step8_78381640-t0.json", "groups": null, "pair_same": null, "t": 403.61490988731384, "tin": 31460, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "val_step150_bc7d633d.json", "groups": null, "pair_same": null, "t": 402.7674198150635, "tin": 21524, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c4_two_claims_same:9529f6c9-6cf", "groups": [1, 1, 2, 2], "pair_same": null, "t": 92.55703806877136, "tin": 3408, "tout": 4752, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:bd2fd058-8eb", "groups": [1, 2, 1, 2], "pair_same": null, "t": 124.3992121219635, "tin": 3987, "tout": 6559, "calls": 1, "fails": 0}
+{"id": "train_step156_3cc03231-t1.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 35.689327001571655, "tin": 10428, "tout": 1813, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:45ae0890-ffd", "groups": [1, 1, 1, 1], "pair_same": null, "t": 101.70985150337219, "tin": 2801, "tout": 5286, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:10b4d000-ef9", "groups": null, "pair_same": null, "t": 396.19596886634827, "tin": 9728, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:740e0269-05e", "groups": [1, 1, 1, 1], "pair_same": null, "t": 297.05675768852234, "tin": 7684, "tout": 19206, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 3 column 5 (char 17)')"}
+{"id": "train_step43_2600fe0a-t0.json", "groups": [100, 100, 1, 100], "pair_same": null, "t": 37.59856843948364, "tin": 10872, "tout": 1913, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:af161b47-b9c", "groups": [1, 1, 1, 1], "pair_same": null, "t": 323.76765036582947, "tin": 6440, "tout": 21825, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:0ce1a296-2ff", "groups": [1, 1, 1, 1], "pair_same": null, "t": 66.94302201271057, "tin": 3347, "tout": 3461, "calls": 1, "fails": 0}
+{"id": "train_step9_cd82e643-t0.json", "groups": [100, 1, 1, 1], "pair_same": null, "t": 16.54992175102234, "tin": 7334, "tout": 866, "calls": 1, "fails": 0}
+{"id": "train_step42_e816e27a-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 98.97496056556702, "tin": 9694, "tout": 5218, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:81d3f69b-e41", "groups": [1, 2, 1, 2], "pair_same": null, "t": 99.03898644447327, "tin": 3407, "tout": 5288, "calls": 1, "fails": 0}
+{"id": "train_step49_0c729c4b-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 277.22171664237976, "tin": 21218, "tout": 18344, "calls": 2, "fails": 1, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}
+{"id": "val_step140_29644336.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 104.58934783935547, "tin": 10276, "tout": 5651, "calls": 1, "fails": 0}
+{"id": "train_step42_bd813766-t0.json", "groups": [1, 1, 1, 1], "pair_same": null, "t": 49.382346868515015, "tin": 9995, "tout": 2530, "calls": 1, "fails": 0}
+{"id": "train_step48_4634edfd-t1.json", "groups": [1, 2, 2, 3], "pair_same": null, "t": 40.35141611099243, "tin": 9972, "tout": 2096, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:03889366-9d8", "groups": null, "pair_same": null, "t": 368.42504715919495, "tin": 6658, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "train_step48_4634edfd-t0.json", "groups": [1, 2, 3, 4], "pair_same": null, "t": 62.33846926689148, "tin": 8097, "tout": 3262, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:9c349caa-872", "groups": [1, 1, 2, 2], "pair_same": null, "t": 96.26668810844421, "tin": 3694, "tout": 5270, "calls": 1, "fails": 0}
+{"id": "train_step158_1960e252-t1.json", "groups": [100, 100, 100, 100], "pair_same": null, "t": 89.09771490097046, "tin": 11253, "tout": 4851, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:116100fa-86f", "groups": [1, 1, 1, 1], "pair_same": null, "t": 118.1209545135498, "tin": 3603, "tout": 6736, "calls": 1, "fails": 0}
+{"id": "c3_two_claims_differ:b6703bf2-ccf", "groups": [1, 2, 2, 1], "pair_same": null, "t": 344.6378357410431, "tin": 7118, "tout": 26821, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:9575dc4b-505", "groups": [1, 1, 1, 1], "pair_same": null, "t": 80.70407056808472, "tin": 4275, "tout": 4425, "calls": 1, "fails": 0}
+{"id": "c1_same_claims_differ:67a36945-cb7", "groups": [1, 1, 1, 1], "pair_same": null, "t": 76.4295814037323, "tin": 3462, "tout": 4256, "calls": 1, "fails": 0}
+{"id": "c4_two_claims_same:8f15df3a-a0e", "groups": [1, 1, 2, 2], "pair_same": null, "t": 87.79305934906006, "tin": 3473, "tout": 5046, "calls": 1, "fails": 0}
+{"id": "c2_same_no_claims:9aa9bb85-6c5", "groups": [1, 1, 1, 1], "pair_same": null, "t": 61.84688925743103, "tin": 3544, "tout": 3462, "calls": 1, "fails": 0}
+{"id": "val_step150_82236653.json", "groups": [1, 1, 2, 3], "pair_same": null, "t": 31.99517250061035, "tin": 10884, "tout": 1716, "calls": 1, "fails": 0}
+{"id": "train_step5_f19c536e-t0.json", "groups": null, "pair_same": null, "t": 339.0607199668884, "tin": 30426, "tout": 30144, "calls": 2, "fails": 2, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:dba1f7fd-3ea", "groups": [1, 1, 1, 1], "pair_same": null, "t": 275.232298374176, "tin": 9280, "tout": 20382, "calls": 2, "fails": 1, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}
+{"id": "c1_same_claims_differ:d5d27a5b-525", "groups": [1, 1, 1, 1], "pair_same": null, "t": 71.615309715271, "tin": 3469, "tout": 4152, "calls": 1, "fails": 0}

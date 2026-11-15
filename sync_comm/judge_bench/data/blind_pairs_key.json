@@ -1,0 +1,362 @@
+[
+{
+"n": 1,
+"id": "train_step45_cb6d9761-t0.json",
+"x": 0,
+"y": 1,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 2,
+"id": "train_step41_41ee9a9d-t1.json",
+"x": 0,
+"y": 1,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 3,
+"id": "train_step46_41f3aff5-t1.json",
+"x": 2,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 4,
+"id": "train_step151_602d2fe7-t0.json",
+"x": 0,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 5,
+"id": "train_step49_b6d0fd25-t1.json",
+"x": 1,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 6,
+"id": "train_step48_9219b264-t0.json",
+"x": 0,
+"y": 1,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 7,
+"id": "train_step45_eab9cd79-t1.json",
+"x": 0,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 8,
+"id": "train_step42_d792c34f-t1.json",
+"x": 0,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 9,
+"id": "train_step42_d792c34f-t1.json",
+"x": 0,
+"y": 1,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 10,
+"id": "val_step140_29644336.json",
+"x": 1,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "val_final"
+},
+{
+"n": 11,
+"id": "train_step152_9aa9bb85-t0.json",
+"x": 1,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 12,
+"id": "train_step47_8d18524a-t0.json",
+"x": 0,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 13,
+"id": "train_step44_5f1224fb-t1.json",
+"x": 0,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 14,
+"id": "train_step42_12d73dad-t1.json",
+"x": 1,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 15,
+"id": "train_step156_3747533d-t0.json",
+"x": 2,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 16,
+"id": "train_step41_b88aeacb-t1.json",
+"x": 2,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 17,
+"id": "train_step40_dba1f7fd-t0.json",
+"x": 0,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 18,
+"id": "train_step155_2733efa6-t0.json",
+"x": 0,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 19,
+"id": "train_step155_1aea73a7-t0.json",
+"x": 1,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 20,
+"id": "train_step42_12d73dad-t1.json",
+"x": 2,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 21,
+"id": "train_step152_9575dc4b-t0.json",
+"x": 0,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 22,
+"id": "train_step154_44557b30-t0.json",
+"x": 1,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 23,
+"id": "train_step157_0792410c-t1.json",
+"x": 1,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 24,
+"id": "train_step45_eab9cd79-t1.json",
+"x": 1,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 25,
+"id": "train_step41_6bee1eb4-t0.json",
+"x": 0,
+"y": 3,
+"same": true,
+"claims_differ": false,
+"slice": "train_mid"
+},
+{
+"n": 26,
+"id": "train_step42_bd813766-t0.json",
+"x": 0,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 27,
+"id": "val_step150_22c1c4fc.json",
+"x": 1,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "val_final"
+},
+{
+"n": 28,
+"id": "train_step158_a6eb3de9-t0.json",
+"x": 0,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 29,
+"id": "train_step42_12d73dad-t0.json",
+"x": 0,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 30,
+"id": "train_step152_bb9b6adc-t0.json",
+"x": 1,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 31,
+"id": "train_step48_9219b264-t1.json",
+"x": 0,
+"y": 1,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 32,
+"id": "train_step46_0239e09c-t0.json",
+"x": 2,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 33,
+"id": "train_step158_53671213-t0.json",
+"x": 0,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 34,
+"id": "train_step49_b6d0fd25-t1.json",
+"x": 0,
+"y": 3,
+"same": false,
+"claims_differ": false,
+"slice": "train_mid"
+},
+{
+"n": 35,
+"id": "train_step158_1960e252-t1.json",
+"x": 0,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_final"
+},
+{
+"n": 36,
+"id": "train_step40_ba3ac376-t0.json",
+"x": 1,
+"y": 2,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 37,
+"id": "val_step160_2f64ba8e.json",
+"x": 2,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "val_final"
+},
+{
+"n": 38,
+"id": "train_step45_cb6d9761-t0.json",
+"x": 1,
+"y": 2,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 39,
+"id": "train_step40_ba3ac376-t1.json",
+"x": 0,
+"y": 3,
+"same": true,
+"claims_differ": true,
+"slice": "train_mid"
+},
+{
+"n": 40,
+"id": "train_step48_4634edfd-t0.json",
+"x": 2,
+"y": 3,
+"same": false,
+"claims_differ": true,
+"slice": "train_mid"
+}
+]

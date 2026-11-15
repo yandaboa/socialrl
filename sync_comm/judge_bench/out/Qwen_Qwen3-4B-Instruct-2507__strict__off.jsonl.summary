@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "strict", "think": "off", "items": 550, "ok": 550, "wall": 57.9, "calls": 550, "tin": 3788931, "tout": 125161, "fails": 0, "concurrency": 64, "err": null}

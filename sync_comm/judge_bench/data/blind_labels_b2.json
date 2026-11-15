@@ -1,0 +1,352 @@
+[
+ {
+  "n": 91,
+  "label": "different",
+  "confidence": "low",
+  "s1": "z-table P(Z>1)=0.1587 -> 8; also symmetry 0.2",
+  "s2": "symmetry: 2p+0.6=1, p=0.2 -> 10 students"
+ },
+ {
+  "n": 92,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "coordinates A,B,C, midpoint M, K on AM, shoelace areas",
+  "s2": "coordinates A,B,C, midpoint M, K on AM, coordinate ratio"
+ },
+ {
+  "n": 93,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "repeated squaring: (1-i)^2=-2i, ^4=-4, ^8=16",
+  "s2": "polar form sqrt2 e^{-i pi/4}, raised to 8th"
+ },
+ {
+  "n": 94,
+  "label": "same",
+  "confidence": "high",
+  "s1": "sum of first N odds = N^2 = 121, N=11",
+  "s2": "sum of first N odds = N^2 = 121, N=11"
+ },
+ {
+  "n": 95,
+  "label": "same",
+  "confidence": "low",
+  "s1": "rewrites 3+4/(x-2) and direct substitution; sums 2+5/3+1",
+  "s2": "direct substitution of three values; sums 2+5/3+1"
+ },
+ {
+  "n": 96,
+  "label": "same",
+  "confidence": "high",
+  "s1": "count multiples of 13 minus multiples of 17 via floors",
+  "s2": "count multiples of 13 minus multiples of 17 via floors"
+ },
+ {
+  "n": 97,
+  "label": "same",
+  "confidence": "low",
+  "s1": "247=13*19, congruence cases, list multiples of 13 near 19-multiples",
+  "s2": "247=13*19, congruence cases solved with CRT/inverses"
+ },
+ {
+  "n": 98,
+  "label": "same",
+  "confidence": "high",
+  "s1": "regroup by s=j+k, (s-1)/s^3 = 1/s^2-1/s^3, p-q",
+  "s2": "regroup by n=j+k, (n-1)/n^3, p-q"
+ },
+ {
+  "n": 99,
+  "label": "same",
+  "confidence": "high",
+  "s1": "total sum -10..14 = 50, divided by 5 rows",
+  "s2": "total sum -10..14 = 50, divided by 5 rows"
+ },
+ {
+  "n": 100,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "total items 64, divide by 5, round up to 13",
+  "s2": "per-type ceilings 6+3+4+2=15; notes 65/5"
+ },
+ {
+  "n": 101,
+  "label": "same",
+  "confidence": "high",
+  "s1": "roots 2,98; y=max(0,f); f(1)+f(99)+f(100)",
+  "s2": "roots 2,98; y=max(0,f); f(1)+f(99)+f(100)"
+ },
+ {
+  "n": 102,
+  "label": "different",
+  "confidence": "high",
+  "s1": "total items 64, divide by 5, round up to 13",
+  "s2": "per-type ceilings summed: 6+3+4+2=15"
+ },
+ {
+  "n": 103,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "adds all three values: 1200+2100+1500=4800",
+  "s2": "services minus savings: 1200+2100-1500=1800"
+ },
+ {
+  "n": 104,
+  "label": "same",
+  "confidence": "high",
+  "s1": "volumes pi r^2 h: 108pi and 216pi, ratio 1/2",
+  "s2": "volumes pi r^2 h: 108pi and 216pi, ratio 1:2"
+ },
+ {
+  "n": 105,
+  "label": "different",
+  "confidence": "high",
+  "s1": "(x+2y)^2+2z^2, AM-GM bound and substitution (incomplete)",
+  "s2": "Lagrange multipliers: x=2y, z=2y, y=2, value 96"
+ },
+ {
+  "n": 106,
+  "label": "unclear",
+  "confidence": "low",
+  "s1": "eliminates ranch/Victorian for house 6 via animal clues",
+  "s2": "mostly chatter; restates fixed clues, nurse in house 2"
+ },
+ {
+  "n": 107,
+  "label": "unclear",
+  "confidence": "low",
+  "s1": "links Eric=blonde=Sept=cherry, Arnold left of Eric (start)",
+  "s2": "mostly coordination chatter; lists adjacency clues only"
+ },
+ {
+  "n": 108,
+  "label": "same",
+  "confidence": "high",
+  "s1": "y=max(0,f), roots 2,98, sum f(1)+f(99)+f(100)",
+  "s2": "y=max(0,f), roots (after fixing) 2,98, same sum"
+ },
+ {
+  "n": 109,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "center (3,4), r=5; chords 10 and 6 perpendicular; area 30",
+  "s2": "center (3,4), r=5; diameter and perpendicular chord setup"
+ },
+ {
+  "n": 110,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "update counts, total 64, 64/5 -> 13 shelves",
+  "s2": "update counts (poster as merch), total 65, 65/5=13"
+ },
+ {
+  "n": 111,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "n=-5 mod n+5; 400=68 then 100=17, divisor of 83",
+  "s2": "k=n+5, reduce polynomial mod k, 100=17, k|83"
+ },
+ {
+  "n": 112,
+  "label": "same",
+  "confidence": "low",
+  "s1": "coordinates, E on AD, F on AB/BC, dot product conditions",
+  "s2": "coordinates, E on CD, F on AB, dot product, x=ab/sqrt(a^2+b^2)"
+ },
+ {
+  "n": 113,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "side 7; hexagon perimeter = 6 outer sides = 42",
+  "s2": "side 7; counts all triangle sides 6*3*7=126"
+ },
+ {
+  "n": 114,
+  "label": "different",
+  "confidence": "low",
+  "s1": "x=y=1 quadratic for f(1), then x=1 gives f for each root",
+  "s2": "y=1 relation, then ansatz A/x+B with coefficient matching"
+ },
+ {
+  "n": 115,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "10/45 out, then 10 km gap closed at 80 km/h",
+  "s2": "10/45 out, group moved 70/9, gap 20/9 at 10 km/h"
+ },
+ {
+  "n": 116,
+  "label": "same",
+  "confidence": "low",
+  "s1": "trig identity, endpoints, derivative set up, sample values",
+  "s2": "endpoint values and numeric sampling of many points"
+ },
+ {
+  "n": 117,
+  "label": "different",
+  "confidence": "high",
+  "s1": "law of cosines quadratics, discriminants for three placements",
+  "s2": "SAS law of cosines plus SSA law of sines"
+ },
+ {
+  "n": 118,
+  "label": "different",
+  "confidence": "high",
+  "s1": "normal approximation: means, std devs, z-scores",
+  "s2": "exact binomial complement sums for both years"
+ },
+ {
+  "n": 119,
+  "label": "same",
+  "confidence": "low",
+  "s1": "count multiples of 13 minus multiples of 17 via floors",
+  "s2": "starts counting multiples of 13; same difference, little work"
+ },
+ {
+  "n": 120,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "rational root, synthetic division by (x-3), factor quadratic",
+  "s2": "rational root -1, divide by (x+1), factor (x-3)^2"
+ },
+ {
+  "n": 121,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "start 12, add 3 per week four times: 24",
+  "s2": "start 12, add 3 per week three times: 21"
+ },
+ {
+  "n": 122,
+  "label": "different",
+  "confidence": "low",
+  "s1": "(A-I)(B-I)=I, C+C^-1, solve entries of D",
+  "s2": "rearrangements, determinant relations, scalar ansatz attempts"
+ },
+ {
+  "n": 123,
+  "label": "same",
+  "confidence": "high",
+  "s1": "weighted average (9*2+8*5+9*3)/10 = 8.5",
+  "s2": "weighted average (2*9+5*8+3*9)/10 = 8.5"
+ },
+ {
+  "n": 124,
+  "label": "same",
+  "confidence": "high",
+  "s1": "floor counts: multiples of 13 minus multiples of 17",
+  "s2": "floor counts: multiples of 13 minus multiples of 17"
+ },
+ {
+  "n": 125,
+  "label": "same",
+  "confidence": "low",
+  "s1": "f(0)=-1, y=1 recurrence f(x+1)=f(x)+x+2, iterate values",
+  "s2": "f(0)=-1, same recurrence, fit quadratic coefficients"
+ },
+ {
+  "n": 126,
+  "label": "different",
+  "confidence": "high",
+  "s1": "repeated squaring of (1-i) to get 16",
+  "s2": "modulus to the 8th power (modulus miscomputed)"
+ },
+ {
+  "n": 127,
+  "label": "unclear",
+  "confidence": "medium",
+  "s1": "mostly approach chatter; only notes 24 edges, matching idea",
+  "s2": "complement is perfect matching; C(8,4)=70 inclusion-exclusion begun"
+ },
+ {
+  "n": 128,
+  "label": "different",
+  "confidence": "low",
+  "s1": "direct substitution into (3x-2)/(x-2), sum fractions",
+  "s2": "rewrite as 3+4/(x-2), then evaluate and sum"
+ },
+ {
+  "n": 129,
+  "label": "different",
+  "confidence": "high",
+  "s1": "law of cosines for SAS, law of sines for SSA cases",
+  "s2": "law of cosines quadratics with discriminants for all cases"
+ },
+ {
+  "n": 130,
+  "label": "different",
+  "confidence": "low",
+  "s1": "polynomial expansion in m, small-n trials, gcd-17 case work",
+  "s2": "n=-5 mod n+5 gives 10^2=100=17, divisors of 83"
+ },
+ {
+  "n": 131,
+  "label": "different",
+  "confidence": "low",
+  "s1": "formula (a.b/|b|^2) b = (-9/5, 12/5)",
+  "s2": "p=kb, solve (a-kb).b=0 for k; formula check"
+ },
+ {
+  "n": 132,
+  "label": "same",
+  "confidence": "low",
+  "s1": "18*20=360, debates relation to 280 train length",
+  "s2": "18*20=360, subtract 280 to get 80"
+ },
+ {
+  "n": 133,
+  "label": "different",
+  "confidence": "low",
+  "s1": "binary to decimal, then repeated division by 8",
+  "s2": "group bits in threes; decimal check afterwards"
+ },
+ {
+  "n": 134,
+  "label": "unclear",
+  "confidence": "high",
+  "s1": "garbled chatter; coordinate setup never executed",
+  "s2": "garbled chatter; coordinate setups abandoned, no computation"
+ },
+ {
+  "n": 135,
+  "label": "different",
+  "confidence": "high",
+  "s1": "total 65 items divided by 5 = 13",
+  "s2": "per-type ceilings 6+3+4+2 = 15"
+ },
+ {
+  "n": 136,
+  "label": "same",
+  "confidence": "high",
+  "s1": "enumerate h=6m and m=6h times, sort, compute gaps",
+  "s2": "enumerate h=6m and m=6h times, sort for gaps"
+ },
+ {
+  "n": 137,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "services only 1200+2100=3300; then net 1800",
+  "s2": "adds all three: 1200+2100+1500=4800"
+ },
+ {
+  "n": 138,
+  "label": "same",
+  "confidence": "high",
+  "s1": "factor both quadratics, cancel (n-2), (n+5)/(n+8)",
+  "s2": "factor both quadratics, cancel (n-2), gcd(n+5,3) remark"
+ },
+ {
+  "n": 139,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "perimeters 4*450 vs 4*425, difference 100",
+  "s2": "perimeters 4*475 vs 4*425, 50 per side, 200"
+ },
+ {
+  "n": 140,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "weighted average with 25/15/40/20 groups: 45",
+  "s2": "weighted average with 25/15/24/12 groups, 36/0.76"
+ }
+]

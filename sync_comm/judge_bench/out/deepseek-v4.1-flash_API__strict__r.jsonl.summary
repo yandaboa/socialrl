@@ -1,0 +1,1 @@
+{"model": "openrelay/deepseek-v4.1-flash-abliterated", "protocol": "strict", "think": "r", "items": 550, "ok": 545, "wall": 230.8, "calls": 580, "tin": 3885501, "tout": 1798012, "fails": 35, "concurrency": 128, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}

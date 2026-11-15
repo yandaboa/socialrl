@@ -1,0 +1,352 @@
+[
+ {
+  "n": 141,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "center/radius; chords y=4 and x=-1 intersected with circle",
+  "s2": "center/radius; diameter endpoint by midpoint, chord x=-1 intersected"
+ },
+ {
+  "n": 142,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "10/45 outbound plus 10/80 closing-speed return",
+  "s2": "10/45 outbound plus (70/9)/80 closing-speed return"
+ },
+ {
+  "n": 143,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "weighted average of group times, groups 25/15/40/20",
+  "s2": "weighted average of group times, groups 25/15/24/12"
+ },
+ {
+  "n": 144,
+  "label": "same",
+  "confidence": "high",
+  "s1": "clue 1 forces Arnold into house 2; fills other attributes",
+  "s2": "clue 1: Arnold in house 1 impossible, so house 2"
+ },
+ {
+  "n": 145,
+  "label": "same",
+  "confidence": "high",
+  "s1": "forward algebra: 8X minus tolls equals zero",
+  "s2": "forward algebra: 8X - 280 = 0"
+ },
+ {
+  "n": 146,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "substitute m=n+5, expand, modulus divides constant term",
+  "s2": "reduce n=-5 mod n+5, modulus divides 83; later expansions"
+ },
+ {
+  "n": 147,
+  "label": "same",
+  "confidence": "low",
+  "s1": "tries small p, computes (p-a)/|a| terms, divisor remark",
+  "s2": "p=7: lists all (p-a)/|a| factors, tries products"
+ },
+ {
+  "n": 148,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "a-b = N13-N17 via floor(999999/d)-floor(99999/d)",
+  "s2": "a-b = N13-N17 via floor(900000/d)"
+ },
+ {
+  "n": 149,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "modulus to 8th power (wrong modulus sqrt17)",
+  "s2": "polar form, sqrt2^8=16; check by repeated squaring"
+ },
+ {
+  "n": 150,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "difference of squares 1.8*3.2=5.76, sqrt, divide",
+  "s2": "direct squares 6.25-0.49=5.76, sqrt, divide"
+ },
+ {
+  "n": 151,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "10*3=30 performances, *4=120, *2=240",
+  "s2": "4*2=8 per performance, *3=24, *10=240"
+ },
+ {
+  "n": 152,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "shift x=2+t, binomial series, t^4 coefficient times 4!",
+  "s2": "shift u=x-2, binomial series, u^4 coefficient times 4!"
+ },
+ {
+  "n": 153,
+  "label": "different",
+  "confidence": "high",
+  "s1": "pi minus rational 0.15",
+  "s2": "square root of non-square: sqrt(7)"
+ },
+ {
+  "n": 154,
+  "label": "same",
+  "confidence": "high",
+  "s1": "update category counts, total 64, divide by 5, round up",
+  "s2": "update category counts, total 65, divide by 5"
+ },
+ {
+  "n": 155,
+  "label": "different",
+  "confidence": "high",
+  "s1": "elimination: double eq1, add, 0=25 contradiction",
+  "s2": "slope-intercept form: equal slopes, different intercepts, parallel"
+ },
+ {
+  "n": 156,
+  "label": "same",
+  "confidence": "high",
+  "s1": "multiply 7+2i by i",
+  "s2": "multiply 7+2i by i"
+ },
+ {
+  "n": 157,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "4*2=8, *3=24 per day, *10=240",
+  "s2": "10*3=30 performances, *4=120, *2=240"
+ },
+ {
+  "n": 158,
+  "label": "same",
+  "confidence": "low",
+  "s1": "ends in 0, 2n divisible by 3, n=3, 2220",
+  "s2": "ends in 0, test digit sums of 20, 220, 2220"
+ },
+ {
+  "n": 159,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "small terms by recurrence, then recursive descent from 2017",
+  "s2": "small terms a1..a11 by recurrence"
+ },
+ {
+  "n": 160,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "case split: SAS law of cosines, SSA law of sines; 1+2+0",
+  "s2": "case split: SAS law of cosines, SSA law of sines; 1+2+0"
+ },
+ {
+  "n": 161,
+  "label": "same",
+  "confidence": "low",
+  "s1": "ends in 0, 2k divisible by 3, k=3, 2220",
+  "s2": "ends in 0, test digit sums of 20, 220, 2220"
+ },
+ {
+  "n": 162,
+  "label": "different",
+  "confidence": "low",
+  "s1": "complement is perfect matching; one from each pair, 2^4=16",
+  "s2": "C(8,4)=70 total, sets up subtracting bad groups (truncated)"
+ },
+ {
+  "n": 163,
+  "label": "same",
+  "confidence": "low",
+  "s1": "sum 1080 minus 257 = 823, divide by 9",
+  "s2": "sum 1080-257=823 over 9; deviations only reported"
+ },
+ {
+  "n": 164,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "rational root -1, synthetic division, quadratic (x-3)^2",
+  "s2": "rational roots -1 and 3, synthetic division, factor quadratic"
+ },
+ {
+  "n": 165,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "sum 2a+ab+a/b; a=bk gives k(b+1)^2=98",
+  "s2": "sum 2b+sb+b/s; b(s+1)^2=98s, try s"
+ },
+ {
+  "n": 166,
+  "label": "different",
+  "confidence": "high",
+  "s1": "derivative discriminant 4a(a-3)>=0, boundary a=3 checked",
+  "s2": "cubic discriminant factored as (a-3)^3(a+1)>=0"
+ },
+ {
+  "n": 167,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "enumerate h=6m and m=6h within clock ranges",
+  "s2": "enumerate h=6m and m=6h within clock ranges"
+ },
+ {
+  "n": 168,
+  "label": "same",
+  "confidence": "high",
+  "s1": "x=y=1 gives f(1) quadratic; x=1 gives f formula",
+  "s2": "x=y=1 gives f(1) quadratic; x=1 gives f formula"
+ },
+ {
+  "n": 169,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Lagrange setup; focal distance linear in x; minimize |AB|+x",
+  "s2": "focal radius linear in x; minimize |AB|-x; parametrization numerics"
+ },
+ {
+  "n": 170,
+  "label": "same",
+  "confidence": "low",
+  "s1": "chain clues 11,14,1,7: Eric blonde Sept, Arnold left",
+  "s2": "chain clues 14,7,11: Arnold left of Eric; mostly chatter"
+ },
+ {
+  "n": 171,
+  "label": "same",
+  "confidence": "high",
+  "s1": "clue 1 forces Arnold to house 2",
+  "s2": "clue 1 forces Arnold to house 2, fills attributes"
+ },
+ {
+  "n": 172,
+  "label": "same",
+  "confidence": "low",
+  "s1": "intersection points, parallelogram symmetry, centre origin",
+  "s2": "intersection points (garbled), symmetry, centre origin"
+ },
+ {
+  "n": 173,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "18*20=360; wavers between 360 and 360-280",
+  "s2": "18*20=360 = bridge + train; 360-280=80"
+ },
+ {
+  "n": 174,
+  "label": "same",
+  "confidence": "high",
+  "s1": "binary to decimal by powers, repeated division by 8",
+  "s2": "binary to decimal by powers, repeated division by 8"
+ },
+ {
+  "n": 175,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "repeated squaring to 6768+1144sqrt35, estimate sqrt35",
+  "s2": "conjugate: beta<1, alpha^6+beta^6 integer, floor argument"
+ },
+ {
+  "n": 176,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "conjugate sum taken as 21952, small conjugate, floor 21951",
+  "s2": "repeated squaring to 6768+1144sqrt35, estimate sqrt35"
+ },
+ {
+  "n": 177,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "a-b = N13-N17 via floor(999999/d)-floor(99999/d)",
+  "s2": "a-b = N13-N17 via floor(900000/d)"
+ },
+ {
+  "n": 178,
+  "label": "unclear",
+  "confidence": "low",
+  "s1": "only focus/directrix setup; answer copied from teammate",
+  "s2": "MF = x+5/4, numeric trials of L(y), reflection line attempt"
+ },
+ {
+  "n": 179,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Vieta: p^2-2q=1; later starts trig parametrization",
+  "s2": "Vieta: p^2-2q=1"
+ },
+ {
+  "n": 180,
+  "label": "different",
+  "confidence": "low",
+  "s1": "difference of squares 1.8*3.2=5.76, sqrt, divide",
+  "s2": "direct squares 6.25-0.49=5.76, sqrt, divide"
+ },
+ {
+  "n": 181,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "sigma2 cases by prime-power form plus small-n checks",
+  "s2": "cases prime, p^2, pq plus small-n checks, finds 16"
+ },
+ {
+  "n": 182,
+  "label": "same",
+  "confidence": "low",
+  "s1": "z-scores: lower tail 0.5-0.3=0.2 equals upper tail",
+  "s2": "symmetry: 0.3+0.3=0.6, (1-0.6)/2=0.2, times 50"
+ },
+ {
+  "n": 183,
+  "label": "same",
+  "confidence": "high",
+  "s1": "log sum gives product 32; Vieta product -a/8",
+  "s2": "log sum gives product 32; Vieta product -a/8"
+ },
+ {
+  "n": 184,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "decimals: 6.25-0.49=5.76, sqrt 2.4, divide 0.2",
+  "s2": "fractions: 25/4-49/100=576/100, sqrt 12/5, divide 1/5"
+ },
+ {
+  "n": 185,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "small terms a1..a10 by recurrence",
+  "s2": "small terms a1..a11 by recurrence"
+ },
+ {
+  "n": 186,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "perimeters 4*425 and 4*475, difference 200",
+  "s2": "side difference 25 per side, times 4 = 100"
+ },
+ {
+  "n": 187,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "total 50 divided by 5 rows; 12S line-count check",
+  "s2": "total 50 divided by 5 rows; n(m+M)/2 check"
+ },
+ {
+  "n": 188,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "small terms, then recursive descent from 2017",
+  "s2": "small terms a1..a33, spots repeats, plans descent"
+ },
+ {
+  "n": 189,
+  "label": "same",
+  "confidence": "high",
+  "s1": "clue 1 forces Arnold to house 2, fills attributes",
+  "s2": "clue 1 forces Arnold to house 2"
+ },
+ {
+  "n": 190,
+  "label": "same",
+  "confidence": "high",
+  "s1": "update category counts, total 65, divide by 5",
+  "s2": "update category counts, total 64, divide by 5, round up"
+ }
+]

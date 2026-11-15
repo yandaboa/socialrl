@@ -1,0 +1,352 @@
+[
+ {
+  "n": 191,
+  "label": "different",
+  "confidence": "high",
+  "s1": "Exact binomial tail sums P(X>=3), P(X>=6) via complement",
+  "s2": "Mean, variance, z-distance of thresholds in SD units"
+ },
+ {
+  "n": 192,
+  "label": "unclear",
+  "confidence": "medium",
+  "s1": "Only sets up congruence 10000k+2018≡0; no computation",
+  "s2": "Reduces 10000 mod 2017, extended Euclid for inverse"
+ },
+ {
+  "n": 193,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Week-by-week addition of 3 from 12 (also 12+4*3)",
+  "s2": "Week-by-week addition of 3 from 12 (also 12+4*3)"
+ },
+ {
+  "n": 194,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Per-cube orientation probability (1/6)^27 times edge factor",
+  "s2": "Classifies cubes by position, counts visible faces, 8 orientations"
+ },
+ {
+  "n": 195,
+  "label": "different",
+  "confidence": "high",
+  "s1": "Rotation map (x,y)->(-y,x) from cos/sin of 90 degrees",
+  "s2": "Multiplies 7+2i by i"
+ },
+ {
+  "n": 196,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Last-colour DP recurrence f(n,c), checks n=2 by enumeration",
+  "s2": "Last-colour DP white/non-white states, checks n=2 by enumeration"
+ },
+ {
+  "n": 197,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Modulus raised to 8th power (wrong modulus sqrt17)",
+  "s2": "Polar form, modulus sqrt2 raised to 8th power"
+ },
+ {
+  "n": 198,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Perimeter 6*16=96, divide by 8",
+  "s2": "Perimeter 6*16=96, divide by 8; also ratio 16*6/8"
+ },
+ {
+  "n": 199,
+  "label": "different",
+  "confidence": "high",
+  "s1": "Repeated squaring: (1-i)^2=-2i, ^4=-4, ^8=16",
+  "s2": "Polar form, modulus sqrt2 raised to 8th power"
+ },
+ {
+  "n": 200,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Lagrange system: x=2y, z=2y, y=2, value 96",
+  "s2": "Lagrange gives x=2y, then one-variable derivative of 16y^2+512/y^4"
+ },
+ {
+  "n": 201,
+  "label": "different",
+  "confidence": "high",
+  "s1": "Multiplies 7+2i by i",
+  "s2": "Rotation map (x,y)->(-y,x) from cos/sin of 90 degrees"
+ },
+ {
+  "n": 202,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Law of cosines for cos(theta), arccos small-angle limit analysis",
+  "s2": "Law of cosines for cos(theta), limits and arccos expansion, numeric checks"
+ },
+ {
+  "n": 203,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Formula (a.b)/|b|^2 * b with dot product -15, 25",
+  "s2": "Sets p=k*b, solves orthogonality (a-p).b=0 for k"
+ },
+ {
+  "n": 204,
+  "label": "different",
+  "confidence": "high",
+  "s1": "Binary to decimal 2716, repeated division by 8",
+  "s2": "Pads and groups bits in threes, converts each group"
+ },
+ {
+  "n": 205,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Vieta plus (x1+x2)^2-2x1x2=1 giving p,q relation",
+  "s2": "Vieta plus (x1+x2)^2-2x1x2=1 giving p^2-2q=1"
+ },
+ {
+  "n": 206,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Lists happy times h=6m, m=6h, sorts, computes gaps",
+  "s2": "Lists happy times h=6m, m=6h, sorts, computes gaps"
+ },
+ {
+  "n": 207,
+  "label": "different",
+  "confidence": "low",
+  "s1": "Coordinates for A,B,C; similarity ratio gives AD=9, CD=7.5",
+  "s2": "Similarity ratios AD=9, CD=7.5, then law of cosines angles"
+ },
+ {
+  "n": 208,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Phi(-1)=0.5-0.3=0.2, symmetry gives tail 0.2, 10 students",
+  "s2": "Symmetry: 2*0.3=0.6 middle, tail (1-0.6)/2=0.2, 10"
+ },
+ {
+  "n": 209,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Per-cube orientation probability to 27th power, edge factor",
+  "s2": "Per-cube orientation probability (1/2, 1/12) to 27th power"
+ },
+ {
+  "n": 210,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Completes squares to three points, Fermat point claim, perimeter",
+  "s2": "Completes squares to three points, Fermat point claim, perimeter"
+ },
+ {
+  "n": 211,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Derivative, f'=0 equation, sign of f' plus endpoint values",
+  "s2": "Numerical sampling of f at many points and endpoints"
+ },
+ {
+  "n": 212,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Group shares 25/15/24/12, weighted average 36",
+  "s2": "Group shares 25/15/24/12, weighted sum 36 then divides by 0.76"
+ },
+ {
+  "n": 213,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "(100-1)^2=9801 plus 100; also 99*100+1",
+  "s2": "(100-1)^2=9801, then adds 99 and 1"
+ },
+ {
+  "n": 214,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Completes square of term 2 to a point, Fermat claim",
+  "s2": "Completes squares to three points, Fermat point claim, perimeter"
+ },
+ {
+  "n": 215,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Reflect A over directrix, line A'F meets parabola; parametric distances",
+  "s2": "MF=x+5/4, reflect A over directrix, line A'F meets parabola"
+ },
+ {
+  "n": 216,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "2100+(1200-1500)=1800, subtracting savings",
+  "s2": "1200+2100+1500=4800, adding savings"
+ },
+ {
+  "n": 217,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Leg time 10/45, group position 70/9, gap, relative speed",
+  "s2": "Leg time 10/45, group position 70/9, gap, relative speed"
+ },
+ {
+  "n": 218,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Rational roots, synthetic division by x-3, factor quadratic",
+  "s2": "Rational roots, synthetic division by x+1, factor quadratic"
+ },
+ {
+  "n": 219,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Cases by angle position: law of cosines, law of sines",
+  "s2": "Cases by angle position: law of cosines, law of sines"
+ },
+ {
+  "n": 220,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Alternating sum zero, odd/even ones equal, sum C(5,k)^2=252",
+  "s2": "Alternating sum zero, odd/even ones equal, sum C(4,k-1)C(5,k)=126"
+ },
+ {
+  "n": 221,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "z=1 table value, then F(90)=0.2 and symmetry gives 0.2",
+  "s2": "Symmetry: 2P+0.6=1 gives tail 0.2, 10 students"
+ },
+ {
+  "n": 222,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Repeated direct differentiation pattern giving product (alpha+k)",
+  "s2": "Series in h=x-2: binomial times geometric, coefficient of h^4 times 24"
+ },
+ {
+  "n": 223,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Extended Euclid inverses: 2017 mod 10000 and 1932 mod 2017",
+  "s2": "N=10000k+2018, extended Euclid inverse mod 2017"
+ },
+ {
+  "n": 224,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Lagrange gives x=2y, then one-variable derivative of 16y^2+512/y^4",
+  "s2": "Lagrange system: x=2y, y=z/2, z=4, value 96"
+ },
+ {
+  "n": 225,
+  "label": "same",
+  "confidence": "high",
+  "s1": "4*2=8 per performance, *3=24 per day, *10=240",
+  "s2": "2*4=8 per performance, *3=24 per day, *10=240"
+ },
+ {
+  "n": 226,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Rewrites as 9^x+19=10^x, tests integers, sign analysis",
+  "s2": "Rewrites as 9^x+19=10^x, tests integers x=0,1,2"
+ },
+ {
+  "n": 227,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Taylor at x=2: binomial series, coefficient of t^4 times 24",
+  "s2": "Series in h=x-2: binomial times geometric, coefficient of h^4 times 24"
+ },
+ {
+  "n": 228,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Reflect A over directrix, horizontal line y=1 meets parabola",
+  "s2": "Line A'F intersection quadratic, then numeric sampling of L(y)"
+ },
+ {
+  "n": 229,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Cube-sum formula, m=n+5, reduce mod m, divisors of 332",
+  "s2": "Cube-sum formula, k=n+5, reduce mod k, k divides 83"
+ },
+ {
+  "n": 230,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Rewrites f=3+4/(x-2), evaluates three values, sums; also direct",
+  "s2": "Direct substitution of three values, sums to 14/3"
+ },
+ {
+  "n": 231,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Clue propagation: house 5 pop, 6 jazz/Bob, attribute links",
+  "s2": "Clue propagation: house 5 pop, 6 jazz/Bob, attribute links, more"
+ },
+ {
+  "n": 232,
+  "label": "different",
+  "confidence": "low",
+  "s1": "Derivative f'=0 trig equation, critical point excluded, endpoints",
+  "s2": "Numerator range remarks and endpoint evaluations only"
+ },
+ {
+  "n": 233,
+  "label": "same",
+  "confidence": "high",
+  "s1": "54/3=18, 40, 35, total 93 minus 15",
+  "s2": "54/3=18, 40, 35, total 93 minus 15"
+ },
+ {
+  "n": 234,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Even factor pairs of (p+q)(p-q)=120; some modular checks",
+  "s2": "p=q+k giving 2qk+k^2=120, plus factor pairs of 120"
+ },
+ {
+  "n": 235,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Sum 1080 minus 257 = 823, divide by 9",
+  "s2": "Sum 1080 minus 257 = 823, divide by 9"
+ },
+ {
+  "n": 236,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Linear 12+3*4 and week-by-week addition to 24",
+  "s2": "Week-by-week addition (start as week 1) to 21"
+ },
+ {
+  "n": 237,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Updated counts 28,14,17,5 total 64, divide by 5, round up",
+  "s2": "Updated counts 28,14,17,6 total 65, divide by 5"
+ },
+ {
+  "n": 238,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Plugs y=0..10, solves quadratic in x, checks discriminant",
+  "s2": "Quadratic in x, general discriminant cubic in y, tests y values"
+ },
+ {
+  "n": 239,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "(22-m)/2=3 so m=16; (16-s)/2=3 so s=10; perimeter 40",
+  "s2": "(22-m)/2=3 so m=16; (16-s)/2=3 so s=10; perimeter 40"
+ },
+ {
+  "n": 240,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Lagrange multiplier equations, dividing them",
+  "s2": "Substitutes z=32/(xy), two-variable partial derivatives set to zero"
+ }
+]

@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "rubric", "think": "off", "items": 550, "ok": 550, "wall": 566.5, "calls": 550, "tin": 3708081, "tout": 122935, "fails": 0, "concurrency": 64, "err": null}

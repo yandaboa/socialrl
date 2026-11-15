@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "cc", "think": "na", "items": 550, "ok": 548, "wall": 100.4, "calls": 554, "tin": 2922178, "tout": 185962, "fails": 6, "concurrency": 64, "err": "JSONDecodeError(\"Expecting ',' delimiter: line 3 column 208 (char 223)\")"}

@@ -1,0 +1,5 @@
+Qwen/Qwen3.5-4B|off on|
+Qwen/Qwen3.8-27B|off on|
+mistralai/Ministral-3-8B-Instruct-2512|na|--tokenizer-mode mistral --config-format mistral --load-format mistral
+mistralai/Mistral-Small-3.2-24B-Instruct-2506|na|--tokenizer-mode mistral --config-format mistral --load-format mistral
+Qwen/Qwen3.5-2B|off on|

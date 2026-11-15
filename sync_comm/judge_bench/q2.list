@@ -1,0 +1,4 @@
+mistralai/Ministral-3-14B-Instruct-2512|na|--tokenizer-mode mistral --config-format mistral --load-format mistral
+google/gemma-4-31B-it|na|
+Qwen/Qwen3.5-35B-A3B|off on|
+LiquidAI/LFM2.5-24B-A2B|na|

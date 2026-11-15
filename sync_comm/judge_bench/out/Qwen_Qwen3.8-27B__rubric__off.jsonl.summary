@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "rubric", "think": "off", "items": 550, "ok": 550, "wall": 213.6, "calls": 551, "tin": 3823967, "tout": 145463, "fails": 1, "concurrency": 64, "err": "JSONDecodeError('Unterminated string starting at: line 3 column 21 (char 29)')"}

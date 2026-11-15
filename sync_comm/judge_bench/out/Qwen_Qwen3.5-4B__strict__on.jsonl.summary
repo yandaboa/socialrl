@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "strict", "think": "on", "items": 550, "ok": 323, "wall": 1972.4, "calls": 845, "tin": 6285141, "tout": 9079747, "fails": 519, "concurrency": 64, "err": "JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')"}

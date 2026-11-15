@@ -1,0 +1,1 @@
+{"model": "openrelay/deepseek-v4.1-flash-abliterated", "protocol": "rubric", "think": "r", "items": 550, "ok": 539, "wall": 255.0, "calls": 586, "tin": 3849905, "tout": 2501965, "fails": 47, "concurrency": 128, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}

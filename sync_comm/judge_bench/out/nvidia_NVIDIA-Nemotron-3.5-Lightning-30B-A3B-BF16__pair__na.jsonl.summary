@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "pair", "think": "na", "items": 550, "ok": 550, "wall": 130.1, "calls": 3302, "tin": 8610721, "tout": 203051, "fails": 2, "concurrency": 64, "err": "JSONDecodeError('Invalid control character at: line 1 column 3 (char 2)')"}

@@ -1,0 +1,20 @@
+q0: Qwen/Qwen3-4B-Instruct-2507|off|
+q0: Qwen/Qwen3.5-9B|off on|
+q0: google/gemma-4-12B-it|na|
+q0: openai/gpt-oss-20b|r|
+q0: ibm-granite/granite-4.2-8b|na|
+q0: microsoft/phi-4|na|
+q0: ibm-granite/granite-4.2-30b|na|
+q1: Qwen/Qwen3.5-4B|off on|
+q1: Qwen/Qwen3.8-27B|off on|
+q1: mistralai/Ministral-3-8B-Instruct-2512|na|--tokenizer-mode mistral --config-format mistral --load-format mistral
+q1: mistralai/Mistral-Small-3.2-24B-Instruct-2506|na|--tokenizer-mode mistral --config-format mistral --load-format mistral
+q1: Qwen/Qwen3.5-2B|off on|
+q2: mistralai/Ministral-3-14B-Instruct-2512|na|--tokenizer-mode mistral --config-format mistral --load-format mistral
+q2: google/gemma-4-31B-it|na|
+q2: Qwen/Qwen3.5-35B-A3B|off on|
+q2: LiquidAI/LFM2.5-24B-A2B|na|
+q3: Qwen/Qwen3.5-27B|off on|
+q3: zai-org/GLM-4.7-Flash|off on|
+q3: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16|na|
+q3: allenai/Olmo-3.1-32B-Instruct|na|

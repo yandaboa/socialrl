@@ -1,0 +1,1 @@
+{"model": "cand", "protocol": "cc", "think": "r", "items": 550, "ok": 546, "wall": 310.9, "calls": 564, "tin": 2809955, "tout": 1014716, "fails": 18, "concurrency": 64, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}

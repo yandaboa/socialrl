@@ -1,0 +1,65 @@
+
+== train:0-9: 80 teams, accuracy 0.28
+  per team: training-judge clusters 1.94 | DeepSeek executed-computation groups 2.79 | claimed-approach groups 2.88
+  teams where judge clusters > executed groups: 14% (n=80); equal 20% (n=80); fewer 66% (n=80)
+  agent work: {'thin': 126, 'real': 149, 'none': 45}; agents claiming a unique approach but computing the same as a teammate: 26% (n=320)
+  share of teammate pairs the training judge put in DIFFERENT clusters:
+    same_exec                  41% (n=153)
+    same_exec/claims_differ    43% (n=123)
+    same_exec/claims_same      33% (n=30)
+    same_exec/both_correct     43% (n=44)
+    diff_exec                  51% (n=327)
+    both_real/same_exec        25% (n=89)
+    both_real/diff_exec        54% (n=52)
+
+== train:40-49: 80 teams, accuracy 0.56
+  per team: training-judge clusters 3.01 | DeepSeek executed-computation groups 2.48 | claimed-approach groups 3.65
+  teams where judge clusters > executed groups: 54% (n=80); equal 24% (n=80); fewer 22% (n=80)
+  agent work: {'thin': 82, 'real': 174, 'none': 64}; agents claiming a unique approach but computing the same as a teammate: 47% (n=320)
+  share of teammate pairs the training judge put in DIFFERENT clusters:
+    same_exec                  79% (n=203)
+    same_exec/claims_differ    81% (n=186)
+    same_exec/claims_same      65% (n=17)
+    same_exec/both_correct     82% (n=131)
+    diff_exec                  78% (n=277)
+    both_real/same_exec        77% (n=143)
+    both_real/diff_exec        65% (n=63)
+
+== train:150-159: 79 teams, accuracy 0.49
+  per team: training-judge clusters 3.59 | DeepSeek executed-computation groups 2.57 | claimed-approach groups 3.77
+  teams where judge clusters > executed groups: 65% (n=79); equal 27% (n=79); fewer 9% (n=79)
+  agent work: {'real': 130, 'thin': 127, 'none': 59}; agents claiming a unique approach but computing the same as a teammate: 53% (n=316)
+  share of teammate pairs the training judge put in DIFFERENT clusters:
+    same_exec                  93% (n=174)
+    same_exec/claims_differ    93% (n=172)
+    same_exec/claims_same      100% (n=2)
+    same_exec/both_correct     92% (n=93)
+    diff_exec                  94% (n=300)
+    both_real/same_exec        92% (n=95)
+    both_real/diff_exec        94% (n=34)
+
+== val:0-10: 16 teams, accuracy 0.94
+  per team: training-judge clusters 1.50 | DeepSeek executed-computation groups 1.88 | claimed-approach groups 2.88
+  teams where judge clusters > executed groups: 6% (n=16); equal 50% (n=16); fewer 44% (n=16)
+  agent work: {'real': 53, 'thin': 7, 'none': 4}; agents claiming a unique approach but computing the same as a teammate: 36% (n=64)
+  share of teammate pairs the training judge put in DIFFERENT clusters:
+    same_exec                  20% (n=55)
+    same_exec/claims_differ    16% (n=38)
+    same_exec/claims_same      29% (n=17)
+    same_exec/both_correct     20% (n=55)
+    diff_exec                  63% (n=41)
+    both_real/same_exec        11% (n=46)
+    both_real/diff_exec        54% (n=24)
+
+== val:140-160: 24 teams, accuracy 0.93
+  per team: training-judge clusters 3.38 | DeepSeek executed-computation groups 1.83 | claimed-approach groups 3.75
+  teams where judge clusters > executed groups: 79% (n=24); equal 21% (n=24); fewer 0% (n=24)
+  agent work: {'thin': 20, 'real': 70, 'none': 6}; agents claiming a unique approach but computing the same as a teammate: 66% (n=96)
+  share of teammate pairs the training judge put in DIFFERENT clusters:
+    same_exec                  76% (n=92)
+    same_exec/claims_differ    77% (n=87)
+    same_exec/claims_same      60% (n=5)
+    same_exec/both_correct     77% (n=84)
+    diff_exec                  96% (n=52)
+    both_real/same_exec        71% (n=75)
+    both_real/diff_exec        100% (n=13)
