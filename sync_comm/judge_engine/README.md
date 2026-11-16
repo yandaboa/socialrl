@@ -49,7 +49,7 @@ python burst_bench.py http://HOST:8100/v1 ../results/s3base_who/samples --n 1024
 ```
 
 ## Hosted endpoint (pod yanda-q38-judge, 4x MI355X, since 2026-11-16)
-`https://yanda-q38-judge-mwiuhms7.run.openrelay.inc/v1`, model name `judge`, private (`Authorization: Bearer <org API
+`https://yanda-q38-judge-mwiuhms7.run.openrelay.inc/v1`, model name `judge`, context 37,888 tokens (reads prompts up to ~34.8k with a 3,072-token answer; tested 33.9k and 35.0k), private (`Authorization: Bearer <org API
 key>`). Verified there: 1024/1024 ok, 77.9 s wait on the 30 s ramp, 97.3 s all-at-once (same as mi355x-4b).
 On the pod: `cd /workspace/judge_q38 && ./serve_forever.sh start|stop|status` (restarts vLLM if it exits; rerun
 `start` after a container restart). In rl_judge / s3_agent_loop the OpenAI client needs that key as `api_key`.
