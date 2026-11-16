@@ -232,6 +232,7 @@ class VerlS3(S3Rollout):
         loop = asyncio.get_running_loop()
         sc_f = [loop.run_in_executor(_pool(), correct, t, gt) for t in texts]
         cl = await self.cluster(problem + "\n" + SUFFIX, texts)
+        judge_fail = int(type(cl).__name__ == "JudgeFailed"); cl = list(cl)
         sc = [int(x) for x in await asyncio.gather(*sc_f)]
         adv, base = polyepo_adv(sc, cl)
         uniq = len({c for c in cl if c != 100})
@@ -240,7 +241,9 @@ class VerlS3(S3Rollout):
         vs = [v for k, v in self.ver.items() if not k.endswith("-probe")] or list(self.ver.values()) or [[self.global_step, self.global_step]]
         ver_min, ver_max = min(v[0] for v in vs), max(v[1] for v in vs)
         # step = policy version the team started on (sync: the only one); ver_min..ver_max = versions that generated its tokens
-        rec = {"clusters_correct": uniq_correct, "correct_div": uniq_correct / n, "step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
+        adopt = [adopted(st["transcript"], t) for st, t in zip(res, texts)]
+        rec = {"judge_fail": judge_fail, "adopt": float(np.mean([a == 1 for a in adopt])), "own_answer": float(np.mean([a == 0 for a in adopt])),
+               "boxed_sent": float(np.mean([any("\\boxed" in e.get("text", "") for e in st["events"] if e["type"] == "send") for st in res])), "clusters_correct": uniq_correct, "correct_div": uniq_correct / n, "step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
                "resumes": self.n_resumed, "mixed_agents": sum(v[0] != v[1] for v in vs), "uid": uid, "acc": float(np.mean(sc)), "clusters": uniq, "set_score": base, "deg100": float(np.mean([c == 100 for c in cl])),
                "sends": float(np.mean([st["n_send"] for st in res])), "recv": float(np.mean([st["n_recv"] for st in res])), "pushes": float(np.mean([st["n_push"] for st in res])),
                "waits": float(np.mean([st["n_wait"] for st in res])), "bad_tool": float(np.mean([st["n_bad"] for st in res])),
@@ -252,6 +255,31 @@ class VerlS3(S3Rollout):
             st["lps"] = self.lps.get(f"{uid}-{me}", [])
             st["ver"] = self.ver.get(f"{uid}-{me}", [ver_min, ver_max])
         return {"res": res, "sc": sc, "cl": cl, "adv": adv, "rec": rec, "names": names, "log": board.log, "texts": texts}
+
+
+def _boxed(s):
+    """All \\boxed{...} contents in s (balanced braces), whitespace removed."""
+    out, i = [], 0
+    while True:
+        i = s.find("\\boxed{", i)
+        if i < 0: return out
+        j, d = i + 7, 1
+        while j < len(s) and d:
+            d += {"{": 1, "}": -1}.get(s[j], 0); j += 1
+        out.append("".join(s[i + 7:j - 1].split())); i = j
+
+
+def adopted(transcript, text):
+    """Answer adoption, rule-based: 1 if the agent's final boxed answer first reached it in a teammate's message (a read result) before the
+    agent itself wrote that answer (in its own text or messages); 0 if it wrote it first; -1 if it gave no boxed answer.
+    Misses answers passed on in words rather than in \\boxed{}."""
+    fin = _boxed(text)
+    if not fin: return -1
+    a, seen = fin[-1], False
+    for t in transcript:
+        if t["role"] in ("assistant", "tool_call") and a in _boxed(t["content"]): return 1 if seen else 0
+        if t["role"] == "tool" and "[agent_" in t["content"] and a in _boxed(t["content"]): seen = True
+    return 1 if seen else 0
 
 
 def _write(kind, rec, team, problem, gt):

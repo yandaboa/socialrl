@@ -1,5 +1,5 @@
 """Clustering judge (same prompt as Poly-EPO training: math_cluster_fn) and math_verify correctness, used by rl_train.py."""
-import asyncio, importlib.util, json, os, signal
+import asyncio, importlib.util, json, os, signal, time
 from openai import AsyncOpenAI
 
 _spec = importlib.util.spec_from_file_location("cluster_prompts", os.environ.get("CLUSTER_PROMPTS", "/root/work/polyepo_fast/verl/trainer/ppo/cluster_prompts.py"))
@@ -89,7 +89,8 @@ async def cluster_one(client, sem, context, responses, model, max_tokens=3072):
         n = len(responses)
         item = {"type": "object", "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}}, "required": ["chain_of_thought", "cluster_id"]}
         schema = {"type": "object", "properties": {str(i): item for i in range(1, n + 1)}, "required": [str(i) for i in range(1, n + 1)]}
-        for attempt in range(2):
+        t_fail = time.time() + float(os.environ.get("S3_JUDGE_RETRY_S", "150")); attempt = 0
+        while True:      # retry with backoff (remote endpoint: blips, restarts) for up to S3_JUDGE_RETRY_S seconds
             try:
                 r = await client.chat.completions.create(model=model, messages=[{"role": "user", "content": f"{sys_p}\n\n{user_p}"}], temperature=0.0, max_tokens=max_tokens,
                                                          response_format={"type": "json_schema", "json_schema": {"name": "clusters", "schema": schema}},
@@ -97,10 +98,16 @@ async def cluster_one(client, sem, context, responses, model, max_tokens=3072):
                 d = json.loads(r.choices[0].message.content)
                 return [int(d[str(i)]["cluster_id"]) for i in range(1, n + 1)]
             except Exception as e:
-                err = e
-                await asyncio.sleep(2)
-        print(f"[judge] failed, defaulting to distinct: {err!r}"[:300], flush=True)
-        return list(range(1, n + 1))
+                err = e; attempt += 1
+                if time.time() > t_fail: break
+                await asyncio.sleep(min(2 * attempt, 15))
+        # Give up: no diversity credit (all responses in one cluster), never "all distinct" - a dead judge must not hand out reward.
+        print(f"[judge] failed after {attempt} attempts, scoring the team as one cluster: {err!r}"[:300], flush=True)
+        return JudgeFailed([1] * n)
+
+
+class JudgeFailed(list):
+    """Cluster ids returned when the judge could not be reached; callers can check isinstance(..., JudgeFailed)."""
 
 
 async def cluster_all(jobs, base_url, model="judge", concurrency=64):
