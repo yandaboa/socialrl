@@ -48,6 +48,12 @@ python burst_bench.py http://HOST:8100/v1 ../results/s3base_who/samples --n 1024
 # trainer: export JUDGE_URL=http://HOST:8100/v1   (single URL; DP balancing is server-side)
 ```
 
+## Hosted endpoint (pod yanda-q38-judge, 4x MI355X, since 2026-11-16)
+`https://yanda-q38-judge-mwiuhms7.run.openrelay.inc/v1`, model name `judge`, private (`Authorization: Bearer <org API
+key>`). Verified there: 1024/1024 ok, 77.9 s wait on the 30 s ramp, 97.3 s all-at-once (same as mi355x-4b).
+On the pod: `cd /workspace/judge_q38 && ./serve_forever.sh start|stop|status` (restarts vLLM if it exits; rerun
+`start` after a container restart). In rl_judge / s3_agent_loop the OpenAI client needs that key as `api_key`.
+
 ## Remaining levers (not yet tried)
 * More GPUs: work is ~95 GPU-seconds of prefill per burst at ~27k effective tok/s/GPU; 8 GPUs ~ 20 s wait.
 * Shorter judge view (`MAX_CHARS` in rl_judge.py): compute is linear in it.
