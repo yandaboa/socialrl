@@ -5,7 +5,7 @@
 # outstanding load, so the trainer just points JUDGE_URL at http://HOST:$PORT/v1 (one URL, no client round-robin).
 #
 # On MI355X use MODEL=<dir made by make_ptpc.py> (per-channel/per-token FP8): 2.4x the official FP8 checkpoint, see README.
-# env: NGPU (default: all visible) PORT (8100) MODEL (Qwen/Qwen3.8-27B-FP8) MTP (2; 0 = off) CHUNK (16384)
+# env: NGPU (default: all visible) PORT (8100) MODEL (Qwen/Qwen3.8-27B-FP8) MTP (2; 0 = off) CHUNK (16384) MAXLEN (37888)
 #      MAXSEQS (256) UTIL (0.92) ROCM (auto) EXTRA (extra vllm args)
 set -euo pipefail
 NGPU=${NGPU:-$( (nvidia-smi -L 2>/dev/null || rocm-smi --showid 2>/dev/null | grep -o 'GPU\[[0-9]*\]' | sort -u) | grep -c . )}
@@ -17,7 +17,7 @@ MAXSEQS=${MAXSEQS:-256}    # per engine; ~0.5 GB per 11k-token sequence (fp8 KV 
 ARGS=(--served-model-name judge --host 0.0.0.0 --port "$PORT"
       --data-parallel-size "$NGPU" --tensor-parallel-size 1
       --limit-mm-per-prompt '{"image":0,"video":0}'  # text-only judge: no vision-encoder memory/profiling
-      --max-model-len 24576                       # max observed prompt 19.9k + 3k output budget
+      --max-model-len "${MAXLEN:-37888}"          # judge reads prompts up to 34,816 tokens + rl_judge's 3,072-token output budget
       --kv-cache-dtype fp8
       --enable-prefix-caching                     # the 1,937-token rubric prefix is shared by every team prompt (18%); burst_bench prints the hit rate
       --max-num-batched-tokens "$CHUNK" --max-num-seqs "$MAXSEQS"
