@@ -38,7 +38,10 @@ def correct(text, gt):
         signal.alarm(0)
 
 
-MAX_CHARS = 8000  # per response (~2.5k tokens): keeps 8 responses inside the judge KV budget; the method is decided early in a solution
+# Characters of each response the judge sees.  0 (default since Nov 15) = the full generation.  Until then it was 8000 (~2.5k tokens, the
+# first third of a typical team solution), which let agents put unjudged filler after the opening.  The judge server needs a context of
+# about 4 x the per-agent token allowance + 5k (rubric + output): ~34k for the 6144 + 1024 allowance.
+MAX_CHARS = int(os.environ.get("S3_JUDGE_MAX_CHARS", "0"))
 
 
 TEAM_RULES = """
@@ -56,7 +59,9 @@ async def cluster_one(client, sem, context, responses, model, max_tokens=3072):
         # S3_JUDGE_VIEW=tail: show the judge the END of an over-long solution (where the method is actually carried out and the
         # answer given) instead of its beginning.  With team transcripts the first 8k characters are often planning and discussion,
         # which the judge splits into different clusters even when the mathematics that follows is the same.
-        if os.environ.get("S3_JUDGE_VIEW", "head") == "tail":
+        if not MAX_CHARS:
+            pass
+        elif os.environ.get("S3_JUDGE_VIEW", "head") == "tail":
             responses = [(r if len(r) <= MAX_CHARS else "[earlier part omitted]...\n" + r[-MAX_CHARS:]) for r in responses]
         else:
             responses = [(r if len(r) <= MAX_CHARS else r[:MAX_CHARS] + "\n...[truncated]") for r in responses]
