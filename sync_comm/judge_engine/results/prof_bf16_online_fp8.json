@@ -1,0 +1,110 @@
+{
+ "patch": "",
+ "chunk": 16384,
+ "tag": "bf16_online_fp8",
+ "model": "Qwen/Qwen3.8-27B",
+ "quant": "fp8",
+ "prefill_tok_s": 30951,
+ "tokens": 680896,
+ "secs": 22.0,
+ "breakdown_pct": {
+  "gemm": 53.2,
+  "other": 16.1,
+  "gdn": 10.6,
+  "elementwise/norm": 10.1,
+  "attention": 6.4,
+  "act-quant": 3.7
+ },
+ "top_kernels": [
+  [
+   "Cijk_Alik_Bljk_F8BS_BH_Bias_HA_S_SAB_SAV_UserArgs_MT320x256x128_MI16x16x1_SN_LDSB0_AFC0_AG1_AGGSUA0_AGNTAB0_AF",
+   49.0,
+   2480
+  ],
+  [
+   "_ZN5aiter20data_to_scale_kernelIDF16bDB8_EEvPfPKT_i.kd",
+   11.6,
+   3344
+  ],
+  [
+   "_unified_attention_gluon_kernel.kd",
+   6.4,
+   176
+  ],
+  [
+   "chunk_gdn_fwd_h_flydsl_opt.kd",
+   4.9,
+   528
+  ],
+  [
+   "triton_poi_fused_mul_silu_slice_2.kd",
+   3.9,
+   704
+  ],
+  [
+   "_ZN5aiter19scaled_quant_kernelIDF16bDB8_EEvPT0_PKT_PKfi.kd",
+   3.7,
+   3520
+  ],
+  [
+   "_causal_conv1d_fwd_kernel.kd",
+   3.3,
+   528
+  ],
+  [
+   "Cijk_Alik_Bljk_F8BS_BH_Bias_HA_S_SAB_SAV_UserArgs_MT256x320x128_MI16x16x1_SN_LDSB0_AFC0_AG1_AGGSUA0_AGNTAB0_AF",
+   3.0,
+   208
+  ],
+  [
+   "chunk_fwd_kernel_o_opt_vk.kd",
+   2.2,
+   528
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_3.kd",
+   1.8,
+   704
+  ],
+  [
+   "gdn_prepare_kernel.kd",
+   1.7,
+   528
+  ],
+  [
+   "_fused_post_conv_kernel.kd",
+   1.6,
+   528
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_1.kd",
+   1.1,
+   704
+  ],
+  [
+   "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_silu_0.kd",
+   1.0,
+   528
+  ],
+  [
+   "Cijk_Alik_Bljk_F8BS_BH_Bias_HA_S_SAB_SAV_UserArgs_MT256x240x128_MI16x16x1_SN_LDSB0_AFC0_AG1_AGGSUA0_AGNTAB0_AF",
+   0.9,
+   128
+  ],
+  [
+   "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direc",
+   0.8,
+   528
+  ],
+  [
+   "__amd_rocclr_copyBuffer.kd",
+   0.6,
+   638
+  ],
+  [
+   "triton_poi_fused_mul_sigmoid_view_0.kd",
+   0.3,
+   176
+  ]
+ ]
+}

@@ -1,0 +1,18 @@
+warm-up 16 calls: 6.0s
+{
+ "n": 1024,
+ "arrival": "ramp",
+ "window": 30.0,
+ "ok": 1024,
+ "failed": 0,
+ "drain_after_last_arrival_s": 77.86,
+ "makespan_s": 107.86,
+ "latency_p50_s": 77.74,
+ "latency_p90_s": 82.09,
+ "latency_max_s": 92.25,
+ "mean_in": 10562,
+ "mean_out": 284,
+ "input_tok_per_s_over_makespan": 100274,
+ "prefix_cache_hit_rate": 0.0,
+ "mtp_acceptance": 0.85
+}

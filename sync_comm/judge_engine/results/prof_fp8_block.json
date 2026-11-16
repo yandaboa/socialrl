@@ -1,0 +1,108 @@
+{
+ "tag": "fp8_block",
+ "model": "Qwen/Qwen3.8-27B-FP8",
+ "quant": null,
+ "prefill_tok_s": 14182,
+ "tokens": 680896,
+ "secs": 48.0,
+ "breakdown_pct": {
+  "gemm": 79.4,
+  "act-quant": 9.3,
+  "gdn": 4.7,
+  "attention": 2.7,
+  "other": 2.3,
+  "elementwise/norm": 1.5
+ },
+ "top_kernels": [
+  [
+   "_gemm_a8w8_blockscale_kernel_GROUP_K_128_GROUP_N_128_BLOCK_SIZE_M_128_BLOCK_SIZE_N_256_BLOCK_SIZE_K_128_GROUP_",
+   54.9,
+   1408
+  ],
+  [
+   "_gemm_a8w8_blockscale_kernel_GROUP_K_128_GROUP_N_128_BLOCK_SIZE_M_128_BLOCK_SIZE_N_256_BLOCK_SIZE_K_128_GROUP_",
+   17.9,
+   704
+  ],
+  [
+   "_act_mul_and_dynamic_fp8_group_quant_kernel.kd",
+   7.9,
+   704
+  ],
+  [
+   "_gemm_a8w8_blockscale_kernel_GROUP_K_128_GROUP_N_128_BLOCK_SIZE_M_128_BLOCK_SIZE_N_256_BLOCK_SIZE_K_128_GROUP_",
+   6.5,
+   704
+  ],
+  [
+   "_unified_attention_gluon_kernel.kd",
+   2.7,
+   176
+  ],
+  [
+   "chunk_gdn_fwd_h_flydsl_opt.kd",
+   2.2,
+   528
+  ],
+  [
+   "_causal_conv1d_fwd_kernel.kd",
+   1.4,
+   528
+  ],
+  [
+   "chunk_fwd_kernel_o_opt_vk.kd",
+   1.0,
+   528
+  ],
+  [
+   "_fused_rms_fp8_group_quant_kernel_BLOCK_SIZE_N_8192_QUANT_BLOCK_SIZE_128_HAVE_SECOND_INPUT_0_FIRST_INPUT_RES_1",
+   0.8,
+   880
+  ],
+  [
+   "gdn_prepare_kernel.kd",
+   0.8,
+   528
+  ],
+  [
+   "_fused_post_conv_kernel.kd",
+   0.6,
+   528
+  ],
+  [
+   "_ZN5aiter37dynamic_per_group_scaled_quant_kernelIDF16bDB8_Li32ELi128ELb0ELi64ELb0ELb0ELi0ELb0ELb0ELb0ELb0ELb0E",
+   0.5,
+   1221
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_2.kd",
+   0.5,
+   528
+  ],
+  [
+   "triton_per_fused_1.kd",
+   0.4,
+   528
+  ],
+  [
+   "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direc",
+   0.3,
+   528
+  ],
+  [
+   "__amd_rocclr_copyBuffer.kd",
+   0.3,
+   638
+  ],
+  [
+   "triton_poi_fused_0.kd",
+   0.2,
+   715
+  ],
+  [
+   "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT96x64x128_MI16x16x1_SN_LDSB1_AFC0_AG0_AGGSUA0_AGNTAB0_AFEM1_AFE",
+   0.2,
+   480
+  ]
+ ]
+}

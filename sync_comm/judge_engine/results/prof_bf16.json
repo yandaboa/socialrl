@@ -1,0 +1,108 @@
+{
+ "tag": "bf16",
+ "model": "Qwen/Qwen3.8-27B",
+ "quant": null,
+ "prefill_tok_s": 21798,
+ "tokens": 680896,
+ "secs": 31.2,
+ "breakdown_pct": {
+  "gemm": 77.3,
+  "gdn": 7.8,
+  "elementwise/norm": 6.8,
+  "attention": 4.8,
+  "other": 3.2,
+  "act-quant": 0.1
+ },
+ "top_kernels": [
+  [
+   "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT288x288x64_MI16x16x1_SN_LDSB0_AFC0_AG0_AGGSUA0_AGNTAB0_AFEM1_AF",
+   38.0,
+   768
+  ],
+  [
+   "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT224x384x64_MI16x16x1_SN_LDSB0_AFC0_AG0_AGGSUA0_AGNTAB0_AFEM1_AF",
+   20.2,
+   800
+  ],
+  [
+   "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x320x64_MI16x16x1_SN_LDSB0_AFC0_AG0_AGGSUA0_AGNTAB0_AFEM1_AF",
+   12.2,
+   480
+  ],
+  [
+   "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT256x256x64_MI16x16x1_CMS_SN_LDSB0_AFC0_AG1_AGGSUA0_AGNTAB0_AFEM",
+   6.6,
+   768
+  ],
+  [
+   "_unified_attention_gluon_kernel.kd",
+   4.8,
+   176
+  ],
+  [
+   "chunk_gdn_fwd_h_flydsl_opt.kd",
+   3.6,
+   528
+  ],
+  [
+   "_causal_conv1d_fwd_kernel.kd",
+   2.4,
+   528
+  ],
+  [
+   "triton_poi_fused_mul_silu_slice_2.kd",
+   2.0,
+   528
+  ],
+  [
+   "chunk_fwd_kernel_o_opt_vk.kd",
+   1.6,
+   528
+  ],
+  [
+   "gdn_prepare_kernel.kd",
+   1.2,
+   528
+  ],
+  [
+   "_fused_post_conv_kernel.kd",
+   1.1,
+   528
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_3.kd",
+   1.0,
+   528
+  ],
+  [
+   "triton_poi_fused_mul_silu_slice_3.kd",
+   0.7,
+   176
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_1.kd",
+   0.6,
+   528
+  ],
+  [
+   "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direc",
+   0.5,
+   528
+  ],
+  [
+   "__amd_rocclr_copyBuffer.kd",
+   0.5,
+   638
+  ],
+  [
+   "triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_silu_0.kd",
+   0.4,
+   352
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_4.kd",
+   0.3,
+   176
+  ]
+ ]
+}

@@ -2,50 +2,51 @@
 
 Workload: 1024 clustering-judge calls per RL step, arriving over ~30 s at the tail of rollouts; thinking off.
 Measured on the 1,280 teams of the base-model run (Qwen3.8 tokenizer, exact rl_judge prompt): **input mean 10.6k,
-p90 12.4k, max 19.9k tokens; first 1,937 tokens (the rubric) identical across teams**; output ~270 tokens.
+p90 12.4k, max 19.9k tokens; first 1,937 tokens (the rubric) identical across teams**; output ~284 tokens.
+Prefill is ~97% of the FLOPs (~50 GFLOP/token, 24B non-embedding params; only 16/64 layers are full attention).
 
-## Why the engine looks like this
-* **Prefill is ~97% of the FLOPs.** Uncached prefill per burst ≈ 1024 × 8.7k ≈ 8.9M tokens × ~50 GFLOP/token (24B
-  non-embedding params; attention is small because only 16/64 layers are full attention) ≈ **0.45 EFLOP**. Decode is
-  280k tokens, cheap at this batch. So: maximise prefill FLOP/s, then shorten the decode tail.
-* **FP8 weights** (`Qwen/Qwen3.8-27B-FP8`, official block-wise e4m3): 2× bf16 GEMM rate, 28 GB per copy.
-* **DP = #GPUs, TP = 1**, one endpoint (`--data-parallel-size`): no all-reduce cost on prefill; vLLM balances by load.
-* **Prefix caching**: skips the rubric, which is 18% of every prompt. `burst_bench.py` prints the hit rate; check it,
-  because hybrid GDN models only reuse cache at block boundaries.
-* **fp8 KV cache**: one 11k-token sequence holds ~0.36 GB of KV (16 layers) plus 0.15 GB of fp32 GDN state, so 200+
-  sequences fit per 180–288 GB GPU. Halving KV size also roughly halves the decode-tail attention reads.
-* **MTP (2 draft tokens)**: the decode tail after the last prefill (~270 steps at batch ~100+, long contexts) is the
-  part the trainer waits on. JSON output drafts well. On ROCm it only helps with the aiter unified attention backend.
-* **Chunk of 16k tokens per step**: saturates the GEMMs. Larger chunks slow the decodes that ride along in each step.
+## Measured on 4x MI355X (mi355x-4b, vLLM 0.32.1rc1.dev36 nightly, aiter 0.1.25, 2026-11-15)
 
-## Sizing (estimates, to confirm with burst_bench)
-Dense peaks: MI355X FP8 5.0 PF / MXFP4 10 PF; B200 FP8 4.5 PF / FP4 9 PF. (An earlier version of this table used the
-MI355X BF16 peak for FP8 and showed it 2.5x slower; that was wrong.)
+Burst = 1024 real judge calls (json_schema output, temperature 0). "wait" = last answer minus last arrival, the time
+the trainer blocks. One engine per GPU (DP=4, TP=1), FP8 KV, prefix caching, MTP 2 drafts (acceptance 0.85).
 
-| GPUs (FP8) | prefill tok/s per GPU (assumed MFU) | 0.45 EFLOP on 8 GPUs | trainer waits after last arrival | $/h (8 GPUs, catalog) |
-|---|---|---|---|---|
-| B200 / B300 | ~40k (45%) | ~28 s: keeps up with the 30 s arrivals | **~5–10 s** (decode tail) | B200 $50 (spot $20) / B300 $68 (spot $30) |
-| **MI355X** | ~35k (35%) if the GEMMs hit tuned kernels; ~15k if not | ~30 s (~70 s if not) | **~5–15 s** (~40 s if not) | $50 |
+| weights | wait, 30 s ramp | wait, all at once | input tok/s (4 GPUs) |
+|---|---|---|---|
+| `Qwen/Qwen3.8-27B-FP8` (official, 128x128 block scales) | 190 s | 197 s | 55k |
+| **PTPC FP8** (`make_ptpc.py`, fusion passes off) | **78 s** | **98 s** | **110k** |
 
-MI355X risks, in order (measure, don't assume): (1) the official FP8 checkpoint is 128x128 block-scaled, a GEMM layout
-that is far better tuned on NVIDIA; A/B against `MODEL=Qwen/Qwen3.8-27B QUANT=ptpc_fp8`; (2) 48/64 layers are Gated
-DeltaNet, whose chunked kernels are Triton code written for NVIDIA; few FLOPs, but possibly a big share of the time
-on ROCm; (3) MXFP4 (`RedHatAI/Qwen3.8-27B-MXFP4`, W4A4) is the 2x lever, if vLLM uses the native gfx950 path rather
-than emulation; check the judge agreement too.
-| H100 | ~10k (50%) | ~110 s | ~80 s; needs ~32 GPUs for ~10 s | $21 |
-| A100 (bf16, no FP8) | ~3.5k | ~5 min on 8 GPUs | not viable | |
+Judge agreement, PTPC vs official FP8: identical cluster partition on 78.5-79.6% of teams; the same config run twice
+(different batching, temp 0) agrees with itself on 82-84%, so the quantization change is close to the noise floor.
 
-Further levers, biggest first: **NVFP4 on Blackwell** (`Inferact/Qwen3.8-27B-NVFP4`, ~1.6–2× prefill; check agreement
-with FP8 on judge_bench first); **shorter judge view** (`MAX_CHARS`, compute is linear in it); dropping
-`chain_of_thought` from the schema (shrinks the decode tail but changes the judge).
+### Why the official FP8 checkpoint is slow on MI355X (single-GPU prefill profiles, `profile_prefill.py`)
+| weights / path | prefill tok/s/GPU | where the time goes |
+|---|---|---|
+| official FP8, 128x128 blocks | 14.2k | 79% aiter **Triton** `_gemm_a8w8_blockscale` (vLLM picks it because aiter ships a "tuned" Triton config for these shapes), 9% activation group-quant |
+| bf16 (hipBLASLt) | 21.8k | 77% GEMM; ~44% of bf16 peak. 32k chunks: no change |
+| MXFP4 (`RedHatAI/Qwen3.8-27B-MXFP4`) | 24.4k | 72% Triton `gemm_afp4wfp4`; forcing the asm a4w4 kernel fails (scale layout assert) |
+| bf16 + online per-tensor FP8 (`--quantization fp8`) | 31.0k | hipBLASLt FP8, but **crashes in serving**: `HIPBLAS_STATUS_INTERNAL_ERROR` on down_proj (5120x17408) at M~1000 |
+| **PTPC FP8** (per-channel weights, per-token activations) | ~34k* | hipBLASLt row-wise FP8 GEMM 63%, GDN 12%, attention 6% |
+
+\* measured with the fusion passes on, which turned out to give wrong outputs; the served number above is with them off.
+Gated DeltaNet (48/64 layers) costs only 5-12% of prefill; it is not the bottleneck.
+
+### Gotchas found
+* **Fusion bug**: with `fuse_norm_quant` / `fuse_act_quant` on (vLLM default under torch.compile), per-token FP8
+  produces garbage ("ar ar ar ..."); eager mode or those passes off is correct. `serve_judge.sh` turns them off on ROCm.
+* A partially-quantized compressed-tensors checkpoint must list the bf16 Linears in `ignore`, or vLLM reads them as FP8.
+* With `api_server_count > 1` vLLM disables stats logging; the prefix-cache / MTP numbers in `/metrics` still work.
 
 ## Run
 ```bash
-# on the GPU box (vLLM >= 0.19 with Qwen3.5 support; same arch as Qwen3.6-27B)
-NGPU=8 PORT=8100 bash serve_judge.sh                 # MODEL=Inferact/Qwen3.8-27B-NVFP4 for FP4, MTP=0 to compare
-# from anywhere that can reach it
-python burst_bench.py http://HOST:8100/v1 ../results/s3base_who/samples --n 1024 --window 30 --arrival ramp
+# on the GPU box
+python make_ptpc.py <Qwen/Qwen3.8-27B snapshot dir> /workspace/models/Qwen3.8-27B-FP8-PTPC     # ~3 min, 30 GB
+NGPU=4 PORT=8100 MODEL=/workspace/models/Qwen3.8-27B-FP8-PTPC bash serve_judge.sh            # ~3 min startup
+python burst_bench.py http://HOST:8100/v1 ../results/s3base_who/samples --n 1024 --window 30 --arrival ramp --out r.json
 # trainer: export JUDGE_URL=http://HOST:8100/v1   (single URL; DP balancing is server-side)
 ```
-Tune with the bench: `CHUNK` 8192/16384/32768, `MTP` 0/2/3, `--arrival once` for the worst case. The number that
-matters is `drain_after_last_arrival_s`.
+
+## Remaining levers (not yet tried)
+* More GPUs: work is ~95 GPU-seconds of prefill per burst at ~27k effective tok/s/GPU; 8 GPUs ~ 20 s wait.
+* Shorter judge view (`MAX_CHARS` in rl_judge.py): compute is linear in it.
+* Re-enable just one of the two fusion passes (find which is broken), tune hipBLASLt for these shapes, or a working
+  MXFP4 asm path (2x FP8 peak) once vLLM/aiter wire the scale layout for compressed-tensors MXFP4.
