@@ -31,8 +31,11 @@ Judge agreement, PTPC vs official FP8: identical cluster partition on 78.5-79.6%
 Gated DeltaNet (48/64 layers) costs only 5-12% of prefill; it is not the bottleneck.
 
 ### Gotchas found
-* **Fusion bug**: with `fuse_norm_quant` / `fuse_act_quant` on (vLLM default under torch.compile), per-token FP8
-  produces garbage ("ar ar ar ..."); eager mode or those passes off is correct. `serve_judge.sh` turns them off on ROCm.
+* **Fusion bug**: with `fuse_norm_quant` on (vLLM default under torch.compile), per-token FP8 produces garbage
+  ("ar ar ar ..."); turning off that one pass is enough (`fuse_act_quant` alone is fine). Qwen3.5/3.8 uses
+  `GemmaRMSNorm` (scales by 1 + weight), and the ROCm RMSNorm+quant fusion has no Gemma handling, so the fused kernel
+  most likely drops the "+1" in every layer (hypothesis from the source, not traced kernel by kernel).
+  Re-enabling `fuse_act_quant` gave no speedup (77.6 s vs 78 s ramp wait), so `serve_judge.sh` keeps both off on ROCm.
 * A partially-quantized compressed-tensors checkpoint must list the bf16 Linears in `ignore`, or vLLM reads them as FP8.
 * With `api_server_count > 1` vLLM disables stats logging; the prefix-cache / MTP numbers in `/metrics` still work.
 
