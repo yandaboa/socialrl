@@ -61,8 +61,8 @@ async def main():
             r = await cl.chat.completions.create(model=model, messages=[{"role": "user", "content": prompt}], temperature=0.0, max_tokens=a.max_tokens,
                                                  response_format={"type": "json_schema", "json_schema": {"name": "clusters", "schema": schema}},
                                                  extra_body={"chat_template_kwargs": {"enable_thinking": False}})
-            d = json.loads(r.choices[0].message.content); [int(d[str(i)]["cluster_id"]) for i in range(1, n + 1)]
-            return dict(ok=1, sent=ts - t0, done=time.time() - t0, tin=r.usage.prompt_tokens, tout=r.usage.completion_tokens)
+            d = json.loads(r.choices[0].message.content); ids = [int(d[str(i)]["cluster_id"]) for i in range(1, n + 1)]
+            return dict(ok=1, sent=ts - t0, done=time.time() - t0, tin=r.usage.prompt_tokens, tout=r.usage.completion_tokens, ids=ids)
         except Exception as e:
             return dict(ok=0, sent=ts - t0, done=time.time() - t0, err=repr(e)[:200])
 
@@ -93,7 +93,7 @@ async def main():
     print(json.dumps(summ, indent=1))
     for e in sorted({r.get("err") for r in R if not r["ok"]})[:4]:
         print("  error:", e)
-    if a.out:
-        json.dump(dict(summary=summ, requests=R), open(a.out, "w"))
+    if a.out:  # requests[i] is team fs[i]; same --seed gives the same order, so runs can be compared for agreement
+        json.dump(dict(summary=summ, files=[os.path.basename(f) for f in fs[:a.n]], requests=R), open(a.out, "w"))
 
 asyncio.run(main())

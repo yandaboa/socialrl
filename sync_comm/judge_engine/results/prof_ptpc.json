@@ -1,0 +1,110 @@
+{
+ "patch": "",
+ "chunk": 16384,
+ "tag": "ptpc",
+ "model": "/workspace/judge_q38/models/Qwen3.8-27B-FP8-PTPC",
+ "quant": null,
+ "prefill_tok_s": 34053,
+ "tokens": 680896,
+ "secs": 20.0,
+ "breakdown_pct": {
+  "gemm": 63.0,
+  "gdn": 11.8,
+  "elementwise/norm": 7.6,
+  "attention": 6.4,
+  "other": 5.6,
+  "act-quant": 5.6
+ },
+ "top_kernels": [
+  [
+   "Cijk_Alik_Bljk_F8BS_BH_Bias_HA_S_SABV_SAV_UserArgs_MT256x256x128_MI16x16x1_SN_LDSB1_AFC0_AG0_AGGSUA0_AGNTAB0_A",
+   60.6,
+   2624
+  ],
+  [
+   "_unified_attention_gluon_kernel.kd",
+   6.4,
+   176
+  ],
+  [
+   "chunk_gdn_fwd_h_flydsl_opt.kd",
+   5.5,
+   528
+  ],
+  [
+   "triton_poi_fused_mul_silu_slice_2.kd",
+   4.0,
+   704
+  ],
+  [
+   "_causal_conv1d_fwd_kernel.kd",
+   3.5,
+   528
+  ],
+  [
+   "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li0EEEvPT0_PfPT_PKfiPKii.kd",
+   2.7,
+   704
+  ],
+  [
+   "chunk_fwd_kernel_o_opt_vk.kd",
+   2.5,
+   528
+  ],
+  [
+   "Cijk_Alik_Bljk_F8BS_BH_Bias_HA_S_SABV_SAV_UserArgs_MT256x240x128_MI16x16x1_SN_LDSB1_AFC0_AG0_AGGSUA0_AGNTAB0_A",
+   1.9,
+   192
+  ],
+  [
+   "gdn_prepare_kernel.kd",
+   1.8,
+   528
+  ],
+  [
+   "_fused_post_conv_kernel.kd",
+   1.7,
+   528
+  ],
+  [
+   "_ZN5aiter24add_rmsnorm_quant_kernelIDF16bDB8_Li256ELi24ELb1ELb1ELb1ELi1ELb0EEEvPT0_PT_PfS5_S5_S5_dbiiiiiiibb.k",
+   1.5,
+   880
+  ],
+  [
+   "_ZN5aiter37dynamic_per_token_scaled_quant_kernelIDF16bDB8_Li32EEEvPT0_PfPT_PKfiPKii.kd",
+   1.2,
+   1232
+  ],
+  [
+   "triton_red_fused__to_copy_add_fused_add_rms_norm_3.kd",
+   1.1,
+   528
+  ],
+  [
+   "triton_per_fused_1.kd",
+   1.0,
+   528
+  ],
+  [
+   "void at::native::elementwise_kernel_manual_unroll<128, 8, at::native::gpu_kernel_impl_nocast<at::native::direc",
+   0.8,
+   528
+  ],
+  [
+   "__amd_rocclr_copyBuffer.kd",
+   0.7,
+   638
+  ],
+  [
+   "triton_poi_fused_0.kd",
+   0.4,
+   704
+  ],
+  [
+   "Cijk_Alik_Bljk_BBS_BH_Bias_HA_S_SAV_UserArgs_MT96x64x128_MI16x16x1_SN_LDSB1_AFC0_AG0_AGGSUA0_AGNTAB0_AFEM1_AFE",
+   0.4,
+   480
+  ]
+ ]
+}
