@@ -11,7 +11,7 @@ from openai import AsyncOpenAI
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base-url"); ap.add_argument("--model"); ap.add_argument("--protocol"); ap.add_argument("--think", default="na"); ap.add_argument("--items"); ap.add_argument("--out")
-ap.add_argument("--concurrency", type=int, default=64); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--api-key", default="EMPTY"); ap.add_argument("--schema", type=int, default=1)
+ap.add_argument("--concurrency", type=int, default=64); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--api-key", default="EMPTY"); ap.add_argument("--schema", type=int, default=1); ap.add_argument("--maxc", type=int, default=8000)   # 0 = full generation
 a = ap.parse_args()
 for p in (os.environ.get("CLUSTER_PROMPTS", ""), os.path.join(os.path.dirname(os.path.abspath(__file__)), "cluster_prompts.py"), "/root/work/polyepo_fast/verl/trainer/ppo/cluster_prompts.py",
           os.path.expanduser("~/socialrl/polyepo/verl/trainer/ppo/cluster_prompts.py")):
@@ -69,7 +69,7 @@ async def call(q, n, sem, st):
 
 
 async def one(it, sem):
-    rs = [(r or "")[:8000] + ("\n...[truncated]" if len(r or "") > 8000 else "") for r in it["responses"]]; n = len(rs); st = dict(t=0.0, tin=0, tout=0, calls=0, fails=0)
+    rs = [(r or "") if not a.maxc else (r or "")[:a.maxc] + ("\n...[truncated]" if len(r or "") > a.maxc else "") for r in it["responses"]]; n = len(rs); st = dict(t=0.0, tin=0, tout=0, calls=0, fails=0)
     out = dict(id=it["id"], groups=None, pair_same=None)
     try:
         if a.protocol in ("rubric", "strict"):

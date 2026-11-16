@@ -78,8 +78,8 @@ def _judge():
     global _JUDGE, _JSEM
     if _JUDGE is None:
         from openai import AsyncOpenAI
-        _JUDGE = [AsyncOpenAI(base_url=u.strip(), api_key="EMPTY", timeout=900) for u in JUDGE_URL.split(",") if u.strip()]
-        _JSEM = asyncio.Semaphore(64)
+        _JUDGE = [AsyncOpenAI(base_url=u.strip(), api_key=os.environ.get("JUDGE_API_KEY") or "EMPTY", timeout=900) for u in JUDGE_URL.split(",") if u.strip()]
+        _JSEM = asyncio.Semaphore(int(os.environ.get("JUDGE_CONCURRENCY", "64")))     # per worker process
     _JRR[0] += 1
     return _JUDGE[(_JRR[0] + os.getpid()) % len(_JUDGE)], _JSEM
 

@@ -9,7 +9,7 @@ import collections, glob, itertools, json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "data")
 G = {g["id"]: g for g in map(json.loads, open(os.path.join(D, "gold.jsonl")))}
 KEY = {k["n"]: k for f in ("blind_pairs_key.json", "blind_pairs_key2.json") for k in json.load(open(os.path.join(D, f)))}
-LAB = [l for f in sorted(glob.glob(os.path.join(D, "blind_labels*.json"))) for l in json.load(open(f))]
+LAB = [l for f in sorted(glob.glob(os.path.join(D, os.environ.get("LABELS", "blind_labels*.json")))) for l in json.load(open(f))]   # LABELS="full_labels_b*.json" = labels made on full-length solutions
 FINAL = ("train_final", "val_final")
 NAT = []    # (id, x, y, same, claims_differ, slice, confidence)
 for l in LAB:

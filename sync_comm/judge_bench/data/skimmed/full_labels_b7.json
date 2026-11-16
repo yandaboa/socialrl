@@ -1,0 +1,212 @@
+[
+ {
+  "n": 1,
+  "label": "different",
+  "confidence": "low",
+  "s1": "Pairwise differences, x,y,z in terms of S, quartic in S; no final",
+  "s2": "Complex-magnitude identities give circular 2S=104, answer 52"
+ },
+ {
+  "n": 2,
+  "label": "same",
+  "confidence": "high",
+  "s1": "1995=n(k+1/2), (p-1) divides 3990, check divisors, p=211",
+  "s2": "(p-1)(1-2n)=3990, odd divisor d=19 gives p=211"
+ },
+ {
+  "n": 19,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Factor, cancel (n-2), get (n+5)/(n+8), gcd with 3",
+  "s2": "Factor, cancel (n-2), get (n+5)/(n+8), gcd with 3"
+ },
+ {
+  "n": 33,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Substitute z=32/(xy), partial derivatives; adopts teammate's 96",
+  "s2": "Substitute z=32/(xy), partial derivatives, x=2; adopts teammate's 96"
+ },
+ {
+  "n": 34,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Outbound 2/9 h, gap closed at 80 km/h, total 1/4 h",
+  "s2": "Outbound 2/9 h, gap (70/9 slip) at 80 km/h, 23/72 h"
+ },
+ {
+  "n": 36,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Clue 1 with two houses forces Arnold into house 2",
+  "s2": "Clue 1 forces Arnold house 2; fills remaining attributes"
+ },
+ {
+  "n": 43,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "sigma2(n)=5n+21 casework, small-n checks; concludes no solutions",
+  "s2": "Prime-power geometric series vs 5(p^a+1), bound p^a<=5p^2-4, n=16"
+ },
+ {
+  "n": 47,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Factors (n+5)(n-2)/(n+8)(n-2), cancels to (n+5)/(n+8), gcd check",
+  "s2": "Factors (n+5)(n-2)/(n+8)(n-2), cancels to (n+5)/(n+8)"
+ },
+ {
+  "n": 51,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Cases by angle position: SAS law of cosines √349, SSA cases 2+0",
+  "s2": "Cases: SAS √349, SSA law of sines sin=0.3686 (2), 1.019 (0)"
+ },
+ {
+  "n": 53,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Tests constant and linear f via centroid sum; concludes no",
+  "s2": "Tests constant and linear f via centroid sum; concludes no"
+ },
+ {
+  "n": 54,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "y=1 relation, then ansatz A/x+B coefficient matching gives 1/x+1001",
+  "s2": "Solves f(1)^2-f(1)=1001·1002 (disc 2003^2), f(1)=1002 or -1001"
+ },
+ {
+  "n": 72,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Common denominator, factor x(x-1)/(x-1)(x+1), simplify to (x-1)/x",
+  "s2": "Same factoring/common denominator, mis-cancels to 1/x, gets -1/2"
+ },
+ {
+  "n": 75,
+  "label": "unclear",
+  "confidence": "high",
+  "s1": "Analyzes blue segments [B_k,B_k+3] within one red gap; truncated",
+  "s2": "No executed math; asserts answer 3"
+ },
+ {
+  "n": 81,
+  "label": "different",
+  "confidence": "high",
+  "s1": "Inclusion-exclusion over matching pairs: 70-(60-6)=16",
+  "s2": "Complement perfect matching, pick one from each pair: 2^4=16"
+ },
+ {
+  "n": 100,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Updates counts, total 64 items, 64/5 rounded up to 13",
+  "s2": "Per-type ceilings (15), then total 65/5=13, adopts team 13"
+ },
+ {
+  "n": 105,
+  "label": "unclear",
+  "confidence": "medium",
+  "s1": "Abandoned AM-GM bound attempt; adopts teammate's 96 without derivation",
+  "s2": "Lagrange multipliers: x=2y, z=2y, y=2, value 96"
+ },
+ {
+  "n": 114,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "x=y=1 gives f(1)=1002 or -1001; x=1 formula; cases",
+  "s2": "Ansatz f=A/x+B, coefficient matching gives unique f=1/x+1001"
+ },
+ {
+  "n": 139,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Perimeters 4*450 - 4*425 = 100",
+  "s2": "Perimeters 4*475 - 4*425 = 200"
+ },
+ {
+  "n": 159,
+  "label": "unclear",
+  "confidence": "medium",
+  "s1": "Computes a_2017 via halving chain, small-value table; boxes 2017",
+  "s2": "Small-value table only; adopts teammates' 5 without derivation"
+ },
+ {
+  "n": 161,
+  "label": "different",
+  "confidence": "low",
+  "s1": "Counts twos: need multiple of 3 twos, last digit 0, minimal length",
+  "s2": "Enumerates 0/2 numbers ending in 0 in order, checks digit sums"
+ },
+ {
+  "n": 174,
+  "label": "same",
+  "confidence": "medium",
+  "s1": "Positional binary-to-decimal (1366, slip), then repeated division by 8",
+  "s2": "Positional binary-to-decimal 1358, then repeated division by 8"
+ },
+ {
+  "n": 192,
+  "label": "unclear",
+  "confidence": "high",
+  "s1": "Only setup 10000k+2018 ≡ 0 mod 2017; no execution",
+  "s2": "10000≡1552, inverse 26 via Euclid, k=1991, n=19912018"
+ },
+ {
+  "n": 196,
+  "label": "same",
+  "confidence": "low",
+  "s1": "DP on last color, recurrence S_n=4S_{n-1}+S_{n-2}, closed form",
+  "s2": "DP on last color, transition analysis, n=2 enumeration; truncated"
+ },
+ {
+  "n": 197,
+  "label": "same",
+  "confidence": "low",
+  "s1": "Modulus to 8th power, wrong |z|: 17^4=83521",
+  "s2": "Polar form, |1-i|=√2, (√2)^8=16"
+ },
+ {
+  "n": 201,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Multiplies (7+2i) by i: 7i+2i^2 = -2+7i",
+  "s2": "Rotation matrix with cos90, sin90: (x,y)->(-y,x)"
+ },
+ {
+  "n": 208,
+  "label": "different",
+  "confidence": "low",
+  "s1": "Phi(-1)=0.5-0.3=0.2, P(Z>1)=1-Phi(1)=0.2, 10 students",
+  "s2": "Symmetric interval 0.6 in [90,110], tails (1-0.6)/2=0.2"
+ },
+ {
+  "n": 211,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Derivative, critical-point sign checks, endpoint values; picks f(5/4)",
+  "s2": "Numerical sampling of f at many points; minimum at x=5/4"
+ },
+ {
+  "n": 212,
+  "label": "same",
+  "confidence": "high",
+  "s1": "Weighted average of group times: 22.5+10.8+2.7=36",
+  "s2": "Same weighted sum 36, then divides by 0.76"
+ },
+ {
+  "n": 223,
+  "label": "same",
+  "confidence": "low",
+  "s1": "N=10000m+2018, 1932m = -1 mod 2017, inverse of 1932 (unfinished)",
+  "s2": "N=10000k+2018, 1932k = -1 mod 2017, inverse 287, k=1730"
+ },
+ {
+  "n": 235,
+  "label": "different",
+  "confidence": "medium",
+  "s1": "Total 1080 minus removed 257 = 823, divided by 9",
+  "s2": "Deviations -10,-5,+2 sum -13; 90+13/9 = 823/9"
+ }
+]

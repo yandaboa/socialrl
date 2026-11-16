@@ -23,8 +23,9 @@ MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams
 PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
 # TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
 export S3_TEAM_SCORE=${TEAM_SCORE:-set}
-# JUDGE_VIEW: which 8k characters of an over-long solution the clustering judge sees: head (default) | tail
-export S3_JUDGE_VIEW=${JUDGE_VIEW:-head}
+# Judge view: JUDGE_MAX_CHARS characters of each solution (0 = full generation, the default since Nov 15); JUDGE_VIEW head|tail when truncating.
+# JUDGE_STRICT=1 appends the team rules (judge only the mathematics carried out) to the Poly-EPO clustering rubric.
+export S3_JUDGE_VIEW=${JUDGE_VIEW:-head} S3_JUDGE_MAX_CHARS=${JUDGE_MAX_CHARS:-0} S3_JUDGE_STRICT=${JUDGE_STRICT:-0}
 # NO_COMM=1: control without communication (no message tools; a "team" is TEAM_N independent samples). Same reward and batch shape.
 export S3_NO_COMM=${NO_COMM:-0}
 # Protocol: OPENING=1 adds the opening round (each agent posts its plan, then sees the others'); PIECE = tokens between notification
@@ -48,7 +49,12 @@ esac
 echo "MODE=$MODE train_gpus=$TRAIN_GPUS rollout_gpus=${ROLLOUT_GPUS:-colocated} problems=$PROMPTS x $TEAMS_PER teams x $TEAM_N agents, mini=$MINI, cap=$RESP_CAP"
 MODEL=${MODEL_PATH:-$(ls -d $HF_HOME/hub/models--Qwen--Qwen3.5-4B/snapshots/*| head -1)}   # MODEL_PATH: start from other weights (e.g. fsdp_ckpt_to_hf.py output)
 [ -f $OUT/data/val.parquet ] || python3 $V/prep_data.py $OUT/data
-# judge replicas: one per GPU in JUDGE_GPUS (ports 8100+gpu); the agent loop round-robins over them
+# Judge: REMOTE_JUDGE_URL (OpenAI-compatible, served model name "judge"; key in JUDGE_API_KEY) or local replicas, one per GPU in JUDGE_GPUS
+# (ports 8100+gpu, Qwen3-4B-Instruct-2507); the agent loop round-robins over the URLs.
+if [ -n "${REMOTE_JUDGE_URL:-}" ]; then
+  export JUDGE_URL=$REMOTE_JUDGE_URL
+  curl -s -m 20 -H "Authorization: Bearer ${JUDGE_API_KEY:-EMPTY}" ${REMOTE_JUDGE_URL%/}/models | grep -q '"judge"' || { echo "remote judge not reachable"; exit 1; }
+else
 JUDGE_GPUS=${JUDGE_GPUS:-0 1 2 3}; JURLS=()
 for g in $JUDGE_GPUS; do
   p=$((8100+g)); JURLS+=("http://127.0.0.1:$p/v1")
@@ -60,6 +66,7 @@ done
 export JUDGE_URL=$(IFS=,; echo "${JURLS[*]}")
 for i in $(seq 120); do ok=1; for u in "${JURLS[@]}"; do curl -s -m 3 ${u%/v1}/v1/models >/dev/null || ok=0; done; [ $ok = 1 ] && break; sleep 10; done
 [ $ok = 1 ] || { echo "judge failed"; exit 1; }
+fi
 echo "judge up $(date -u)"
 cd $OUT
 python3 -m verl.trainer.main_ppo \
