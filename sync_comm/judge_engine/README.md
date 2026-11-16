@@ -19,10 +19,19 @@ p90 12.4k, max 19.9k tokens; first 1,937 tokens (the rubric) identical across te
 * **Chunk of 16k tokens per step**: saturates the GEMMs. Larger chunks slow the decodes that ride along in each step.
 
 ## Sizing (estimates, to confirm with burst_bench)
+Dense peaks: MI355X FP8 5.0 PF / MXFP4 10 PF; B200 FP8 4.5 PF / FP4 9 PF. (An earlier version of this table used the
+MI355X BF16 peak for FP8 and showed it 2.5x slower; that was wrong.)
+
 | GPUs (FP8) | prefill tok/s per GPU (assumed MFU) | 0.45 EFLOP on 8 GPUs | trainer waits after last arrival | $/h (8 GPUs, catalog) |
 |---|---|---|---|---|
 | B200 / B300 | ~40k (45%) | ~28 s: keeps up with the 30 s arrivals | **~5–10 s** (decode tail) | B200 $50 (spot $20) / B300 $68 (spot $30) |
-| MI355X | ~16k (35%, vLLM ROCm) | ~70 s | ~40–45 s; 16 GPUs ≈ 10 s | $50 |
+| **MI355X** | ~35k (35%) if the GEMMs hit tuned kernels; ~15k if not | ~30 s (~70 s if not) | **~5–15 s** (~40 s if not) | $50 |
+
+MI355X risks, in order (measure, don't assume): (1) the official FP8 checkpoint is 128x128 block-scaled, a GEMM layout
+that is far better tuned on NVIDIA; A/B against `MODEL=Qwen/Qwen3.8-27B QUANT=ptpc_fp8`; (2) 48/64 layers are Gated
+DeltaNet, whose chunked kernels are Triton code written for NVIDIA; few FLOPs, but possibly a big share of the time
+on ROCm; (3) MXFP4 (`RedHatAI/Qwen3.8-27B-MXFP4`, W4A4) is the 2x lever, if vLLM uses the native gfx950 path rather
+than emulation; check the judge agreement too.
 | H100 | ~10k (50%) | ~110 s | ~80 s; needs ~32 GPUs for ~10 s | $21 |
 | A100 (bf16, no FP8) | ~3.5k | ~5 min on 8 GPUs | not viable | |
 

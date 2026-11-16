@@ -22,6 +22,9 @@ ARGS=(--served-model-name judge --host 0.0.0.0 --port "$PORT"
       --max-num-batched-tokens "$CHUNK" --max-num-seqs "$MAXSEQS"
       --gpu-memory-utilization "${UTIL:-0.92}"
       --generation-config vllm)                   # don't inherit the checkpoint's sampling defaults; the judge uses temperature 0
+# QUANT=ptpc_fp8 with MODEL=Qwen/Qwen3.8-27B (bf16): ROCm-only on-the-fly FP8, per-channel weights x per-token activations,
+# which runs on hipBLASLt/aiter's tuned GEMMs instead of the 128x128 block-scaled path the official FP8 checkpoint needs.
+[ -n "${QUANT:-}" ] && ARGS+=(--quantization "$QUANT")
 [ "$MTP" != 0 ] && ARGS+=(--speculative-config "{\"method\":\"mtp\",\"num_speculative_tokens\":$MTP}")
 
 ROCM=${ROCM:-$(command -v rocm-smi >/dev/null && echo 1 || echo 0)}
