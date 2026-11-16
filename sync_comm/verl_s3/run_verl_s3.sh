@@ -24,7 +24,8 @@ PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_
 # TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
 export S3_TEAM_SCORE=${TEAM_SCORE:-set}
 # Judge view: JUDGE_MAX_CHARS characters of each solution (0 = full generation, the default since Nov 15); JUDGE_VIEW head|tail when truncating.
-# JUDGE_STRICT=1 appends the team rules (judge only the mathematics carried out) to the Poly-EPO clustering rubric.
+# JUDGE_STRICT=1|2 appends team rules (judge only the mathematics carried out) to the Poly-EPO clustering rubric; 2 = v2 (Nov 16), which
+# also stops repetition/filler from sending a solution to cluster 100 (recommended).
 export S3_JUDGE_VIEW=${JUDGE_VIEW:-head} S3_JUDGE_MAX_CHARS=${JUDGE_MAX_CHARS:-0} S3_JUDGE_STRICT=${JUDGE_STRICT:-0}
 # NO_COMM=1: control without communication (no message tools; a "team" is TEAM_N independent samples). Same reward and batch shape.
 export S3_NO_COMM=${NO_COMM:-0}

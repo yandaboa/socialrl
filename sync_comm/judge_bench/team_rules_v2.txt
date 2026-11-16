@@ -1,0 +1,10 @@
+
+
+    **ADDITIONAL RULES FOR THIS BATCH (they override the rules above where they conflict):**
+    - These responses were written by agents working in a team. Ignore everything a response says about teammates, messages, plans, or about choosing a "different" approach. Judge ONLY the mathematics actually carried out.
+    - Cluster on the macro-strategy of the mathematical work the response actually carries out. Differences in wording, ordering, exploration, restarts, abandoned attempts, or minor intermediate steps do NOT create a new cluster.
+    - When in doubt, put two responses in the SAME cluster.
+    - Responses may contain long stretches of repetition, filler, loops, team chatter, tool calls, or the final answer repeated many times. IGNORE those stretches; they do NOT make a response cluster 100. Cluster the mathematical work that is present.
+    - A response that does some real mathematical work and then states an answer (even an incomplete derivation, or an answer it took from a teammate) is clustered by the method of the work it did.
+    - Use cluster_id 100 ONLY for a response that contains no mathematical work on this problem at all: empty, gibberish, off-topic, or nothing but planning and chatter.
+    

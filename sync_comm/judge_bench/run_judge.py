@@ -36,12 +36,13 @@ PAIR = ('PROBLEM:\n{problem}\n\nTwo students each wrote a solution. They may ann
         'or method name do not make them different.\n\n### Solution 1\n{a}\n\n### Solution 2\n{b}\n\n'
         'Reply with JSON only: {{"solution_1_computes": "<=12 words", "solution_2_computes": "<=12 words", "same": true|false}}')
 THINK = {"off": {"chat_template_kwargs": {"enable_thinking": False}}, "on": {"chat_template_kwargs": {"enable_thinking": True}}, "na": {}, "r": {}}[a.think]      # r = model that always reasons (no switch): same token budget and lenient parsing as "on"
-MAXTOK = {"rubric": 3072, "strict": 3072, "cc": 1024, "pair": 300}[a.protocol] + (12000 if a.think in ("on", "r") else 0)
+RULES2 = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "team_rules_v2.txt")).read()
+MAXTOK = {"rubric": 3072, "strict": 3072, "strict2": 3072, "cc": 1024, "pair": 300}[a.protocol] + (12000 if a.think in ("on", "r") else 0)
 cl = AsyncOpenAI(base_url=a.base_url, api_key=a.api_key, timeout=900, max_retries=0)
 
 
 def schema_for(n):
-    if a.protocol in ("rubric", "strict"):
+    if a.protocol in ("rubric", "strict", "strict2"):
         item = {"type": "object", "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}}, "required": ["chain_of_thought", "cluster_id"]}
         return {"type": "object", "properties": {str(i): item for i in range(1, n + 1)}, "required": [str(i) for i in range(1, n + 1)]}
     if a.protocol == "cc":
@@ -72,9 +73,9 @@ async def one(it, sem):
     rs = [(r or "") if not a.maxc else (r or "")[:a.maxc] + ("\n...[truncated]" if len(r or "") > a.maxc else "") for r in it["responses"]]; n = len(rs); st = dict(t=0.0, tin=0, tout=0, calls=0, fails=0)
     out = dict(id=it["id"], groups=None, pair_same=None)
     try:
-        if a.protocol in ("rubric", "strict"):
+        if a.protocol in ("rubric", "strict", "strict2"):
             sp, up = math_cluster_fn(it["problem"], rs)
-            j = await call(f"{sp}{TEAM_RULES if a.protocol == 'strict' else ''}\n\n{up}", n, sem, st)
+            j = await call(f"{sp}{ {'strict': TEAM_RULES, 'strict2': RULES2}.get(a.protocol, '') }\n\n{up}", n, sem, st)
             if j: out["groups"] = [int(j[str(i)]["cluster_id"]) for i in range(1, n + 1)]
         elif a.protocol == "cc":
             sols = "\n\n".join(f"### Agent {i + 1}\n{r}" for i, r in enumerate(rs))

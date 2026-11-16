@@ -1,0 +1,1 @@
+{"model": "judge", "protocol": "strict2", "think": "off", "items": 550, "ok": 550, "wall": 98.5, "calls": 552, "tin": 6462767, "tout": 143160, "fails": 2, "concurrency": 64, "err": "JSONDecodeError('Unterminated string starting at: line 3 column 21 (char 29)')"}

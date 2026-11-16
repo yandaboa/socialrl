@@ -54,6 +54,21 @@ TEAM_RULES = """
     """
 
 
+# v2 (Nov 16): cluster 100 only when there is no mathematical work at all.  With v1, padding/repetition/chatter (which the base rubric
+# sends to cluster 100) put 28% of the final policy's CORRECT solutions in no cluster; v2 brings that to ~4% and is more accurate.
+TEAM_RULES_V2 = """
+
+    **ADDITIONAL RULES FOR THIS BATCH (they override the rules above where they conflict):**
+    - These responses were written by agents working in a team. Ignore everything a response says about teammates, messages, plans, or about choosing a "different" approach. Judge ONLY the mathematics actually carried out.
+    - Cluster on the macro-strategy of the mathematical work the response actually carries out. Differences in wording, ordering, exploration, restarts, abandoned attempts, or minor intermediate steps do NOT create a new cluster.
+    - When in doubt, put two responses in the SAME cluster.
+    - Responses may contain long stretches of repetition, filler, loops, team chatter, tool calls, or the final answer repeated many times. IGNORE those stretches; they do NOT make a response cluster 100. Cluster the mathematical work that is present.
+    - A response that does some real mathematical work and then states an answer (even an incomplete derivation, or an answer it took from a teammate) is clustered by the method of the work it did.
+    - Use cluster_id 100 ONLY for a response that contains no mathematical work on this problem at all: empty, gibberish, off-topic, or nothing but planning and chatter.
+    
+"""
+
+
 async def cluster_one(client, sem, context, responses, model, max_tokens=3072):
     async with sem:
         # S3_JUDGE_VIEW=tail: show the judge the END of an over-long solution (where the method is actually carried out and the
@@ -66,8 +81,11 @@ async def cluster_one(client, sem, context, responses, model, max_tokens=3072):
         else:
             responses = [(r if len(r) <= MAX_CHARS else r[:MAX_CHARS] + "\n...[truncated]") for r in responses]
         sys_p, user_p = math_cluster_fn(context, responses)
-        if os.environ.get("S3_JUDGE_STRICT", "0") == "1":      # team transcripts: do not reward talk about being different or unfinished work
+        strict = os.environ.get("S3_JUDGE_STRICT", "0")       # team transcripts: 1 = v1 team rules, 2 = v2 (recommended)
+        if strict == "1":
             sys_p += TEAM_RULES
+        elif strict == "2":
+            sys_p += TEAM_RULES_V2
         n = len(responses)
         item = {"type": "object", "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}}, "required": ["chain_of_thought", "cluster_id"]}
         schema = {"type": "object", "properties": {str(i): item for i in range(1, n + 1)}, "required": [str(i) for i in range(1, n + 1)]}
