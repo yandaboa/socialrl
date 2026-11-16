@@ -16,10 +16,11 @@ source /workspace/s3verl/venv/bin/activate
 export HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export PYTHONPATH=$V:$S:$S/async_rl CLUSTER_PROMPTS=$S/cluster_prompts.py S3_LOG_DIR=$OUT/teams
 export VERL_FORCE_SHM=1 VERL_DROP_TIED_LMHEAD=1 VERL_FLA_CONV=${FLA_CONV:-1} RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES=1 VLLM_ROCM_USE_AITER=${AITER:-1} S3_STREAM=${STREAM:-1} S3_EARLY_LOGPROB=${EARLY_LOGPROB:-0} S3_EARLY_CHUNK=${EARLY_CHUNK:-8} VERL_PIN_SHM=${PIN_SHM:-0} TOKENIZERS_PARALLELISM=false VERL_FSDP_STRATEGY=${FSDP_STRATEGY:-}
-MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams x TEAM_N agents (default 32 x 8 x 4 = 1024 agents/step), MINI problems per gradient step.
+MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams x TEAM_N agents (default 16 x 8 x 4 = 512 agents/step), MINI problems per gradient step.
+# Nov 11-14 runs used PROMPTS=32 MINI=16 (1024 agents/step); halved on Nov 15 by halving the problems, keeping 8 teams per problem.
 # TEAMS_PER > 1: team-level reward with a leave-one-out baseline over the other teams of the problem (S3_OBJECTIVE=team_loo).
 # The runs up to step 260 were PROMPTS=64 MINI=32 TEAM_N=8 TEAMS_PER=1 (per-agent Poly-EPO advantage inside one team of 8).
-PROMPTS=${PROMPTS:-32}; MINI=${MINI:-16}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
+PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
 # TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
 export S3_TEAM_SCORE=${TEAM_SCORE:-set}
 # JUDGE_VIEW: which 8k characters of an over-long solution the clustering judge sees: head (default) | tail
