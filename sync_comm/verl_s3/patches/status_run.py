@@ -16,7 +16,9 @@ def agg(path, off):
     return by
 tr, va = agg(f"{O}/teams/train_teams.jsonl", 1), agg(f"{O}/teams/val_teams.jsonl", 0)
 m = lambda rs, k: sum((r.get(k) or 0) for r in rs) / len(rs)
-fmt = lambda rs: "teams %3d acc %.3f clus %.2f set %.3f send %.2f recv %.2f stop %.2f err %.3f gen %.0f" % (len(rs), m(rs, "acc"), m(rs, "clusters"), m(rs, "set_score"), m(rs, "sends"), m(rs, "recv"), m(rs, "stop"), m(rs, "err"), m(rs, "gen_tokens"))
+J = os.path.exists(f"{O}/run.env") and "JUDGE=0" in open(f"{O}/run.env").read()   # judge-free runs: show team pass rate, length and judge-free diversity proxies
+fmt = lambda rs: ("teams %3d acc %.3f any %.3f R %.3f lenf %.2f sim4 %.3f answers %.2f send %.2f recv %.2f stop %.2f err %.3f gen %.0f adopt %.2f boxsend %.2f" % (len(rs), m(rs, "acc"), m(rs, "any_correct"), m(rs, "team_reward"), m(rs, "len_frac"), m(rs, "sim4"), m(rs, "answers_distinct"), m(rs, "sends"), m(rs, "recv"), m(rs, "stop"), m(rs, "err"), m(rs, "gen_tokens"), m(rs, "adopt"), m(rs, "boxed_sent")) if J else
+    "teams %3d acc %.3f clus %.2f set %.3f send %.2f recv %.2f stop %.2f err %.3f gen %.0f adopt %.2f boxsend %.2f jfail %.3f" % (len(rs), m(rs, "acc"), m(rs, "clusters"), m(rs, "set_score"), m(rs, "sends"), m(rs, "recv"), m(rs, "stop"), m(rs, "err"), m(rs, "gen_tokens"), m(rs, "adopt"), m(rs, "boxed_sent"), m(rs, "judge_fail")))
 for v in sorted(va):
     print(f"EVAL after {v:3d} updates: {fmt(va[v])}")
 ks = sorted(tr)

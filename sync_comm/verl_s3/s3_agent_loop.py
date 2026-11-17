@@ -45,9 +45,17 @@ OBJECTIVE = os.environ.get("S3_OBJECTIVE", "team_loo" if TEAMS_PER > 1 else "mem
 # team_loo score f: "set" = mean correctness x distinct clusters / team size (Poly-EPO set score); "acc" = mean correctness only (baseline);
 # "correct_div" = distinct approaches among the correct solutions / team size (a wrong or unfinished solution earns nothing)
 TEAM_SCORE = os.environ.get("S3_TEAM_SCORE", "set")
+# "any"     = 1 if any member's answer is correct, else 0 (simplest MARL team reward)
+# "any_len" = s^3 paper (arXiv 2611.08615) reward: any x (1 - LEN_LAMBDA x min(1, team tokens / (TEAM_N x LEN_L))); failures cost nothing
+LEN_LAMBDA = float(os.environ.get("S3_LEN_LAMBDA", "0.25"))
+# team_grpo objective (s^3 paper): A_k = (f_k - mean f) / (std f + 1e-8) over the TEAMS_PER teams of a problem, same A for every member token
+USE_JUDGE = os.environ.get("S3_JUDGE", "1") == "1"       # 0: no clustering judge (rewards that do not need one); clusters logged as -1
+SAVE_ALL_VAL = os.environ.get("S3_SAVE_ALL_VAL", "0") == "1"   # save every eval team's full transcripts (for offline judging later)
 ALLOWANCE = int(os.environ.get("S3_ALLOWANCE", "6144"))
 RESP_MAX = int(os.environ.get("S3_RESP_MAX", "12288"))
 MAXLEN = int(os.environ.get("S3_MAXLEN", "16384"))
+FINAL_TOKENS = 1024
+LEN_L = int(os.environ.get("S3_LEN_L", str(ALLOWANCE + FINAL_TOKENS)))   # per-agent allowance L in the length penalty (work + final answer)
 JUDGE_URL = os.environ.get("JUDGE_URL", "http://127.0.0.1:8100/v1")
 LOG_DIR = os.environ.get("S3_LOG_DIR", "/workspace/ckpt/s3verl/teams")
 EARLY_FINAL = os.environ.get("S3_EARLY_FINAL", "1") == "1"
@@ -103,7 +111,7 @@ class VerlS3(S3Rollout):
 
     def __init__(self, server_manager, tok):
         self.tok, self.sm = tok, server_manager
-        self.allowance, self.resp_max, self.piece, self.final_tokens, self.maxlen = ALLOWANCE, RESP_MAX, int(os.environ.get("S3_PIECE", "1024")), 1024, MAXLEN
+        self.allowance, self.resp_max, self.piece, self.final_tokens, self.maxlen = ALLOWANCE, RESP_MAX, int(os.environ.get("S3_PIECE", "1024")), FINAL_TOKENS, MAXLEN
         self.rng = random.Random()
         self.eos = tok.convert_tokens_to_ids("<|im_end|>")
         self.eos_ids = {self.eos, tok.convert_tokens_to_ids("<|endoftext|>")}
@@ -231,18 +239,27 @@ class VerlS3(S3Rollout):
         from rl_judge import correct
         loop = asyncio.get_running_loop()
         sc_f = [loop.run_in_executor(_pool(), correct, t, gt) for t in texts]
-        cl = await self.cluster(problem + "\n" + SUFFIX, texts)
-        judge_fail = int(type(cl).__name__ == "JudgeFailed"); cl = list(cl)
+        if USE_JUDGE:
+            cl = await self.cluster(problem + "\n" + SUFFIX, texts)
+            judge_fail = int(type(cl).__name__ == "JudgeFailed"); cl = list(cl)
+        else:
+            cl, judge_fail = list(range(n)), 0       # placeholder, not used by the any / any_len rewards
         sc = [int(x) for x in await asyncio.gather(*sc_f)]
         adv, base = polyepo_adv(sc, cl)
-        uniq = len({c for c in cl if c != 100})
+        uniq = len({c for c in cl if c != 100}) if USE_JUDGE else -1
+        team_tok = sum(st["used"] + st.get("final_used", 0) for st in res)
+        len_frac = min(1.0, team_tok / (n * LEN_L))
+        any_ok = float(max(sc) if sc else 0)
+        fins = [_boxed(t) for t in texts]; fins = [f[-1] for f in fins if f]
         uniq_correct = len({c for c, s_ in zip(cl, sc) if s_ and c != 100})     # distinct approaches among the CORRECT solutions
         t_all = time.time() - t0
         vs = [v for k, v in self.ver.items() if not k.endswith("-probe")] or list(self.ver.values()) or [[self.global_step, self.global_step]]
         ver_min, ver_max = min(v[0] for v in vs), max(v[1] for v in vs)
         # step = policy version the team started on (sync: the only one); ver_min..ver_max = versions that generated its tokens
         adopt = [adopted(st["transcript"], t) for st, t in zip(res, texts)]
-        rec = {"judge_fail": judge_fail, "adopt": float(np.mean([a == 1 for a in adopt])), "own_answer": float(np.mean([a == 0 for a in adopt])),
+        rec = {"any_correct": any_ok, "score_any_len": any_ok * (1 - LEN_LAMBDA * len_frac), "team_tokens": team_tok, "len_frac": len_frac,
+               "answers_distinct": len(set(fins)), "n_boxed": len(fins), "sim4": pair_sim(texts), "judged": int(USE_JUDGE),
+               "judge_fail": judge_fail, "adopt": float(np.mean([a == 1 for a in adopt])), "own_answer": float(np.mean([a == 0 for a in adopt])),
                "boxed_sent": float(np.mean([any("\\boxed" in e.get("text", "") for e in st["events"] if e["type"] == "send") for st in res])), "clusters_correct": uniq_correct, "correct_div": uniq_correct / n, "step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
                "resumes": self.n_resumed, "mixed_agents": sum(v[0] != v[1] for v in vs), "uid": uid, "acc": float(np.mean(sc)), "clusters": uniq, "set_score": base, "deg100": float(np.mean([c == 100 for c in cl])),
                "sends": float(np.mean([st["n_send"] for st in res])), "recv": float(np.mean([st["n_recv"] for st in res])), "pushes": float(np.mean([st["n_push"] for st in res])),
@@ -255,6 +272,18 @@ class VerlS3(S3Rollout):
             st["lps"] = self.lps.get(f"{uid}-{me}", [])
             st["ver"] = self.ver.get(f"{uid}-{me}", [ver_min, ver_max])
         return {"res": res, "sc": sc, "cl": cl, "adv": adv, "rec": rec, "names": names, "log": board.log, "texts": texts}
+
+
+def _shingles(t, k=4):
+    w = t.split()
+    return {" ".join(w[i:i + k]) for i in range(max(0, len(w) - k + 1))}
+
+
+def pair_sim(texts):
+    """Mean pairwise Jaccard similarity of teammates' word 4-gram sets: a judge-free proxy for how much of the work is shared/copied."""
+    S = [_shingles(t) for t in texts]
+    v = [len(a & b) / len(a | b) for a, b in itertools.combinations(S, 2) if a | b]
+    return float(np.mean(v)) if v else 0.0
 
 
 def _boxed(s):
@@ -287,7 +316,7 @@ def _write(kind, rec, team, problem, gt):
     with open(os.path.join(LOG_DIR, f"{kind}_teams.jsonl"), "a") as f:
         f.write(json.dumps({"kind": kind, **rec}) + "\n")
     key = (kind, rec["step"], os.getpid())
-    if _SAVED.get(key, 0) < SAMPLES_PER_STEP:
+    if _SAVED.get(key, 0) < SAMPLES_PER_STEP or (SAVE_ALL_VAL and kind == "val"):
         _SAVED[key] = _SAVED.get(key, 0) + 1
         d = os.path.join(LOG_DIR, "samples"); os.makedirs(d, exist_ok=True)
         agents = [{"agent_id": st["agent_id"], "text": t, "answer": st["answer"], "finish": st["finish"], "correct": s, "cluster": c, "adv": float(a),
@@ -301,13 +330,17 @@ async def _group(tasks):
     """All teams of one problem; with the team_loo objective the reward of every member of team k is
     f_k - mean_{j != k} f_j, f = the team's set score (mean correctness x distinct clusters / team size)."""
     teams = await asyncio.gather(*tasks)
-    f = [float(t["rec"][{"acc": "acc", "correct_div": "correct_div"}.get(TEAM_SCORE, "set_score")]) for t in teams]
+    f = [float(t["rec"][{"acc": "acc", "correct_div": "correct_div", "any": "any_correct", "any_len": "score_any_len"}.get(TEAM_SCORE, "set_score")]) for t in teams]
     for k, t in enumerate(teams):
-        t["rec"].update(team_idx=k, teams_per_problem=len(teams), objective=OBJECTIVE if len(teams) > 1 else "member")
+        t["rec"].update(team_idx=k, teams_per_problem=len(teams), objective=OBJECTIVE if len(teams) > 1 else "member", team_reward=f[k])
         if OBJECTIVE == "team_loo" and len(teams) > 1:
             base = (sum(f) - f[k]) / (len(teams) - 1)
             t["adv"] = np.full(len(t["sc"]), f[k] - base)
             t["rec"].update(team_adv=f[k] - base, loo_baseline=base, team_score=TEAM_SCORE)
+        elif OBJECTIVE == "team_grpo" and len(teams) > 1:
+            a = (f[k] - np.mean(f)) / (np.std(f, ddof=1) + 1e-8)
+            t["adv"] = np.full(len(t["sc"]), a)
+            t["rec"].update(team_adv=float(a), loo_baseline=float(np.mean(f)), team_score=TEAM_SCORE)
     return teams
 
 
@@ -345,7 +378,9 @@ class S3TeamAgentLoop(AgentLoopBase):
         rec = team["rec"]
         extra = {"acc": float(team["sc"][k % TEAM_N]), "team_acc": rec["acc"], "clusters": float(rec["clusters"]), "set_score": rec["set_score"],
                  "sends": float(st["n_send"]), "recv": float(st["n_recv"]), "pushes": float(st["n_push"]), "stop": float(st["finish"] == "stop"),
-                 "gen_tokens": float(st["used"] + st.get("final_used", 0)), "team_adv": float(team["adv"][k % TEAM_N])}
+                 "gen_tokens": float(st["used"] + st.get("final_used", 0)), "team_adv": float(team["adv"][k % TEAM_N]),
+                 "any_correct": rec["any_correct"], "len_frac": rec["len_frac"], "sim4": rec["sim4"], "answers_distinct": float(rec["answers_distinct"]),
+                 "adopt": rec["adopt"], "team_reward": float(rec.get("team_reward", 0.0))}
         return AgentLoopOutput(prompt_ids=st["seq"][:pl], response_ids=resp, response_mask=mask, response_logprobs=lps, reward_score=float(team["adv"][k % TEAM_N]),
                                num_turns=1 + len(st["transcript"]), metrics=AgentLoopMetrics(generate_sequences=rec["t_rollout"], compute_score=rec["t_judge"]),
                                extra_fields={"reward_extra_info": extra, "turn_scores": [], "tool_rewards": [], "min_global_steps": int(st["ver"][0] if st["ver"][0] is not None else 0), "max_global_steps": int(st["ver"][1] if st["ver"][1] is not None else 0)})

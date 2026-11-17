@@ -23,6 +23,10 @@ MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams
 PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
 # TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
 export S3_TEAM_SCORE=${TEAM_SCORE:-set}
+# Judge-free MARL baselines (Nov 17): TEAM_SCORE=any (1 if any member is correct) | any_len (s^3 paper: any x (1 - LEN_LAMBDA x min(1, team tokens / (TEAM_N x L))),
+# L = allowance + final-answer budget = 7168); OBJECTIVE=team_grpo = the paper's advantage (team reward standardised over the problem's teams).
+# JUDGE=0 skips the clustering judge entirely; SAVE_ALL_VAL=1 keeps every eval transcript for offline judging.
+export S3_OBJECTIVE=${OBJECTIVE:-$([ $TEAMS_PER -gt 1 ] && echo team_loo || echo member)} S3_JUDGE=${JUDGE:-1} S3_LEN_LAMBDA=${LEN_LAMBDA:-0.25} S3_SAVE_ALL_VAL=${SAVE_ALL_VAL:-0}
 # Judge view: JUDGE_MAX_CHARS characters of each solution (0 = full generation, the default since Nov 15); JUDGE_VIEW head|tail when truncating.
 # JUDGE_STRICT=1|2 appends team rules (judge only the mathematics carried out) to the Poly-EPO clustering rubric; 2 = v2 (Nov 16), which
 # also stops repetition/filler from sending a solution to cluster 100 (recommended).
@@ -52,7 +56,9 @@ MODEL=${MODEL_PATH:-$(ls -d $HF_HOME/hub/models--Qwen--Qwen3.5-4B/snapshots/*| h
 [ -f $OUT/data/val.parquet ] || python3 $V/prep_data.py $OUT/data
 # Judge: REMOTE_JUDGE_URL (OpenAI-compatible, served model name "judge"; key in JUDGE_API_KEY) or local replicas, one per GPU in JUDGE_GPUS
 # (ports 8100+gpu, Qwen3-4B-Instruct-2507); the agent loop round-robins over the URLs.
-if [ -n "${REMOTE_JUDGE_URL:-}" ]; then
+if [ "${JUDGE:-1}" = 0 ]; then
+  echo "no judge (JUDGE=0)"
+elif [ -n "${REMOTE_JUDGE_URL:-}" ]; then
   export JUDGE_URL=$REMOTE_JUDGE_URL
   curl -s -m 20 -H "Authorization: Bearer ${JUDGE_API_KEY:-EMPTY}" ${REMOTE_JUDGE_URL%/}/models | grep -q '"judge"' || { echo "remote judge not reachable"; exit 1; }
 else
