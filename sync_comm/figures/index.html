@@ -147,6 +147,19 @@ footer { border-top: 1px solid var(--rule); padding-top: 22px; color: var(--ink2
 </section>
 
 <section class="plate">
+  <h2><span class="n">07b</span>The v2 run, final: eval accuracy, approaches and messages</h2>
+  <figure><img src="fig9_v2_final.png" alt="Three panels comparing the base run and the v2 run: eval accuracy by update, distinct approaches per team on eval and training, and messages sent per agent."></figure>
+  <div class="notes">
+    <ul>
+      <li>Eval accuracy climbs from 0.75 to about 0.90 in both runs and plateaus after about 50 updates; the honest judge cost nothing in accuracy.</li>
+      <li>Under the new judge, distinct approaches on held-out problems never rise (1.50 at the start, 1.34 at 190 updates). Training teams settle near 2.0.</li>
+      <li>Messages fall from about 2.5 per agent to zero within 30 steps, on training and eval alike. The base run kept talking because its messages were the label game and the answer broadcasts.</li>
+    </ul>
+    <p class="src">Stopped at step 198 (last checkpoint at step 190). <code>figures/fig9_v2_final.py</code>.</p>
+  </div>
+</section>
+
+<section class="plate">
   <h2><span class="n">08</span>Supplement: judge accuracy against cost</h2>
   <figure><img src="fig8_judge_pareto_8k.png" alt="Scatter of judge accuracy against seconds per 256 teams for 88 model and prompt configurations, with the Pareto frontier."></figure>
   <div class="notes">
