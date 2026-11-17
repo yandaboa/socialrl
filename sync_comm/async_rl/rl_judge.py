@@ -89,17 +89,20 @@ async def cluster_one(client, sem, context, responses, model, max_tokens=3072):
         n = len(responses)
         item = {"type": "object", "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}}, "required": ["chain_of_thought", "cluster_id"]}
         schema = {"type": "object", "properties": {str(i): item for i in range(1, n + 1)}, "required": [str(i) for i in range(1, n + 1)]}
-        t_fail = time.time() + float(os.environ.get("S3_JUDGE_RETRY_S", "150")); attempt = 0
+        t_fail = time.time() + float(os.environ.get("S3_JUDGE_RETRY_S", "150")); attempt = 0; err = None
         while True:      # retry with backoff (remote endpoint: blips, restarts) for up to S3_JUDGE_RETRY_S seconds
             try:
-                r = await client.chat.completions.create(model=model, messages=[{"role": "user", "content": f"{sys_p}\n\n{user_p}"}], temperature=0.0, max_tokens=max_tokens,
+                # after a malformed reply (e.g. JSON cut off mid-string) a temperature-0 retry repeats it exactly: sample instead, with more room
+                bad_json = isinstance(err, (json.JSONDecodeError, KeyError, ValueError)) if attempt else False
+                r = await client.chat.completions.create(model=model, messages=[{"role": "user", "content": f"{sys_p}\n\n{user_p}"}], temperature=0.6 if bad_json else 0.0,
+                                                         max_tokens=2 * max_tokens if bad_json else max_tokens,
                                                          response_format={"type": "json_schema", "json_schema": {"name": "clusters", "schema": schema}},
                                                          extra_body={"chat_template_kwargs": {"enable_thinking": False}})
                 d = json.loads(r.choices[0].message.content)
                 return [int(d[str(i)]["cluster_id"]) for i in range(1, n + 1)]
             except Exception as e:
                 err = e; attempt += 1
-                if time.time() > t_fail: break
+                if time.time() > t_fail or (isinstance(e, (json.JSONDecodeError, KeyError, ValueError)) and attempt >= 4): break
                 await asyncio.sleep(min(2 * attempt, 15))
         # Give up: no diversity credit (all responses in one cluster), never "all distinct" - a dead judge must not hand out reward.
         print(f"[judge] failed after {attempt} attempts, scoring the team as one cluster: {err!r}"[:300], flush=True)
