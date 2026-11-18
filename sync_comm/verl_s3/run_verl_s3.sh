@@ -7,6 +7,7 @@
 #   separate_async  TRAIN_GPUS train, the other GPUs generate without pause; weights are pushed after every step
 #                   (WEIGHT_BACKEND, default hostshm = hostshm_checkpoint_engine.py, one /dev/shm file); HYBRID=True also puts lendable rollout replicas on the training GPUs.
 #   Async knobs: WARMUP (batches prefetched), MAX_STALE / STALE_STRATEGY (policy versions a team may span: drop | wait).
+# BUCKET_MB: weight-sync bucket size (default 4096); use 1024 on pods whose /dev/shm is only 8 GB (q38-judge), or the rollout engine dies of SIGBUS.
 # Speed settings (see SPEEDUPS in README_S3VERL.md): streamed pieces, aiter unified attention, MTP x2 drafts, fla varlen conv,
 # fused linear+logprob, 64k-token micro-batches.
 # Same optimisation as async_rl/run_rl_pod.sh: 64 teams x 8, 2 mini-batches, lr 1e-6, clip 0.2/0.28, dual clip 3, grad clip 0.3,
@@ -16,6 +17,8 @@ source /workspace/s3verl/venv/bin/activate
 export HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export PYTHONPATH=$V:$S:$S/async_rl CLUSTER_PROMPTS=$S/cluster_prompts.py S3_LOG_DIR=$OUT/teams
 export VERL_FORCE_SHM=1 VERL_DROP_TIED_LMHEAD=1 VERL_FLA_CONV=${FLA_CONV:-1} RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES=1 VLLM_ROCM_USE_AITER=${AITER:-1} S3_STREAM=${STREAM:-1} S3_EARLY_LOGPROB=${EARLY_LOGPROB:-0} S3_EARLY_CHUNK=${EARLY_CHUNK:-8} VERL_PIN_SHM=${PIN_SHM:-0} TOKENIZERS_PARALLELISM=false VERL_FSDP_STRATEGY=${FSDP_STRATEGY:-}
+# VERL_SHM_DIR (patch 12): put the weight-sync buckets in files there instead of /dev/shm (pods with an 8 GB /dev/shm)
+[ -n "${VERL_SHM_DIR:-}" ] && { export VERL_SHM_DIR; mkdir -p $VERL_SHM_DIR; rm -f $VERL_SHM_DIR/verl_weights_*; }
 MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams x TEAM_N agents (default 16 x 8 x 4 = 512 agents/step), MINI problems per gradient step.
 # Nov 11-14 runs used PROMPTS=32 MINI=16 (1024 agents/step); halved on Nov 15 by halving the problems, keeping 8 teams per problem.
 # TEAMS_PER > 1: team-level reward with a leave-one-out baseline over the other teams of the problem (S3_OBJECTIVE=team_loo).
@@ -80,7 +83,7 @@ python3 -m verl.trainer.main_ppo \
   algorithm.adv_estimator=grpo algorithm.norm_adv_by_std_in_grpo=False algorithm.use_kl_in_reward=False \
   data.train_files=$OUT/data/train.parquet data.val_files=$OUT/data/val.parquet \
   data.train_batch_size=$PROMPTS data.val_batch_size=100 data.max_prompt_length=2048 data.max_response_length=$RESP_CAP \
-  data.filter_overlong_prompts=False data.truncation=error data.shuffle=True data.seed=1 data.dataloader_num_workers=2 \
+  data.filter_overlong_prompts=False data.truncation=error data.shuffle=True data.seed=${DATA_SEED:-1} data.dataloader_num_workers=2 \
   actor_rollout_ref.model.path=$MODEL actor_rollout_ref.model.use_remove_padding=True actor_rollout_ref.model.enable_gradient_checkpointing=${GRAD_CKPT:-True} \
   actor_rollout_ref.model.use_fused_kernels=${FUSED:-True} actor_rollout_ref.model.fused_kernel_options.impl_backend=triton \
   actor_rollout_ref.actor.optim.lr=1e-6 actor_rollout_ref.actor.optim.weight_decay=0.01 \
@@ -101,7 +104,7 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.rollout.load_format=auto actor_rollout_ref.rollout.disable_log_stats=False actor_rollout_ref.rollout.skip_tokenizer_init=False \
   actor_rollout_ref.model.mtp.enable=${MTP:-True} actor_rollout_ref.model.mtp.enable_rollout=${MTP:-True} actor_rollout_ref.model.mtp.enable_train=False \
   actor_rollout_ref.model.mtp.method=mtp actor_rollout_ref.model.mtp.num_speculative_tokens=${MTP_TOKENS:-2} \
-  actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=4096 actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$((TEAM_N * TEAMS_PER)) \
+  actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=${BUCKET_MB:-4096} actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$((TEAM_N * TEAMS_PER)) \
   actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=${LOGP_MAX_TOK:-65536} \
   actor_rollout_ref.rollout.val_kwargs.n=$TEAM_N actor_rollout_ref.rollout.val_kwargs.do_sample=True \
   actor_rollout_ref.rollout.val_kwargs.temperature=1.0 actor_rollout_ref.rollout.val_kwargs.top_p=1.0 \
