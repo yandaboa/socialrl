@@ -7,5 +7,5 @@ O=/workspace/ckpt/${RUN:?set RUN}; mkdir -p $O; [ -f $O/run.env ] && . $O/run.en
  [ -d $O/data ] || cp -r /workspace/ckpt/s3verl/data $O/
 VB=True; [ -f $O/ckpt/latest_checkpointed_iteration.txt ] && VB=False
 cd /workspace/sync_comm/verl_s3 && OUT=$O RESUME=auto EXP=${EXP:-team_loo} MODE=${MODE:-sync} STEPS=${STEPS:-150} VAL_BEFORE=$VB TEST_FREQ=10 SAVE_FREQ=${SAVE_FREQ:-10} \
-  FREE_CACHE=False PIN_SHM=1 setsid nohup ./run_verl_s3.sh > $O/launch_$(date -u +%m%d_%H%M).log 2>&1 < /dev/null &
+  FREE_CACHE=False PIN_SHM=${PIN_SHM:-1} setsid nohup ./run_verl_s3.sh > $O/launch_$(date -u +%m%d_%H%M).log 2>&1 < /dev/null &
 echo launched VAL_BEFORE=$VB
