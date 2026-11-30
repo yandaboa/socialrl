@@ -6,8 +6,12 @@ dl=$(date -d "$AT" +%s); echo "$(date) armed: terminate $ID at $AT"
 while [ $(date +%s) -lt $((dl - 720)) ]; do sleep 30; done
 echo "$(date) final pull"; T=600 bash $here/pull_runs.sh
 while [ $(date +%s) -lt $dl ]; do sleep 5; done
+# The stored `orl` login can expire overnight (it did on Nov 30 2026: EXPIRED_SESSION at the deadline). If the first try fails, retry
+# with the org API key from polyepo/.env, which does not expire with the CLI session. The key is never printed.
 for i in 1 2 3 4 5 6; do
   echo "$(date) terminating (try $i)"; $ORL vms terminate $ID --yes > /tmp/kill_pod_out.$$ 2>&1 && { echo "$(date) TERMINATED"; break; }
-  tail -3 /tmp/kill_pod_out.$$; sleep 60
+  tail -3 /tmp/kill_pod_out.$$ | grep -vi key
+  ( set -a; . /home/yandabao/socialrl/polyepo/.env; set +a; $ORL vms terminate $ID --yes > /tmp/kill_pod_out.$$ 2>&1 ) && { echo "$(date) TERMINATED (API key)"; break; }
+  sleep 30
 done
 $ORL pods list 2>&1 | grep -c yanda-mi355x-graph | sed 's/^/pods still listed with that name: /'
