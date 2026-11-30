@@ -105,7 +105,7 @@ class Maze:
             n["id"] = str(rid)
         self.by_id = {n["id"]: n["i"] for n in self.nodes}
         # math gates: one family per root branch, mapping reshuffled every episode
-        self.math = m = ({"families": list(FAMILIES), "level": "train", "gates": 1, "compositional": False, "params": None, "wrong_cost": 1, **s["math"]} if s["math"] else None)
+        self.math = m = ({"families": list(FAMILIES), "level": "train", "gates": 1, "compositional": False, "params": None, "wrong_cost": 1, **s["math"]} if s["math"] is not None else None)
         self.branch_family = None
         self.gates_per_path = 0
         if m:

@@ -37,7 +37,8 @@ def system_prompt(k, N, maze, comm):
          f"the same maze: the rooms, the room numbers and the exits are identical for all agents, but you cannot see the other agents"
          + (", and messages are the only way to reach them. " if comm else ". ")
          + "The maze is a tree: corridors lead from the start room through junctions to dead ends, and some dead ends are exits. You cannot tell whether a dead end is "
-         f"an exit until you are in it. You have {maze.budget_moves} moves; each move takes you to one adjacent room. Your goal is to reach an exit before you run out of moves. ")
+         f"an exit until you are in it. You have {maze.budget_moves} moves; each move takes you to one adjacent room and returns the description of that room, so you do not need "
+         "to look before every move. Your goal is to reach an exit before you run out of moves. ")
     if maze.math:
         s += ("Some corridor rooms have a locked door with an arithmetic challenge: you must answer it correctly with submit_answer before you can go deeper, and "
               "every wrong answer costs one move. You may work the calculation out briefly before calling the tool. ")
@@ -103,7 +104,7 @@ async def run_team(tok, gen, spec, N=4, key="t", think=False, comm=False, resp_c
         msgs = [{"role": "system", "content": system_prompt(k, N, maze, comm)}, {"role": "user", "content": first}]
         pids = tok.apply_chat_template(msgs, tools=tools, add_generation_prompt=True, tokenize=True, enable_thinking=think)
         pids = list(pids["input_ids"] if isinstance(pids, dict) or hasattr(pids, "keys") else pids)
-        A.append(dict(w=w, seq=list(pids), mask=[0] * len(pids), lps=[], prompt_len=len(pids), used=0, turns=0, n_msg=0, n_read=0, n_look=0, bad=0,
+        A.append(dict(w=w, seq=list(pids), mask=[0] * len(pids), lps=[], prompt_len=len(pids), used=0, turns=0, n_msg=0, n_read=0, n_look=0, bad=0, last=None,
                       transcript=[{"role": "system", "content": msgs[0]["content"]}, {"role": "user", "content": first}], stop=None))
     rnd = 0
     while True:
@@ -140,9 +141,13 @@ async def run_team(tok, gen, spec, N=4, key="t", think=False, comm=False, resp_c
             elif act[0] == "read_messages" and comm:
                 a["n_read"] += 1
                 obs = board.read(k)
+            elif act[0] == "look" and a["last"] == "look":        # looking again changes nothing: say so instead of repeating the description
+                a["n_look"] += 1
+                obs = "Nothing has changed since your last look. Choose an adjacent room and call move."
             else:
                 a["n_look"] += act[0] == "look"
                 obs = maze.act(w, act[0], act[1])
+            a["last"] = act[0] if act else None
             a["obs"] = obs
         board.flush()
         for k in live:      # tool results (with an unread-message notice when communication is on)

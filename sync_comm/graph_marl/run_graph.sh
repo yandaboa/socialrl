@@ -5,6 +5,9 @@
 #   OBJECTIVE  ind | team | poly | div                           LAMBDA    weight of successful coverage in div (0.5)
 #   STRATEGY   terminal | branch | family (what counts as a distinct strategy; default terminal for A, family for B)
 #   THINK=1    Qwen3 thinking mode (default 0: tool call straight away)      COMM=1  message / read_messages tools
+#   ACTOR_MAX_TOK / LOGP_MAX_TOK: tokens per forward batch (logits are tokens x 152k vocab: 16k tokens = 10 GB in fp32)
+#   ROLLOUT_ATTN: vLLM attention backend override. Leave it unset: with ROCM_AITER_UNIFIED_ATTN (the Qwen3.5 runs' setting) Qwen3-1.7B returned
+#     garbage turns once ~250+ agents were generating at once (Nov 30 diagnostics: clean at 128 agents, clean with the default backend at any load).
 #   NGPU (4), GPUS (e.g. "2" to pin a 1-GPU run to GPU 2), LR (1e-6), STEPS, TEST_FREQ (10), SAVE_FREQ (20), N_VAL mazes per eval split (64), DATA_SEED
 S=/workspace/sync_comm; G=$S/graph_marl; OUT=${OUT:?set OUT}; mkdir -p $OUT/teams
 source /workspace/s3verl/venv/bin/activate
@@ -16,6 +19,7 @@ EXP=${EXP:-A}; SETTING=${SETTING:-full}; NGPU=${NGPU:-4}
 # "noset" mode (verl calls set_device(physical id), which is out of range when only some GPUs are visible) must be off.
 [ -n "${GPUS:-}" ] && { export HIP_VISIBLE_DEVICES=$GPUS; unset RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES CUDA_VISIBLE_DEVICES; }
 PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; N_VAL=${N_VAL:-64}
+export GRAPH_LOGPROBS=${LOGPROBS:-1} GRAPH_MAX_INFLIGHT=${MAX_INFLIGHT:-0}
 export GRAPH_TEAM_N=$TEAM_N GRAPH_TEAMS_PER=$TEAMS_PER GRAPH_OBJECTIVE=${OBJECTIVE:-team} GRAPH_LAMBDA=${LAMBDA:-0.5} GRAPH_POLY_D=${POLY_D:-terminal} \
        GRAPH_STRATEGY=${STRATEGY:-$([ $EXP = B ] && echo family || echo terminal)} GRAPH_THINK=${THINK:-0} GRAPH_COMM=${COMM:-0}
 # response cap = generated + tool-result tokens after the first prompt; the harness stops an agent before it (nothing is truncated)
@@ -34,7 +38,7 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.model.use_fused_kernels=False \
   actor_rollout_ref.actor.optim.lr=${LR:-1e-6} actor_rollout_ref.actor.optim.weight_decay=0.01 \
   actor_rollout_ref.actor.ppo_mini_batch_size=$MINI actor_rollout_ref.actor.use_dynamic_bsz=True \
-  actor_rollout_ref.actor.ppo_max_token_len_per_gpu=${ACTOR_MAX_TOK:-65536} \
+  actor_rollout_ref.actor.ppo_max_token_len_per_gpu=${ACTOR_MAX_TOK:-16384} \
   actor_rollout_ref.actor.clip_ratio_low=0.2 actor_rollout_ref.actor.clip_ratio_high=0.28 actor_rollout_ref.actor.clip_ratio_c=3.0 \
   actor_rollout_ref.actor.grad_clip=${GRAD_CLIP:-0.3} actor_rollout_ref.actor.ppo_epochs=1 \
   actor_rollout_ref.actor.loss_agg_mode=seq-mean-token-mean \
@@ -42,12 +46,12 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.actor.fsdp_config.param_offload=False actor_rollout_ref.actor.fsdp_config.optimizer_offload=False \
   actor_rollout_ref.rollout.name=vllm actor_rollout_ref.rollout.mode=async actor_rollout_ref.rollout.tensor_model_parallel_size=1 \
   actor_rollout_ref.rollout.gpu_memory_utilization=${GPU_UTIL:-0.35} actor_rollout_ref.rollout.max_model_len=8192 \
-  actor_rollout_ref.rollout.max_num_seqs=${MAX_SEQS:-1024} actor_rollout_ref.rollout.max_num_batched_tokens=${MAXBATCH:-16384} \
+  actor_rollout_ref.rollout.max_num_seqs=${MAX_SEQS:-512} actor_rollout_ref.rollout.max_num_batched_tokens=${MAXBATCH:-16384} \
   actor_rollout_ref.rollout.enforce_eager=False actor_rollout_ref.rollout.free_cache_engine=False \
-  +actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=ROCM_AITER_UNIFIED_ATTN \
+  ${ROLLOUT_ATTN:++actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=$ROLLOUT_ATTN} \
   actor_rollout_ref.rollout.load_format=auto actor_rollout_ref.rollout.disable_log_stats=False actor_rollout_ref.rollout.skip_tokenizer_init=False \
   actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=2048 actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$((TEAM_N * TEAMS_PER)) \
-  actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=${LOGP_MAX_TOK:-131072} \
+  actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=${LOGP_MAX_TOK:-32768} \
   actor_rollout_ref.rollout.val_kwargs.n=$TEAM_N actor_rollout_ref.rollout.val_kwargs.do_sample=True \
   actor_rollout_ref.rollout.val_kwargs.temperature=1.0 actor_rollout_ref.rollout.val_kwargs.top_p=1.0 \
   actor_rollout_ref.rollout.agent.num_workers=${AGENT_WORKERS:-4} actor_rollout_ref.rollout.agent.default_agent_loop=graph_team \

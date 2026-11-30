@@ -10,7 +10,7 @@ from specs import val_specs
 ap = argparse.ArgumentParser()
 ap.add_argument("exp"); ap.add_argument("--model-path", required=True); ap.add_argument("--url", default="http://127.0.0.1:8200/v1"); ap.add_argument("--n", type=int, default=64)
 ap.add_argument("--agents", type=int, default=4); ap.add_argument("--think", action="store_true"); ap.add_argument("--comm", action="store_true"); ap.add_argument("--out", default="")
-ap.add_argument("--splits", default=""); ap.add_argument("--concurrency", type=int, default=48); ap.add_argument("--resp-cap", type=int, default=0); ap.add_argument("--temperature", type=float, default=1.0)
+ap.add_argument("--splits", default=""); ap.add_argument("--math-params", default="", help="JSON overriding operand ranges, e.g. {\"mul\": {\"lo\": 2, \"hi\": 30}}"); ap.add_argument("--concurrency", type=int, default=48); ap.add_argument("--resp-cap", type=int, default=0); ap.add_argument("--temperature", type=float, default=1.0)
 a = ap.parse_args()
 tok = AutoTokenizer.from_pretrained(a.model_path)
 STRAT = "family" if a.exp == "B" else "terminal"
@@ -33,7 +33,7 @@ async def main():
         c = r.json()["choices"][0]
         return c["token_ids"], [0.0] * len(c["token_ids"])
 
-    specs = [(s, sp) for s, sp in val_specs(a.exp, a.n, think=a.think) if not a.splits or s in a.splits.split(",")]
+    specs = [(s, sp) for s, sp in val_specs(a.exp, a.n, think=a.think, math_params=json.loads(a.math_params) if a.math_params else None) if not a.splits or s in a.splits.split(",")]
     resp_cap = a.resp_cap or (8192 if a.think or a.exp == "B" else 2048)
     if a.out:
         os.makedirs(os.path.join(a.out, "samples"), exist_ok=True)

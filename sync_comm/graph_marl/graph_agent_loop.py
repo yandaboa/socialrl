@@ -34,6 +34,9 @@ THINK = os.environ.get("GRAPH_THINK", "0") == "1"
 COMM = os.environ.get("GRAPH_COMM", "0") == "1"
 LOG_DIR = os.environ.get("GRAPH_LOG_DIR", "/workspace/ckpt/graph/teams")
 SAMPLES = int(os.environ.get("GRAPH_SAMPLES", "2"))
+LOGPROBS = os.environ.get("GRAPH_LOGPROBS", "1") == "1"
+MAX_INFLIGHT = int(os.environ.get("GRAPH_MAX_INFLIGHT", "0"))      # > 0: cap on concurrent generate calls per agent-loop worker
+_SEM = None
 DROP = ("seq", "mask", "lps", "transcript")
 
 _GROUPS: dict[str, dict] = {}
@@ -53,11 +56,18 @@ class GraphTeamAgentLoop(AgentLoopBase):
         temp, top_p = float(sampling_params.get("temperature", 1.0)), float(sampling_params.get("top_p", 1.0))
 
         async def gen(key, ids, max_tokens):
-            sp = {"temperature": temp, "top_p": top_p, "top_k": -1, "max_tokens": int(max_tokens), "logprobs": True, "stop": ["</tool_call>"], "include_stop_str_in_output": True}
+            sp = {"temperature": temp, "top_p": top_p, "top_k": -1, "max_tokens": int(max_tokens), "logprobs": LOGPROBS, "stop": ["</tool_call>"], "include_stop_str_in_output": True}
             err = None
+            global _SEM
+            if MAX_INFLIGHT > 0 and _SEM is None:
+                _SEM = asyncio.Semaphore(MAX_INFLIGHT)
             for attempt in range(4):
                 try:
-                    out = await self.server_manager.generate(request_id=key, prompt_ids=list(ids), sampling_params=dict(sp))
+                    if _SEM is not None:
+                        async with _SEM:
+                            out = await self.server_manager.generate(request_id=key, prompt_ids=list(ids), sampling_params=dict(sp))
+                    else:
+                        out = await self.server_manager.generate(request_id=key, prompt_ids=list(ids), sampling_params=dict(sp))
                     if out.stop_reason in ("aborted", "abort"):
                         raise RuntimeError("aborted")
                     return list(out.token_ids), list(out.log_probs) if out.log_probs is not None else []
