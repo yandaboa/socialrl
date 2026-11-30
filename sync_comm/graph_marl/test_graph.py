@@ -134,6 +134,9 @@ def test_harness_lockstep_and_masks():
     from harness import run_team, parse_action
     assert parse_action('<tool_call>\n{"name": "move", "arguments": {"room_id": "12"}}\n</tool_call>') == ("move", {"room_id": "12"})
     assert parse_action("no call") is None and parse_action('<tool_call>{"name": "look"}</tool_call>') == ("look", {})
+    junk = '<tool_call>\n{"name": "move", "arguments": {"room_id": "479"}}\n cylindrical.'
+    assert parse_action(junk, lenient=True) == ("move", {"room_id": "479"}) and parse_action(junk, lenient=False) is None
+    assert parse_action('<tool_call>\n{"name": "move", "arguments": {"room_id": "12"}}\n</tool_call>', lenient=False) == ("move", {"room_id": "12"})
     tok, spec = FakeTok(), train_spec("A", "full", 11)
     maze = Maze(spec)
 

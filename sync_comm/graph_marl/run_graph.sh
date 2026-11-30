@@ -8,6 +8,7 @@
 #   ACTOR_MAX_TOK / LOGP_MAX_TOK: tokens per forward batch (logits are tokens x 152k vocab: 16k tokens = 10 GB in fp32)
 #   ROLLOUT_ATTN: vLLM attention backend override. Leave it unset: with ROCM_AITER_UNIFIED_ATTN (the Qwen3.5 runs' setting) Qwen3-1.7B returned
 #     garbage turns once ~250+ agents were generating at once (Nov 30 diagnostics: clean at 128 agents, clean with the default backend at any load).
+#   TEMP: sampling temperature of TRAINING rollouts (1.0; evals always sample at 1.0). ENTROPY: entropy bonus coefficient (0).
 #   NGPU (4), GPUS (e.g. "2" to pin a 1-GPU run to GPU 2), LR (1e-6), STEPS, TEST_FREQ (10), SAVE_FREQ (20), N_VAL mazes per eval split (64), DATA_SEED
 S=/workspace/sync_comm; G=$S/graph_marl; OUT=${OUT:?set OUT}; mkdir -p $OUT/teams
 source /workspace/s3verl/venv/bin/activate
@@ -19,6 +20,7 @@ EXP=${EXP:-A}; SETTING=${SETTING:-full}; NGPU=${NGPU:-4}
 # "noset" mode (verl calls set_device(physical id), which is out of range when only some GPUs are visible) must be off.
 [ -n "${GPUS:-}" ] && { export HIP_VISIBLE_DEVICES=$GPUS; unset RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES CUDA_VISIBLE_DEVICES; }
 PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; N_VAL=${N_VAL:-64}
+export GRAPH_PARSE=${PARSE:-lenient}      # tool-call parser: lenient | strict (see harness.parse_action)
 export GRAPH_LOGPROBS=${LOGPROBS:-1} GRAPH_MAX_INFLIGHT=${MAX_INFLIGHT:-0}
 export GRAPH_TEAM_N=$TEAM_N GRAPH_TEAMS_PER=$TEAMS_PER GRAPH_OBJECTIVE=${OBJECTIVE:-team} GRAPH_LAMBDA=${LAMBDA:-0.5} GRAPH_POLY_D=${POLY_D:-terminal} \
        GRAPH_STRATEGY=${STRATEGY:-$([ $EXP = B ] && echo family || echo terminal)} GRAPH_THINK=${THINK:-0} GRAPH_COMM=${COMM:-0}
@@ -52,6 +54,7 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.rollout.load_format=auto actor_rollout_ref.rollout.disable_log_stats=False actor_rollout_ref.rollout.skip_tokenizer_init=False \
   actor_rollout_ref.rollout.checkpoint_engine.update_weights_bucket_megabytes=2048 actor_rollout_ref.rollout.calculate_log_probs=True actor_rollout_ref.rollout.n=$((TEAM_N * TEAMS_PER)) \
   actor_rollout_ref.rollout.log_prob_use_dynamic_bsz=True actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=${LOGP_MAX_TOK:-32768} \
+  actor_rollout_ref.rollout.temperature=${TEMP:-1.0} \
   actor_rollout_ref.rollout.val_kwargs.n=$TEAM_N actor_rollout_ref.rollout.val_kwargs.do_sample=True \
   actor_rollout_ref.rollout.val_kwargs.temperature=1.0 actor_rollout_ref.rollout.val_kwargs.top_p=1.0 \
   actor_rollout_ref.rollout.agent.num_workers=${AGENT_WORKERS:-4} actor_rollout_ref.rollout.agent.default_agent_loop=graph_team \

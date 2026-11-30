@@ -16,10 +16,11 @@ import re
 FAMILIES = ("add", "mul", "mod")
 FAMILY_NAME = {"add": "addition/subtraction", "mul": "multiplication", "mod": "modular arithmetic"}
 # Operand ranges per family. "train" is used for training and ID evals, "ood" for the OOD-Difficulty eval (held-out, larger operands).
-# These are starting points: math_calibrate.py measures the pretrained model and prints ranges that hit the target completion rates.
+# "train" was calibrated on pretrained Qwen3-1.7B (thinking off) on Nov 30 2026 with math_calibrate.sh: forced-branch path completion
+# add 0.80 (easy target 70-90%), mul 0.43 (medium 30-60%), mod 0.28 (hard 10-30%). See results/graph_marl/calib_B/.
 MATH_PARAMS = {
-    "train": {"add": {"lo": 100, "hi": 999}, "mul": {"lo": 11, "hi": 99}, "mod": {"lo": 11, "hi": 99, "mlo": 7, "mhi": 13}},
-    "ood": {"add": {"lo": 1000, "hi": 9999}, "mul": {"lo": 101, "hi": 299}, "mod": {"lo": 100, "hi": 299, "mlo": 14, "mhi": 23}},
+    "train": {"add": {"lo": 10000, "hi": 99999}, "mul": {"lo": 21, "hi": 149}, "mod": {"lo": 11, "hi": 99, "mlo": 7, "mhi": 13}},
+    "ood": {"add": {"lo": 100000, "hi": 999999}, "mul": {"lo": 150, "hi": 399}, "mod": {"lo": 100, "hi": 299, "mlo": 14, "mhi": 23}},
 }
 DEFAULTS = dict(
     seed=0, B=3, H=2, L=3,

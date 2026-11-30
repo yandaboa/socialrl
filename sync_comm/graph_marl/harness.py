@@ -13,6 +13,7 @@ Tools (Qwen3 chat-template tool calls): look(), move(room_id), submit_answer(ans
 read_messages() [comm=True]."""
 import asyncio
 import json
+import os
 import re
 
 from graph_env import Maze, Walker, team_metrics
@@ -46,15 +47,27 @@ def system_prompt(k, N, maze, comm):
 
 
 _CALL = re.compile(r"<tool_call>\s*(\{.*?\})\s*(?:</tool_call>|$)", re.S)
+LENIENT = os.environ.get("GRAPH_PARSE", "lenient") != "strict"
 
 
-def parse_action(text):
-    """(name, args) of the first tool call in a generated turn, or None."""
-    m = _CALL.search(text)
-    if not m:
-        return None
+def parse_action(text, lenient=None):
+    """(name, args) of the first tool call in a generated turn, or None.
+    strict: the JSON object must be followed directly by </tool_call> (or the end of the turn).
+    lenient (default): the first JSON object after <tool_call> counts, whatever follows it. Under RL the policy sometimes emits a few stray
+    tokens between the JSON and the closing tag; the strict parser turns each of those into an invalid action."""
+    lenient = LENIENT if lenient is None else lenient
     try:
-        j = json.loads(m.group(1))
+        if lenient:
+            i = text.find("<tool_call>")
+            i = text.find("{", i if i >= 0 else 0) if i >= 0 else -1
+            if i < 0:
+                return None
+            j, _ = json.JSONDecoder().raw_decode(text[i:])
+        else:
+            m = _CALL.search(text)
+            if not m:
+                return None
+            j = json.loads(m.group(1))
         name, args = j.get("name"), j.get("arguments") or {}
         if isinstance(args, str):
             args = json.loads(args)
