@@ -10,10 +10,10 @@ All runs: Qwen3-1.7B (thinking off), 4 agents, shared policy, no communication, 
 
 | Run | Experiment | Training exits | Objective | Steps trained | Checkpoint evaluated |
 |---|---|---|---|---|---|
-| `A_full_team_s1` | A | 9/9 | team | 40 (stopped: zero gradient) | in-training evals only |
+| `A_full_team_s1` | A | 9/9 | team | 40 (stopped: zero gradient) | step 40 |
 | `A_full_poly_s1` | A | 9/9 | poly | 200 | step 200 |
 | `A_full_div_s1` | A | 9/9 | div, λ=0.5, strategy = dead end | 177 | step 160 |
-| `A_sparse_team_s1` | A | 1/9 | team | 31 (stopped to free the GPU) | in-training evals only |
+| `A_sparse_team_s1` | A | 1/9 | team | 31 (stopped to free the GPU) | step 20 |
 | `B_full_team_s1` | B | all | team | 136 | step 120 |
 | `B_full_div_s1` | B | all | div, λ=0.5, strategy = family | 148 | step 140 |
 
@@ -27,10 +27,10 @@ Team success by eval split. `d1` (one exit) is the primary OOD eval; `d9` is in-
 | Policy | d1 | d3 | d6 | d9 | depth3 | b4 | b2 | irregular |
 |---|---|---|---|---|---|---|---|---|
 | Pretrained Qwen3-1.7B | 0.09 ±0.02 | 0.40 | 0.63 | 1.00 | 0.09 | 0.12 | 0.29 | 0.12 |
-| Team reward, trained at 9/9 (step 40, 64 mazes) | 0.08 | 0.38 | 0.61 | 1.00 | 0.14 | 0.12 | 0.14 | 0.16 |
+| Team reward, trained at 9/9 (step 40) | 0.09 ±0.02 | 0.40 | 0.63 | 1.00 | 0.10 | 0.12 | 0.29 | 0.12 |
 | Poly, trained at 9/9 (step 200) | 0.40 ±0.03 | 0.81 | 0.98 | 1.00 | 0.43 | 0.34 | 0.69 | 0.41 |
 | Div, trained at 9/9 (step 160) | 0.32 ±0.03 | 0.80 | 0.99 | 1.00 | 0.01 | 0.38 | 0.67 | 0.41 |
-| Team reward, trained at 1/9 (step 20, 64 mazes) | 0.17 | 0.56 | 0.70 | 0.98 | 0.16 | 0.25 | 0.38 | 0.25 |
+| Team reward, trained at 1/9 (step 20) | 0.17 ±0.03 | 0.57 | 0.80 | 0.98 | 0.07 | 0.21 | 0.49 | 0.18 |
 | Scripted: non-redundant assignment | 0.43 | 0.88 | 1.00 | 1.00 | 0.38 | 0.46 | 1.00 | 0.51 |
 | Scripted: independent random choices | 0.39 | 0.79 | 0.99 | 1.00 | 0.39 | 0.42 | 0.69 | 0.40 |
 | Scripted: all take the same path | 0.11 | 0.33 | 0.66 | 1.00 | 0.10 | 0.12 | 0.24 | 0.13 |
@@ -40,7 +40,8 @@ Diversity on `d1`:
 | Policy | Unique dead ends per team | Unique root branches | Root-choice entropy (bits) | Agent MI (bits) | Invalid actions per agent |
 |---|---|---|---|---|---|
 | Pretrained | 1.01 | 1.00 | 0.00 | 0.00 | 0.03 |
-| Team reward, trained at 9/9 | 1.00 | 1.00 | 0.00 | 0.00 | 0.02 |
+| Team reward, trained at 9/9 | 1.01 | 1.00 | 0.01 | 0.00 | 0.01 |
+| Team reward, trained at 1/9 (step 20) | 1.70 | 1.93 | 1.16 | 0.01 | 1.17 |
 | Poly, trained at 9/9 | 3.33 | 2.43 | 1.58 | 0.00 | 7.10 |
 | Div, trained at 9/9 | 3.36 | 2.48 | 1.57 | 0.01 | 2.25 |
 | Scripted random / assigned | 3.38 / 4.00 | 2.41 / 3.00 | 1.58 / 1.50 | 0 / 1.50 | – |
@@ -50,15 +51,15 @@ What this shows:
 1. **The pretrained policy has no diversity at all.** All four agents take the first-listed room at every junction, so a team is
    worth one agent: 0.09 with one exit, the same as the all-same scripted team.
 2. **Team reward at full density does nothing.** Every team already succeeds, so every advantage is zero and the gradient norm is 0.000.
-   Five evals over 40 steps are identical to the pretrained model. This is the spec's premise, confirmed.
+   Its step-40 checkpoint matches the pretrained model on all eight splits (200 mazes each). This is the spec's premise, confirmed.
 3. **Both diversity objectives, trained where diversity is worth nothing, transfer to the sparse eval.** Team success with one exit
    goes from 0.09 to 0.40 (poly) and 0.32 (div), with in-distribution success still 1.00. Unique dead ends per team go from 1.0 to 3.3.
 4. **The learned diversity is randomisation, not coordination.** Agents commit to a root branch uniformly at random (1.58 bits) and the
    choice does not depend on the agent's index (MI ≈ 0). The policies therefore land on the *random* scripted team (0.39), not the
    non-redundant one (0.43), and the gap shows where it should: on `b2`, where assignment gives 1.00, they score 0.67–0.69.
    The agent-index convention the shared policy could in principle learn did not appear in 200 steps.
-5. **Team reward at sparse density starts to diversify too** (1.7 unique dead ends by step 20), but it was unstable when stopped: by
-   step 30 only 58% of its agents still reached a dead end. It needs a full-length run before saying more.
+5. **Team reward at sparse density starts to diversify too** (1.7 unique dead ends and 0.17 on `d1` at step 20), but it was unstable
+   when stopped: in training at step 30 only 58% of its agents still reached a dead end. It needs a full-length run before saying more.
 
 Caveats specific to these A runs:
 
