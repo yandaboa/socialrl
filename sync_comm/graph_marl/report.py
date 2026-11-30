@@ -9,7 +9,7 @@ from specs import EXPERIMENTS
 import scripted
 
 exp, root = sys.argv[1], sys.argv[2].rstrip("/")
-runs = [a.split("=", 1) for a in sys.argv[3:]]
+runs = [a.rsplit("=", 1) for a in sys.argv[3:]]
 SPL = list(EXPERIMENTS[exp][2])
 
 
