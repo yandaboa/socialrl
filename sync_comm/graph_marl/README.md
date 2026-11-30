@@ -88,5 +88,11 @@ Pod setup (venv, verl patches, model download) is the same as for the s³ runs; 
   now 16k (update) and 32k (log-probs).
 - **Pinning a run to one GPU:** set `GPUS=g NGPU=1`. The launcher then turns off Ray's "noset visible devices" mode, otherwise
   verl selects a device ordinal that does not exist.
+- **Several runs on one pod share a weight-sync socket:** verl names the socket after the Ray job ID, which is the same for every
+  independently started run, so two runs syncing at the same moment can read each other's message. One run stalled with
+  `KeyError: 'name'`. `verl_s3/patches/13_zmq_run_tag.py` plus `VERL_ZMQ_TAG` (set by `ops/launch.sh`) make the socket unique per run.
+  To check a run was never fed another run's weights, look at `training/rollout_probs_diff_mean` in `train.log`: it stays near 0.001.
+- **Stray tokens after the tool call:** under RL the policy sometimes emits a few junk tokens between the JSON and `</tool_call>`. The
+  parser is lenient by default (first JSON object after `<tool_call>` counts); `PARSE=strict` restores the strict one.
 - **Pretrained look-loops:** the pretrained model called `look` before every move and, in the math maze, looped on `look` at the
   start. The prompt now says a move returns the room description, and a repeated `look` returns a one-line nudge.
