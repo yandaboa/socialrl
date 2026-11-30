@@ -85,7 +85,7 @@ Pod setup (venv, verl patches, model download) is the same as for the s³ runs; 
   turns once ~250 agents were generating at once. It was clean at 128 agents and clean with the default backend at any load.
   `run_graph.sh` no longer sets a backend.
 - **Token batch sizes:** logits are tokens × 152k vocabulary, so 131k-token log-prob batches needed an 80 GB softmax. Defaults are
-  now 16k (update) and 32k (log-probs).
+  now 16k tokens for both the update and the log-prob pass (32k still ran out of memory in the math maze next to another process).
 - **Pinning a run to one GPU:** set `GPUS=g NGPU=1`. The launcher then turns off Ray's "noset visible devices" mode, otherwise
   verl selects a device ordinal that does not exist.
 - **Several runs on one pod share a weight-sync socket:** verl names the socket after the Ray job ID, which is the same for every
