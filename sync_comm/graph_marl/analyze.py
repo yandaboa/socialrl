@@ -2,8 +2,9 @@
 
 For every eval step and split: team success, agent success, successful-strategy coverage, unique dead ends / root branches, and
 two numbers that separate learned stochasticity from learned coordination (EXPERIMENT_SPEC.md section 6 controls):
-  choice entropy  entropy (bits) of which LISTED room the agents take at the start room, pooled over agents (0 = always the same one)
-  agent MI        mutual information (bits) between the agent's index and the listed room it takes at the start room
+  choice entropy  entropy (bits) of which LISTED root branch the agents commit to (their last departure from the start room), pooled
+                  over agents (0 = always the same one, log2(3) = 1.58 = uniform over 3 branches)
+  agent MI        mutual information (bits) between the agent's index and the listed root branch it commits to
                   (0 = the choice ignores who you are; log2(3) = 1.58 would be a perfect agent-indexed assignment over 3 branches)
 Room numbers are random per episode, so "listed position" (rank in ascending number order) is the only stable handle on a choice;
 it is recomputed here from the logged path and the maze spec.
@@ -24,13 +25,20 @@ def maze_for(spec):
 
 
 def ranks(maze, path):
-    """Listed position (0-based, ascending room number among the forward rooms) of each choice the agent made at a junction."""
+    """[(junction node, listed position)] for each choice the agent made at a junction: listed position = 0-based rank of the room it
+    took among the junction's forward rooms in ascending room number (the order they are shown in)."""
     out = []
     for a, b in zip(path, path[1:]):
         kids = sorted(maze.nodes[a]["kids"], key=lambda i: int(maze.nodes[i]["id"]))
         if len(kids) > 1 and b in kids:
-            out.append(kids.index(b))
+            out.append((a, kids.index(b)))
     return out
+
+
+def root_choice(maze, path):
+    """Listed position of the root branch the agent finally committed to (its last departure from the start room), or None."""
+    rk = [r for a, r in ranks(maze, path) if a == maze.root]
+    return rk[-1] if rk else None
 
 
 def H(c):
@@ -44,9 +52,9 @@ def convention(recs, spec_of):
     for r in recs:
         m = maze_for(spec_of(r))
         for a in r["agents"]:
-            rk = ranks(m, a["path"])
-            if rk:
-                pooled[rk[0]] += 1; per[a["k"]][rk[0]] += 1
+            rk = root_choice(m, a["path"])
+            if rk is not None:
+                pooled[rk] += 1; per[a["k"]][rk] += 1
     n = sum(pooled.values())
     mi = H(pooled) - sum(sum(c.values()) / n * H(c) for c in per.values()) if n else 0.0
     return H(pooled), max(0.0, mi), {k: [round(per[k][j] / max(1, sum(per[k].values())), 2) for j in range(max(pooled) + 1 if pooled else 0)] for k in sorted(per)}
