@@ -80,6 +80,25 @@ def analyze(run):
     return dict(run=os.path.basename(run.rstrip("/")), meta=meta, rows=rows)
 
 
+def analyze_final(dirpath, exp, n_per_split, **kw):
+    """Rows (kind='final') for a standalone eval directory written by eval_standalone.py / ops/final_eval.sh."""
+    vs = {sp["seed"]: sp for _, sp in val_specs(exp, n_per_split, **kw)}
+    by = collections.defaultdict(list)
+    for l in open(f"{dirpath}/teams.jsonl"):
+        r = json.loads(l); by[r["split"]].append(r)
+    m = lambda rs, k: sum(float(r.get(k) or 0) for r in rs) / max(1, len(rs))
+    se = lambda rs, k: (lambda x: (x * (1 - x) / max(1, len(rs))) ** 0.5)(m(rs, k))          # binomial standard error (for 0/1 team success)
+    rows = []
+    for split, rs in by.items():
+        ent, mi, per = convention(rs, lambda r: vs[r["seed"]])
+        fam = collections.Counter(a["family"] for r in rs for a in r["agents"] if a.get("family"))
+        solved = collections.Counter(f for r in rs for a in r["agents"] for f in a["solved"]); wrong = collections.Counter(f for r in rs for a in r["agents"] for f in a["wrong"])
+        rows.append(dict(kind="final", split=split, n=len(rs), choice_entropy=ent, agent_mi=mi, per_agent=per, team_success_se=se(rs, "team_success"),
+                         family_share={f: fam[f] / max(1, sum(fam.values())) for f in fam}, door_acc={f: solved[f] / max(1, solved[f] + wrong[f]) for f in set(solved) | set(wrong)},
+                         **{k: m(rs, k) for k in ("team_success", "mean_success", "coverage", "uniq_terminals", "uniq_branches", "reached_terminal", "overlap", "turns", "gen_tokens", "invalid", "gates_solved", "gates_wrong")}))
+    return rows
+
+
 if __name__ == "__main__":
     runs = [a for a in sys.argv[1:] if not a.startswith("--") and os.path.isdir(a)]
     want = sys.argv[sys.argv.index("--splits") + 1].split(",") if "--splits" in sys.argv else None
