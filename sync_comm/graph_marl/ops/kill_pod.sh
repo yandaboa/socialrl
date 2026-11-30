@@ -1,7 +1,7 @@
 #!/bin/bash
 # Terminate the graph-MARL pod at a fixed time (default 09:00 local on 2026-11-30), after a last data pull that starts 12 min earlier.
 # The terminate happens at the deadline whether or not the pull succeeded. Usage: setsid nohup kill_pod.sh &
-ID=489c05ee-2e06-495d-b664-6b3877573e94; AT=${AT:-"2026-11-30 09:00:00"}; here=$(dirname "$(readlink -f "$0")"); ORL=/home/yandabao/.local/bin/orl
+ID=${ID:-489c05ee-2e06-495d-b664-6b3877573e94}; AT=${AT:-"2026-11-30 09:00:00"}; here=$(dirname "$(readlink -f "$0")"); ORL=/home/yandabao/.local/bin/orl
 dl=$(date -d "$AT" +%s); echo "$(date) armed: terminate $ID at $AT"
 while [ $(date +%s) -lt $((dl - 720)) ]; do sleep 30; done
 echo "$(date) final pull"; T=600 bash $here/pull_runs.sh
@@ -14,4 +14,4 @@ for i in 1 2 3 4 5 6; do
   ( set -a; . /home/yandabao/socialrl/polyepo/.env; set +a; $ORL vms terminate $ID --yes > /tmp/kill_pod_out.$$ 2>&1 ) && { echo "$(date) TERMINATED (API key)"; break; }
   sleep 30
 done
-$ORL pods list 2>&1 | grep -c yanda-mi355x-graph | sed 's/^/pods still listed with that name: /'
+( set -a; . /home/yandabao/socialrl/polyepo/.env; set +a; $ORL vms get $ID 2>&1 | grep -i -m1 status ) ; echo done | sed 's/^/pods still listed with that name: /'
