@@ -75,6 +75,10 @@ def analyze(run):
                 except ValueError:
                     continue
                 by[(kind, r["step"], r["split"])].append(r)
+    for key, rs in by.items():          # a run resumed from a checkpoint redoes some steps: keep only the latest attempt of each step
+        if all("t_done" in r for r in rs):
+            last = max(r["t_done"] for r in rs)
+            by[key] = [r for r in rs if r["t_done"] > last - 300]
     m = lambda rs, k: sum(float(r.get(k) or 0) for r in rs) / max(1, len(rs))
     rows = []
     for (kind, step, split), rs in sorted(by.items()):

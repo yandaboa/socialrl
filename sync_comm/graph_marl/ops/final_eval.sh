@@ -10,9 +10,10 @@ S=$(cat $O/ckpt/latest_checkpointed_iteration.txt); M=$O/hf/step$S
 EXP=$(python3 -c "import json;print(json.load(open('$O/data/meta.json'))['exp'])")
 mkdir -p $O/final_eval
 HIP_VISIBLE_DEVICES=$G vllm serve $M --served-model-name m --host 127.0.0.1 --port $P --dtype bfloat16 --max-model-len 8192 --max-num-seqs 512 \
-  --gpu-memory-utilization 0.3 --enable-prefix-caching --generation-config vllm > $O/final_eval/server.log 2>&1 &
+  --gpu-memory-utilization ${UTIL:-0.3} --enable-prefix-caching --generation-config vllm > $O/final_eval/server.log 2>&1 &
 SP=$!
-for i in $(seq 120); do curl -s -m 2 localhost:$P/v1/models > /dev/null && break; sleep 3; done
+up=0; for i in $(seq 120); do curl -s -m 2 localhost:$P/v1/models > /dev/null && { up=1; break; }; kill -0 $SP 2>/dev/null || break; sleep 3; done
+[ $up = 1 ] || { echo "FINAL_EVAL_FAILED $R: server did not start (see $O/final_eval/server.log; the GPU must be idle)"; kill $SP 2>/dev/null; exit 1; }
 cd /workspace/sync_comm/graph_marl
 python3 eval_standalone.py $EXP --model-path $M --url http://127.0.0.1:$P/v1 --n $N --out $O/final_eval 2>/dev/null > $O/final_eval/eval.md
 [ $EXP = B ] && python3 math_standalone.py --model-path $M --url http://127.0.0.1:$P/v1 --n 300 2>/dev/null > $O/final_eval/math.md
