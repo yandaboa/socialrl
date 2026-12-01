@@ -1,0 +1,238 @@
+{
+ "label": "cal mod_0",
+ "cond": "comm",
+ "depth": 2,
+ "split": "dev",
+ "agents": 4,
+ "seeds": [
+  4101
+ ],
+ "trees": 32,
+ "temperature": 0.7,
+ "allowance": 3000,
+ "exits": "all",
+ "episodes": 32,
+ "infra_failures": [],
+ "wall_s": 34,
+ "metrics": {
+  "success": {
+   "mean": 1.0,
+   "se": NaN,
+   "by_seed": [
+    1.0
+   ]
+  },
+  "efficiency": {
+   "mean": 3.015762068938436,
+   "se": NaN,
+   "by_seed": [
+    3.015762068938436
+   ]
+  },
+  "tokens_team": {
+   "mean": 3979.09375,
+   "se": NaN,
+   "by_seed": [
+    3979.09375
+   ]
+  },
+  "moves_team": {
+   "mean": 81.25,
+   "se": NaN,
+   "by_seed": [
+    81.25
+   ]
+  },
+  "invalid_rate": {
+   "mean": 0.0,
+   "se": NaN,
+   "by_seed": [
+    0.0
+   ]
+  },
+  "unique_rooms": {
+   "mean": 59.53125,
+   "se": NaN,
+   "by_seed": [
+    59.53125
+   ]
+  },
+  "room_overlap": {
+   "mean": 0.26171875,
+   "se": NaN,
+   "by_seed": [
+    0.26171875
+   ]
+  },
+  "leaf_overlap": {
+   "mean": 0.1328125,
+   "se": NaN,
+   "by_seed": [
+    0.1328125
+   ]
+  },
+  "first_unique": {
+   "mean": 2.46875,
+   "se": NaN,
+   "by_seed": [
+    2.46875
+   ]
+  },
+  "exit_door_covered": {
+   "mean": 0.8125,
+   "se": NaN,
+   "by_seed": [
+    0.8125
+   ]
+  },
+  "messages": {
+   "mean": 8.84375,
+   "se": NaN,
+   "by_seed": [
+    8.84375
+   ]
+  },
+  "claims": {
+   "mean": 8.84375,
+   "se": NaN,
+   "by_seed": [
+    8.84375
+   ]
+  },
+  "reports": {
+   "mean": 0.0,
+   "se": NaN,
+   "by_seed": [
+    0.0
+   ]
+  },
+  "n_read_messages": {
+   "mean": 14.0,
+   "se": NaN,
+   "by_seed": [
+    14.0
+   ]
+  },
+  "read_share": {
+   "mean": 0.9526041666666667,
+   "se": NaN,
+   "by_seed": [
+    0.9526041666666667
+   ]
+  },
+  "template_share": {
+   "mean": 1.0,
+   "se": NaN,
+   "by_seed": [
+    1.0
+   ]
+  },
+  "dup_claim_rate": {
+   "mean": 0.31448763250883394,
+   "se": NaN,
+   "by_seed": [
+    0.31448763250883394
+   ]
+  },
+  "claim_followed_rate": {
+   "mean": 1.0,
+   "se": NaN,
+   "by_seed": [
+    1.0
+   ]
+  },
+  "informed_entry_share": {
+   "mean": 0.5769230769230769,
+   "se": NaN,
+   "by_seed": [
+    0.5769230769230769
+   ]
+  },
+  "avoid_rate": {
+   "mean": 0.4533333333333333,
+   "se": NaN,
+   "by_seed": [
+    0.4533333333333333
+   ]
+  },
+  "false_report_rate": {
+   "mean": NaN,
+   "se": NaN,
+   "by_seed": [
+    NaN
+   ]
+  },
+  "retreat_rate": {
+   "mean": NaN,
+   "se": NaN,
+   "by_seed": [
+    NaN
+   ]
+  },
+  "agents_idle": {
+   "mean": 0.0,
+   "se": NaN,
+   "by_seed": [
+    0.0
+   ]
+  },
+  "agents_out_of_budget": {
+   "mean": 0.0,
+   "se": NaN,
+   "by_seed": [
+    0.0
+   ]
+  },
+  "progress": {
+   "mean": 0.640625,
+   "se": NaN,
+   "by_seed": [
+    0.640625
+   ]
+  },
+  "distinct_exits": {
+   "mean": 3.46875,
+   "se": NaN,
+   "by_seed": [
+    3.46875
+   ]
+  },
+  "n_submit": {
+   "mean": 8.53125,
+   "se": NaN,
+   "by_seed": [
+    8.53125
+   ]
+  }
+ },
+ "first_door_share": [
+  0.3515625,
+  0.3125,
+  0.3359375
+ ],
+ "agents_exited": 4.0,
+ "math": "{\"levels\": {\"add\": 0, \"mul\": 0, \"mod\": 0}, \"families\": [\"mod\", \"mod\", \"mod\"]}",
+ "finish_all": true,
+ "family": {
+  "add": {
+   "first_share": 0.0,
+   "exited_share": 0.0,
+   "answers": 0,
+   "answer_acc": NaN
+  },
+  "mul": {
+   "first_share": 0.0,
+   "exited_share": 0.0,
+   "answers": 0,
+   "answer_acc": NaN
+  },
+  "mod": {
+   "first_share": 1.0,
+   "exited_share": 1.0,
+   "answers": 273,
+   "answer_acc": 0.9377289377289377
+  }
+ },
+ "families_first": 1.0,
+ "families_exited": 1.0
+}
