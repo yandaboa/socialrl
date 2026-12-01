@@ -1,0 +1,66 @@
+{
+ "env": "s3x-env-1",
+ "prompt": "s3x-prompt-1",
+ "tokenizer": "/home/yandabao/socialrl/sync_comm/results/graph_marl_models/B_full_div_s1/step140",
+ "tokenizer_json_sha256": "aeb13307a71acd8f",
+ "depth": 2,
+ "tie_break": "random",
+ "limits": {
+  "supervised_tokens": 8193,
+  "history_tokens": 32768
+ },
+ "candidates_tried": 528,
+ "rejected": {},
+ "social": {
+  "train": {
+   "episodes": 512,
+   "unique_trees": 512,
+   "histories": 2048
+  },
+  "val": {
+   "episodes": 16,
+   "unique_trees": 16,
+   "histories": 64
+  }
+ },
+ "solo": {
+  "train": {
+   "trees": 512,
+   "histories": 2048
+  },
+  "val": {
+   "trees": 16,
+   "histories": 64
+  }
+ },
+ "solo_unmatched": [],
+ "train_val_tree_overlap": 0,
+ "duplicate_maps_across_pools": {},
+ "tokens": {
+  "social_train_history_tokens": 12319597,
+  "social_train_label_tokens": 3552507,
+  "social_train_content_tokens": 3456232,
+  "social_train_turns": 96275,
+  "solo_train_history_tokens": 23353426,
+  "solo_train_label_tokens": 8381988,
+  "solo_train_content_tokens": 8141228,
+  "solo_train_turns": 240760,
+  "social_val_history_tokens": 433808,
+  "social_val_label_tokens": 128429,
+  "social_val_content_tokens": 124946,
+  "social_val_turns": 3483,
+  "solo_val_history_tokens": 786493,
+  "solo_val_label_tokens": 283400,
+  "solo_val_content_tokens": 275260,
+  "solo_val_turns": 8140
+ },
+ "files": {
+  "social_train": "3521270cde9524de",
+  "social_val": "749f75d986aaa407",
+  "solo_train": "c29e703c6c94e20e",
+  "solo_val": "16536cfa72924235",
+  "evaluator_social": "0c36ff00031178d2",
+  "evaluator_solo": "07a0b5b1233bbc26",
+  "candidates": "7ce6a79aa7f8e207"
+ }
+}

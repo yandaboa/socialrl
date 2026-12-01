@@ -1,0 +1,3 @@
+data/demos/*.jsonl
+data/manifests/
+__pycache__/
