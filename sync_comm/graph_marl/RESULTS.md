@@ -16,6 +16,8 @@ All runs: Qwen3-1.7B (thinking off), 4 agents, shared policy, no communication, 
 | `A_sparse_team_s1` | A | 1/9 | team | 31 (stopped to free the GPU) | step 20 |
 | `B_full_team_s1` | B | all | team | 136 | step 120 |
 | `B_full_div_s1` | B | all | div, λ=0.5, strategy = family | 148 | step 140 |
+| `B_full_poly_term_s1` | B | all | poly, D = distinct dead ends | 140 | step 140 |
+| `B_full_poly_branch_s1` | B | all | poly, D = distinct root branches | 140 | step 140 |
 
 Final evals use 200 held-out mazes per split, one team each, sampled at temperature 1 (± is the binomial standard error).
 The in-training evals use 64 (A) or 48 (B) mazes per split.
@@ -108,6 +110,44 @@ What this shows:
 
 Caveats: one seed; the two checkpoints differ by 20 steps; both runs were still improving when stopped; the div policy makes about 4
 invalid actions per agent (the transcripts I read show `submit_answer` calls in rooms with no door), which cost turns but not moves.
+
+## Experiment B follow-up: poly (same day, second pod)
+
+Two poly runs on the math maze, matched to the B runs above (seed 1, 140 steps, lenient parser, 200-maze final evals at step 140).
+They differ only in poly's diversity term D: the share of distinct **dead ends** the team visited (as in Experiment A), or the share
+of distinct **root branches**, which in B are the arithmetic families.
+
+| Policy | id | easy_blocked | sparse | difficulty | compositional | Unique families per team | Agents ending in add / mul / mod |
+|---|---|---|---|---|---|---|---|
+| Pretrained | 0.52 | 0.25 | 0.06 | 0.30 | 0.51 | 1.00 | 0.38 / 0.29 / 0.33 |
+| Team reward (step 120) | 0.76 | 0.41 | 0.06 | 0.41 | 0.70 | 1.00 | 0.38 / 0.29 / 0.34 |
+| Poly, D = distinct dead ends | 0.99 | 0.14 | 0.23 | 0.98 | 0.85 | 1.25 | 0.92 / 0.01 / 0.07 |
+| Poly, D = distinct root branches | 0.88 | 0.56 | 0.09 | 0.56 | 0.86 | 1.00 | 0.38 / 0.29 / 0.34 |
+| Div, strategy = family | 0.95 | 0.91 | 0.28 | 0.60 | 0.95 | 2.37 | 0.26 / 0.35 / 0.39 |
+
+| Policy | Forced-branch completion add / mul / mod | Plain-question accuracy add / mul / mod |
+|---|---|---|
+| Pretrained | 0.79 / 0.47 / 0.16 | 0.80 / 0.56 / 0.06 |
+| Team reward | 0.88 / 0.41 / 0.55 | 0.76 / 0.50 / 0.16 |
+| Poly, D = distinct dead ends | 0.94 / 0.33 / 0.70 | 0.74 / 0.52 / 0.23 |
+| Poly, D = distinct root branches | 0.98 / 0.74 / 0.82 | 0.89 / 0.67 / 0.27 |
+| Div | 0.68 / 0.60 / 0.77 | 0.52 / 0.47 / 0.30 |
+
+1. **Poly with dead-end diversity is the spec's predicted failure, in full.** It learned to read the branch labels and go to addition
+   (92% of agents), then spread over different dead ends inside that branch (2.4 distinct dead ends, 1.25 families). In distribution
+   it is the best policy (0.99) and it holds up on larger operands (0.98), but with addition exits blocked it falls to 0.14, below the
+   pretrained model. Diversity of dead ends is not diversity of skills.
+2. **Poly with root-branch diversity never diversified.** All four agents still take the first-listed branch (1.00 families per team,
+   0 bits of choice entropy), so its diversity term was a constant and the score reduced to average agent success. That made it the
+   strongest individual solver (0.98 / 0.74 / 0.82 forced-branch) and the second-best policy with addition blocked (0.56), by skill
+   alone. Div also sat at one family per team until about step 50 before spreading, so whether this run would have spread with
+   another seed or more steps is open.
+3. **Div is still the only policy that spreads a team across families,** and it is the best with addition blocked (0.91) and with one
+   exit (0.28). Its cost stands: it is the weakest of the trained policies at addition.
+4. **What a "strategy" is decides the outcome.** The same objective family gives opposite OOD results depending on whether diversity is
+   counted over dead ends or over skill families.
+
+One seed each, as above. Figures: `fig_id_vs_ood.png` (bars), `fig_B.png` (curves).
 
 ## Against the spec's implementation order
 

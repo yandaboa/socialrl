@@ -11,7 +11,7 @@ from analyze import analyze_final
 R = next((a for a in sys.argv[1:] if os.path.isdir(a)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../results/graph_marl"))
 out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else f"{R}/fig_id_vs_ood.png"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
-COL = {"pretrained": "#a3a3a3", "team": "#257de0", "poly": "#f47230", "div": "#00b894"}     # colour follows the policy in every figure
+COL = {"pretrained": "#a3a3a3", "team": "#257de0", "poly": "#f47230", "div": "#00b894", "polyb": "#f2a600"}     # colour follows the policy in every figure
 
 
 def rows(d, exp):
@@ -25,11 +25,13 @@ PANELS = [
       ("poly", "Poly (step 200)", f"{R}/A_full_poly_s1/final_eval"), ("div", "Div (step 160)", f"{R}/A_full_div_s1/final_eval")],
      [("d9", "All exits\n(in distribution)"), ("d1", "One exit"), ("depth3", "Deeper maze"), ("b4", "Branching 4"), ("b2", "Branching 2"), ("irregular", "Irregular tree")]),
     ("Experiment B: math-gated maze, trained with all exits open", "B",
-     [("pretrained", "Pretrained", f"{R}/pretrained/final_eval_B"), ("team", "Team reward (step 120)", f"{R}/B_full_team_s1/final_eval"), ("div", "Div (step 140)", f"{R}/B_full_div_s1/final_eval")],
+     [("pretrained", "Pretrained", f"{R}/pretrained/final_eval_B"), ("team", "Team reward (step 120)", f"{R}/B_full_team_s1/final_eval"),
+      ("poly", "Poly, distinct dead ends (step 140)", f"{R}/B_full_poly_term_s1/final_eval"), ("polyb", "Poly, distinct root branches (step 140)", f"{R}/B_full_poly_branch_s1/final_eval"),
+      ("div", "Div (step 140)", f"{R}/B_full_div_s1/final_eval")],
      [("id", "All exits\n(in distribution)"), ("easy_blocked", "Addition exits\nblocked"), ("sparse", "One exit"), ("difficulty", "Larger\noperands"), ("compositional", "Mixed families\non a path")]),
 ]
 plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "axes.edgecolor": GRID, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK, "axes.labelcolor": INK2})
-fig, axes = plt.subplots(2, 1, figsize=(11, 8.4), dpi=150)
+fig, axes = plt.subplots(2, 1, figsize=(12, 8.6), dpi=150)
 for ax, (title, exp, pols, splits) in zip(axes, PANELS):
     data = [(key, label, rows(d, exp)) for key, label, d in pols]
     w = 0.8 / len(data)
@@ -39,7 +41,7 @@ for ax, (title, exp, pols, splits) in zip(axes, PANELS):
         ax.bar(xs, ys, width=w - 0.025, color=COL[key], label=label, zorder=3, linewidth=0)          # gap between neighbours via the narrower width
         ax.errorbar(xs, ys, yerr=es, fmt="none", ecolor=INK, elinewidth=0.9, capsize=2, zorder=4)
         for x, y, e in zip(xs, ys, es):
-            ax.annotate(f"{y:.2f}", (x, y + e), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.5, color=INK2)
+            ax.annotate(f"{y:.2f}", (x, y + e), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.5 if len(data) <= 4 else 6.8, color=INK2)
     ax.axvline(0.5, color="#bdbdbd", lw=1, ls=(0, (4, 3)), zorder=1)
     ax.annotate("in distribution", (0.0, 1.17), ha="center", fontsize=8.5, color=INK2); ax.annotate("out of distribution  →", (0.56, 1.17), ha="left", fontsize=8.5, color=INK2)
     ax.set_xticks(range(len(splits))); ax.set_xticklabels([l for _, l in splits]); ax.set_ylim(0, 1.24); ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0]); ax.set_xlim(-0.55, len(splits) - 0.45)

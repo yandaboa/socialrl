@@ -12,9 +12,17 @@ while true; do
   sleep 600
 done
 echo "$(date) all runs done: final pull"; bash $here/pull_runs.sh full; bash $here/pull_models.sh "$@"
-timeout 300 ssh $H "cd /workspace/ckpt && find $* \( -name ckpt -o -name hf \) -prune -o -type f ! -name '*.parquet' -print0 | xargs -0 md5sum | sort -k2" > /tmp/fk_pod.$$
-( cd $D && find "$@" -type f -print0 | xargs -0 md5sum | sort -k2 ) > /tmp/fk_loc.$$
-missing=$(join -v1 -1 2 -2 2 /tmp/fk_pod.$$ /tmp/fk_loc.$$ | wc -l); differ=$(join -1 2 -2 2 /tmp/fk_pod.$$ /tmp/fk_loc.$$ | awk '$2 != $3' | wc -l)
+timeout 300 ssh $H "cd /workspace/ckpt && find $* \( -name ckpt -o -name hf \) -prune -o -type f ! -name '*.parquet' -print0 | xargs -0 md5sum" > /tmp/fk_pod.$$
+( cd $D && find "$@" -type f -print0 | xargs -0 md5sum ) > /tmp/fk_loc.$$
+# Compare by file name in Python: `join` on the two lists broke on Nov 30 2026 (the pod and this PC sort differently), reported
+# files as missing that were not, and left the pod running idle for 2.5 hours.
+read missing differ <<< "$(python3 - /tmp/fk_pod.$$ /tmp/fk_loc.$$ <<'PY'
+import sys
+rd = lambda p: {l.split(None, 1)[1].strip(): l.split()[0] for l in open(p) if len(l.split()) >= 2}
+P, L = rd(sys.argv[1]), rd(sys.argv[2])
+print(sum(k not in L for k in P), sum(k in L and P[k] != L[k] for k in P))
+PY
+)"
 echo "$(date) verify: $(wc -l < /tmp/fk_pod.$$) pod files, $missing missing locally, $differ different"
 if [ -s /tmp/fk_pod.$$ ] && [ "$missing" = 0 ] && [ "$differ" = 0 ]; then
   term && echo "$(date) TERMINATED $ID" || echo "$(date) TERMINATE FAILED: $(tail -2 /tmp/fk_out.$$ | grep -vi key)"
