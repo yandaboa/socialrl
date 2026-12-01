@@ -444,13 +444,41 @@ def t_model_runner_idle_and_interrupt():
     assert rec["agents"][names[0]]["interrupts"] == 1 and rec["private"][names[0]][2]["closed_by"] == "harness"
 
 
+def t_dense_finish_all():
+    """Trees with several exits; RL rollouts where every explorer finishes; team scores with the token cost."""
+    from rl_objectives import group_advantages, team_score, team_stats
+    import json as _j
+    man = _j.loads(open(__file__.replace("test_explore.py", "data/manifests/d2_eval.jsonl")).readline()) if __import__("os").path.exists(__file__.replace("test_explore.py", "data/manifests/d2_eval.jsonl")) else None
+    t1 = te.Tree(te.tree_seed(2, "eval", 0))
+    assert man is None or (man["map_hash"] == t1.map_hash and man["exit"] == t1.exit)           # one-exit trees are unchanged by the extension
+    ta, t3 = te.Tree(te.tree_seed(2, "train", 5), exits="all"), te.Tree(te.tree_seed(2, "train", 5), exits=3)
+    assert ta.exits == frozenset(ta.leaves) and len(t3.exits) == 3 and t3.exits < ta.exits and ta.doors == t3.doors == te.Tree(te.tree_seed(2, "train", 5)).doors
+    assert te.tree_from_spec({"seed": te.tree_seed(2, "train", 5), "d": 2, "exits": "all"}).map_hash == ta.map_hash
+    scores = []
+    for i in range(3):
+        fake = _ExpertModel(TOK, f"dn/{i}", 4, True)
+        rec = asyncio.run(run_model(TOK, fake.gen, ta, f"dn/{i}", keep_ids=True, finish_all=True, allowance=2500, resp_cap=8192))
+        assert len(rec["exited"]) == 4 and rec["termination"] == "success" and all(a["state"] == "exited" and a["moves"] == 20 for a in rec["agents"].values())
+        ts = team_stats(rec, ta, 2500)
+        assert ts["team_success"] == 1.0 and ts["mean_success"] == 1.0 and 0.5 <= ts["coverage"] <= 1.0 and ts["coverage"] == len(set(rec["exited"].values())) / 4 and 0 < ts["token_frac"] < 0.6
+        assert abs(team_score(ts, "team") - (1 - 0.25 * ts["token_frac"])) < 1e-9 and team_score(ts, "div") <= team_score(ts, "team") + 1e-9 and team_score(ts, "poly") <= team_score(ts, "team") + 1e-9
+        for n in rec["names"]:
+            assert len(rec["ids"][n]) == len(rec["mask"][n]) == len(rec["lps"][n]) and rec["prompt_len"][n] < 1400
+        scores.append(team_score(ts, "div"))
+    adv = group_advantages(scores)
+    assert abs(adv.mean()) < 1e-9
+    # same policy, episode stopped at the first exit (evaluation mode)
+    rec = asyncio.run(run_model(TOK, _ExpertModel(TOK, "dn/0", 4, True).gen, ta, "dn/0"))
+    assert rec["success"] and len(rec["exited"]) >= 1 and rec["exits"] == 9
+
+
 def main():
     global TOK
     if "--tokenizer" in sys.argv:
         from transformers import AutoTokenizer
         TOK = AutoTokenizer.from_pretrained(sys.argv[sys.argv.index("--tokenizer") + 1])
     tests = [t_geometry, t_ordering_and_independence, t_moves, t_mailbox, t_expert_is_blind, t_scripted_episodes, t_only_read_information_changes_behaviour, t_idle_wake_and_quiescence]
-    tok_tests = [t_template_equivalence, t_label_alignment, t_packing, t_model_runner, t_model_runner_idle_and_interrupt]
+    tok_tests = [t_template_equivalence, t_label_alignment, t_packing, t_model_runner, t_model_runner_idle_and_interrupt, t_dense_finish_all]
     bad = 0
     for t in tests + (tok_tests if TOK else []):
         try:

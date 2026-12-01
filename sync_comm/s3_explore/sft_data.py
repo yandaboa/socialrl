@@ -24,7 +24,7 @@ def load_histories(path, tok, limit=None):
         for line in f:
             r = json.loads(line)
             for n in r["names"]:
-                ids, mask = render_events(tok, r["private"][n], r["comm"])
+                ids, mask = render_events(tok, r["private"][n], r["comm"], r.get("math", False))
                 c = r["counts"][n]
                 assert len(ids) == c["history_tokens"] and sum(mask) == c["label_tokens"], f"{r['episode_id']} {n}: token counts differ from generation (tokenizer or renderer changed)"
                 out.append({"episode_id": r["episode_id"], "name": n, "ids": ids, "mask": mask, "n": len(ids), "n_sup": sum(mask)})

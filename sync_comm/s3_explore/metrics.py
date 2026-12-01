@@ -48,6 +48,12 @@ def episode_metrics(rec, tree=None, allowance=8192):
     Lv, Lu = sum(len(R[n] & leaves) for n in names), len(set().union(*R.values()) & leaves)
     m["unique_leaves"], m["leaf_overlap"] = Lu, ((Lv - Lu) / Lv if Lv else 0.0)
     m["agents_idle"] = sum(ag[n]["state"] == "idle" for n in names)
+    m["agents_exited"] = len(rec.get("exited", {})); m["distinct_exits"] = len(set(rec.get("exited", {}).values()))
+    m["n_submit"] = sum(e["tool"] == "submit_answer" for e in rec["log"])
+    if tree.family:                                   # setting B: which arithmetic family each explorer chose, got through, and how its answers went
+        m["fam_exited"] = [tree.family_of(rec["exited"][n]) if n in rec.get("exited", {}) else None for n in names]
+        m["fam_solved"] = [f for n in names for f in ag[n].get("solved", [])]; m["fam_wrong"] = [f for n in names for f in ag[n].get("wrong", [])]
+        m["families_exited"] = len({f for f in m["fam_exited"] if f})
     m["agents_out_of_budget"] = sum(ag[n]["state"] in ("finished_budget", "finished_context") for n in names)
     m["progress"] = max(max((tree.depth[r] for r in R[n] if r in tree.path_to(tree.exit)), default=0) for n in names) / tree.shortest
 
@@ -59,6 +65,9 @@ def episode_metrics(rec, tree=None, allowance=8192):
     m["first_doors"] = [first.get(n, -1) for n in names]
     m["first_unique"] = len(set(first.values()))
     m["exit_first_door"] = tree.exit_door_index()[0]
+    if tree.family:
+        m["fam_first"] = [tree.family[start_fwd[d]] if d >= 0 else None for d in m["first_doors"]]
+        m["families_first"] = len({f for f in m["fam_first"] if f})
     m["exit_door_covered"] = float(m["exit_first_door"] in first.values())
 
     # messages
@@ -147,7 +156,7 @@ RATIOS = {"dup_claim_rate": ("dup_claims", "claims"), "claim_followed_rate": ("c
           "avoid_rate": ("avoided", "informed_entries"), "dup_entry_rate": ("dup_entry", "entries"), "false_report_rate": ("false_reports", "reports"),
           "retreat_rate": ("retreat_after_report", "retreat_opportunity"), "invalid_rate": ("invalid_calls", "tool_calls")}
 MEANS = ("success", "tokens_team", "moves_team", "unique_rooms", "room_overlap", "unique_leaves", "leaf_overlap", "first_unique", "exit_door_covered", "messages", "claims",
-         "reports", "n_read_messages", "n_look", "agents_idle", "agents_out_of_budget", "progress", "broadcast_share", "read_share", "template_share", "msg_chars", "read_delay_events")
+         "reports", "n_read_messages", "n_look", "agents_idle", "agents_out_of_budget", "progress", "agents_exited", "distinct_exits", "n_submit", "broadcast_share", "read_share", "template_share", "msg_chars", "read_delay_events")
 
 
 def aggregate(ms, allowance=8192):
@@ -164,6 +173,12 @@ def aggregate(ms, allowance=8192):
     fd = collections.Counter(d for m in ms for d in m["first_doors"] if d >= 0)
     tot = sum(fd.values())
     out["first_door_share"] = [fd[i] / tot if tot else float("nan") for i in range(3)]
+    if ms and "fam_first" in ms[0]:
+        ff = collections.Counter(f for m in ms for f in m["fam_first"] if f); fx = collections.Counter(f for m in ms for f in m["fam_exited"] if f)
+        so = collections.Counter(f for m in ms for f in m["fam_solved"]); wr = collections.Counter(f for m in ms for f in m["fam_wrong"])
+        n_ag = sum(len(m["fam_first"]) for m in ms)
+        out["family"] = {f: {"first_share": ff[f] / max(1, sum(ff.values())), "exited_share": fx[f] / max(1, n_ag), "answers": so[f] + wr[f], "answer_acc": so[f] / (so[f] + wr[f]) if so[f] + wr[f] else float("nan")} for f in ("add", "mul", "mod")}
+        out["families_first"] = sum(m["families_first"] for m in ms) / len(ms); out["families_exited"] = sum(m["families_exited"] for m in ms) / len(ms)
     return out
 
 

@@ -47,12 +47,19 @@ NAME_SOLO = "Your name is {name}."
 FIRST_USER = "Find the exit of the maze. You are in the start room:\n{obs}"
 
 
-def system_prompt(name, mates, comm, allowance=8192, context=32768):
+# PROPOSED (setting B only; appended to the task rules)
+MATH_RULES = ("Some corridor rooms have a locked door with an arithmetic challenge. Call submit_answer(answer) with the integer result to open it. You have two attempts "
+              "per door; after two wrong answers that door is sealed for you and you must look elsewhere. Each explorer opens doors for itself only. The start room shows "
+              "which kind of arithmetic guards each of its doors.")
+
+
+def system_prompt(name, mates, comm, allowance=8192, context=32768, math=False):
     """mates: this agent's teammates in its own shuffled order."""
     alw = ALLOWANCE.format(allowance=allowance, context=context)
+    task = TASK + (" " + MATH_RULES if math else "")
     if comm:
-        return "\n\n".join([COLLAB, TASK, NAME_TEAM.format(name=name, mates=", ".join(mates)) + " " + alw, NOTIFY_RULES + " " + IDLE_RULES])
-    return "\n\n".join([SOLO, TASK, NAME_SOLO.format(name=name) + " " + alw, IDLE_RULES])
+        return "\n\n".join([COLLAB, task, NAME_TEAM.format(name=name, mates=", ".join(mates)) + " " + alw, NOTIFY_RULES + " " + IDLE_RULES])
+    return "\n\n".join([SOLO, task, NAME_SOLO.format(name=name) + " " + alw, IDLE_RULES])
 
 
 def _fn(name, desc, props=None, req=None):
@@ -70,11 +77,15 @@ T_MOVE = _fn("move", "Walk through a door of your current room into the named ad
 T_LOOK = _fn("look", "Describe your current room again without moving.")
 
 
-def tools_for(comm):
-    return ([T_MESSAGE, T_READ, T_CHECK] if comm else []) + [T_MOVE, T_LOOK]
+T_SUBMIT = _fn("submit_answer", "Answer the arithmetic challenge on the locked door of your current room. Two attempts per door.", {"answer": {"type": "string", "description": "the integer result"}}, ["answer"])
 
 
-TOOL_NAMES = {True: ("message", "read_messages", "check_notifications", "move", "look"), False: ("move", "look")}
+def tools_for(comm, math=False):
+    return ([T_MESSAGE, T_READ, T_CHECK] if comm else []) + [T_MOVE, T_LOOK] + ([T_SUBMIT] if math else [])
+
+
+def tool_names(comm, math=False):
+    return tuple(t["function"]["name"] for t in tools_for(comm, math))
 
 # Message templates of the scripted explorers. The first sentence of each is VERBATIM (Appendix L and K.3); the provenance
 # sentences other than "I followed it and checked every onward door before backtracking." are PROPOSED.

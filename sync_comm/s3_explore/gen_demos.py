@@ -34,15 +34,15 @@ from prompts import PROMPT_VERSION
 MAX_SUP, MAX_HIST = 8193, 32768
 
 
-def counts(tok, events, comm):
-    ids, mask = render_events(tok, events, comm)
-    turns = sum(e["role"] == "assistant" for e in events)
+def counts(tok, events, comm, math=False):
+    ids, mask = render_events(tok, events, comm, math)
+    turns = sum(e["role"] == "assistant" and e.get("supervise") is not False for e in events)
     return {"history_tokens": len(ids), "label_tokens": sum(mask), "content_tokens": sum(mask) - turns, "turns": turns}     # content = labels minus the closing <|im_end|> of each turn
 
 
 def facing(rec, split, eid, cnt):
     """The model-facing record: no tree, exit, positions or environment log."""
-    return {"episode_id": eid, "split": split, "env": rec["env"], "prompt": PROMPT_VERSION, "map_hash": rec["map_hash"], "depth": rec["depth"], "comm": rec["comm"],
+    return {"episode_id": eid, "split": split, "env": rec["env"], "prompt": PROMPT_VERSION, "map_hash": rec["map_hash"], "depth": rec["depth"], "comm": rec["comm"], "math": rec.get("math", False),
             "ep_seed": rec["ep_seed"], "names": rec["names"], "winner": rec["winner"], "termination": rec["termination"], "tie_break": rec["tie_break"],
             "counts": cnt, "private": rec["private"]}
 
@@ -55,6 +55,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tokenizer", required=True); ap.add_argument("--out", default="data"); ap.add_argument("--n-train", type=int, default=512); ap.add_argument("--n-val", type=int, default=16)
     ap.add_argument("--depth", type=int, default=2); ap.add_argument("--tie-break", default="random", choices=["random", "first"]); ap.add_argument("--agents", type=int, default=4)
+    ap.add_argument("--math", action="store_true", help="setting B: locked doors with arithmetic challenges at mixed difficulty"); ap.add_argument("--p-wrong", type=float, default=0.25, help="setting B: chance that a scripted answer is deliberately wrong (that response is not supervised)")
+    ap.add_argument("--skip-solo", action="store_true")
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
     os.makedirs(f"{a.out}/manifests", exist_ok=True); os.makedirs(f"{a.out}/demos", exist_ok=True)
@@ -75,10 +77,11 @@ def main():
         if len(acc["val"]) >= a.n_val:
             break
         split = "train" if len(acc["train"]) < a.n_train else "val"
-        tree = te.Tree(te.tree_seed(a.depth, "train", idx), d=a.depth)
+        tree = te.Tree(te.tree_seed(a.depth, "train", idx), d=a.depth, math={"levels": "mix"} if a.math else None)
         ep_seed, eid = f"demo/d{a.depth}/{idx:04d}", f"social-d{a.depth}-{idx:04d}"
-        rec = run_scripted(tree, ep_seed, n_agents=a.agents, comm=True, tie_break=a.tie_break)
-        cnt = {n: counts(tok, rec["private"][n], True) for n in rec["names"]}
+        pw = a.p_wrong if a.math else 0.0
+        rec = run_scripted(tree, ep_seed, n_agents=a.agents, comm=True, tie_break=a.tie_break, p_wrong=pw)
+        cnt = {n: counts(tok, rec["private"][n], True, a.math) for n in rec["names"]}
         why = None
         if rec["termination"] == "infra_failure":
             why = "infra_failure"
@@ -97,9 +100,9 @@ def main():
         for c in cnt.values():
             for k in ("history_tokens", "label_tokens", "content_tokens", "turns"):
                 tot[f"social_{split}_{k}"] += c[k]
-        for srec in run_scripted_solo(tree, ep_seed, n_agents=a.agents, tie_break=a.tie_break):
+        for srec in ([] if a.skip_solo else run_scripted_solo(tree, ep_seed, n_agents=a.agents, tie_break=a.tie_break, p_wrong=pw)):
             n = srec["names"][0]; sid = f"solo-d{a.depth}-{idx:04d}-{srec['solo_index']}"
-            c = counts(tok, srec["private"][n], False)
+            c = counts(tok, srec["private"][n], False, a.math)
             ok = srec["success"] and c["label_tokens"] <= MAX_SUP and c["history_tokens"] <= MAX_HIST
             if not ok:
                 unmatched.append({"episode_id": sid, "split": split, "success": srec["success"], **c}); continue

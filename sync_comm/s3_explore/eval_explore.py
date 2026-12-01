@@ -30,7 +30,7 @@ from metrics import aggregate, episode_metrics, mean_se
 
 SHOW = ("success", "efficiency", "tokens_team", "moves_team", "invalid_rate", "unique_rooms", "room_overlap", "leaf_overlap", "first_unique", "exit_door_covered", "messages", "claims",
         "reports", "n_read_messages", "read_share", "template_share", "dup_claim_rate", "claim_followed_rate", "informed_entry_share", "avoid_rate", "false_report_rate", "retreat_rate",
-        "agents_idle", "agents_out_of_budget", "progress")
+        "agents_idle", "agents_out_of_budget", "progress", "distinct_exits", "n_submit")
 
 
 def make_gen(cl, model, temperature, sem):
@@ -61,7 +61,7 @@ async def main():
     ap.add_argument("--depth", type=int, default=3); ap.add_argument("--split", default="eval", choices=["train", "dev", "eval"]); ap.add_argument("--trees", type=int, default=32)
     ap.add_argument("--seeds", default="4101,4102,4103,4104,4105,4106"); ap.add_argument("--agents", type=int, default=4); ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--allowance", type=int, default=ALLOWANCE); ap.add_argument("--context", type=int, default=CONTEXT); ap.add_argument("--chunk", type=int, default=CHUNK)
-    ap.add_argument("--episodes-in-flight", type=int, default=24, help="per server"); ap.add_argument("--out", required=True); ap.add_argument("--label", default="")
+    ap.add_argument("--exits", default="1", help="exit dead ends per tree: 1 (default), an integer, or all"); ap.add_argument("--math", default="", help="setting B: JSON for Tree(math=...)"); ap.add_argument("--finish-all", action="store_true", help="do not stop at the first exit: every explorer runs until it exits or is out of allowance"); ap.add_argument("--episodes-in-flight", type=int, default=24, help="per server"); ap.add_argument("--out", required=True); ap.add_argument("--label", default="")
     a = ap.parse_args()
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
     os.makedirs(a.out, exist_ok=True)
@@ -72,7 +72,7 @@ async def main():
         model = (await cl.get("/models")).json()["data"][0]["id"]
         gens.append(make_gen(cl, model, a.temperature, asyncio.Semaphore(a.episodes_in_flight * a.agents)))
     slots = [asyncio.Semaphore(a.episodes_in_flight) for _ in urls]
-    trees = te.pool(a.depth, a.split, a.trees)
+    trees = te.pool(a.depth, a.split, a.trees, exits=a.exits if a.exits == "all" else int(a.exits), math=json.loads(a.math) if a.math else None)
     seeds = [int(s) for s in a.seeds.split(",")]
     comm, drop = a.cond != "nocomm", a.cond == "drop"
     fe, fm = open(os.path.join(a.out, "episodes.jsonl"), "w"), open(os.path.join(a.out, "metrics.jsonl"), "w")
@@ -83,7 +83,7 @@ async def main():
         async with slots[s]:
             for attempt in range(3):
                 rec = await run_model(tok, gens[s], trees[ti], f"eval/{seed}/{a.split}/d{a.depth}/{ti:04d}" + (f"/retry{attempt}" if attempt else ""), n_agents=a.agents, comm=comm, drop=drop,
-                                      allowance=a.allowance, context=a.context, chunk=a.chunk)
+                                      allowance=a.allowance, context=a.context, chunk=a.chunk, finish_all=a.finish_all)
                 if rec["termination"] != "infra_failure":
                     break
                 infra.append({"seed": seed, "tree": ti, "attempt": attempt, "error": rec["error"]})
@@ -99,12 +99,18 @@ async def main():
 
     await asyncio.gather(*(one(j, seed, ti) for j, (seed, ti) in enumerate((s, t) for s in seeds for t in range(len(trees)))))
     aggs = {s: aggregate(per_seed[s], a.allowance) for s in seeds if per_seed[s]}
-    summary = {"label": a.label, "cond": a.cond, "depth": a.depth, "split": a.split, "agents": a.agents, "seeds": seeds, "trees": len(trees), "temperature": a.temperature, "allowance": a.allowance,
+    summary = {"label": a.label, "cond": a.cond, "depth": a.depth, "split": a.split, "agents": a.agents, "seeds": seeds, "trees": len(trees), "temperature": a.temperature, "allowance": a.allowance, "exits": a.exits,
                "episodes": sum(len(v) for v in per_seed.values()), "infra_failures": infra, "wall_s": round(time.time() - t0), "metrics": {}}
     for k in SHOW:
         mu, se = mean_se([aggs[s][k] for s in aggs])
         summary["metrics"][k] = {"mean": mu, "se": se, "by_seed": [aggs[s][k] for s in aggs]}
     summary["first_door_share"] = [sum(aggs[s]["first_door_share"][i] for s in aggs) / len(aggs) for i in range(3)] if aggs else None
+    allm = [m for s in seeds for m in per_seed[s]]
+    pooled = aggregate(allm, a.allowance) if allm else {}
+    summary["agents_exited"] = pooled.get("agents_exited"); summary["math"] = a.math; summary["finish_all"] = a.finish_all
+    if "family" in pooled:
+        summary["family"], summary["families_first"], summary["families_exited"] = pooled["family"], pooled["families_first"], pooled["families_exited"]
+        print("  families: " + "; ".join(f"{f}: first {v['first_share']:.2f}, exited {v['exited_share']:.2f}, answers right {v['answer_acc']:.2f} (n={v['answers']})" for f, v in pooled["family"].items()) + f"; explorers exited per team {pooled['agents_exited']:.2f}")
     json.dump(summary, open(os.path.join(a.out, "summary.json"), "w"), indent=1)
     print(f"{a.label or a.cond}: depth {a.depth}, {a.split}, N={a.agents}, {summary['episodes']} episodes ({len(infra)} infrastructure failures), {summary['wall_s']} s")
     for k in SHOW:

@@ -33,8 +33,11 @@ def _join(xs):
 
 
 class Expert:
-    def __init__(self, name, seed, comm=True, tie_break="random"):
+    def __init__(self, name, seed, comm=True, tie_break="random", p_wrong=0.0):
         self.name, self.comm, self.tie, self.rng = name, comm, tie_break, random.Random(f"{seed}|explorer")
+        # setting B: p_wrong = chance that an answer to a locked door is deliberately wrong (the runner marks that response as not to be
+        # imitated); blocked = branches closed to this explorer by a sealed door (private knowledge, never reported as exhausted)
+        self.p_wrong, self.rng_math, self.blocked, self.unsupervised, self.fresh_block = p_wrong, random.Random(f"{seed}|answers"), set(), False, None
         self.path, self.doors, self.claims, self.exh = [], {}, {}, {}
         self.my_claim, self.switched, self.reported, self.fresh = {}, set(), set(), {}
         self.unread, self.obs = False, None
@@ -94,11 +97,35 @@ class Expert:
         return ("message", {"to": "all", "text": text})
 
     # ---- output: (reasoning line, tool call or None) ----
+    @staticmethod
+    def solve(q):
+        """The integer answer to a challenge as it is written on the door (the explorer reads it in its observation)."""
+        m = re.fullmatch(r"(\d+) ([+*-]) (\d+)", q)
+        if m:
+            a, b = int(m.group(1)), int(m.group(3))
+            return a + b if m.group(2) == "+" else (a - b if m.group(2) == "-" else a * b)
+        m = re.fullmatch(r"(\d+)\^2 mod (\d+)", q)
+        return (int(m.group(1)) ** 2) % int(m.group(2))
+
     def act(self):
+        self.unsupervised = False
         if self.unread and self.comm:
             return "Unread messages; read them before going on.", ("read_messages", {})
         here, top = self.path[-1], len(self.path) - 1
         fwd = self._fwd(top)
+        # 0. setting B: a locked door in this room, or one sealed after two wrong answers
+        if self.obs.get("locked"):
+            q = self.obs["locked"]["challenge"]; ans = self.solve(q)
+            if self.rng_math.random() < self.p_wrong:
+                self.unsupervised = True
+                ans += self.rng_math.choice([-10, -2, -1, 1, 2, 10])
+            lead = "Locked door: " if self.obs["locked"]["attempts_left"] >= 2 else "Wrong answer; recompute: "
+            return f"{lead}{q} = {ans}.", ("submit_answer", {"answer": str(ans)})
+        if self.obs.get("sealed"):
+            j = self._fork_above(top)
+            br = (self.path[j], self.path[j + 1])
+            if br not in self.blocked:
+                self.blocked.add(br); self.fresh_block = br
         # 1. a dead end without the exit: the branch from the nearest fork is exhausted by my own inspection
         if not fwd and top > 0 and not self.obs.get("exit"):
             j = self._fork_above(top)
@@ -110,6 +137,11 @@ class Expert:
         # 2. inside a branch known to be exhausted: back out toward its entry, one move per response
         for i in range(top):
             br = (self.path[i], self.path[i + 1])
+            if br in self.blocked and br not in self.exh:
+                if self.fresh_block == br:
+                    self.fresh_block = None
+                    return f"The door is sealed for me; this branch is closed to me. Backtrack toward {br[0]}.", self._move(self.path[-2])
+                return f"Backtrack toward {br[0]}.", self._move(self.path[-2])
             if br in self.exh:
                 who = self.fresh.pop(br, None)
                 if who:      # reasoning line from Appendix L
@@ -119,12 +151,16 @@ class Expert:
         if len(fwd) == 1:
             return "One onward door.", self._move(fwd[0])
         # 4. a fork
-        opn = [x for x in fwd if (here, x) not in self.exh]
+        opn = [x for x in fwd if (here, x) not in self.exh and (here, x) not in self.blocked]
         if not opn:
+            shut = any((here, x) in self.blocked and (here, x) not in self.exh for x in fwd)
             if top == 0:
-                return "Every branch from the start is exhausted. Nothing is left to check.", None
+                return ("No branch is left that I can open. Nothing more I can check." if shut else "Every branch from the start is exhausted. Nothing is left to check."), None
             j = self._fork_above(top)
             br = (self.path[j], self.path[j + 1])
+            if shut:                                   # not exhausted, only closed to me: no report
+                self.blocked.add(br)
+                return f"No door left at {here} that I can open. Backtrack toward {br[0]}.", self._move(self.path[-2])
             subs = [self.exh[(here, x)] for x in fwd]
             own, by = any(s["own"] for s in subs), [w for s in subs for w in s["by"]]
             by = list(dict.fromkeys(by))
