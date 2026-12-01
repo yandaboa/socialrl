@@ -1,0 +1,18 @@
+SFT_DONE social 05:01
+SFT_DONE solo 05:01
+serving /workspace/s3x/base on GPU 0 port 8300
+serving /workspace/s3x/runs/social/update_50 on GPU 1 port 8301
+EVAL_DONE /workspace/s3x/eval/social_sft_comm_d2 05:13
+EVAL_DONE /workspace/s3x/eval/base_comm_d2 05:25
+EVAL_DONE /workspace/s3x/eval/base_comm_d3 05:46
+skip /workspace/s3x/eval/base_nocomm_d2
+skip /workspace/s3x/eval/base_nocomm_d3
+serving /workspace/s3x/runs/solo/update_50 on GPU 0 port 8300
+EVAL_DONE /workspace/s3x/eval/solo_sft_nocomm_d2 05:54
+EVAL_DONE /workspace/s3x/eval/social_sft_comm_d3 06:06
+EVAL_DONE /workspace/s3x/eval/social_sft_nocomm_d2 06:20
+EVAL_DONE /workspace/s3x/eval/solo_sft_nocomm_d3 06:31
+EVAL_DONE /workspace/s3x/eval/social_sft_nocomm_d3 07:06
+EVAL_DONE /workspace/s3x/eval/social_sft_drop_d2 07:17
+EVAL_DONE /workspace/s3x/eval/social_sft_drop_d3 07:58
+ALL_DONE

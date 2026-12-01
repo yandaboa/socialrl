@@ -1,0 +1,8 @@
+serving /workspace/s3x/runs/social_first/update_50 on GPU 0 port 8300
+EVAL_DONE /workspace/s3x/eval/social_first_sft_comm_d2 07:02
+EVAL_DONE /workspace/s3x/eval/social_first_sft_nocomm_d2 07:36
+serving /workspace/s3x/runs/social/update_10 on GPU 0 port 8300
+EVAL_DONE /workspace/s3x/eval/social_u10_dev_comm_d2 08:00
+serving /workspace/s3x/runs/social/update_25 on GPU 0 port 8300
+EVAL_DONE /workspace/s3x/eval/social_u25_dev_comm_d2 08:11
+EXTRAS_DONE
