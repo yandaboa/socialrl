@@ -14,7 +14,7 @@ def load(res):
     for key, _ in ROWS:
         for d in (2, 3):
             p = os.path.join(res, "eval", f"{key}_d{d}", "summary.json")
-            if os.path.exists(p):
+            if os.path.exists(p) and "metrics" in json.load(open(p)):
                 out[(key, d)] = json.load(open(p))
     return out
 
@@ -89,12 +89,56 @@ def main():
                 pc = lambda k: val(s, k, "{:.0f}", 100)
                 L.append(f"| {lab} | {val(s, 'messages', '{:.1f}')} | {val(s, 'claims', '{:.1f}')} | {val(s, 'reports', '{:.1f}')} | {pc('template_share')} | {pc('read_share')} | {pc('dup_claim_rate')} | {pc('claim_followed_rate')} | "
                          f"{pc('informed_entry_share')} | {pc('avoid_rate')} | {pc('false_report_rate')} | {pc('retreat_rate')} | {' / '.join(f'{100 * x:.0f}' for x in s['first_door_share'])} |")
+        pos = {}
+        for key, lab in ROWS:
+            mp = os.path.join(a.res, "eval", f"{key}_d{d}", "metrics.jsonl")
+            if (key, d) in S and os.path.exists(mp):
+                ms = [json.loads(l) for l in open(mp)]
+                ms = [m for m in ms if m["termination"] != "infra_failure"]
+                pos[lab] = [(sum(m["success"] for m in ms if m["exit_first_door"] == i), sum(m["exit_first_door"] == i for m in ms)) for i in range(3)]
+        if pos:
+            L += ["", "Team success (%) by which listed door at the first fork leads to the exit (number of attempts in brackets):", "", "| Policy and condition | 1st listed door | 2nd | 3rd |", "|---|---|---|---|"]
+            L += [f"| {lab} | " + " | ".join(f"{100 * x / n:.0f} ({n})" if n else "n/a" for x, n in v) + " |" for lab, v in pos.items()]
         cmp = [("social_sft_comm", "social_sft_nocomm", "Team SFT: messaging on vs removed"), ("social_sft_comm", "social_sft_drop", "Team SFT: messaging on vs deliveries dropped"),
                ("social_sft_comm", "solo_sft_nocomm", "Team SFT with messaging vs solo SFT best of 4"), ("social_sft_comm", "base_comm", "Team SFT vs base model, messaging on")]
         rows = [(lab, paired(S[(x, d)], S[(y, d)])) for x, y, lab in cmp if (x, d) in S and (y, d) in S]
         if rows:
             L += ["", "Paired differences in team success over the six seed means (uncorrected two-sided t test):", "", "| Comparison | Difference (points) | d_z | p |", "|---|---|---|---|"]
             L += [f"| {lab} | {100 * mu:+.1f} | {dz:.2f} | {p:.3f} |" for lab, (mu, dz, p) in rows]
+    # ---- additions: first-listed tie-break, intermediate checkpoints, what goes with failure
+    def one(name):
+        p = os.path.join(a.res, "eval", name, "summary.json")
+        return json.load(open(p)) if os.path.exists(p) and "metrics" in json.load(open(p)) else None
+    extra = [("social_sft_comm_d2", "Random tie-break (main run), messaging on, depth 2"), ("social_first_sft_comm_d2", "First-listed tie-break, messaging on, depth 2"),
+             ("social_sft_nocomm_d2", "Random tie-break (main run), messaging removed, depth 2"), ("social_first_sft_nocomm_d2", "First-listed tie-break, messaging removed, depth 2"),
+             ("social_sft_comm_d3", "Random tie-break (main run), messaging on, depth 3"), ("social_first_sft_comm_d3", "First-listed tie-break, messaging on, depth 3")]
+    if one("social_first_sft_comm_d2"):
+        L += ["", "## Tie-break in the demonstrations: random (used) vs first listed door (the spec's proposal)", "",
+              "| Team SFT policy and condition | Attempts | Team success (%) | Tokens per team | Moves per team | Distinct first doors | Exit's first door entered (%) | Duplicate claims (%) | Room overlap | First door: 1st / 2nd / 3rd listed |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for name, lab in extra:
+            s = one(name)
+            if s:
+                L.append(f"| {lab} | {s['episodes']} ({len(s['seeds'])} seeds) | {pm(s, 'success', True)} | {val(s, 'tokens_team', '{:,.0f}')} | {val(s, 'moves_team', '{:.0f}')} | {val(s, 'first_unique')} | {val(s, 'exit_door_covered', '{:.0f}', 100)} | "
+                         f"{val(s, 'dup_claim_rate', '{:.0f}', 100)} | {val(s, 'room_overlap', '{:.3f}')} | {' / '.join(f'{100 * x:.0f}' for x in s['first_door_share'])} |")
+    ck = [(u, one(f"social_u{u}_dev_comm_d2")) for u in (10, 25, 50)]
+    if any(s for _, s in ck):
+        L += ["", "## Team-SFT checkpoints on the depth-2 development trees (messaging on)", "",
+              "| SFT updates | Team success (%) | Tokens per team | Invalid tool calls (%) | Messages per team | In the two templates (%) | Delivered copies read (%) | Duplicate claims (%) | Claimer enters its branch (%) | False reports (%) |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for u, s in ck:
+            if s:
+                pc = lambda k: val(s, k, "{:.0f}", 100)
+                L.append(f"| {u} | {pm(s, 'success', True)} | {val(s, 'tokens_team', '{:,.0f}')} | {val(s, 'invalid_rate', '{:.1f}', 100)} | {val(s, 'messages', '{:.1f}')} | {pc('template_share')} | {pc('read_share')} | {pc('dup_claim_rate')} | {pc('claim_followed_rate')} | {pc('false_report_rate')} |")
+    fp = os.path.join(a.res, "eval", "social_sft_comm_d3", "metrics.jsonl")
+    if os.path.exists(fp):
+        ms = [json.loads(l) for l in open(fp)]
+        ms = [m for m in ms if m["termination"] != "infra_failure"]
+        sr = lambda xs: f"{100 * sum(m['success'] for m in xs) / len(xs):.0f}% of {len(xs)}" if xs else "n/a"
+        fail = [m for m in ms if not m["success"]]
+        L += ["", "## Team SFT at depth 3: what goes with failure", "",
+              f"- Teams in which some explorer sent a false exhaustion report: success {sr([m for m in ms if m['false_reports'] > 0])}; teams with none: {sr([m for m in ms if m['false_reports'] == 0])}.",
+              f"- Teams that entered the exit's door at the first fork: success {sr([m for m in ms if m['exit_door_covered']])}; teams that did not: {sr([m for m in ms if not m['exit_door_covered']])}.",
+              f"- Failed teams ({len(fail)}): {sum(m['agents_out_of_budget'] for m in fail) / max(1, len(fail)):.1f} of 4 explorers out of tokens on average; furthest explorer reached {100 * sum(m['progress'] for m in fail) / max(1, len(fail)):.0f}% of the way to the exit; "
+              f"{100 * sum(m['false_reports'] > 0 for m in fail) / max(1, len(fail)):.0f}% had a false report."]
     open(os.path.join(a.res, "tables.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L))
 

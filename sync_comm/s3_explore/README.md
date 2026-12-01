@@ -21,9 +21,9 @@ calls `read_messages`. The first explorer to walk into the exit ends the episode
 | `audit.py` | Dataset audit: counts, behaviour of the scripted teams, label check over every history, one marked sender/recipient pair. |
 | `sft_data.py`, `sft_train.py` | Label masks, packing, and the trainer. |
 | `eval_explore.py`, `metrics.py` | Held-out evaluation against a vLLM server, and the success / token / coordination metrics. |
-| `report.py` | Builds `RESULTS.md` and the figures from pulled results. |
+| `report.py`, `traces.py` | Tables and figures from pulled results; representative traces (an explorer reading a claim and going elsewhere, or reading a report and backing out). |
 | `test_explore.py` | The spec's pre-training checks (13 tests; `python test_explore.py --tokenizer DIR`). |
-| `ops/` | Pod: `pod_setup.sh`, `pipeline.sh` (both SFT runs, then all evaluations), `serve.sh`, `eval_queue.sh`. Local: `pull.sh`, `pull_models.sh`, `verify.py`, `finish.sh` (pull, verify, then terminate). |
+| `ops/` | Pod: `pod_setup.sh`, `pipeline.sh` (both SFT runs, then the evaluations the spec lists), `extras.sh` (first-listed tie-break variant, intermediate checkpoints), `serve.sh`, `eval_queue.sh`. Local: `pull.sh`, `pull_models.sh`, `verify.py`, `finish.sh` (pull, verify, then terminate). |
 
 ## What is reported and what is proposed
 
@@ -91,3 +91,12 @@ setsid nohup bash ops/pipeline.sh > /workspace/s3x/pipeline.log 2>&1 &
 H=mi355x-s3x ID=<pod id> bash ops/finish.sh             # pull, verify, terminate
 python report.py
 ```
+
+## Cost of evaluation
+
+SFT is cheap: 50 updates take about 10 minutes on one MI355X (38-44 GB). Evaluation is the expensive part. Every generated token
+attends over the explorer's whole history, so decoding speed falls as histories grow: about 2,300 tokens/s per GPU at depth 2
+(histories of about 5k tokens) and 800-1,300 tokens/s at depth 3 (10-30k tokens), with 96 explorers in flight. One depth-3
+condition (192 team attempts) takes 35-55 minutes on one GPU; a depth-2 condition takes 7-11 minutes (the base model takes about
+20 minutes at either depth). The paper served this task with FP8 weights and an FP8 key-value cache on six GPUs; this code
+serves BF16.

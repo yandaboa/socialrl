@@ -7,7 +7,7 @@ D=/home/yandabao/socialrl/sync_comm/results/s3_explore; M=/home/yandabao/socialr
 term() { ( set -a; . /home/yandabao/socialrl/polyepo/.env; set +a; $ORL vms terminate $ID --yes > /tmp/s3x_term.$$ 2>&1 ) || $ORL vms terminate $ID --yes > /tmp/s3x_term.$$ 2>&1; }
 while true; do
   bash $here/pull.sh
-  timeout 40 ssh -o ConnectTimeout=20 $H "test -f /workspace/s3x/ALL_DONE" && break
+  timeout 40 ssh -o ConnectTimeout=20 $H "test -f /workspace/s3x/${SENT:-ALL_DONE}" && break
   sleep 600
 done
 echo "$(date) pipeline done: final pull"; bash $here/pull.sh; bash $here/pull_models.sh
