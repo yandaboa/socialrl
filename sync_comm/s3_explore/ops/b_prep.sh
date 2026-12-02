@@ -8,6 +8,7 @@ python3 gen_demos.py --tokenizer $W/models/base --out $W/dataB --math --skip-sol
 HIP_VISIBLE_DEVICES=0 python3 sft_train.py --model $W/models/base --train $W/dataB/demos/social_train.jsonl --val $W/dataB/demos/social_val.jsonl --out $W/sft_B --save 50 > $W/sft_B.log 2>&1
 [ -f $W/sft_B/DONE ] || { echo SFT_FAILED; exit 1; }
 ln -sfn $W/sft_B/update_50 $W/models/sft_B; echo "SFT_DONE $(date -u +%H:%M)"
+[ "$SKIP_CAL" = 1 ] && exit 0      # the difficulty levels are already chosen (tree_env.LEVELS / b2_launch.sh)
 python3 - <<'PY'
 import json
 m = {}

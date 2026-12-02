@@ -9,7 +9,13 @@ what counts as doing well:
   div    ((1 - lam) * max_i R_i + lam * C) * discount            C = distinct strategies completed successfully / min(N, S)
 
 R_i = 1 if explorer i reached an exit. A strategy is the exit reached (setting A) or the arithmetic family of the branch
-the explorer got through (setting B). Advantage of every generated token of every member of team k:
+the explorer got through (setting B).
+
+D and C are different counts (location stood in, success not needed, vs strategy completed with an exit). `diversity` makes both
+objectives use ONE count, so that poly and div differ only in how the count is combined with success:
+  legacy       poly uses D, div uses C (the Dec 1 runs)
+  leaves       both use D
+  strategies   both use C (with strategy="family" in setting B: distinct families completed with an exit / 3) Advantage of every generated token of every member of team k:
 (score_k - mean) / (std + eps) over the K teams of the group."""
 import numpy as np
 
@@ -29,14 +35,18 @@ def team_stats(rec, tree, allowance, strategy="terminal"):
             "tokens": tokens, "token_frac": min(1.0, tokens / (N * allowance))}
 
 
-def team_score(ts, objective, lam=0.5, cost=0.25):
+def team_score(ts, objective, lam=0.5, cost=0.25, diversity="legacy"):
+    if diversity not in ("legacy", "leaves", "strategies"):
+        raise ValueError(diversity)
     disc = 1.0 - cost * ts["token_frac"]
+    d_poly = ts["coverage"] if diversity == "strategies" else ts["term_cov"]
+    d_div = ts["term_cov"] if diversity == "leaves" else ts["coverage"]
     if objective == "team":
         return ts["team_success"] * disc
     if objective == "poly":
-        return ts["mean_success"] * ts["term_cov"] * disc
+        return ts["mean_success"] * d_poly * disc
     if objective == "div":
-        return ((1 - lam) * ts["team_success"] + lam * ts["coverage"]) * disc
+        return ((1 - lam) * ts["team_success"] + lam * d_div) * disc
     raise ValueError(objective)
 
 

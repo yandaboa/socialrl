@@ -2,7 +2,7 @@
 # RL on the s3 exploration task from an SFT checkpoint, on verl 0.9.1: FSDP actor + vLLM rollout colocated on NGPU GPUs, sync trainer.
 # One training step = PROMPTS trees x TEAMS_PER teams x TEAM_N explorers (default 16 x 8 x 4 = 512 histories), MINI trees per gradient step.
 #   MODEL_PATH  the SFT checkpoint (HF directory)      EXITS      training exit density: all | 6 | 3 | 1 (of 9 dead ends at depth 2)
-#   OBJECTIVE   team | poly | div (all with the s3 token cost, TOKEN_COST=0.25)        LAMBDA 0.5        STRATEGY terminal | family
+#   OBJECTIVE   team | poly | div (all with the s3 token cost, TOKEN_COST=0.25)        LAMBDA 0.5        STRATEGY terminal | family        DIVERSITY legacy | leaves | strategies (one count for both poly and div)
 #   ALLOWANCE   generated tokens per explorer (2500: enough to search one first-level branch of a depth-2 tree)
 #   RESP_CAP    tokens after the first prompt per history (generated + tool outputs)
 #   GPUS (pin to one GPU, e.g. "0", with NGPU=1), LR, STEPS, TEST_FREQ, SAVE_FREQ, N_VAL trees per in-training eval split, DATA_SEED
@@ -15,12 +15,12 @@ NGPU=${NGPU:-1}
 [ -n "${GPUS:-}" ] && { export HIP_VISIBLE_DEVICES=$GPUS; unset RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES CUDA_VISIBLE_DEVICES; }
 PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; N_VAL=${N_VAL:-24}; EXITS=${EXITS:-all}
 export S3X_TEAM_N=$TEAM_N S3X_TEAMS_PER=$TEAMS_PER S3X_OBJECTIVE=${OBJECTIVE:-team} S3X_LAMBDA=${LAMBDA:-0.5} S3X_TOKEN_COST=${TOKEN_COST:-0.25} \
-       S3X_STRATEGY=${STRATEGY:-terminal} S3X_ALLOWANCE=${ALLOWANCE:-2500}
+       S3X_STRATEGY=${STRATEGY:-terminal} S3X_DIVERSITY=${DIVERSITY:-legacy} S3X_ALLOWANCE=${ALLOWANCE:-2500}
 RESP_CAP=${RESP_CAP:-8192}
 MODEL=${MODEL_PATH:?set MODEL_PATH to the SFT checkpoint}
 [ -f $OUT/data/val.parquet ] || (cd $G && python3 rl_prep_data.py $OUT/data --exits $EXITS --n-val $N_VAL --seed0 $(( ${DATA_SEED:-1} * 1000000 )) ${SPEC_EXTRA_FILE:+--extra "$(cat $SPEC_EXTRA_FILE)"}) || exit 1
 NVAL=$(python3 -c "import json;print(json.load(open('$OUT/data/meta.json'))['n_val'])")
-echo "MODEL=$MODEL EXITS=$EXITS OBJECTIVE=$S3X_OBJECTIVE lambda=$S3X_LAMBDA cost=$S3X_TOKEN_COST strategy=$S3X_STRATEGY allowance=$S3X_ALLOWANCE | $PROMPTS trees x $TEAMS_PER teams x $TEAM_N, mini=$MINI, gpus=${GPUS:-all}, lr=${LR:-2e-6}, cap=$RESP_CAP, val rows=$NVAL"
+echo "MODEL=$MODEL EXITS=$EXITS OBJECTIVE=$S3X_OBJECTIVE lambda=$S3X_LAMBDA cost=$S3X_TOKEN_COST strategy=$S3X_STRATEGY diversity=$S3X_DIVERSITY allowance=$S3X_ALLOWANCE | $PROMPTS trees x $TEAMS_PER teams x $TEAM_N, mini=$MINI, gpus=${GPUS:-all}, lr=${LR:-2e-6}, cap=$RESP_CAP, val rows=$NVAL"
 cd $OUT
 python3 -m verl.trainer.main_ppo \
   algorithm.adv_estimator=grpo algorithm.norm_adv_by_std_in_grpo=False algorithm.use_kl_in_reward=False \

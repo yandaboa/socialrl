@@ -7,7 +7,7 @@ explorer finishes) and every call returns one explorer's history with its team's
 adv_estimator=grpo with norm_adv_by_std_in_grpo=False, so the advantages pass through unchanged.
 Evaluation rows: n = TEAM_N, one team per tree, the episode stops at the first exit, reward_score = team success.
 
-Settings (environment, set by run_s3x.sh): S3X_OBJECTIVE team|poly|div, S3X_LAMBDA, S3X_TOKEN_COST, S3X_STRATEGY terminal|family,
+Settings (environment, set by run_s3x.sh): S3X_OBJECTIVE team|poly|div, S3X_LAMBDA, S3X_TOKEN_COST, S3X_STRATEGY terminal|family, S3X_DIVERSITY legacy|leaves|strategies,
 S3X_ALLOWANCE (generated tokens per explorer), S3X_TEAM_N, S3X_TEAMS_PER, S3X_LOG_DIR, S3X_SAMPLES."""
 import asyncio
 import json
@@ -26,7 +26,7 @@ from tree_env import tree_from_spec  # noqa: E402
 
 TEAM_N = int(os.environ.get("S3X_TEAM_N", "4")); TEAMS_PER = int(os.environ.get("S3X_TEAMS_PER", "8"))
 OBJECTIVE = os.environ.get("S3X_OBJECTIVE", "team"); LAM = float(os.environ.get("S3X_LAMBDA", "0.5")); COST = float(os.environ.get("S3X_TOKEN_COST", "0.25"))
-STRATEGY = os.environ.get("S3X_STRATEGY", "terminal"); ALLOWANCE = int(os.environ.get("S3X_ALLOWANCE", "2500"))
+STRATEGY = os.environ.get("S3X_STRATEGY", "terminal"); DIVERSITY = os.environ.get("S3X_DIVERSITY", "legacy"); ALLOWANCE = int(os.environ.get("S3X_ALLOWANCE", "2500"))
 LOG_DIR = os.environ.get("S3X_LOG_DIR", "/workspace/ckpt/s3x/teams"); SAMPLES = int(os.environ.get("S3X_SAMPLES", "2"))
 KEEP = ("success", "tokens_team", "moves_team", "invalid_rate", "unique_rooms", "room_overlap", "unique_leaves", "leaf_overlap", "first_unique", "first_doors", "messages", "claims", "reports",
         "n_read_messages", "read_share", "template_share", "dup_claim_rate_n", "informed_entries", "entries", "avoided", "false_reports", "agents_out_of_budget", "exit_door_covered", "n_submit", "termination")
@@ -75,7 +75,7 @@ class S3xTeamAgentLoop(AgentLoopBase):
         dt = time.time() - t0
         stats = [team_stats(r, tree, ALLOWANCE, STRATEGY) for r in recs]
         if kind == "train":
-            scores = [team_score(s, OBJECTIVE, LAM, COST) for s in stats]
+            scores = [team_score(s, OBJECTIVE, LAM, COST, DIVERSITY) for s in stats]
             adv = group_advantages(scores)
         else:
             scores = [float(r["success"]) for r in recs]; adv = scores
