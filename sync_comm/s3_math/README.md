@@ -180,6 +180,124 @@ Normal MARL stops re-claiming within about 50 steps. `poly_len` first drifts the
 turns: the rise in re-claims and reads is all in steps 100 to 200, together with the rise in the judge's approach count. In both
 arms no agent's final answer first reaches it in a teammate's message (rule-based check, boxed answers only).
 
+## Harder training problems: the difficulty index (Dec 7 2026)
+
+The RL runs above train on all of Polaris. After SFT the team any-correct rate there averages about 0.5 (0.46–0.53 in the first
+20 steps), but as a mix: over the full runs all 8 teams fail in 12–16% of the problems (every reward is zero, so no advantage
+under `team_grpo`) and all 8 succeed in 18–27% (the teams then differ only in length and, for the diversity arm, the approach
+count); only about a quarter have 3 to 5 of the 8 teams succeed. `difficulty_index.py` keeps a per-problem counter so a run can train only on problems where a team succeeds
+about half the time. It is a counter over `data/rl/train.parquet`, not a second dataset:
+
+- **Counter:** correct answers out of 4 independent single agents of the base model (plain prompt, no message board, same
+  allowance), on a random sample of the training problems (`runs/difficulty/run.sh`, about 700 problems/hour on two RTX 4090s;
+  5,080 came from a 4x MI355X pod: 12–16k tokens/s per card with `--attention-backend ROCM_AITER_UNIFIED_ATTN` and 512
+  sequences, 3,929 problems in 24 minutes).
+- **Band:** a problem is selected when 1 or 2 of the 4 are correct (`data/rl/train_difficulty_index.json`: rule, counts, the
+  calibration below).
+- **Use:** `DIFFICULTY=1 ... ops/rl_start.sh` filters the run's own copy of `train.parquet` to the band
+  (`DIFFICULTY_LO` / `DIFFICULTY_HI` override it).
+
+Is team success the same as "any of 4 independent agents"? Not quite. Within a problem, teammates are positively correlated:
+regrouping the 32 agents of a training problem at random would give any-correct 0.53 (normal MARL, steps 0–19) and 0.62
+(diversity arm) against 0.46 and 0.53 observed, and the gap is widest for mid-difficulty problems (0.66 observed against 0.80–0.83).
+So the band is calibrated on data instead of the independence formula. On the 300 held-out Polaris problems:
+
+| base single agents correct (of 4) | problems | post-SFT team any-correct | post-SFT agent accuracy |
+|---|---|---|---|
+| 0 | 108 | 0.22 | 0.11 |
+| 1 | 53 | 0.43 | 0.23 |
+| 2 | 43 | 0.67 | 0.41 |
+| 3 | 60 | 0.77 | 0.53 |
+| 4 | 36 | 0.92 | 0.56 |
+
+Direct check on the training set: post-SFT (update 45) teams with the message board, 2 teams on each of 200 in-band problems,
+succeed in 0.573 of teams (se 0.028): 0.495 where the base count is 1 and 0.663 where it is 2. One of the two teams succeeds
+and the other fails in 38% of these problems. Counts (8,840 problems): 3,059 / 1,900 / 1,662 / 1,366 / 853 problems with 0 / 1 / 2 / 3 / 4 correct, so 3,562 (40%) are in
+the band. A 200-step run uses 1,600; the rest is headroom for dynamic sampling (dropping problems where all 8 teams fail or
+all succeed, estimated at about 15% of the band, and rolling out 14 problems per step to keep 8 uses 2,800). Dynamic sampling
+and the harder evaluation set (the 96 held-out Polaris problems of the band; MATH-500 stays saturated at 0.92–0.97 any-correct)
+are in the next section.
+
+## Band + oversampling runs: average success vs the diversity objective (Dec 8 2026)
+
+Two runs from SFT update 45, seed 1, each on its own 4x MI355X pod for 6 h 10 min (2:43–8:52 AM PST, stopped by the clock, not
+at a step count):
+
+| run | team score | steps reached | s/step |
+|---|---|---|---|
+| `s3m_acc_os_s1` (average success, the MARL baseline) | `acc_len` = average success rate of the 4 agents × length discount, no judge | 135 | 149 |
+| `s3m_poly_os_s1` (diversity) | `poly_len` = average success rate × distinct approaches among the correct solutions / 4 × length discount | 120 | 163 |
+
+What is new against the runs above:
+
+- **Band:** `DIFFICULTY=1`, training problems with base count 1–2 of 4 (previous section).
+- **Dynamic sampling by oversampling** (`OVERSAMPLE=14`, `../verl_s3/oversample_sampler.py`, a custom verl replay buffer, no verl
+  patch): each step rolls out 14 problems × 8 teams × 4 agents in one wave, drops the problems where all 8 teams fail or all 8
+  succeed, and trains on 8 of the rest (8 × 8 × 4 = 256 agent trajectories as before; 448 rolled out instead of 256). If fewer
+  than 8 are left, 2 more problems per missing one are rolled out. `teams/oversample.jsonl` has one line per step (kept, dropped
+  low / high, waves).
+- **Evaluation every 10 steps on two sets** (`VAL_BATCH=196`, one team per problem): MATH-500 (100) and the 96 held-out Polaris
+  problems of the band (`difficulty_index.py val`, `data_source = polaris_heldout`).
+- **ROCm:** launch with `PIN=0`; the runtime aborts when `HIP_VISIBLE_DEVICES` and `CUDA_VISIBLE_DEVICES` are both set and differ.
+
+Launch (on the pod, in the verl venv): `RUN=s3m_acc_os_s1 MODEL=/workspace/ckpt/sft_r1/update_45 ARM=acc_len GPUS=0,1,2,3 PIN=0
+SEED=1 STEPS=200 DIFFICULTY=1 OVERSAMPLE=14 VAL_BATCH=196 RAY_CPUS=64 bash ops/rl_start.sh` (`ARM=poly_len` for the other arm).
+Tables: `python3 overnight_report.py` (full output in `../results/s3_math/overnight_dec8_report.md`).
+
+**Held-out Polaris, band (96 problems, one team each).** Each cell is average-success arm / diversity arm. The approach
+count of a team is the number of distinct approaches among its correct solutions (0 to 4) as grouped by the training judge
+(Qwen3-4B, `JUDGE_STRICT=2`); a team with no correct agent counts 0, so the mean over all teams is below 1 whenever many teams
+fail. The conditional columns remove that. For the average-success arm the judge was run afterwards on the saved evaluation
+transcripts (`rl_diversity.py` → `rl_div/acc_os_val.jsonl`); the diversity arm's count is the one logged in training. Step 0 is
+the same checkpoint in both arms, so its difference is evaluation noise.
+
+| step | team any-correct | correct agents per team (of 4) | distinct correct approaches, all teams | same, teams with 1+ correct | teams with 2+ distinct correct approaches | tokens/agent |
+|---|---|---|---|---|---|---|
+| 0 | 0.531 / 0.510 | 1.14 / 1.18 | 0.80 / 0.76 | 1.51 / 1.49 | 0.19 / 0.17 | 3142 / 3051 |
+| 20 | 0.667 / 0.562 | 1.62 / 1.39 | 0.86 / 0.78 | 1.30 / 1.39 | 0.16 / 0.16 | 4010 / 3708 |
+| 40 | 0.740 / 0.542 | 1.72 / 1.31 | 1.04 / 0.71 | 1.41 / 1.31 | 0.19 / 0.15 | 4597 / 3603 |
+| 60 | 0.760 / 0.573 | 2.04 / 1.53 | 0.99 / 0.82 | 1.30 / 1.44 | 0.19 / 0.18 | 4834 / 4627 |
+| 80 | 0.729 / 0.688 | 1.82 / 1.75 | 1.01 / 1.05 | 1.39 / 1.53 | 0.21 / 0.24 | 4892 / 4286 |
+| 100 | 0.740 / 0.771 | 1.88 / 1.90 | 0.95 / 1.05 | 1.28 / 1.36 | 0.18 / 0.21 | 5354 / 4553 |
+| 110 | 0.781 / 0.781 | 2.10 / 1.95 | 1.01 / 0.96 | 1.29 / 1.23 | 0.18 / 0.15 | 4981 / 4825 |
+| 120 | 0.781 / 0.729 | 2.08 / 1.91 | 0.99 / 0.93 | 1.27 / 1.27 | 0.18 / 0.16 | 4865 / 4774 |
+| 130 | 0.823 / – | 2.22 / – | 1.10 / – | 1.34 / – | 0.23 / – | 4956 / – |
+
+Pooled over the evaluations at steps 30–120 and paired by problem, diversity minus average success: any-correct −0.066 ± 0.020
+(0.680 against 0.746), agent accuracy −0.058 ± 0.016, teams with 2+ distinct correct approaches −0.016 ± 0.017 (0.181 against
+0.197), tokens/agent −539 ± 52. The ± is the standard error over the 96 problems; there is one training seed per arm, so
+seed-to-seed variation is not in it.
+
+- Both objectives generalise to held-out problems of the band: team any-correct rises from about 0.52 to 0.73–0.82, correct
+  agents per team from about 1.15 to 1.9–2.2.
+- The diversity arm is slower: it trails by 0.10–0.19 any-correct at steps 40–60 and is level by steps 100–120 (0.760 against
+  0.767 averaged over the three evaluations; agent accuracy 0.479 against 0.505). Its team score is about a third of the
+  baseline's (0.09 against 0.25 on the trained-on teams).
+- The diversity objective does not produce more distinct correct approaches here. About 18% of teams end with two or more
+  distinct correct approaches at step 0 and at step 120, in both arms. Among teams that solve the problem the count falls
+  slightly in both (1.5 → 1.27): more agents are correct, in the same way. In training the diversity arm's all-teams count on
+  the trained-on teams stays at 0.69–0.77.
+- Both arms spend more tokens as they train (held-out: 3,100 → 4,800–5,000 per agent; the share of agents ending inside the
+  allowance falls from 0.75 to about 0.4), so the 25% length discount does not hold length down against the accuracy gain.
+
+**MATH-500 (100 problems)** stays near its ceiling in both arms: any-correct 0.86–0.87 → 0.95–0.98, agent accuracy 0.76 →
+0.90 (average success, step 120) and 0.88 (diversity). Pooled over steps 30–120 the differences are −0.009 ± 0.008 any-correct,
+−0.040 ± 0.010 agent accuracy, −0.001 ± 0.022 teams with 2+ distinct correct approaches (0.403 against 0.404), −484 ± 42
+tokens/agent. At step 120 alone the diversity arm has more such teams (0.42 against 0.34; 0.49 and 0.46 at step 0).
+
+**Oversampling in practice.** All-fail problems are rare in the band (3.0% and 4.4% of the problems rolled out). All-succeed
+problems grow as the policy improves, so the band drifts easy: 17.6% → 49.3% of the rolled-out problems in the average-success
+arm (39.3% overall) and 13.2% → 33.4% in the diversity arm (22.7% overall). From step 40 the average-success arm needs a second
+wave in more than half of the steps (16–18 problems rolled out per step instead of 14), which is most of why its step time is
+149 s instead of the 133 s of the first 20 steps. On the rolled-out training problems its any-correct goes 0.58 → 0.80; on the
+8 kept per step it stays at 0.53–0.64 by construction. A longer run needs either a larger `OVERSAMPLE` or a harder band
+(for example base count 0–1) once the all-succeed share passes about a third.
+
+Checkpoints (HF format, local only): `~/models/s3math_rl/s3m_acc_os_s1_step{60,110,120}` and `s3m_poly_os_s1_step{50,100,110}`;
+logs and transcripts in `~/models/s3math_rl/logs/<run>/`. The later checkpoints on the pods (steps 130 and 120) were not pulled.
+On Hugging Face (`yandabao/s3-diversity-marl`): `math/rl/band_acc_len_step{110,120}` and `math/rl/band_poly_len_step110`; unlike the
+earlier math RL checkpoints these keep the base model's 15 `mtp.*` tensors.
+
 ## Tracked results
 
 `runs/` is not tracked. The small outputs behind the tables above are copied to `../results/s3_math/`:
@@ -190,6 +308,8 @@ arms no agent's final answer first reaches it in a teammate's message (rule-base
 | `runs/<run>/run.env` | the settings each RL run was started with |
 | `rl_div/*_val.jsonl` | the 4B training judge's approach clusters per evaluation team (`rl_diversity.py`) |
 | `rl_div/*_audit.jsonl` | the DeepSeek audit per evaluation team (`rl_diversity_audit.py`) |
+| `runs/s3m_{acc,poly}_os_s1/{val_teams,oversample}.jsonl` | Dec 8 runs: every evaluation team, and what each step rolled out / dropped / kept |
+| `overnight_dec8_report.md` | Dec 8 runs: all tables of `overnight_report.py` |
 | `rl_curves/{train,val}.json` | per-step curves of both arms (`rl_curves.py`), and `index.html`, the page that plots them |
 
 The curves are published as a private page: https://claude.ai/artifact/Ao9F9NrUC5JgVq34kup33T. Training and evaluation transcripts

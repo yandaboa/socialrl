@@ -63,6 +63,7 @@ EARLY_FINAL = os.environ.get("S3_EARLY_FINAL", "1") == "1"
 STALL_S = float(os.environ.get("S3_STALL_S", "60"))   # async trainers only: a stream with no data for this long is resubmitted
 SAMPLES_PER_STEP = int(os.environ.get("S3_SAMPLES_PER_STEP", "2"))   # full team transcripts saved per worker per step
 
+VAL_SOURCES = ("math_500", "polaris_heldout")   # evaluation rows: one team per problem, logged to val_teams.jsonl with their data_source
 _TEAMS: dict[str, dict] = {}
 _POOL = None
 _JUDGE = None
@@ -355,7 +356,7 @@ class S3TeamAgentLoop(AgentLoopBase):
         info = kwargs.get("extra_info") or {}
         problem = info["problem"]
         gt = str((kwargs.get("reward_model") or {}).get("ground_truth", info.get("answer")))
-        kind = "val" if kwargs.get("data_source") == "math_500" else "train"
+        kind = "val" if kwargs.get("data_source") in VAL_SOURCES else "train"
         ent = _TEAMS.get(uid)
         if ent is None:
             K = 1 if kind == "val" else TEAMS_PER
@@ -369,6 +370,7 @@ class S3TeamAgentLoop(AgentLoopBase):
         team = teams[(k // TEAM_N) % len(teams)]      # session k -> team k // TEAM_N, member k % TEAM_N
         if k % TEAM_N == 0 and k // TEAM_N < len(teams):
             team["rec"]["problem_uid"] = uid
+            team["rec"]["data_source"] = str(kwargs.get("data_source"))
             team["rec"]["submit_step"] = int(kwargs["global_steps"]) if kwargs.get("global_steps") is not None else None
             _write(kind, team["rec"], team, problem, gt)
         st = team["res"][k % TEAM_N]

@@ -84,11 +84,16 @@ for i in $(seq 120); do ok=1; for u in "${JURLS[@]}"; do curl -s -m 3 ${u%/v1}/v
 [ $ok = 1 ] || { echo "judge failed"; exit 1; }
 fi
 echo "judge up $(date -u)"
+# OVERSAMPLE=N (more than PROMPTS): dynamic sampling. Every step rolls out N problems at once, drops those where FILTER_METRIC
+# (default any_correct) is the same for all teams, i.e. all fail or all succeed, and trains on PROMPTS of the rest (oversample_sampler.py).
+OS_ARGS=""
+if [ "${OVERSAMPLE:-0}" -gt "$PROMPTS" ]; then export S3_OVERSAMPLE=$OVERSAMPLE S3_FILTER_METRIC=${FILTER_METRIC:-any_correct}
+  OS_ARGS="data.gen_batch_size=1 trainer.v1.sampler.custom_sampler.path=$V/oversample_sampler.py trainer.v1.sampler.custom_sampler.name=OversampleBuffer"; fi
 cd $OUT
 python3 -m verl.trainer.main_ppo \
   algorithm.adv_estimator=grpo algorithm.norm_adv_by_std_in_grpo=False algorithm.use_kl_in_reward=False \
   data.train_files=$OUT/data/train.parquet data.val_files=$OUT/data/val.parquet \
-  data.train_batch_size=$PROMPTS data.val_batch_size=100 data.max_prompt_length=2048 data.max_response_length=$RESP_CAP \
+  data.train_batch_size=$PROMPTS data.val_batch_size=${VAL_BATCH:-100} data.max_prompt_length=2048 data.max_response_length=$RESP_CAP \
   data.filter_overlong_prompts=False data.truncation=error data.shuffle=True data.seed=${DATA_SEED:-1} data.dataloader_num_workers=2 \
   actor_rollout_ref.model.path=$MODEL actor_rollout_ref.model.use_remove_padding=True actor_rollout_ref.model.enable_gradient_checkpointing=${GRAD_CKPT:-True} \
   actor_rollout_ref.model.use_fused_kernels=${FUSED:-True} actor_rollout_ref.model.fused_kernel_options.impl_backend=triton \
@@ -120,4 +125,4 @@ python3 -m verl.trainer.main_ppo \
   trainer.n_gpus_per_node=$TRAIN_GPUS trainer.nnodes=1 trainer.val_before_train=${VAL_BEFORE:-True} trainer.test_freq=${TEST_FREQ:-10} \
   trainer.total_training_steps=${STEPS:-20} trainer.total_epochs=1 trainer.save_freq=${SAVE_FREQ:-20} \
   trainer.default_local_dir=$OUT/ckpt trainer.resume_mode=${RESUME:-disable} ${RESUME_PATH:+trainer.resume_from_path=$RESUME_PATH} trainer.max_actor_ckpt_to_keep=1 \
-  ray_kwargs.ray_init.num_cpus=${RAY_CPUS:-64} $MODE_ARGS $EXTRA 2>&1 | tee -a $OUT/train.log
+  ray_kwargs.ray_init.num_cpus=${RAY_CPUS:-64} $MODE_ARGS $OS_ARGS $EXTRA 2>&1 | tee -a $OUT/train.log
