@@ -30,6 +30,10 @@ TEAM_PROMPTS = {"who": WHO_TEAM, "coord": COORD_TEAM}     # S3_PROMPT: team-stra
 
 
 def system_prompt(me, allowance, maxlen, no_comm=False, prompt="coord_min", n=4):
+    if prompt.startswith("m_"):                  # math claim / report protocol (s3_math/protocol.py): m_plain, m_teacher_<version>
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "s3_math"))
+        from protocol import system_prompt_math
+        return system_prompt_math(prompt, me, allowance, maxlen, no_comm)
     if prompt in TEAM_PROMPTS and not no_comm:   # identical to the eval client's s3o_* system prompt
         return (" ".join((TEAM_PROMPTS[prompt], OPEN_RULE, GOAL_TAIL)).replace("{n}", str(n))
                 + f"\n\nYou are {me}. Your generation allowance is {allowance} tokens; your context window is {maxlen} tokens, including observations."
@@ -60,7 +64,7 @@ class S3Rollout:
 
     async def complete(self, cl, ids, max_tokens, seed, stop):
         body = {"model": self.model, "prompt": ids, "max_tokens": max_tokens, "temperature": 1.0, "top_p": 1.0, "top_k": -1, "seed": seed,
-                "stop": stop, "include_stop_str_in_output": True, "return_token_ids": True}
+                "stop": stop, "include_stop_str_in_output": True, "return_token_ids": True, **getattr(self, "extra_body", {})}
         for attempt in range(4):
             try:
                 r = await cl.post("/completions", json=body)
@@ -119,7 +123,7 @@ class S3Rollout:
         prompt + those tokens with the remaining budget, after `before_stream` (which waits for the server to accept
         work again).  The caller sees one completion; the tokens after the resume come from the newer policy."""
         body = {"temperature": 1.0, "top_p": 1.0, "top_k": -1, "stop": stop, "include_stop_str_in_output": True, "stream": True,
-                "return_token_ids": True, "logprobs": 0}
+                "return_token_ids": True, "logprobs": 0, **getattr(self, "extra_body", {})}
         ids, max_tokens = list(ids), int(max_tokens)
         tids, lps, fin, stop_reason, cut_at, nb = [], [], None, None, None, self.piece
         err, fails, resumes = None, 0, 0

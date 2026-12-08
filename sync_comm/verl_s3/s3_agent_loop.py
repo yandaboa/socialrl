@@ -44,6 +44,7 @@ TEAMS_PER = int(os.environ.get("S3_TEAMS_PER_PROBLEM", "1"))     # training: tea
 OBJECTIVE = os.environ.get("S3_OBJECTIVE", "team_loo" if TEAMS_PER > 1 else "member")
 # team_loo score f: "set" = mean correctness x distinct clusters / team size (Poly-EPO set score); "acc" = mean correctness only (baseline);
 # "correct_div" = distinct approaches among the correct solutions / team size (a wrong or unfinished solution earns nothing)
+# "any_len" | "poly_len" | "div_len" | "acc_len": the s^3 length-discounted scores (normal MARL and the two diversity arms; poly_len and div_len need the judge)
 TEAM_SCORE = os.environ.get("S3_TEAM_SCORE", "set")
 # "any"     = 1 if any member's answer is correct, else 0 (simplest MARL team reward)
 # "any_len" = s^3 paper (arXiv 2611.08615) reward: any x (1 - LEN_LAMBDA x min(1, team tokens / (TEAM_N x LEN_L))); failures cost nothing
@@ -257,7 +258,11 @@ class VerlS3(S3Rollout):
         ver_min, ver_max = min(v[0] for v in vs), max(v[1] for v in vs)
         # step = policy version the team started on (sync: the only one); ver_min..ver_max = versions that generated its tokens
         adopt = [adopted(st["transcript"], t) for st, t in zip(res, texts)]
-        rec = {"any_correct": any_ok, "score_any_len": any_ok * (1 - LEN_LAMBDA * len_frac), "team_tokens": team_tok, "len_frac": len_frac,
+        disc = 1 - LEN_LAMBDA * len_frac      # the s^3 length discount, shared by every *_len team score
+        rec = {"any_correct": any_ok, "score_any_len": any_ok * disc, "team_tokens": team_tok, "len_frac": len_frac,
+               # diversity arms with the same discount and the same count (distinct approaches among the correct solutions):
+               # poly = mean correctness x count / n, div = half any-correct + half count / n, acc = mean correctness
+               "score_poly_len": float(np.mean(sc)) * uniq_correct / n * disc, "score_div_len": (0.5 * any_ok + 0.5 * uniq_correct / n) * disc, "score_acc_len": float(np.mean(sc)) * disc,
                "answers_distinct": len(set(fins)), "n_boxed": len(fins), "sim4": pair_sim(texts), "judged": int(USE_JUDGE),
                "judge_fail": judge_fail, "adopt": float(np.mean([a == 1 for a in adopt])), "own_answer": float(np.mean([a == 0 for a in adopt])),
                "boxed_sent": float(np.mean([any("\\boxed" in e.get("text", "") for e in st["events"] if e["type"] == "send") for st in res])), "clusters_correct": uniq_correct, "correct_div": uniq_correct / n, "step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
@@ -330,7 +335,7 @@ async def _group(tasks):
     """All teams of one problem; with the team_loo objective the reward of every member of team k is
     f_k - mean_{j != k} f_j, f = the team's set score (mean correctness x distinct clusters / team size)."""
     teams = await asyncio.gather(*tasks)
-    f = [float(t["rec"][{"acc": "acc", "correct_div": "correct_div", "any": "any_correct", "any_len": "score_any_len"}.get(TEAM_SCORE, "set_score")]) for t in teams]
+    f = [float(t["rec"][{"acc": "acc", "correct_div": "correct_div", "any": "any_correct", "any_len": "score_any_len", "poly_len": "score_poly_len", "div_len": "score_div_len", "acc_len": "score_acc_len"}.get(TEAM_SCORE, "set_score")]) for t in teams]
     for k, t in enumerate(teams):
         t["rec"].update(team_idx=k, teams_per_problem=len(teams), objective=OBJECTIVE if len(teams) > 1 else "member", team_reward=f[k])
         if OBJECTIVE == "team_loo" and len(teams) > 1:

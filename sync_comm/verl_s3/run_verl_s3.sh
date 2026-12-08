@@ -19,6 +19,12 @@ export PYTHONPATH=$V:$S:$S/async_rl CLUSTER_PROMPTS=$S/cluster_prompts.py S3_LOG
 export VERL_FORCE_SHM=1 VERL_DROP_TIED_LMHEAD=1 VERL_FLA_CONV=${FLA_CONV:-1} RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES=1 VLLM_ROCM_USE_AITER=${AITER:-1} S3_STREAM=${STREAM:-1} S3_EARLY_LOGPROB=${EARLY_LOGPROB:-0} S3_EARLY_CHUNK=${EARLY_CHUNK:-8} VERL_PIN_SHM=${PIN_SHM:-0} TOKENIZERS_PARALLELISM=false VERL_FSDP_STRATEGY=${FSDP_STRATEGY:-}
 # VERL_SHM_DIR (patch 12): put the weight-sync buckets in files there instead of /dev/shm (pods with an 8 GB /dev/shm)
 [ -n "${VERL_SHM_DIR:-}" ] && { export VERL_SHM_DIR; mkdir -p $VERL_SHM_DIR; rm -f $VERL_SHM_DIR/verl_weights_*; }
+# PLAT=cuda (NVIDIA pods; default rocm): no ROCm attention backend for rollout or judge, judge replicas pinned with CUDA_VISIBLE_DEVICES.
+PLAT=${PLAT:-rocm}
+[ $PLAT = cuda ] && unset RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES      # on CUDA Ray gives every worker its own device (ordinal 0)
+# GPUS (ROCm): pin the run to these GPUs so that several runs can share a pod; Ray then gives each worker its device, as on CUDA.
+[ $PLAT = rocm ] && [ -n "${GPUS:-}" ] && { export HIP_VISIBLE_DEVICES=$GPUS; unset RAY_EXPERIMENTAL_NOSET_HIP_VISIBLE_DEVICES CUDA_VISIBLE_DEVICES; }
+if [ $PLAT = cuda ]; then ATTN_ARG="+actor_rollout_ref.model.override_config.attn_implementation=sdpa"; JATTN=""; else ATTN_ARG="+actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=${ROLLOUT_ATTN:-ROCM_AITER_UNIFIED_ATTN}"; JATTN="--attention-backend ${JUDGE_ATTN:-ROCM_AITER_UNIFIED_ATTN}"; fi
 MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams x TEAM_N agents (default 16 x 8 x 4 = 512 agents/step), MINI problems per gradient step.
 # Nov 11-14 runs used PROMPTS=32 MINI=16 (1024 agents/step); halved on Nov 15 by halving the problems, keeping 8 teams per problem.
 # TEAMS_PER > 1: team-level reward with a leave-one-out baseline over the other teams of the problem (S3_OBJECTIVE=team_loo).
@@ -69,8 +75,8 @@ JUDGE_GPUS=${JUDGE_GPUS:-0 1 2 3}; JURLS=()
 for g in $JUDGE_GPUS; do
   p=$((8100+g)); JURLS+=("http://127.0.0.1:$p/v1")
   if ! curl -s -m 3 localhost:$p/v1/models >/dev/null; then
-    HIP_VISIBLE_DEVICES=$g nohup vllm serve Qwen/Qwen3-4B-Instruct-2507 --served-model-name judge --host 127.0.0.1 --port $p --dtype bfloat16 \
-      --gpu-memory-utilization ${JUDGE_UTIL:-0.1} --max-model-len 65536 --max-num-seqs 256 --max-num-batched-tokens ${JUDGE_MAXB:-65536} --enable-prefix-caching --attention-backend ${JUDGE_ATTN:-ROCM_AITER_UNIFIED_ATTN} > $OUT/judge_$g.log 2>&1 &
+    env HIP_VISIBLE_DEVICES=$g $([ $PLAT = cuda ] && echo CUDA_VISIBLE_DEVICES=$g) nohup vllm serve ${JUDGE_MODEL:-Qwen/Qwen3-4B-Instruct-2507} --served-model-name judge --host 127.0.0.1 --port $p --dtype bfloat16 \
+      --gpu-memory-utilization ${JUDGE_UTIL:-0.1} --max-model-len 65536 --max-num-seqs 256 --max-num-batched-tokens ${JUDGE_MAXB:-65536} --enable-prefix-caching $JATTN > $OUT/judge_$g.log 2>&1 &
   fi
 done
 export JUDGE_URL=$(IFS=,; echo "${JURLS[*]}")
@@ -100,7 +106,7 @@ python3 -m verl.trainer.main_ppo \
   actor_rollout_ref.rollout.gpu_memory_utilization=${GPU_UTIL:-0.45} actor_rollout_ref.rollout.max_model_len=16384 \
   actor_rollout_ref.rollout.max_num_seqs=${MAX_SEQS:-512} actor_rollout_ref.rollout.max_num_batched_tokens=${MAXBATCH:-16384} \
   actor_rollout_ref.rollout.enforce_eager=${EAGER:-False} actor_rollout_ref.rollout.free_cache_engine=${FREE_CACHE:-True} \
-  +actor_rollout_ref.rollout.engine_kwargs.vllm.attention_backend=${ROLLOUT_ATTN:-ROCM_AITER_UNIFIED_ATTN} \
+  $ATTN_ARG \
   actor_rollout_ref.rollout.load_format=auto actor_rollout_ref.rollout.disable_log_stats=False actor_rollout_ref.rollout.skip_tokenizer_init=False \
   actor_rollout_ref.model.mtp.enable=${MTP:-True} actor_rollout_ref.model.mtp.enable_rollout=${MTP:-True} actor_rollout_ref.model.mtp.enable_train=False \
   actor_rollout_ref.model.mtp.method=mtp actor_rollout_ref.model.mtp.num_speculative_tokens=${MTP_TOKENS:-2} \
@@ -114,4 +120,4 @@ python3 -m verl.trainer.main_ppo \
   trainer.n_gpus_per_node=$TRAIN_GPUS trainer.nnodes=1 trainer.val_before_train=${VAL_BEFORE:-True} trainer.test_freq=${TEST_FREQ:-10} \
   trainer.total_training_steps=${STEPS:-20} trainer.total_epochs=1 trainer.save_freq=${SAVE_FREQ:-20} \
   trainer.default_local_dir=$OUT/ckpt trainer.resume_mode=${RESUME:-disable} ${RESUME_PATH:+trainer.resume_from_path=$RESUME_PATH} trainer.max_actor_ckpt_to_keep=1 \
-  ray_kwargs.ray_init.num_cpus=64 $MODE_ARGS $EXTRA 2>&1 | tee -a $OUT/train.log
+  ray_kwargs.ray_init.num_cpus=${RAY_CPUS:-64} $MODE_ARGS $EXTRA 2>&1 | tee -a $OUT/train.log

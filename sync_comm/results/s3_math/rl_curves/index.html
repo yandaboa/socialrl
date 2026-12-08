@@ -1,0 +1,386 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.rl{font-family:var(--font-anthropic-sans);color:var(--color-fg);font-size:var(--cds-font-size-body);max-width:1280px;margin:0 auto}
+.rl h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.rl h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-xl) 0 var(--cds-gap-xs)}
+.rl h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0}
+.rl p{margin:0 0 var(--cds-gap-sm);line-height:1.5}
+.rl .lede{max-width:76ch}
+.rl .muted{color:var(--color-fg-muted)}
+.rl .cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:2px 0 var(--cds-gap-xs);line-height:1.4;min-height:2.8em}
+.rl .legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-xs) 0 var(--cds-gap-md);align-items:center}
+.rl .legend span{display:inline-flex;align-items:center;gap:6px}
+.rl .sw{display:inline-block;width:18px;height:0;border-top:2px solid var(--color-fg)}
+.rl .sw-raw{opacity:.3;border-top-width:1px}
+.rl .sw-dot{width:9px;height:9px;border:2px solid var(--color-fg);border-radius:50%;background:var(--color-panel)}
+.rl .sw-ref{border-top:1px dashed var(--cds-chart-reference)}
+.rl .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:var(--cds-gap-md)}
+.rl .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.rl .chart{position:relative;min-height:210px}
+.rl .chart svg{display:block;width:100%;overflow:visible}
+.rl .chart .axis text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.rl .chart .axis path,.rl .chart .axis line{stroke:var(--cds-chart-axis)}
+.rl .chart .gridl line{stroke:var(--cds-chart-grid)}
+.rl .chart .gridl path{display:none}
+.rl .chart .ref{stroke:var(--cds-chart-reference);stroke-dasharray:3 3}
+.rl .chart .reft{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.rl .chart .msg{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:var(--cds-pad-lg) 0}
+.rl .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2;font-variant-numeric:tabular-nums}
+.rl .tip b{font-weight:var(--cds-font-weight-medium)}
+.rl .tip .k{color:var(--cds-text-secondary)}
+.rl .tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.rl .num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+.rl details{margin-top:var(--cds-gap-lg)}
+.rl summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.rl .tw{overflow-x:auto;margin-top:var(--cds-gap-sm)}
+.rl table{border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;min-width:720px;width:100%}
+.rl th,.rl td{text-align:right;padding:4px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.rl th:first-child,.rl td:first-child,.rl th:nth-child(2),.rl td:nth-child(2){text-align:left}
+.rl th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.rl ul{margin:0 0 var(--cds-gap-sm);padding-left:1.2em;line-height:1.5}
+.rl .grid + p{margin-top:var(--cds-gap-lg)}
+</style>
+
+<div class="rl">
+  <h1 id="title">s³ math RL: normal MARL vs the diversity objective</h1>
+  <p class="lede" id="takeaway">At step 200 on MATH-500 val, teams trained with the diversity objective use
+    <span class="num" data-draw="h-div-4b" data-source="val" data-field="distinct_correct" data-where="eval=s3m_poly_s1_from100@100">—</span>
+    distinct approaches among their correct solutions against
+    <span class="num" data-draw="h-marl-4b" data-source="val" data-field="distinct_correct" data-where="eval=s3m_any_s1@200">—</span>
+    for normal MARL by the 4B training judge, and
+    <span class="num" data-draw="h-div-ds" data-source="val" data-field="deepseek_distinct_correct" data-where="eval=s3m_poly_s1_from100@100">—</span>
+    against
+    <span class="num" data-draw="h-marl-ds" data-source="val" data-field="deepseek_distinct_correct" data-where="eval=s3m_any_s1@200">—</span>
+    by the independent DeepSeek audit. Agent accuracy ends at
+    <span class="num" data-draw="h-div-acc" data-source="val" data-field="agent_acc" data-where="eval=s3m_poly_s1_from100@100">—</span>
+    against
+    <span class="num" data-draw="h-marl-acc" data-source="val" data-field="agent_acc" data-where="eval=s3m_any_s1@200">—</span>,
+    at
+    <span class="num" data-draw="h-div-tok" data-source="val" data-field="tokens_per_agent" data-where="eval=s3m_poly_s1_from100@100">—</span>
+    against
+    <span class="num" data-draw="h-marl-tok" data-source="val" data-field="tokens_per_agent" data-where="eval=s3m_any_s1@200">—</span>
+    tokens per agent.</p>
+  <p class="lede muted" id="setup">Both arms start from the same SFT checkpoint of Qwen3.5-4B-Base and train for 200 steps of 8 problems × 8 teams × 4 agents,
+    one seed each. Normal MARL is rewarded with any-correct × length discount. The diversity objective is rewarded with
+    average success rate × (distinct approaches among correct solutions ÷ 4) × the same length discount.</p>
+
+  <h2 id="eval">Evaluation during training</h2>
+  <p class="muted" id="eval-note">MATH-500 validation problems, 100 teams, every 10 steps. The diversity arm moved from 2 RTX PRO 6000 to 4 B300 at step 100
+    with a fresh optimizer, so step 100 has two evaluations of the same weights; the gap between them is evaluation noise.</p>
+  <div class="legend" id="eval-legend">
+    <span><i class="sw sw-dot" data-arm="0"></i>Normal MARL</span>
+    <span><i class="sw sw-dot" data-arm="1"></i>Diversity objective</span>
+    <span><i class="sw sw-ref"></i>Diversity arm moves to B300</span>
+  </div>
+  <div class="grid" id="eval-grid">
+    <div class="card" id="c-val-div"><h3>Distinct approaches among correct solutions</h3>
+      <p class="cap">Per team, by the 4B training judge. Normal MARL trained without a judge, so its transcripts were judged afterwards with the same judge.</p>
+      <div class="chart dash-skeleton" data-draw="val-distinct_correct" data-source="val"></div></div>
+    <div class="card" id="c-val-ds"><h3>Distinct approaches, DeepSeek audit</h3>
+      <p class="cap">Methods actually carried out among correct solutions, counted by DeepSeek V4.1 Flash on the same teams at five checkpoints.</p>
+      <div class="chart dash-skeleton" data-draw="val-deepseek_distinct_correct" data-source="val"></div></div>
+    <div class="card" id="c-val-acc"><h3>Average success rate per agent</h3>
+      <p class="cap">Share of the 4 agents whose final answer is correct.</p>
+      <div class="chart dash-skeleton" data-draw="val-agent_acc" data-source="val"></div></div>
+    <div class="card" id="c-val-any"><h3>Team success rate (any agent correct)</h3>
+      <p class="cap">Share of teams with at least one correct agent.</p>
+      <div class="chart dash-skeleton" data-draw="val-any_correct" data-source="val"></div></div>
+    <div class="card" id="c-val-poly"><h3>Diversity-objective score</h3>
+      <p class="cap">Average success rate × distinct approaches ÷ 4 × length discount: what the diversity arm is trained on, computed for both arms.</p>
+      <div class="chart dash-skeleton" data-draw="val-score_poly_len" data-source="val"></div></div>
+    <div class="card" id="c-val-anylen"><h3>Normal-MARL score</h3>
+      <p class="cap">Any-correct × length discount: what normal MARL is trained on, computed for both arms.</p>
+      <div class="chart dash-skeleton" data-draw="val-score_any_len" data-source="val"></div></div>
+    <div class="card" id="c-val-tok"><h3>Tokens per agent</h3>
+      <p class="cap">Generated tokens per agent, out of an allowance of 6,144 plus the final answer.</p>
+      <div class="chart dash-skeleton" data-draw="val-tokens_per_agent" data-source="val"></div></div>
+    <div class="card" id="c-val-stop"><h3>Agents that end inside the allowance</h3>
+      <p class="cap">Share of agents that finish on their own before the token allowance runs out.</p>
+      <div class="chart dash-skeleton" data-draw="val-ended_in_allowance" data-source="val"></div></div>
+  </div>
+
+  <h2 id="board">Message board use</h2>
+  <p class="muted" id="board-note">Counted from the transcripts of the 100 evaluation teams. An agent posts a CLAIM for the method it will use and a REPORT with its answer.
+    At step 200,
+    <span class="num" data-draw="h-div-mc" data-source="val" data-field="multi_claim" data-where="eval=s3m_poly_s1_from100@100">—</span>
+    of the diversity arm's agents claim more than once against
+    <span class="num" data-draw="h-marl-mc" data-source="val" data-field="multi_claim" data-where="eval=s3m_any_s1@200">—</span>
+    for normal MARL, and they call read_messages
+    <span class="num" data-draw="h-div-rd" data-source="val" data-field="reads_per_agent" data-where="eval=s3m_poly_s1_from100@100">—</span>
+    times each against
+    <span class="num" data-draw="h-marl-rd" data-source="val" data-field="reads_per_agent" data-where="eval=s3m_any_s1@200">—</span>.
+    In both arms almost no agent's final answer first reaches it in a teammate's message.</p>
+  <div class="legend" id="board-legend">
+    <span><i class="sw sw-dot" data-arm="0"></i>Normal MARL</span>
+    <span><i class="sw sw-dot" data-arm="1"></i>Diversity objective</span>
+    <span><i class="sw sw-ref"></i>Diversity arm moves to B300</span>
+  </div>
+  <div class="grid" id="board-grid">
+    <div class="card" id="c-bd-msgs"><h3>Messages sent per agent</h3>
+      <p class="cap">Claims, reports and anything else posted to the board.</p>
+      <div class="chart dash-skeleton" data-draw="val-msgs_per_agent" data-source="val"></div></div>
+    <div class="card" id="c-bd-claims"><h3>Claims per agent</h3>
+      <p class="cap">CLAIM messages. One is the opening claim; more means the agent claimed again.</p>
+      <div class="chart dash-skeleton" data-draw="val-claims_per_agent" data-source="val"></div></div>
+    <div class="card" id="c-bd-multi"><h3>Agents that claim more than once</h3>
+      <p class="cap">Share of agents with at least two CLAIM messages.</p>
+      <div class="chart dash-skeleton" data-draw="val-multi_claim" data-source="val"></div></div>
+    <div class="card" id="c-bd-reads"><h3>read_messages calls per agent</h3>
+      <p class="cap">Agents read on nearly every notification, so this is also the number of notifications they get.</p>
+      <div class="chart dash-skeleton" data-draw="val-reads_per_agent" data-source="val"></div></div>
+    <div class="card" id="c-bd-readshare"><h3>Teammates' messages that get read</h3>
+      <p class="cap">Messages returned by read_messages, out of all messages sent to the agent. The rest arrive after it has stopped reading.</p>
+      <div class="chart dash-skeleton" data-draw="val-read_share" data-source="val"></div></div>
+    <div class="card" id="c-bd-report"><h3>Agents that report their final answer</h3>
+      <p class="cap">Share of agents whose last REPORT carries the answer they end with.</p>
+      <div class="chart dash-skeleton" data-draw="val-report_true" data-source="val"></div></div>
+    <div class="card" id="c-bd-valid"><h3>Protocol-valid histories</h3>
+      <p class="cap">Claim first, read after every notification, only template messages, a true answer report, and end on its own.</p>
+      <div class="chart dash-skeleton" data-draw="val-protocol_valid" data-source="val"></div></div>
+    <div class="card" id="c-bd-chars"><h3>Message length</h3>
+      <p class="cap">Mean characters per message.</p>
+      <div class="chart dash-skeleton" data-draw="val-msg_chars" data-source="val"></div></div>
+  </div>
+  <p class="muted" id="board-train-note">On training batches only the logged counts exist, for the 64 teams of each step. Thin lines are single steps; thick lines are an 11-step centred mean.</p>
+  <div class="legend" id="board-train-legend">
+    <span><i class="sw" data-arm="0"></i>Normal MARL</span>
+    <span><i class="sw" data-arm="1"></i>Diversity objective</span>
+    <span><i class="sw sw-raw"></i>Single step</span>
+    <span><i class="sw sw-ref"></i>Diversity arm moves to B300</span>
+  </div>
+  <div class="grid" id="board-train-grid">
+    <div class="card" id="c-bt-msgs"><h3>Messages sent per agent, training batches</h3>
+      <p class="cap">All messages an agent posts.</p>
+      <div class="chart dash-skeleton" data-draw="train-msgs_per_agent" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-bt-reads"><h3>read_messages calls per agent, training batches</h3>
+      <p class="cap">Calls to read_messages.</p>
+      <div class="chart dash-skeleton" data-draw="train-reads_per_agent" data-source="train train_smooth"></div></div>
+  </div>
+
+  <h2 id="train">Training batches</h2>
+  <p class="muted" id="train-note">The 64 teams of each step on that step's 8 Polaris training problems, which are much harder than MATH-500.
+    Thin lines are single steps, cut off where a step falls far outside the rest; thick lines are an 11-step centred mean. The diversity arm draws different problems after step 100.</p>
+  <div class="legend" id="train-legend">
+    <span><i class="sw" data-arm="0"></i>Normal MARL</span>
+    <span><i class="sw" data-arm="1"></i>Diversity objective</span>
+    <span><i class="sw sw-raw"></i>Single step</span>
+    <span><i class="sw sw-ref"></i>Diversity arm moves to B300</span>
+  </div>
+  <div class="grid" id="train-grid">
+    <div class="card" id="c-tr-poly"><h3>Diversity-objective score (the diversity arm's reward)</h3>
+      <p class="cap">Average success rate × distinct approaches ÷ 4 × length discount. Diversity arm only, because it needs the judge.</p>
+      <div class="chart dash-skeleton" data-draw="train-score_poly_len" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-div"><h3>Distinct approaches among correct solutions</h3>
+      <p class="cap">By the 4B training judge. Diversity arm only: normal MARL ran without a judge, so its training batches have no count.</p>
+      <div class="chart dash-skeleton" data-draw="train-distinct_correct" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-acc"><h3>Average success rate per agent</h3>
+      <p class="cap">Share of agents with a correct final answer.</p>
+      <div class="chart dash-skeleton" data-draw="train-agent_acc" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-any"><h3>Team success rate (any agent correct)</h3>
+      <p class="cap">Share of teams with at least one correct agent.</p>
+      <div class="chart dash-skeleton" data-draw="train-any_correct" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-anylen"><h3>Normal-MARL score (normal MARL's reward)</h3>
+      <p class="cap">Any-correct × length discount. It needs no judge, so it exists for both arms.</p>
+      <div class="chart dash-skeleton" data-draw="train-score_any_len" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-tok"><h3>Tokens per agent</h3>
+      <p class="cap">Generated tokens per agent.</p>
+      <div class="chart dash-skeleton" data-draw="train-tokens_per_agent" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-stop"><h3>Agents that end inside the allowance</h3>
+      <p class="cap">Share of agents that finish on their own before the allowance runs out.</p>
+      <div class="chart dash-skeleton" data-draw="train-ended_in_allowance" data-source="train train_smooth"></div></div>
+  </div>
+
+  <h2 id="optim">Optimisation</h2>
+  <p class="muted" id="optim-note">The trainer's own numbers for each policy update. The policy loss is near zero by construction, because team scores are
+    standardised within each problem before the update, so it does not track progress.</p>
+  <div class="legend" id="optim-legend">
+    <span><i class="sw" data-arm="0"></i>Normal MARL</span>
+    <span><i class="sw" data-arm="1"></i>Diversity objective</span>
+    <span><i class="sw sw-raw"></i>Single step</span>
+    <span><i class="sw sw-ref"></i>Diversity arm moves to B300</span>
+  </div>
+  <div class="grid" id="optim-grid">
+    <div class="card" id="c-tr-ent"><h3>Policy entropy</h3>
+      <p class="cap">Mean per-token entropy on the step's rollouts, in nats.</p>
+      <div class="chart dash-skeleton" data-draw="train-entropy" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-loss"><h3>Policy loss</h3>
+      <p class="cap">Policy-gradient loss of the update.</p>
+      <div class="chart dash-skeleton" data-draw="train-pg_loss" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-grad"><h3>Gradient norm</h3>
+      <p class="cap">Norm of the update's gradient before clipping.</p>
+      <div class="chart dash-skeleton" data-draw="train-grad_norm" data-source="train train_smooth"></div></div>
+    <div class="card" id="c-tr-sec"><h3>Seconds per step</h3>
+      <p class="cap">Rollouts, judge and update. Normal MARL and the first half of the diversity arm ran on 2 RTX PRO 6000 each.</p>
+      <div class="chart dash-skeleton" data-draw="train-step_seconds" data-source="train train_smooth"></div></div>
+  </div>
+
+  <details id="eval-table">
+    <summary>Evaluation numbers as a table</summary>
+    <div class="tw"><table data-source="val" data-row-key="eval">
+      <thead><tr>
+        <th data-field="arm">Arm</th><th data-field="eval">Run @ its step</th><th data-field="step">Step</th>
+        <th data-field="any_correct">Any correct</th><th data-field="agent_acc">Agent accuracy</th>
+        <th data-field="distinct_correct">Distinct approaches (4B)</th><th data-field="deepseek_distinct_correct">Distinct approaches (DeepSeek)</th>
+        <th data-field="score_poly_len">Diversity score</th><th data-field="score_any_len">MARL score</th>
+        <th data-field="tokens_per_agent">Tokens / agent</th><th data-field="ended_in_allowance">Ends in allowance</th>
+      </tr></thead>
+      <tbody data-draw="val-table"></tbody>
+    </table></div>
+  </details>
+
+  <details id="notes">
+    <summary>How to read these runs</summary>
+    <ul>
+      <li>One seed per arm, so differences between single evaluations of about 0.1 approaches or 0.03 accuracy are within noise.</li>
+      <li>The 4B judge is the one the diversity arm is rewarded by. The DeepSeek audit is independent of the reward and counts fewer approaches, with a gap that widens in the second half of the diversity run.</li>
+      <li>The DeepSeek audit covers the teams it returned an answer for, between 88 and 97 of the 100 per checkpoint.</li>
+      <li>The diversity arm's second half continues from exported weights of step 100, with a fresh optimizer and a new problem order.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  const ARMS = ['Normal MARL', 'Diversity objective'];
+  const HANDOVER = 100, WIN = 5;
+  const col = (i) => dash.colors[i];
+  document.querySelectorAll('.rl [data-arm]').forEach((el) => { el.style.borderColor = col(+el.dataset.arm); });
+  const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
+  const PCT = d3.format('.0%');
+  const FMT = {
+    distinct_correct: d3.format('.2f'), deepseek_distinct_correct: d3.format('.2f'), agent_acc: PCT, any_correct: PCT,
+    score_poly_len: d3.format('.3f'), score_any_len: d3.format('.3f'), tokens_per_agent: d3.format(',.0f'), ended_in_allowance: PCT,
+    entropy: d3.format('.3f'), pg_loss: d3.format('.3f'), grad_norm: d3.format('.3f'), step_seconds: d3.format(',.0f'),
+    msgs_per_agent: d3.format('.2f'), claims_per_agent: d3.format('.2f'), reads_per_agent: d3.format('.2f'), multi_claim: PCT, read_share: PCT,
+    report_true: PCT, protocol_valid: PCT, msg_chars: d3.format(',.0f'),
+  };
+  const TRAIN = ['msgs_per_agent', 'reads_per_agent', 'score_poly_len', 'distinct_correct', 'agent_acc', 'any_correct', 'score_any_len', 'tokens_per_agent', 'ended_in_allowance', 'entropy', 'pg_loss', 'grad_norm', 'step_seconds'];
+  const VAL = ['msgs_per_agent', 'claims_per_agent', 'multi_claim', 'reads_per_agent', 'read_share', 'report_true', 'protocol_valid', 'msg_chars', 'distinct_correct', 'deepseek_distinct_correct', 'agent_acc', 'any_correct', 'score_poly_len', 'score_any_len', 'tokens_per_agent', 'ended_in_allowance'];
+
+  dash.calc('train_smooth', {
+    inputs: ['train'],
+    title: 'Training batches, 11-step centred mean',
+    description: 'For each arm and step, the mean of each training metric over the steps within 5 of it.',
+    fn: (train) => {
+      const fields = ['msgs_per_agent', 'reads_per_agent', 'score_poly_len', 'distinct_correct', 'agent_acc', 'any_correct', 'score_any_len', 'tokens_per_agent', 'ended_in_allowance', 'entropy', 'pg_loss', 'grad_norm', 'step_seconds'];
+      const out = [];
+      for (const arm of ['Normal MARL', 'Diversity objective']) {
+        const rows = train.filter((r) => r.arm === arm).sort((a, b) => +a.step - +b.step);
+        rows.forEach((r, i) => {
+          const win = rows.slice(Math.max(0, i - 5), i + 6);
+          const o = {arm, step: +r.step};
+          for (const f of fields) {
+            const xs = win.map((w) => w[f]).filter((v) => v !== null && v !== undefined && v !== '').map(Number);
+            o[f] = xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+          }
+          out.push(o);
+        });
+      }
+      return out;
+    },
+  });
+
+  // one line chart: series = [{arm, pts:[{x,y,label}], dots, faint}]
+  function chart(el, series, fmt, tipRows) {
+    el.classList.remove('dash-skeleton');
+    const W = Math.max(260, el.clientWidth), H = 210;
+    const all = series.flatMap((s) => s.pts);
+    if (!all.length) { el.replaceChildren(Object.assign(document.createElement('div'), {className: 'msg', textContent: 'No data for this chart.'})); return; }
+    const root = d3.select(el); root.selectAll('*').remove();
+    const svg = root.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', (el.closest('.card')?.querySelector('h3')?.textContent || 'Chart') + ' by training step, for normal MARL and the diversity objective');
+    const bold = series.filter((s) => !s.faint).flatMap((s) => s.pts.map((p) => p.y)), faint = series.filter((s) => s.faint).flatMap((s) => s.pts.map((p) => p.y)).sort(d3.ascending);
+    let lo = d3.min(bold), hi = d3.max(bold);
+    if (faint.length) { lo = Math.min(lo ?? Infinity, d3.quantileSorted(faint, 0.03)); hi = Math.max(hi ?? -Infinity, d3.quantileSorted(faint, 0.97)); }
+    if (lo === hi) { lo -= 0.5; hi += 0.5; }
+    const pad = (hi - lo) * 0.08; const share = fmt === PCT;
+    const y = d3.scaleLinear().domain([share ? Math.max(0, lo - pad) : lo - pad, share ? Math.min(1, hi + pad) : hi + pad]); if (!share) y.nice(5);
+    const ticks = y.ticks(5); const tf = fmt;
+    const probe = svg.append('text').attr('class', 'probe').style('font-size', 'var(--cds-font-size-caption)');
+    const lw = d3.max(ticks, (t) => { probe.text(tf(t)); return probe.node().getComputedTextLength(); }) || 30; probe.remove();
+    const m = {t: 16, r: 14, b: 24, l: Math.ceil(lw) + 12};
+    const x = d3.scaleLinear().domain([0, 200]).range([m.l, W - m.r]); y.range([H - m.b, m.t]);
+    svg.append('g').attr('class', 'gridl').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(ticks).tickFormat(tf).tickSize(0).tickPadding(6)).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues([0, 50, 100, 150, 200]).tickSize(3).tickPadding(4));
+    svg.append('line').attr('class', 'ref').attr('x1', x(HANDOVER)).attr('x2', x(HANDOVER)).attr('y1', m.t).attr('y2', H - m.b);
+    const line = d3.line().x((p) => x(p.x)).y((p) => y(p.y));
+    const clip = 'clip-' + el.dataset.draw;
+    svg.append('clipPath').attr('id', clip).append('rect').attr('x', m.l).attr('y', m.t - 4).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b + 8);
+    for (const s of series) {
+      if (!s.pts.length) continue;
+      svg.append('path').attr('fill', 'none').attr('d', line(s.pts)).style('stroke', col(s.arm)).attr('stroke-width', s.faint ? 1 : 2)
+        .attr('stroke-linejoin', 'round').attr('opacity', s.faint ? 0.28 : 1).attr('clip-path', s.faint ? `url(#${clip})` : null);
+      if (s.dots) svg.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', 4)
+        .style('fill', col(s.arm)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    }
+    const cross = svg.append('line').attr('class', 'ref').attr('y1', m.t).attr('y2', H - m.b).style('stroke-dasharray', 'none').attr('visibility', 'hidden');
+    const tip = root.append('div').attr('class', 'tip').attr('hidden', true);
+    const steps = Array.from(new Set(all.map((p) => p.x))).sort((a, b) => a - b);
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const sx = x.invert(d3.pointer(ev)[0]);
+        const st = steps[d3.minIndex(steps, (s) => Math.abs(s - sx))];
+        cross.attr('x1', x(st)).attr('x2', x(st)).attr('visibility', 'visible');
+        const t = tip.node(); t.replaceChildren();
+        const head = document.createElement('div'); head.className = 'k'; head.textContent = 'Step ' + st; t.append(head);
+        for (const r of tipRows(st)) {
+          const row = document.createElement('div'); const dot = document.createElement('i'); dot.style.background = col(r.arm);
+          const b = document.createElement('b'); b.textContent = r.value === null ? '–' : fmt(r.value);
+          const k = document.createElement('span'); k.className = 'k'; k.textContent = ' ' + r.label;
+          row.append(dot, b, k); t.append(row);
+        }
+        t.hidden = false;
+        const left = x(st) * (el.clientWidth / W); const tw = t.offsetWidth;
+        t.style.left = Math.max(0, Math.min(el.clientWidth - tw, left + (left + tw + 14 > el.clientWidth ? -tw - 10 : 10))) + 'px'; t.style.top = '4px';
+      })
+      .on('pointerleave', () => { cross.attr('visibility', 'hidden'); tip.node().hidden = true; });
+  }
+  const failed = (el, d) => {
+    if (d.status === 'ok') return false;
+    if (d.status !== 'loading') { el.classList.remove('dash-skeleton'); el.replaceChildren(Object.assign(document.createElement('div'), {className: 'msg', textContent: d.status === 'error' ? 'This chart’s data failed to load.' : '—'})); }
+    return true;
+  };
+
+  for (const f of TRAIN) dash.draw('train-' + f, (el) => {
+    const raw = dash.data('train'), sm = dash.data('train_smooth');
+    if (failed(el, raw) || failed(el, sm)) return;
+    const pts = (rows, arm) => rows.filter((r) => r.arm === ARMS[arm] && num(r[f]) !== null).map((r) => ({x: +r.step, y: +r[f]})).sort((a, b) => a.x - b.x);
+    const series = ARMS.flatMap((_, a) => [{arm: a, faint: true, pts: pts(raw.data, a)}, {arm: a, pts: pts(sm.data || [], a)}]);
+    chart(el, series, FMT[f], (st) => ARMS.map((name, a) => {
+      const r = (sm.data || []).find((q) => q.arm === name && +q.step === st), s = raw.data.find((q) => q.arm === name && +q.step === st);
+      return {arm: a, value: r ? num(r[f]) : null, label: name + (s && num(s[f]) !== null ? ' (this step ' + FMT[f](+s[f]) + ')' : '')};
+    }));
+  });
+
+  for (const f of VAL) dash.draw('val-' + f, (el) => {
+    const d = dash.data('val'); if (failed(el, d)) return;
+    const runs = Array.from(new Set(d.data.map((r) => r.run)));
+    const series = runs.map((run) => {
+      const rows = d.data.filter((r) => r.run === run && num(r[f]) !== null).sort((a, b) => +a.step - +b.step);
+      return {arm: ARMS.indexOf(rows[0]?.arm ?? d.data.find((r) => r.run === run).arm), dots: true, pts: rows.map((r) => ({x: +r.step, y: +r[f]}))};
+    });
+    chart(el, series, FMT[f], (st) => d.data.filter((r) => +r.step === st && num(r[f]) !== null).map((r) => ({arm: ARMS.indexOf(r.arm), value: +r[f], label: r.arm + ', ' + r.hardware})));
+  });
+
+  const HEAD = {'h-div-4b': ['s3m_poly_s1_from100@100', 'distinct_correct'], 'h-marl-4b': ['s3m_any_s1@200', 'distinct_correct'],
+    'h-div-ds': ['s3m_poly_s1_from100@100', 'deepseek_distinct_correct'], 'h-marl-ds': ['s3m_any_s1@200', 'deepseek_distinct_correct'],
+    'h-div-acc': ['s3m_poly_s1_from100@100', 'agent_acc'], 'h-marl-acc': ['s3m_any_s1@200', 'agent_acc'],
+    'h-div-mc': ['s3m_poly_s1_from100@100', 'multi_claim'], 'h-marl-mc': ['s3m_any_s1@200', 'multi_claim'],
+    'h-div-rd': ['s3m_poly_s1_from100@100', 'reads_per_agent'], 'h-marl-rd': ['s3m_any_s1@200', 'reads_per_agent'],
+    'h-div-tok': ['s3m_poly_s1_from100@100', 'tokens_per_agent'], 'h-marl-tok': ['s3m_any_s1@200', 'tokens_per_agent']};
+  for (const [name, [ev, f]] of Object.entries(HEAD)) dash.draw(name, (el) => {
+    const d = dash.data('val'); const r = d.status === 'ok' ? d.data.find((q) => q.eval === ev) : null;
+    el.textContent = r && num(r[f]) !== null ? FMT[f](+r[f]) : '—';
+  });
+
+  dash.draw('val-table', (tb) => {
+    const d = dash.data('val'); tb.replaceChildren(); if (d.status !== 'ok') return;
+    const cols = ['arm', 'eval', 'step', 'any_correct', 'agent_acc', 'distinct_correct', 'deepseek_distinct_correct', 'score_poly_len', 'score_any_len', 'tokens_per_agent', 'ended_in_allowance'];
+    for (const r of d.data.slice().sort((a, b) => ARMS.indexOf(a.arm) - ARMS.indexOf(b.arm) || +a.step - +b.step || String(a.eval).localeCompare(String(b.eval)))) {
+      const tr = document.createElement('tr');
+      for (const c of cols) { const td = document.createElement('td'); const v = r[c]; td.textContent = c === 'arm' || c === 'eval' || c === 'step' ? v : (num(v) === null ? '–' : FMT[c](+v)); tr.append(td); }
+      tb.append(tr);
+    }
+  });
+</script>

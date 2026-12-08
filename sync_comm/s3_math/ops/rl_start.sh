@@ -1,0 +1,35 @@
+#!/bin/bash
+# On the pod: start (or resume) a math RL run from an SFT checkpoint with the verl_s3 stack (run after ops/rl_setup.sh).
+# Several runs can share a pod on disjoint GPUs (own Ray directory and weight-sync socket per run).
+# Usage: RUN=name MODEL=/workspace/ckpt/sft_r1/update_45 ARM=any_len|poly_len|div_len GPUS=0,1 [SEED=1 STEPS=200 PROMPTS=8 MINI=4 PLAT=cuda|rocm] ops/rl_start.sh
+#   any_len   normal MARL, the s^3 reward: any-correct x length discount (no judge)
+#   poly_len  mean correctness x distinct approaches among the correct solutions / n x the same discount (judge)
+#   div_len   (half any-correct + half that count / n) x the same discount (judge)
+# All arms: plain prompt (protocol.py m_plain), no opening round, 128-token pieces, team_grpo advantage, PROMPTS problems x 8 teams x 4.
+# PLAT defaults to cuda when nvidia-smi exists, else rocm (MI355X). The two differ only in engine settings:
+#   cuda  no speculative decoding, rollout engine 35% of the card, 16k-token micro-batches for the update and the log-prob pass.
+#         Keep 16k on any card: without flash-attn the trainer runs dense masked attention over the whole packed micro-batch, so
+#         cost per token grows with its length (4x B300, same batch: update 301 s at 64k, 84-109 s at 16k). The judge (65k context,
+#         about 30 GB): JUDGE_UTIL 0.12 on a 275 GB card; on a 96 GB card serve it on a spare GPU and pass REMOTE_JUDGE_URL
+#   rocm  aiter unified attention, MTP drafts (the checkpoint needs the base model's mtp.* tensors: ops/graft_mtp.py),
+#         rollout engine 45% of a 192 GB card, 64k-token micro-batches, one judge replica on each of the run's GPUs
+# The settings of a run are written to its run.env on the first start; a restart reads them from there.
+RUN=${RUN:?}; O=/workspace/ckpt/$RUN; mkdir -p $O/data
+if [ ! -f $O/run.env ]; then
+  MODEL=${MODEL:?}; ARM=${ARM:-any_len}; G=${GPUS:?}; N=$(echo $G | tr , '\n' | wc -l); J=1; [ $ARM = any_len ] && J=0
+  PLAT=${PLAT:-$(command -v nvidia-smi > /dev/null && echo cuda || echo rocm)}
+  if [ $PLAT = cuda ]; then DEV="CUDA_VISIBLE_DEVICES=$G"; D_MTP=False; D_UTIL=0.35; D_ACT=16384; D_LOGP=16384; D_JU=0.13
+  else DEV="GPUS=$G"; D_MTP=True; D_UTIL=0.45; D_ACT=65536; D_LOGP=65536; D_JU=0.1; fi
+  cp /workspace/sync_comm/s3_math/data/rl/*.parquet $O/data/
+  cat > $O/run.env <<EOT
+export $DEV PLAT=$PLAT NGPU=$N MODEL_PATH=$MODEL PROMPT=m_plain OPENING=0 PIECE=128 TEAM_SCORE=$ARM OBJECTIVE=team_grpo \\
+  JUDGE=$J JUDGE_STRICT=2 JUDGE_GPUS="$(echo $G | tr , ' ')" JUDGE_UTIL=${JUDGE_UTIL:-$D_JU} JUDGE_MODEL=/workspace/models/judge ${REMOTE_JUDGE_URL:+REMOTE_JUDGE_URL=$REMOTE_JUDGE_URL} SAVE_ALL_VAL=1 LEN_LAMBDA=0.25 EXP=$RUN STEPS=${STEPS:-200} PROMPTS=${PROMPTS:-8} MINI=${MINI:-4} \\
+  DATA_SEED=${SEED:-1} PIN_SHM=0 MTP=${MTP:-$D_MTP} GPU_UTIL=${GPU_UTIL:-$D_UTIL} ACTOR_MAX_TOK=${ACTOR_MAX_TOK:-$D_ACT} LOGP_MAX_TOK=${LOGP_MAX_TOK:-$D_LOGP} \\
+  TEST_FREQ=${TEST_FREQ:-10} SAVE_FREQ=${SAVE_FREQ:-10} FREE_CACHE=False MODE=sync RAY_CPUS=${RAY_CPUS:-28}
+EOT
+fi
+. $O/run.env
+VB=True; RS=disable; [ -f $O/ckpt/latest_checkpointed_iteration.txt ] && { VB=False; RS=auto; }
+export RAY_TMPDIR=/tmp/ray_$RUN VERL_ZMQ_TAG=-$RUN; mkdir -p $RAY_TMPDIR
+cd /workspace/sync_comm/verl_s3 && OUT=$O RESUME=$RS VAL_BEFORE=${VAL_BEFORE:-$VB} setsid nohup ./run_verl_s3.sh > $O/launch_$(date -u +%m%d_%H%M%S).log 2>&1 < /dev/null &
+sleep 1; echo "started $RUN (resume=$RS): tail -f $O/train.log"
