@@ -7,7 +7,7 @@ explorer finishes) and every call returns one explorer's history with its team's
 adv_estimator=grpo with norm_adv_by_std_in_grpo=False, so the advantages pass through unchanged.
 Evaluation rows: n = TEAM_N, one team per tree, the episode stops at the first exit, reward_score = team success.
 
-Settings (environment, set by run_s3x.sh): S3X_OBJECTIVE team|poly|div, S3X_LAMBDA, S3X_TOKEN_COST, S3X_STRATEGY terminal|family, S3X_DIVERSITY legacy|leaves|strategies,
+Settings (environment, set by run_s3x.sh): S3X_OBJECTIVE team|mean|poly|div, S3X_LAMBDA, S3X_TOKEN_COST, S3X_STRATEGY terminal|family, S3X_DIVERSITY legacy|leaves|strategies,
 S3X_ALLOWANCE (generated tokens per explorer), S3X_TEAM_N, S3X_TEAMS_PER, S3X_LOG_DIR, S3X_SAMPLES."""
 import asyncio
 import json

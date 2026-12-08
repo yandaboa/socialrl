@@ -1,0 +1,454 @@
+<title>Maze Replay</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a control strip, a row of model cards (one small map each), then the working area: large pannable map with its
+   timeline on the left, event feed / raw transcript / room inspector on the right. Stacks to one column on a phone. */
+:root {
+  --bg: #f5f6f8; --panel: #ffffff; --ink: #18202b; --ink-2: #4a5565; --ink-3: #7b8696; --line: #dfe3e9; --line-2: #c8ced7;
+  --room: #aab2bf; --room-seen: #2b3442; --accent: #2f4fd8; --accent-soft: #e6ebff; --hl: #fff4c9;
+  --e0: #0072B2; --e1: #D55E00; --e2: #009E73; --e3: #B8479A;
+  --ok: #1b7f4b; --bad: #b3261e; --code-bg: #f1f3f6;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --f-head: "Space Grotesk", "Inter", system-ui, sans-serif; --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151b; --panel: #191f28; --ink: #e8ecf2; --ink-2: #b3bdcb; --ink-3: #8490a1; --line: #2b3441; --line-2: #3b4656;
+  --room: #56627a; --room-seen: #dfe6f0; --accent: #8ea4ff; --accent-soft: #232c4d; --hl: #4a4015;
+  --e0: #56B4E9; --e1: #F28C3A; --e2: #2FCB9A; --e3: #E58FCB;
+  --ok: #56d69a; --bad: #ff8a80; --code-bg: #131820; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11151b; --panel: #191f28; --ink: #e8ecf2; --ink-2: #b3bdcb; --ink-3: #8490a1; --line: #2b3441; --line-2: #3b4656;
+  --room: #56627a; --room-seen: #dfe6f0; --accent: #8ea4ff; --accent-soft: #232c4d; --hl: #4a4015;
+  --e0: #56B4E9; --e1: #F28C3A; --e2: #2FCB9A; --e3: #E58FCB;
+  --ok: #56d69a; --bad: #ff8a80; --code-bg: #131820; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.45 }
+.wrap { overflow-x: clip; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 28px; max-width: 1500px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px }
+h1 { font-family: var(--f-head); font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em }
+.sub { color: var(--ink-2); max-width: 78ch; margin: 2px 0 0 }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end }
+.ctl { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 100% }
+.ctl > span { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); font-weight: 600 }
+select, button { font: inherit; color: var(--ink) }
+select { background: var(--panel); border: 1px solid var(--line-2); border-radius: 6px; padding: 6px 8px; max-width: 100%; min-width: 0; text-overflow: ellipsis }
+.seg { max-width: 100%; flex-wrap: wrap }
+.seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; background: var(--panel) }
+.seg button { border: 0; background: transparent; padding: 6px 11px; cursor: pointer; border-left: 1px solid var(--line) }
+.seg button:first-child { border-left: 0 }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff }
+:root[data-theme="dark"] .seg button[aria-pressed="true"] { color: #0c1020 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { color: #0c1020 } }
+button:focus-visible, select:focus-visible, .card:focus-visible, .ev:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.note { color: var(--ink-2); font-size: 13px; max-width: 110ch }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; cursor: pointer; text-align: left; display: grid; grid-template-columns: 62px 1fr; gap: 8px; align-items: center; min-width: 0 }
+.card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; background: var(--accent-soft) }
+.card svg { width: 62px; height: 62px; display: block }
+.card b { display: block; font-weight: 600; font-size: 13px; line-height: 1.25 }
+.card small { display: block; color: var(--ink-2); font-size: 11.5px; line-height: 1.3 }
+.card .res { font-weight: 600 } .res.ok { color: var(--ok) } .res.no { color: var(--bad) }
+.work { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 12px; align-items: start }
+@media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr) } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0 }
+.mapbox { position: relative; height: min(74vh, 760px); min-height: 380px }
+@media (max-width: 900px) { .mapbox { height: 96vw; max-height: 620px } }
+#map { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; border-radius: 8px }
+#map.drag { cursor: grabbing }
+.zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px }
+.zoom button, .tbtn { background: var(--panel); border: 1px solid var(--line-2); border-radius: 6px; min-width: 32px; height: 32px; cursor: pointer; padding: 0 8px }
+.legend { position: absolute; left: 8px; bottom: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 11.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 12px; max-width: calc(100% - 16px) }
+.legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap }
+.legend svg { width: 14px; height: 14px }
+.agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px; padding: 8px; border-top: 1px solid var(--line) }
+.agent { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; cursor: pointer; background: transparent; text-align: left; min-width: 0; font-size: 12px; color: var(--ink-2) }
+.agent[aria-pressed="true"] { border-color: var(--ink-2); background: var(--code-bg) }
+.agent b { color: var(--ink); font-weight: 600 }
+.dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; color: #fff; font: 600 10px/16px var(--f-body); text-align: center; vertical-align: -3px; margin-right: 4px }
+.bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 4px; overflow: hidden } .bar i { display: block; height: 100% }
+.tl { padding: 8px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px }
+.tlrow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap }
+#scrub { flex: 1 1 200px; min-width: 120px; accent-color: var(--accent) }
+#lanes { width: 100%; height: 86px; display: block; cursor: pointer }
+.stepno { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 12.5px; min-width: 9ch }
+.tabs { display: flex; border-bottom: 1px solid var(--line) }
+.tabs button { border: 0; background: transparent; padding: 9px 12px; cursor: pointer; color: var(--ink-2); border-bottom: 2px solid transparent; font-weight: 500 }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent) }
+.pane { height: min(74vh, 760px); overflow-y: auto; padding: 8px; min-height: 300px }
+.ev { display: grid; grid-template-columns: 34px 22px 1fr; gap: 6px; padding: 4px 6px; border-radius: 5px; cursor: pointer; align-items: start; font-size: 13px }
+.ev:hover { background: var(--code-bg) } .ev.cur { background: var(--hl) }
+.ev .n { color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 11.5px; padding-top: 2px; text-align: right }
+.ev .d { min-width: 0; overflow-wrap: anywhere }
+.ev q { quotes: "\201C" "\201D"; font-style: normal; color: var(--ink) }
+.muted { color: var(--ink-3) } .okc { color: var(--ok); font-weight: 600 } .badc { color: var(--bad); font-weight: 600 }
+pre { font-family: var(--f-mono); font-size: 12px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; margin: 4px 0 }
+pre.ret { color: var(--ink-2); border-style: dashed }
+.turn { margin-bottom: 10px; border-left: 3px solid transparent; padding-left: 6px } .turn.cur { border-left-color: var(--accent) }
+.turn h4, .room h4 { margin: 0 0 2px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; text-transform: uppercase }
+details { margin-bottom: 8px } summary { cursor: pointer; color: var(--ink-2) }
+.room dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 6px 0 } .room dt { color: var(--ink-3) } .room dd { margin: 0; overflow-wrap: anywhere }
+.code { font-family: var(--f-mono); font-size: 12px }
+#status { color: var(--ink-2); font-size: 13px }
+svg text { font-family: var(--f-body); fill: var(--ink-2) }
+.lab-key { font-size: 11.5px; font-weight: 500; fill: var(--ink) } .lab-all { font-size: 10.5px; display: none } .zoomed .lab-all { display: block }
+.sign { font-size: 12px; fill: var(--ink-2) } .sign .fam { font-weight: 600; fill: var(--ink) }
+.halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Maze Replay</h1>
+    <p class="sub">Recorded evaluation episodes of each policy on the same held-out trees. Drag the map to pan, scroll or pinch to zoom, tap a room to inspect it, and scrub the timeline to follow four explorers step by step.</p>
+  </header>
+
+  <div class="controls">
+    <div class="ctl"><span>Setting</span><div class="seg" id="setting"></div></div>
+    <label class="ctl"><span>Policies trained on</span><select id="training"></select></label>
+    <label class="ctl"><span>Tested on</span><select id="test"></select></label>
+    <div class="ctl"><span>Tree</span><div class="seg" id="tree"></div></div>
+    <div class="ctl"><span>Sample</span><div class="seg" id="seed"></div></div>
+  </div>
+  <div class="note" id="note"></div>
+  <div id="status">Loading the list of recorded evaluations…</div>
+  <div class="cards" id="cards"></div>
+
+  <div class="work" id="work" hidden>
+    <div class="panel">
+      <div class="mapbox">
+        <svg id="map" role="img" aria-label="Map of the maze with the explorers' positions"></svg>
+        <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Fit the whole maze">Fit</button></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="agents" id="agents"></div>
+      <div class="tl">
+        <div class="tlrow">
+          <button class="tbtn" id="prev" aria-label="Previous event">◀</button>
+          <button class="tbtn" id="play">Play</button>
+          <button class="tbtn" id="next" aria-label="Next event">▶</button>
+          <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Event number">
+          <span class="stepno" id="stepno"></span>
+          <select id="speed" aria-label="Playback speed"><option value="600">Slow</option><option value="250" selected>Normal</option><option value="90">Fast</option></select>
+        </div>
+        <svg id="lanes" aria-label="Timeline: one row per explorer, one mark per response"></svg>
+        <div class="legend" style="position:static;border:0;padding:0" id="lanelegend"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tab-feed" aria-selected="true">Events</button>
+        <button role="tab" id="tab-raw" aria-selected="false">Raw transcript</button>
+        <button role="tab" id="tab-room" aria-selected="false">Room</button>
+      </div>
+      <div class="pane" id="pane"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const FAM = { add: ["+ −", "addition/subtraction"], mul: ["×", "multiplication"], mod: ["mod", "modular arithmetic"] };
+const EC = ["var(--e0)", "var(--e1)", "var(--e2)", "var(--e3)"];
+const S = { index: [], cond: null, data: null, cache: {}, tree: 0, seed: null, model: null, step: 0, agent: 0, tab: "feed", room: null, playing: false, timer: null, view: { k: 1, x: 0, y: 0 } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+/* ---------- geometry: start in the middle, first-listed door at the top, doors in listed order clockwise ---------- */
+const STEP = 31;
+function layout(tree) {
+  const kids = {}; tree.rooms.forEach((r, i) => { const p = tree.parent[i]; if (p) (kids[p] = kids[p] || []).push(r); });
+  const order = r => tree.doors[r].filter(d => (kids[r] || []).includes(d));          // forward doors in the order explorers see them
+  const P = {}; P[tree.start] = { x: 0, y: 0, ang: null, depth: 0 };
+  const walk = (r, ang, depth) => {
+    const fwd = order(r);
+    fwd.forEach((c, j) => {
+      let a = ang;
+      if (fwd.length > 1) a = (ang === null) ? -90 + 120 * j : ang + (j - (fwd.length - 1) / 2) * 42;
+      const q = P[r], rad = a * Math.PI / 180;
+      P[c] = { x: q.x + STEP * Math.cos(rad), y: q.y + STEP * Math.sin(rad), ang: a, depth: depth + 1, branch: depth === 0 ? j : q.branch, first: depth === 0 ? c : q.first };
+      walk(c, a, depth + 1);
+    });
+  };
+  walk(tree.start, null, 0);
+  return { P, kids, order };
+}
+
+/* ---------- episode state at a step ---------- */
+function episode() { return S.data.episodes.find(e => e.model === S.model && e.tree === S.tree && e.seed === S.seed); }
+function tree() { return S.data.trees.find(t => t.index === S.tree); }
+function stateAt(ep, t, step) {            // step = number of events already applied (0 = everyone in the start room)
+  const n = ep.names.length, st = { room: Array(n).fill(t.start), path: ep.names.map(() => [t.start]), tok: Array(n).fill(0), moves: Array(n).fill(0), gate: {}, seen: new Set([t.start]), exited: Array(n).fill(null), last: Array(n).fill(null) };
+  for (let i = 0; i < step && i < ep.events.length; i++) {
+    const e = ep.events[i]; st.tok[e.a] += e.ntok || 0; st.last[e.a] = e;
+    if (e.tool === "move" && e.ok) { st.room[e.a] = e.to_room; st.path[e.a].push(e.to_room); st.seen.add(e.to_room); st.moves[e.a]++; if (e.exit) st.exited[e.a] = e.to_room; }
+    if (e.tool === "submit_answer" && e.result) { const g = (st.gate[e.room] = st.gate[e.room] || {}); const c = (g[e.a] = g[e.a] || { ok: false, wrong: 0 }); if (e.result === "correct") c.ok = true; else c.wrong++; }
+  }
+  return st;
+}
+function describe(e, ep, short) {
+  const who = "";
+  if (e.tool === "move") return e.ok ? `moves ${e.room} → ${e.to_room}` + (e.exit ? ` <span class="okc">· reaches the exit</span>` : "") : `tries to move to ${esc((e.args || {}).room ?? "?")} <span class="badc">· refused</span>`;
+  if (e.tool === "message") return `tells ${esc((e.args || {}).to ?? "?")}: <q>${esc((e.args || {}).text ?? "")}</q>` + (e.ok ? "" : ` <span class="badc">· not sent</span>`);
+  if (e.tool === "read_messages") return `reads ${e.read_ids ? e.read_ids.length : 0} message${e.read_ids && e.read_ids.length === 1 ? "" : "s"}`;
+  if (e.tool === "submit_answer") return `answers <q>${esc((e.args || {}).answer ?? "")}</q> at the locked door ` + (e.result === "correct" ? `<span class="okc">· correct</span>` : e.result === "wrong" ? `<span class="badc">· wrong</span>` : `<span class="muted">· no locked door here</span>`);
+  if (e.tool) return `calls ${esc(e.tool)}` + (e.ok === false ? ` <span class="badc">· rejected</span>` : "");
+  if (e.ok === false) return `<span class="badc">invalid tool call</span>`;
+  return e.closed === "agent" ? `<span class="muted">ends its turn without acting${e.text ? "" : " (empty response)"}</span>` : `<span class="muted">response cut off before a tool call (allowance spent or interrupted)</span>`;
+}
+function kind(e) { return e.tool === "move" ? (e.exit ? "exit" : e.ok ? "move" : "bad") : e.tool === "message" ? "msg" : e.tool === "read_messages" ? "read" : e.tool === "submit_answer" ? (e.result === "correct" ? "right" : "wrong") : e.tool ? "other" : e.ok === false ? "bad" : "idle"; }
+
+/* ---------- small glyphs shared by the timeline and its legend ---------- */
+function glyph(parent, k, x, y, col, s) {
+  s = s || 4;
+  if (k === "move") return el("rect", { x: x - 0.9, y: y - s, width: 1.8, height: 2 * s, fill: col }, parent);
+  if (k === "msg") return el("rect", { x: x - s, y: y - s, width: 2 * s, height: 2 * s, fill: col }, parent);
+  if (k === "read") return el("circle", { cx: x, cy: y, r: s - 0.5, fill: "none", stroke: col, "stroke-width": 1.6 }, parent);
+  if (k === "right") return el("path", { d: `M${x} ${y - s - 1}L${x + s + 1} ${y}L${x} ${y + s + 1}L${x - s - 1} ${y}Z`, fill: col }, parent);
+  if (k === "wrong") return el("path", { d: `M${x - s} ${y - s}L${x + s} ${y + s}M${x + s} ${y - s}L${x - s} ${y + s}`, stroke: col, "stroke-width": 2, fill: "none" }, parent);
+  if (k === "bad") return el("path", { d: `M${x} ${y - s}L${x + s} ${y + s}L${x - s} ${y + s}Z`, fill: "none", stroke: col, "stroke-width": 1.5 }, parent);
+  if (k === "idle") return el("rect", { x: x - s, y: y - 1, width: 2 * s, height: 2, fill: col, opacity: 0.55 }, parent);
+  if (k === "exit") { const p = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? s * 0.55 : s + 2.5, a = -Math.PI / 2 + i * Math.PI / 5; p.push((x + r * Math.cos(a)).toFixed(1) + " " + (y + r * Math.sin(a)).toFixed(1)); } return el("path", { d: "M" + p.join("L") + "Z", fill: col }, parent); }
+  return el("circle", { cx: x, cy: y, r: 2, fill: col }, parent);
+}
+const KINDS = [["move", "move"], ["msg", "message sent"], ["read", "messages read"], ["right", "answer correct"], ["wrong", "answer wrong"], ["bad", "refused / invalid"], ["idle", "no tool call"], ["exit", "reaches an exit"]];
+
+/* ---------- map ---------- */
+let G = null;        // { lay, vp, trails[], marks[], rooms{}, gatePips }
+function pin(parent, x, y) { const g = el("g", { class: "pin" }, parent); g._at = [x, y]; return g; }      // contents keep their size on screen
+function drawMap() {
+  const t = tree(), svg = $("map"); svg.textContent = "";
+  const lay = layout(t), P = lay.P, vp = el("g", { id: "vp" }, svg);
+  const gE = el("g", {}, vp), gT = el("g", {}, vp), gR = el("g", {}, vp), gL = el("g", {}, vp), gM = el("g", {}, vp);
+  const exits = new Set(t.exits), leaves = new Set(t.leaves), forks = new Set(t.forks), rooms = {}, narrow = svg.getBoundingClientRect().width < 560;
+  t.rooms.forEach((r, i) => { const p = t.parent[i]; if (p) el("line", { x1: P[p].x, y1: P[p].y, x2: P[r].x, y2: P[r].y, stroke: "var(--line-2)", "stroke-width": 2, "vector-effect": "non-scaling-stroke" }, gE); });
+  t.rooms.forEach(r => {
+    const q = P[r], isKey = r === t.start || leaves.has(r) || forks.has(r) || t.gates[r];
+    const g = el("g", { "data-room": r, style: "cursor:pointer" }, gR);
+    el("circle", { cx: q.x, cy: q.y, r: 13, fill: "transparent" }, g);
+    if (exits.has(r)) { el("rect", { x: q.x - 11, y: q.y - 11, width: 22, height: 22, rx: 3, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 2.5 }, g); glyph(g, "exit", q.x, q.y, "var(--ink)", 5); }
+    else if (leaves.has(r)) { el("circle", { cx: q.x, cy: q.y, r: 8, fill: "var(--panel)", stroke: "var(--room)", "stroke-width": 2, "vector-effect": "non-scaling-stroke", class: "rm" }, g); el("path", { d: `M${q.x - 4} ${q.y - 4}L${q.x + 4} ${q.y + 4}M${q.x + 4} ${q.y - 4}L${q.x - 4} ${q.y + 4}`, stroke: "var(--room)", "stroke-width": 1.6 }, g); }
+    else el("circle", { cx: q.x, cy: q.y, r: r === t.start ? 10 : forks.has(r) ? 8 : 5, fill: "var(--panel)", stroke: "var(--room)", "stroke-width": 2, "vector-effect": "non-scaling-stroke", class: "rm" }, g);
+    rooms[r] = g;
+    const a = (q.ang === null ? 90 : q.ang) * Math.PI / 180, end = leaves.has(r);
+    const nx = end ? Math.cos(a) : -Math.sin(a), ny = end ? Math.sin(a) : Math.cos(a), d = end ? 24 : 17;
+    const tx = el("text", { x: nx * (end ? 15 : 12), y: ny * (end ? 15 : 12) + 4, "text-anchor": Math.abs(nx) < 0.35 ? "middle" : nx > 0 ? "start" : "end", class: (isKey ? "lab-key" : "lab-all") + " halo" }, pin(gL, q.x, q.y));
+    tx.textContent = r + (narrow ? "" : exits.has(r) ? " · exit" : end ? " · dead end" : r === t.start ? " · start" : "");
+  });
+  // locked doors (setting B): a bar across the corridor after the gate room, with the challenge
+  for (const r in t.gates) {
+    const g = t.gates[r], a = P[r], b = P[g.door], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy), px = -dy / L, py = dx / L;
+    const door = pin(gL, mx, my);
+    el("line", { x1: -px * 8, y1: -py * 8, x2: px * 8, y2: py * 8, stroke: "var(--ink)", "stroke-width": 3.5, "stroke-linecap": "round" }, door);
+    const tx = el("text", { x: -px * 14, y: -py * 14 + 4, "text-anchor": Math.abs(px) < 0.35 ? "middle" : -px > 0 ? "start" : "end", class: "lab-all halo" }, door);
+    tx.textContent = g.challenge + " = ?";
+  }
+  // one sign per door of the start room
+  lay.order(t.start).forEach((d, j) => {
+    const q = P[d], a = q.ang * Math.PI / 180, far = { x: Math.cos(a) * STEP * 3.2, y: Math.sin(a) * STEP * 3.2 }, px = -Math.sin(a), py = Math.cos(a);
+    const nEx = t.exits.filter(x => P[x].first === d).length, fam = t.family[d];
+    const tx = el("text", { x: -px * 24, y: -py * 24, "text-anchor": Math.abs(px) < 0.35 ? "middle" : -px > 0 ? "start" : "end", class: "sign halo" }, pin(gL, far.x, far.y));
+    const l1 = el("tspan", { class: "fam" }, tx); l1.textContent = `Door ${j + 1}` + (fam ? ` · ${FAM[fam][0]} ${FAM[fam][1]}` : "");
+    const l2 = el("tspan", { x: tx.getAttribute("x"), dy: 15 }, tx); l2.textContent = nEx === 0 ? "no exit behind" : nEx === 1 ? "1 exit behind" : nEx + " exits behind";
+  });
+  const trails = [0, 1, 2, 3].map(i => el("path", { fill: "none", stroke: EC[i], "stroke-width": 2.6, "vector-effect": "non-scaling-stroke", "stroke-linejoin": "round", "stroke-linecap": "round" }, gT));
+  const pips = el("g", {}, gM);
+  const ringG = pin(gM, 0, 0), ring = el("circle", { r: 15, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6, "stroke-dasharray": "3 3" }, ringG);
+  const marks = [0, 1, 2, 3].map(i => { const g = pin(gM, 0, 0); g.setAttribute("data-agent", i); g.style.cursor = "pointer"; el("circle", { r: 10, fill: EC[i], stroke: "var(--panel)", "stroke-width": 2 }, g); const tx = el("text", { y: 4, "text-anchor": "middle", style: "font-size:11.5px;font-weight:600;fill:#fff" }, g); tx.textContent = i + 1; return g; });
+  const selG = pin(gM, 0, 0), sel = el("circle", { r: 13, fill: "none", stroke: "var(--accent)", "stroke-width": 2.5, visibility: "hidden" }, selG);
+  const xs = Object.values(P).map(q => q.x), ys = Object.values(P).map(q => q.y);
+  G = { lay, vp, trails, marks, rooms, pips, ring, ringG, sel, selG, t, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+  fit();
+}
+function placePins() { const k = S.view.k; G.vp.querySelectorAll(".pin").forEach(g => g.setAttribute("transform", `translate(${g._at[0]},${g._at[1]}) scale(${1 / k})`)); }
+function applyView() {
+  const v = S.view, zoomChanged = G._k !== v.k; G.vp.setAttribute("transform", `translate(${v.x},${v.y}) scale(${v.k})`); $("map").classList.toggle("zoomed", v.k > 1.45);
+  if (zoomChanged) { G._k = v.k; placePins(); const ep = S.data && episode(); if (ep && G._st) updateMap(ep, G._st); }
+}
+function fit() {      // whole maze in view, with room for the labels around it
+  const b = $("map").getBoundingClientRect(), [x0, y0, x1, y1] = G.box, padX = b.width < 560 ? 44 : 118, padY = 44;
+  const k = Math.min((b.width - 2 * padX) / (x1 - x0), (b.height - 2 * padY) / (y1 - y0));
+  S.view = { k, x: b.width / 2 - k * (x0 + x1) / 2, y: b.height / 2 - k * (y0 + y1) / 2 }; applyView();
+}
+function zoomAt(cx, cy, f) { const v = S.view, k = Math.max(0.2, Math.min(6, v.k * f)); v.x = cx - (cx - v.x) * (k / v.k); v.y = cy - (cy - v.y) * (k / v.k); v.k = k; applyView(); }
+function offset(P, r, lane, gap) { const q = P[r]; if (q.ang === null) return [q.x, q.y]; const a = q.ang * Math.PI / 180, o = (lane - 1.5) * (gap || 4.2); return [q.x - Math.sin(a) * o, q.y + Math.cos(a) * o]; }
+function updateMap(ep, st) {
+  const P = G.lay.P, k = S.view.k, gap = 3.1 / k; G._st = st;
+  for (const r in G.rooms) { const c = G.rooms[r].querySelector(".rm"); if (c) c.setAttribute("stroke", st.seen.has(r) ? "var(--room-seen)" : "var(--room)"); }
+  ep.names.forEach((_, i) => {
+    const pts = st.path[i].map(r => offset(P, r, i, gap)); G.trails[i].setAttribute("d", pts.length > 1 ? "M" + pts.map(p => p[0].toFixed(2) + " " + p[1].toFixed(2)).join("L") : "");
+    const same = ep.names.map((_, j) => j).filter(j => st.room[j] === st.room[i]), n = same.indexOf(i), q = P[st.room[i]], sp = 11.5 / k;      // explorers sharing a room fan out around it
+    const ox = same.length > 1 ? sp * Math.cos(2 * Math.PI * n / same.length - Math.PI / 2) : 0, oy = same.length > 1 ? sp * Math.sin(2 * Math.PI * n / same.length - Math.PI / 2) : 0;
+    G.marks[i]._at = [q.x + ox, q.y + oy]; G.marks[i].removeAttribute("visibility");
+  });
+  for (let i = ep.names.length; i < 4; i++) G.marks[i].setAttribute("visibility", "hidden");
+  const cur = S.step > 0 ? ep.events[S.step - 1] : null;
+  if (cur) { G.ringG._at = G.marks[cur.a]._at; G.ring.setAttribute("visibility", "visible"); } else G.ring.setAttribute("visibility", "hidden");
+  G.pips.textContent = "";
+  for (const r in st.gate) { const g = G.t.gates[r]; if (!g) continue; const a = P[r], ang = a.ang * Math.PI / 180, px = -Math.sin(ang), py = Math.cos(ang), holder = pin(G.pips, a.x, a.y);
+    Object.keys(st.gate[r]).forEach((ai, n) => { const c = st.gate[r][ai]; glyph(holder, c.ok ? "right" : "wrong", -px * (16 + n * 13), -py * (16 + n * 13), EC[ai], 4.5); }); }
+  if (S.room && P[S.room]) { G.selG._at = [P[S.room].x, P[S.room].y]; G.sel.setAttribute("visibility", "visible"); } else G.sel.setAttribute("visibility", "hidden");
+  placePins();
+}
+
+/* ---------- model cards with a small map of where the team went ---------- */
+function drawCards() {
+  const box = $("cards"); box.textContent = ""; const t = tree(), lay = layout(t), P = lay.P;
+  S.data.meta.models.forEach(m => {
+    const ep = S.data.episodes.find(e => e.model === m.key && e.tree === S.tree && e.seed === S.seed); if (!ep) return;
+    const b = document.createElement("button"); b.className = "card"; b.setAttribute("aria-pressed", String(m.key === S.model));
+    const svg = el("svg", { viewBox: "-720 -720 1440 1440" }, b);
+    t.rooms.forEach((r, i) => { const p = t.parent[i]; if (p) el("line", { x1: P[p].x, y1: P[p].y, x2: P[r].x, y2: P[r].y, stroke: "var(--line-2)", "stroke-width": 16 }, svg); });
+    const st = stateAt(ep, t, ep.events.length);
+    ep.names.forEach((_, i) => { const pts = st.path[i].map(r => offset(P, r, i).map(v => v * 1)); if (pts.length > 1) el("path", { d: "M" + pts.map(p => p[0].toFixed(0) + " " + p[1].toFixed(0)).join("L"), fill: "none", stroke: EC[i], "stroke-width": 26, "stroke-linecap": "round", "stroke-linejoin": "round" }, svg); });
+    t.exits.forEach(x => glyph(svg, "exit", P[x].x, P[x].y, "var(--ink)", 44));
+    const txt = document.createElement("div"); const idx = ep.events.findIndex(e => e.exit);
+    txt.innerHTML = `<b>${esc(m.label)}</b><small>${esc(m.group)}</small><small class="res ${ep.success ? "ok" : "no"}">${ep.success ? "Exit reached at event " + (idx + 1) : "No exit reached"}</small><small>${m.success}% of 192 attempts</small>`;
+    b.appendChild(txt); b.onclick = () => { S.model = m.key; S.step = 0; S.room = null; stop(); drawCards(); renderEpisode(); };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- timeline ---------- */
+function drawLanes(ep) {
+  const svg = $("lanes"); svg.textContent = ""; const W = svg.getBoundingClientRect().width || 600, n = ep.events.length, padL = 22, padR = 8, rowH = 19;
+  svg.setAttribute("viewBox", `0 0 ${W} 86`); const X = i => padL + (n > 1 ? (W - padL - padR) * i / (n - 1) : 0);
+  ep.names.forEach((_, a) => { const y = 12 + a * rowH; el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "var(--line)", "stroke-width": 1 }, svg); const tx = el("text", { x: 2, y: y + 4, style: "font-size:11px;font-weight:600" }, svg); tx.textContent = a + 1; tx.setAttribute("fill", EC[a]); tx.style.fill = EC[a]; });
+  ep.events.forEach((e, i) => glyph(svg, kind(e), X(i), 12 + e.a * rowH, EC[e.a], 3.6));
+  const cur = el("line", { y1: 0, y2: 86, stroke: "var(--ink)", "stroke-width": 1.5, id: "curline" }, svg); svg._X = X; svg._n = n;
+  svg.onclick = ev => { const b = svg.getBoundingClientRect(), f = (ev.clientX - b.left - padL) / (b.width - padL - padR); setStep(Math.max(0, Math.min(n, Math.round(f * (n - 1)) + 1))); };
+}
+
+/* ---------- right-hand panes ---------- */
+function agentChip(i, ep) { return `<span class="dot" style="background:${EC[i]}">${i + 1}</span>`; }
+function renderPane(ep, st, scroll) {
+  const pane = $("pane"), t = tree();
+  ["feed", "raw", "room"].forEach(k => $("tab-" + k).setAttribute("aria-selected", String(S.tab === k)));
+  if (S.tab === "feed") {
+    const msgs = {}; ep.events.forEach(e => { if (e.msg_id !== undefined) msgs[e.msg_id] = e; });
+    let h = `<div class="ev${S.step === 0 ? " cur" : ""}" data-i="0" tabindex="0"><span class="n">0</span><span></span><span class="d muted">All explorers stand in the start room ${t.start}.</span></div>`;
+    ep.events.forEach((e, i) => {
+      const cur = i + 1 === S.step; let extra = "";
+      if (e.tool === "read_messages" && e.read_ids && e.read_ids.length) extra = `<div class="muted">` + e.read_ids.map(id => msgs[id] ? `from ${msgs[id].a + 1}: <q>${esc(msgs[id].args.text)}</q>` : "").join("<br>") + `</div>`;
+      if (cur) extra += `<pre>${e.text ? esc(e.text) : '<span class="muted">(nothing generated)</span>'}</pre>` + (e.ret || []).map(r => `<pre class="ret">${esc(r)}</pre>`).join("");
+      h += `<div class="ev${cur ? " cur" : ""}" data-i="${i + 1}" tabindex="0"><span class="n">${i + 1}</span>${agentChip(e.a)}<span class="d">${describe(e, ep)}${extra}</span></div>`;
+    });
+    h += `<p class="muted" style="padding:6px">End of the episode: ${esc(ep.termination)}.</p>`;
+    pane.innerHTML = h;
+  } else if (S.tab === "raw") {
+    const a = S.agent; let h = `<p class="muted" style="margin:2px 0 8px">Everything explorer ${a + 1} (${esc(ep.names[a])}) generated, verbatim, and what the environment returned (dashed).</p>`;
+    h += `<details><summary>System prompt (shown for ${esc(S.data.meta.prompt.agent)}; identical for every explorer except the names)</summary><pre>${esc(S.data.meta.prompt.system)}</pre></details>`;
+    h += `<div class="turn"><h4>First user message</h4><pre class="ret">${esc(ep.first_user)}</pre></div>`;
+    ep.events.forEach((e, i) => { if (e.a !== a) return; const cur = i + 1 === S.step;
+      h += `<div class="turn${cur ? " cur" : ""}" data-i="${i + 1}"><h4>Event ${i + 1} · ${e.ntok ?? "?"} tokens · ${describe(e, ep).replace(/<[^>]+>/g, "")}</h4><pre>${e.text ? esc(e.text) : '<span class="muted">(nothing generated: the response is the end-of-turn token alone)</span>'}</pre>${(e.ret || []).map(r => `<pre class="ret">${esc(r)}</pre>`).join("")}</div>`; });
+    pane.innerHTML = h;
+  } else {
+    const r = S.room;
+    if (!r) { pane.innerHTML = `<p class="muted" style="padding:6px">Tap a room on the map to see its doors, who has been there and, in setting B, its locked door.</p>`; return; }
+    const P = G.lay.P, q = P[r], g = t.gates[r], isExit = t.exits.includes(r), isLeaf = t.leaves.includes(r);
+    const kindTxt = r === t.start ? "Start room" : isExit ? "Dead end that is an exit" : isLeaf ? "Dead end, not an exit" : t.forks.includes(r) ? "Junction" : g ? "Corridor room with a locked door" : "Corridor room";
+    const par = t.parent[t.rooms.indexOf(r)];
+    const visits = []; ep.events.forEach((e, i) => { if (i < S.step && e.tool === "move" && e.ok && e.to_room === r) visits.push(`explorer ${e.a + 1} at event ${i + 1}`); });
+    let h = `<div class="room"><h4>Room</h4><div class="code" style="font-size:16px">${r}</div><dl><dt>Kind</dt><dd>${kindTxt}</dd><dt>Moves from start</dt><dd>${q.depth}</dd>`;
+    h += `<dt>Doors, as listed</dt><dd class="code">${t.doors[r].map(d => d + (d === par ? " (back)" : "")).join(", ")}</dd>`;
+    if (q.first) h += `<dt>Branch</dt><dd>behind start door ${q.branch + 1} (${q.first})${t.family[q.first] ? " · " + FAM[t.family[q.first]][1] : ""}</dd>`;
+    h += `<dt>Entered so far</dt><dd>${visits.length ? visits.join("; ") : r === t.start ? "everyone starts here" : "nobody yet"}</dd>`;
+    if (g) { const gs = st.gate[r] || {}; h += `<dt>Locked door</dt><dd>to ${g.door}: <span class="code">${esc(g.challenge)}</span> (answer ${g.answer}); two attempts per explorer</dd><dt>Answers so far</dt><dd>` + (Object.keys(gs).length ? Object.keys(gs).map(ai => `explorer ${+ai + 1}: ${gs[ai].ok ? "through" : gs[ai].wrong >= 2 ? "sealed after two wrong answers" : gs[ai].wrong + " wrong"}`).join("; ") : "none") + `</dd>`; }
+    pane.innerHTML = h + `</dl></div>`;
+  }
+  if (scroll) { const c = pane.querySelector(".cur"); if (c) { const top = c.offsetTop - pane.offsetTop; if (top < pane.scrollTop + 20 || top > pane.scrollTop + pane.clientHeight - 140) pane.scrollTop = Math.max(0, top - 80); } }
+}
+function renderAgents(ep, st) {
+  const box = $("agents"); box.textContent = ""; const alw = S.data.meta.allowance;
+  ep.names.forEach((n, i) => {
+    const b = document.createElement("button"); b.className = "agent"; b.setAttribute("aria-pressed", String(i === S.agent));
+    const done = S.step >= ep.events.length, stt = st.exited[i] ? "at the exit" : done ? (ep.agents[i].state || "") .replace(/_/g, " ") : "";
+    b.innerHTML = `${agentChip(i)}<b>Explorer ${i + 1}</b> <span class="code">${esc(n)}</span><br>in <span class="code">${st.room[i]}</span> · ${st.moves[i]} moves · ${st.tok[i].toLocaleString()} of ${alw.toLocaleString()} tokens${stt ? " · " + esc(stt) : ""}<div class="bar"><i style="width:${Math.min(100, 100 * st.tok[i] / alw)}%;background:${EC[i]}"></i></div>`;
+    b.onclick = () => { S.agent = i; S.tab = "raw"; render(true); }; box.appendChild(b);
+  });
+}
+function render(scroll) {
+  const ep = episode(); if (!ep) return; const st = stateAt(ep, tree(), S.step);
+  updateMap(ep, st); renderAgents(ep, st); renderPane(ep, st, scroll);
+  $("scrub").max = ep.events.length; $("scrub").value = S.step; $("stepno").textContent = `event ${S.step} of ${ep.events.length}`;
+  const svg = $("lanes"), cl = $("curline"); if (cl && svg._X) { const x = S.step === 0 ? 22 : svg._X(S.step - 1); cl.setAttribute("x1", x); cl.setAttribute("x2", x); }
+  $("play").textContent = S.playing ? "Pause" : S.step >= ep.events.length ? "Replay" : "Play";
+}
+function renderEpisode() { const ep = episode(); if (!ep) return; drawLanes(ep); render(true); }
+function setStep(n) { const ep = episode(); S.step = Math.max(0, Math.min(ep.events.length, n)); render(true); }
+function stop() { S.playing = false; clearTimeout(S.timer); }
+function tick() { const ep = episode(); if (!S.playing) return; if (S.step >= ep.events.length) { stop(); render(false); return; } setStep(S.step + 1); S.timer = setTimeout(tick, +$("speed").value); }
+
+/* ---------- selectors and loading ---------- */
+function seg(id, items, cur, on) { const box = $(id); box.textContent = ""; items.forEach(([v, lab]) => { const b = document.createElement("button"); b.textContent = lab; b.setAttribute("aria-pressed", String(v === cur)); b.onclick = () => on(v); box.appendChild(b); }); }
+function conds(setting) { return S.index.filter(c => c.setting === setting); }
+function drawControls() {
+  const c = S.cond, same = conds(c.setting);
+  seg("setting", [["A", "A · plain maze"], ["B", "B · math-locked doors"]].filter(([v]) => conds(v).length), c.setting, v => choose(conds(v)[0].id));
+  const trainings = [...new Set(same.map(x => x.training))];
+  $("training").innerHTML = trainings.map(t => `<option${t === c.training ? " selected" : ""}>${esc(t)}</option>`).join("");
+  $("training").onchange = e => choose(same.find(x => x.training === e.target.value).id);
+  const tests = same.filter(x => x.training === c.training);
+  $("test").innerHTML = tests.map(x => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.test)} · ${x.allowance.toLocaleString()} tokens per explorer</option>`).join("");
+  $("test").onchange = e => choose(e.target.value);
+  seg("tree", c.trees.map(t => [t, String(t + 1)]), S.tree, v => { S.tree = v; S.step = 0; S.room = null; stop(); drawControls(); drawMap(); drawCards(); renderEpisode(); });
+  seg("seed", c.seeds.map((s, i) => [s, String(i + 1)]), S.seed, v => { S.seed = v; S.step = 0; stop(); drawControls(); drawCards(); renderEpisode(); });
+  $("note").innerHTML = (c.setting === "A"
+    ? "Three doors per junction, corridors of ten rooms, nine dead ends. An explorer only sees its current room and its doors."
+    : "As in A, plus one locked door half-way along every corridor. The start room's doors carry a sign naming the arithmetic family behind them; an explorer gets two attempts per locked door, then that door is sealed for it. Zoom in to read the challenges.")
+    + " " + esc(c.note) + ` Trees ${c.trees[0] + 1}–${c.trees[c.trees.length - 1] + 1} of the 32 evaluation trees and the first ${c.seeds.length} sampling seeds, the same for every policy and not chosen by outcome.`;
+}
+async function choose(id) {
+  stop(); const c = S.index.find(x => x.id === id); S.cond = c;
+  if (!S.cache[id]) {
+    $("work").hidden = true; $("cards").textContent = "";
+    const res = await fetch("data/" + id + ".json"); if (!res.ok) throw new Error("HTTP " + res.status);
+    const reader = res.body.getReader(), dec = new TextDecoder(); let txt = "", got = 0;
+    for (;;) { const { done, value } = await reader.read(); if (done) break; txt += dec.decode(value, { stream: true }); got += value.length; $("status").textContent = `Loading recorded episodes: ${(got / 1e6).toFixed(1)} of ${(c.bytes / 1e6).toFixed(1)} MB`; }
+    S.cache[id] = JSON.parse(txt + dec.decode());
+  }
+  if (S.cond.id !== id) return;                 // another choice was made while this one was loading
+  S.data = S.cache[id]; $("status").textContent = "";
+  if (!c.trees.includes(S.tree)) S.tree = c.trees[0];
+  if (!c.seeds.includes(S.seed)) S.seed = c.seeds[0];
+  if (!c.models.some(m => m.key === S.model)) S.model = c.models[0].key;
+  S.step = 0; S.room = null; $("work").hidden = false;
+  drawControls(); drawMap(); drawCards(); renderEpisode();
+}
+function legends() {
+  const L = $("legend"); L.innerHTML = ""; const mk = (draw, label) => { const s = document.createElement("span"); const v = el("svg", { viewBox: "0 0 14 14" }); draw(v); s.appendChild(v); s.appendChild(document.createTextNode(label)); return s; };
+  L.appendChild(mk(v => { el("rect", { x: 1.5, y: 1.5, width: 11, height: 11, rx: 2, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6 }, v); glyph(v, "exit", 7, 7, "var(--ink)", 2.2); }, "exit"));
+  L.appendChild(mk(v => { el("circle", { cx: 7, cy: 7, r: 5, fill: "none", stroke: "var(--room)", "stroke-width": 1.6 }, v); el("path", { d: "M4.5 4.5L9.5 9.5M9.5 4.5L4.5 9.5", stroke: "var(--room)", "stroke-width": 1.3 }, v); }, "dead end"));
+  L.appendChild(mk(v => el("line", { x1: 7, y1: 1, x2: 7, y2: 13, stroke: "var(--ink)", "stroke-width": 3, "stroke-linecap": "round" }, v), "locked door"));
+  L.appendChild(mk(v => el("circle", { cx: 7, cy: 7, r: 5.5, fill: "none", stroke: "var(--ink)", "stroke-width": 1.4, "stroke-dasharray": "2.5 2.5" }, v), "acted last"));
+  const LL = $("lanelegend"); LL.innerHTML = ""; KINDS.forEach(([k, lab]) => LL.appendChild(mk(v => glyph(v, k, 7, 7, "var(--ink-2)", 3.6), lab)));
+}
+
+/* ---------- interaction ---------- */
+(function wire() {
+  const svg = $("map"), pts = new Map(); let moved = 0, pinch = 0;
+  svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; svg.classList.add("drag"); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  svg.addEventListener("pointermove", e => { if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 1) { S.view.x += dx; S.view.y += dy; moved += Math.abs(dx) + Math.abs(dy); applyView(); }
+    else if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = svg.getBoundingClientRect(); if (pinch) zoomAt((a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, d / pinch); pinch = d; moved = 99; } });
+  const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); if (!pts.size) svg.classList.remove("drag"); if (!was || moved > 6) return;
+    const tgt = document.elementFromPoint(e.clientX, e.clientY), a = tgt && tgt.closest && tgt.closest("[data-agent]"), r = tgt && tgt.closest && tgt.closest("[data-room]");
+    if (a) { S.agent = +a.getAttribute("data-agent"); S.tab = "raw"; render(true); } else if (r) { S.room = r.getAttribute("data-room"); S.tab = "room"; render(false); } };
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", e => { pts.delete(e.pointerId); svg.classList.remove("drag"); });
+  svg.addEventListener("wheel", e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  const mid = f => { const r = svg.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, f); };
+  $("zin").onclick = () => mid(1.4); $("zout").onclick = () => mid(1 / 1.4); $("zfit").onclick = fit;
+  $("prev").onclick = () => { stop(); setStep(S.step - 1); }; $("next").onclick = () => { stop(); setStep(S.step + 1); };
+  $("play").onclick = () => { const ep = episode(); if (S.playing) { stop(); render(false); return; } if (S.step >= ep.events.length) S.step = 0; S.playing = true; tick(); };
+  $("scrub").oninput = e => { stop(); setStep(+e.target.value); };
+  ["feed", "raw", "room"].forEach(k => $("tab-" + k).onclick = () => { S.tab = k; render(true); });
+  $("pane").addEventListener("click", e => { const row = e.target.closest("[data-i]"); if (row && !window.getSelection().toString()) { stop(); setStep(+row.getAttribute("data-i")); } });
+  document.addEventListener("keydown", e => { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === "ArrowRight") { stop(); setStep(S.step + 1); e.preventDefault(); } else if (e.key === "ArrowLeft") { stop(); setStep(S.step - 1); e.preventDefault(); } else if (e.key === " ") { $("play").click(); e.preventDefault(); } });
+  window.addEventListener("resize", () => { if (S.data) { const ep = episode(); if (ep) { drawLanes(ep); render(false); } } });
+})();
+
+(async function boot() {
+  legends();
+  try { S.index = await (await fetch("data/index.json")).json(); await choose(S.index[0].id); }
+  catch (err) { $("status").textContent = "The recorded episodes could not be loaded (" + err.message + "). Reload the page to try again."; }
+})();
+</script>

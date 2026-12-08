@@ -2,7 +2,7 @@
 # RL on the s3 exploration task from an SFT checkpoint, on verl 0.9.1: FSDP actor + vLLM rollout colocated on NGPU GPUs, sync trainer.
 # One training step = PROMPTS trees x TEAMS_PER teams x TEAM_N explorers (default 16 x 8 x 4 = 512 histories), MINI trees per gradient step.
 #   MODEL_PATH  the SFT checkpoint (HF directory)      EXITS      training exit density: all | 6 | 3 | 1 (of 9 dead ends at depth 2)
-#   OBJECTIVE   team | poly | div (all with the s3 token cost, TOKEN_COST=0.25)        LAMBDA 0.5        STRATEGY terminal | family        DIVERSITY legacy | leaves | strategies (one count for both poly and div)
+#   OBJECTIVE   team | mean | poly | div (all with the s3 token cost, TOKEN_COST=0.25)        LAMBDA 0.5        STRATEGY terminal | family        DIVERSITY legacy | leaves | strategies (one count for both poly and div)
 #   ALLOWANCE   generated tokens per explorer (2500: enough to search one first-level branch of a depth-2 tree)
 #   RESP_CAP    tokens after the first prompt per history (generated + tool outputs)
 #   GPUS (pin to one GPU, e.g. "0", with NGPU=1), LR, STEPS, TEST_FREQ, SAVE_FREQ, N_VAL trees per in-training eval split, DATA_SEED

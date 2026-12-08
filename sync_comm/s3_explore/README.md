@@ -106,6 +106,14 @@ serves BF16.
 Question: starting from a team that coordinates, does training where many easy solutions exist make the coordination and the
 spread of exploration go away, and do diversity objectives keep them? Results: `RL_RESULTS.md`.
 
+Follow-up the same evening: `poly` and `div` rerun with one shared diversity count, distinct strategies completed with success
+(`DIVERSITY=strategies` in `run_s3x.sh`; `legacy` keeps `poly` on dead ends stood in). Results: `FAIR_RESULTS.md`, built by
+`make_fair_results.sh` from `fair_results_head.md` and `fair_report.py`; launcher `ops/fair_launch.sh`.
+
+Looking at behaviour: `viz/build_viz_data.py` packs recorded evaluation episodes and their trees into `viz/site/data` for the
+interactive replay page `viz/site/index.html` (serve the folder with `python -m http.server`); `viz/build_raw_pdf.py` writes
+`RAW_TEXT.pdf`, the verbatim model text of every policy on one held-out tree.
+
 | File | What it does |
 |---|---|
 | `rl_objectives.py` | Team scores: `team` (the s³ reward: success with the token cost), `poly`, `div`; all three carry the same token cost. |

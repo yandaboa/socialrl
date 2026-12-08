@@ -4,6 +4,9 @@ Run Dec 1 2026, 2–6 AM PST, on two 4x MI355X pods (`yanda-mi355x-s3rl4`, `kern
 already coordinates (the SFT checkpoint), does training where easy solutions are everywhere make exploration collapse, and do the
 diversity objectives keep it, so that the team still works on hard out-of-distribution trees?
 
+**Follow-up:** `FAIR_RESULTS.md` reruns `poly` and `div` with one shared diversity count. With the family count, `poly` reaches
+the same result as `div` in setting B, so points 2 and 4 below are about what is counted, not about the form of the objective.
+
 **Setup.** All arms start from the same SFT checkpoint and carry the same s³ token cost; they differ only in the score.
 `team` (normal MARL) is the s³ reward: any explorer exits, minus the token cost. `poly` multiplies mean success by the share of
 distinct dead ends the team stood in. `div` adds the number of distinct strategies completed (exits in A, arithmetic families in B).
