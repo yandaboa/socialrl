@@ -6,6 +6,9 @@
 #   acc_len   average success rate of the team's members x the same discount (no judge)
 #   poly_len  mean correctness x distinct approaches / n x the same discount (judge)
 #   div_len   (half any-correct + half that count / n) x the same discount (judge)
+#   solo_len  single-agent baseline (Dr. GRPO with OBJECTIVE=team_mean): no message board, 32 independent samples per problem instead of
+#             8 teams x 4, each sample scored on its own answer x its own length discount, advantage = score minus the mean of the 32.
+#             Same number of trajectories per step as the team arms. MODEL is normally the base model (math/base). No judge.
 # DIV_COUNT=all (default, the Poly-EPO count): approaches of all solutions, right or wrong, except the judge's degenerate cluster;
 #   DIV_COUNT=correct: approaches of the correct solutions only (every run up to Dec 8).
 # OBJECTIVE=team_mean (default, as Poly-EPO and Dr. GRPO): a team's advantage is its score minus the mean over the problem's 8 teams;
@@ -33,6 +36,7 @@
 RUN=${RUN:?}; O=/workspace/ckpt/$RUN; mkdir -p $O/data
 if [ ! -f $O/run.env ]; then
   MODEL=${MODEL:?}; ARM=${ARM:-any_len}; G=${GPUS:?}; N=$(echo $G | tr , '\n' | wc -l); J=1; case $ARM in any_len|acc_len) J=0;; esac; J=${JUDGE:-$J}
+  TS=$ARM; SOLO=""; [ $ARM = solo_len ] && { TS=any_len; J=0; SOLO="NO_COMM=1 TEAM_N=1 TEAMS_PER=32"; }   # a "team" of one agent: its any-correct score is the agent's own
   PLAT=${PLAT:-$(command -v nvidia-smi > /dev/null && echo cuda || echo rocm)}
   if [ $PLAT = cuda ]; then DEV="CUDA_VISIBLE_DEVICES=$G"; D_MTP=False; D_ACT=16384; D_LOGP=16384
     # memory split from the card size (MiB): judge about 32 GB; rollout engine 35% of the card, or about 92 GB on cards over 150 GB
@@ -50,7 +54,7 @@ if [ ! -f $O/run.env ]; then
     HELDOUT=all python3 /workspace/sync_comm/s3_math/difficulty_index.py val /workspace/sync_comm/s3_math/data/rl/val.parquet $O/data/val.parquet || exit 1
   fi
   cat > $O/run.env <<EOT
-export $DEV PLAT=$PLAT NGPU=$N MODEL_PATH=$MODEL PROMPT=m_plain OPENING=0 PIECE=128 TEAM_SCORE=$ARM OBJECTIVE=${OBJECTIVE:-team_mean} DIV_COUNT=${DIV_COUNT:-all} \\
+export $DEV PLAT=$PLAT NGPU=$N MODEL_PATH=$MODEL PROMPT=m_plain OPENING=0 PIECE=128 TEAM_SCORE=$TS $SOLO OBJECTIVE=${OBJECTIVE:-team_mean} DIV_COUNT=${DIV_COUNT:-all} \\
   JUDGE=$J JUDGE_STRICT=2 JUDGE_GPUS="$(echo $G | tr , ' ')" JUDGE_UTIL=${JUDGE_UTIL:-$D_JU} JUDGE_MODEL=/workspace/models/judge ${REMOTE_JUDGE_URL:+REMOTE_JUDGE_URL=$REMOTE_JUDGE_URL} SAVE_ALL_VAL=1 LEN_LAMBDA=0.25 EXP=$RUN STEPS=${STEPS:-200} PROMPTS=${PROMPTS:-8} MINI=${MINI:-4} \\
   DATA_SEED=${SEED:-1} PIN_SHM=0 MTP=${MTP:-$D_MTP} GPU_UTIL=${GPU_UTIL:-$D_UTIL} ACTOR_MAX_TOK=${ACTOR_MAX_TOK:-$D_ACT} LOGP_MAX_TOK=${LOGP_MAX_TOK:-$D_LOGP} \\
   TEST_FREQ=${TEST_FREQ:-10} SAVE_FREQ=${SAVE_FREQ:-10} FREE_CACHE=False MODE=sync RAY_CPUS=${RAY_CPUS:-28} OVERSAMPLE=${OVERSAMPLE:-0} FILTER_METRIC=${FILTER_METRIC:-own_score} VAL_BATCH=${VAL_BATCH:-100}

@@ -8,6 +8,7 @@ what the policy would see in training: every agent's sequence is kept as token i
 --prompt picks the system prompt (protocol.py): m_plain (what the trained policy sees), m_guide_<v> with --guided 1 (guided
 generation of demonstrations, guided.py; --judge-url decides which claims name the same method) or m_teacher_<v> (prompt only).
 --no-comm is the paper's control: no tools, each agent alone. Answers are graded with math_verify after the rollouts.
+--teams-per T runs T independent teams per problem (pass@K evaluation, passk.py); --lean 1 keeps the rows small.
 Rows are appended as teams finish; rerunning with the same --out skips the problems already done."""
 import argparse, asyncio, concurrent.futures, json, multiprocessing as mp, os, sys, time
 
@@ -56,6 +57,10 @@ async def main(a):
         agents = [{"agent_id": r["agent_id"], "resp_ids": r["ids"][r["prompt_len"]:], "mask": r["mask"][r["prompt_len"]:], "prompt_len": r["prompt_len"], "text": r["text"],
                    "answer": r["answer"], "correct": int(s), "finish": r["finish"], "err": r["err"], "gen_tokens": r["gen_tokens"], "events": r["events"], "transcript": r["transcript"],
                    **{x: r[x] for x in ("n_send", "n_recv", "n_check", "n_push", "n_wait", "n_wake", "n_bad", "rounds")}} for r, s in zip(res, sc)]
+        if a.lean:      # evaluation only: keep the text and the counters, drop the token ids and the turn-by-turn transcript
+            for x in agents:
+                for key in ("resp_ids", "mask", "transcript"):
+                    x.pop(key)
         f.write(json.dumps({"id": p["id"], "team": t, "problem": p["problem"], "gt": p["answer"], "prompt": a.prompt, "no_comm": int(bool(a.no_comm)), "n": a.n, "allowance": a.allowance,
                             "guided": a.guided, "piece": a.piece, "resp_max": a.resp_max, "maxlen": a.maxlen, "names": [r["agent_id"] for r in res], "log": res[0]["log"], "agents": agents}, ensure_ascii=False) + "\n")
         f.flush(); n_done += 1
@@ -75,5 +80,6 @@ if __name__ == "__main__":
     ap.add_argument("--allowance", type=int, default=6144); ap.add_argument("--resp-max", type=int, default=8192); ap.add_argument("--maxlen", type=int, default=16384)
     ap.add_argument("--piece", type=int, default=128); ap.add_argument("--inflight", type=int, default=16, help="teams in flight per server")
     ap.add_argument("--guided", type=int, default=0); ap.add_argument("--judge-url", default=""); ap.add_argument("--judge-model", default="judge")
+    ap.add_argument("--lean", type=int, default=0, help="1: rows without token ids and transcripts (large evaluations; not usable as SFT data)")
     ap.add_argument("--seed", type=int, default=0); ap.add_argument("--out", required=True)
     asyncio.run(main(ap.parse_args()))

@@ -50,8 +50,10 @@ a judge model (math). `poly` and `div` use the same count.
 
 `sync_comm/RESULTS_BLURB.md` is a one-page summary of the maze and the first math results.
 
-**Next:** `sync_comm/s3_math/NEXT_BATCH.md` is the plan and run guide for the next batch of math runs (normal MARL, average
-success and the polychromic objective on all of Polaris, each filtered on its own score before the length discount).
+**Next:** `sync_comm/s3_math/NEXT_BATCH.md` is the plan and run guide for the next batch of math runs: normal MARL, average
+success and the polychromic objective on all of Polaris, each filtered on its own score before the length discount, plus a
+single-agent baseline (the base model trained with Dr. GRPO), all evaluated at six checkpoints with pass@K and approach
+diversity on held-out Polaris, AIME25, BeyondAIME and Minerva.
 
 ### Maze exploration (Qwen/Qwen3-1.7B)
 
@@ -138,7 +140,7 @@ On a 4-GPU pod, after `ops/rl_bringup.sh HOST` (environment, judge, data) and fr
     RUN=my_run MODEL=/workspace/ckpt/math/sft/update_45 ARM=poly_len GPUS=0,1,2,3 PIN=0 SEED=1 STEPS=200 \
       DIFFICULTY=1 OVERSAMPLE=14 VAL_BATCH=196 bash ops/rl_start.sh
 
-The launcher's defaults since Dec 9 follow Poly-EPO (`OBJECTIVE=team_mean`: no division by the standard deviation;
+The launcher's defaults since the evening of Dec 8 follow Poly-EPO (`OBJECTIVE=team_mean`: no division by the standard deviation;
 `DIV_COUNT=all`: approaches of all solutions count); the runs above used `OBJECTIVE=team_grpo DIV_COUNT=correct`.
 `ARM` is `any_len`, `acc_len`, `poly_len` or `div_len`; `DIFFICULTY=1` trains on the band; `OVERSAMPLE=14` turns on dynamic
 sampling; `PIN=0` is for a ROCm run that owns every GPU of the pod. On ROCm the SFT checkpoint first needs the base model's

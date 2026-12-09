@@ -1,15 +1,23 @@
-# Next batch of math RL runs (planned Dec 8 2026, revised Dec 9, not yet run)
+# Next batch of math RL runs (planned Dec 8 2026, revised that evening, not yet run)
 
-Three arms that differ only in the team reward, plus one that repeats the diversity arm with the earlier advantage, trained on
-all of Polaris with the same sampling rule, from the same SFT
-checkpoint. Background and all earlier results: `README.md` in this folder and the repository's top-level `README.md`.
+Three team arms that differ only in the team reward, one that repeats the diversity arm with the earlier advantage, and a
+single-agent baseline. The team arms train on all of Polaris with the same sampling rule from the same SFT checkpoint; the
+single-agent baseline trains the base model on the same problems with the same budget. Every arm is then evaluated at six
+checkpoints with pass@K and approach diversity on held-out Polaris, AIME25, BeyondAIME and Minerva. Background and all
+earlier results: `README.md` in this folder and the repository's top-level `README.md`.
 
 ## The question
 
 Does a reward for distinct approaches (the polychromic objective of Poly-EPO, applied to a team) give teams that are more
 diverse or more accurate than multi-agent RL without it, on held-out math problems?
 
-The earlier runs cannot answer this, for three reasons:
+And the control that question needs: **does a team of 4 beat pass@4 of a single model trained without teams?** Four
+independent samples of one model are already a strong "team". Before any RL, on the 300 held-out Polaris problems, at least
+one of four agents is correct in 0.640 of problems for the base model working alone, against 0.517 for the SFT model working
+as a team (0.97 against 0.92 on MATH-500). A multi-agent result only counts if the trained teams beat the trained single
+model at the same number of agents.
+
+The earlier runs cannot answer the first question, for three reasons:
 
 - **The any-success baseline was handicapped** (Dec 5–6). The advantage is the team score standardised over a problem's 8
   teams. When all 8 teams solve a problem, the only difference left is the length discount, and the standardisation scales it
@@ -22,18 +30,38 @@ The earlier runs cannot answer this, for three reasons:
 - **Reward and sampling changed together** between those runs, so we cannot say whether any-success collapsed because of the
   reward or because of the length-only problems.
 
-## The four arms
+## The five arms
 
-| run name | `ARM` | team score before the length discount | role |
-|---|---|---|---|
-| `s3m_any_f1` | `any_len` | 1 if any of the 4 agents is correct | normal MARL, the standard reward |
-| `s3m_acc_f1` | `acc_len` | share of the 4 agents that are correct | average success: the diversity objective without its diversity term |
-| `s3m_poly_f1` | `poly_len` | share correct × distinct approaches among all four solutions / 4 | diversity (polychromic) |
-| `s3m_polystd_f1` | `poly_len`, with `OBJECTIVE=team_grpo` | the same | diversity with the advantage divided by the standard deviation: tests the normalisation |
+| run name | `ARM` | start model | score before the length discount | role |
+|---|---|---|---|---|
+| `s3m_any_f1` | `any_len` | SFT | 1 if any of the 4 agents is correct | normal MARL, the standard reward |
+| `s3m_acc_f1` | `acc_len` | SFT | share of the 4 agents that are correct | average success: the diversity objective without its diversity term |
+| `s3m_poly_f1` | `poly_len` | SFT | share correct × distinct approaches among all four solutions / 4 | diversity (polychromic), the flagship arm |
+| `s3m_polystd_f1` | `poly_len`, with `OBJECTIVE=team_grpo` | SFT | the same | diversity with the advantage divided by the standard deviation: tests the normalisation |
+| `s3m_solo_f1` | `solo_len` | base | 1 if this sample's answer is correct | single-agent baseline (Dr. GRPO), no message board |
 
-Every score is multiplied by the same length discount, `1 − 0.25 × share of the team's token allowance used`.
+Every score is multiplied by the same length discount, `1 − 0.25 × share of the token allowance used` (the team's allowance
+in the team arms, the agent's own in the single-agent arm).
 
-Two things changed on Dec 9 to match Poly-EPO (both are now the defaults of `ops/rl_start.sh`):
+### The single-agent baseline (`s3m_solo_f1`)
+
+- **Model:** Qwen3.5-4B-Base, not the SFT checkpoint. SFT only ever showed the model the message-board prompt; without the
+  tools the SFT model ends its answer on its own in 8% of histories and otherwise runs to its allowance, so it would be a
+  weak single-agent start. The base model working alone is the stronger and more natural baseline.
+- **Harness:** the same problem prompt without the message tools, the same 6,144-token allowance, the same final-answer
+  request, the same 128-token pieces.
+- **Samples:** 32 independent samples per problem, the same number of trajectories as 8 teams of 4. Each step rolls out 16
+  problems and trains on 8, as in the team arms.
+- **Reward and advantage:** a sample's score is its own correctness × its own length discount; its advantage is that score
+  minus the mean over the problem's 32 samples, with no division by the standard deviation. This is Dr. GRPO, and the
+  single-agent counterpart of `OBJECTIVE=team_mean`.
+- **Filter:** the same rule (`FILTER_METRIC=own_score`): a problem is dropped when all 32 samples are right or all are wrong.
+- **Everything else is identical:** 200 steps, learning rate 1e-6, clipping, seed, problem order, evaluation schedule.
+- **In the code** this is a "team" of one agent with 32 teams per problem (`NO_COMM=1 TEAM_N=1 TEAMS_PER=32`, set by
+  `ARM=solo_len`), so the trainer is unchanged. The judge is off in training; it is not needed for the reward and one
+  solution cannot be clustered. Its in-training evaluation is one sample per problem, i.e. pass@1.
+
+Two things changed on the evening of Dec 8 to match Poly-EPO (both are now the defaults of `ops/rl_start.sh`):
 
 - **Diversity count (`DIV_COUNT=all`):** an approach counts whether or not its answer is correct; only solutions the judge
   marks as degenerate (no mathematical work) are left out. Up to Dec 8 only the approaches of correct solutions counted.
@@ -50,7 +78,8 @@ discount, the filter below, and a local judge (Qwen3-4B-Instruct; Poly-EPO used 
 
 ## Settings, identical for all arms
 
-- **Model:** Qwen3.5-4B-Base after SFT, `math/sft/update_45` in https://huggingface.co/yandabao/s3-diversity-marl.
+- **Model:** Qwen3.5-4B-Base after SFT, `math/sft/update_45` in https://huggingface.co/yandabao/s3-diversity-marl (the
+  single-agent arm: the base model, `math/base` in the same repository).
 - **Training problems:** all of Polaris (`data/rl/train.parquet`, 45,291 problems). No difficulty band.
 - **Batch:** each step rolls out 16 problems × 8 teams × 4 agents and trains on 8 problems (256 agent trajectories), in two
   gradient updates of 4 problems. This is the batch of every run up to Dec 8. The time budget is about 6–8 hours per run on
@@ -63,7 +92,8 @@ discount, the filter below, and a local judge (Qwen3-4B-Instruct; Poly-EPO used 
   the same approach count and pays the same judge time.
 - **Length:** 200 steps, learning rate 1e-6, seed 1.
 - **Evaluation every 20 steps** (and before training) on MATH-500 (100 problems) and all 300 held-out Polaris problems, one
-  team each.
+  team each. This is the cheap training curve.
+- **Checkpoints kept at steps 40, 80, 120, 160 and 200** for the pass@K evaluation below (`ops/rl_keep.sh`).
 
 Expected drop rates, from replaying the filter on earlier logs: 32–44% of the rolled-out problems for normal MARL, 11–20% for
 the other two (replayed with the old diversity count; the new one can only make ties rarer). Normal MARL will therefore need
@@ -74,7 +104,9 @@ a second rollout wave in some steps; the other two almost never.
 The runs are planned on one node of 8x B200 per arm (CUDA). The scripts assume it is reachable as `ssh HOST`, with
 `/workspace` writable and one of the vLLM images named at the top of `ops/pod_setup.sh`. The runs so far used 4x MI355X (ROCm) and, earlier, RTX PRO 6000 and B300 (CUDA); the platform
 is detected automatically. The launcher was written for cards of 96 GB or more; see the notes at the top of `ops/rl_start.sh` for smaller ones
-(the judge then goes on a spare GPU). `/workspace/ckpt` needs about 100 GB (one trainer checkpoint is 57 GB and only the latest is kept).
+(the judge then goes on a spare GPU). `/workspace` needs about 200 GB per run: one trainer checkpoint is 57 GB and only the
+latest is kept (two exist briefly while a new one is written), the five kept checkpoints are about 9 GB each, and the
+evaluation transcripts a few GB.
 
 1. **Bring-up, from your machine, in `sync_comm/s3_math`:**
 
@@ -84,16 +116,28 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
    patches, and downloads the SFT checkpoint from Hugging Face. It must end with `BRINGUP_DONE`; the logs are
    `/workspace/logs/{pod,rl}_setup.log` on the machine.
 
-2. **Start the run and its watchdog, on the machine:**
+   The single-agent arm, and the step-0 evaluation of the base model, need our copy of the base model (it has the
+   `generation_config.json` with both end-of-turn tokens). On the machine:
+
+       . /workspace/s3verl/venv/bin/activate; export HF_HOME=/workspace/hf_cache
+       hf download yandabao/s3-diversity-marl --include 'math/base/*' --local-dir /workspace/dl && mv /workspace/dl/math/base /workspace/ckpt/base
+
+2. **Start the run, its watchdog and the checkpoint keeper, on the machine:**
 
        . /workspace/s3verl/venv/bin/activate; cd /workspace/sync_comm/s3_math
-       export RUN=s3m_any_f1 ARM=any_len        # or s3m_acc_f1 / acc_len, s3m_poly_f1 / poly_len
-       # fourth arm: export RUN=s3m_polystd_f1 ARM=poly_len OBJECTIVE=team_grpo
-       ( MODEL=/workspace/ckpt/sft_r1/update_45 GPUS=0,1,2,3,4,5,6,7 SEED=1 STEPS=200 \
+       export RUN=s3m_any_f1 ARM=any_len START=/workspace/ckpt/sft_r1/update_45     # or s3m_acc_f1 / acc_len, s3m_poly_f1 / poly_len
+       # fourth arm: export RUN=s3m_polystd_f1 ARM=poly_len OBJECTIVE=team_grpo START=/workspace/ckpt/sft_r1/update_45
+       # fifth arm:  export RUN=s3m_solo_f1 ARM=solo_len START=/workspace/ckpt/base
+       ( MODEL=$START GPUS=0,1,2,3,4,5,6,7 SEED=1 STEPS=200 \
          PROMPTS=8 MINI=4 OVERSAMPLE=16 JUDGE=1 \
          HELDOUT=all VAL_BATCH=400 TEST_FREQ=20 SAVE_FREQ=20 RAY_CPUS=64 \
          setsid nohup bash ops/rl_start.sh > /workspace/logs/rl_start_$RUN.log 2>&1 < /dev/null & )
        ( FINAL=200 setsid nohup bash ops/rl_watchdog.sh > /workspace/logs/watchdog_$RUN.log 2>&1 < /dev/null & )
+       ( BASE=$START setsid nohup bash ops/rl_keep.sh > /workspace/logs/keep_$RUN.log 2>&1 < /dev/null & )
+
+   Use a fresh shell per arm, so that `OBJECTIVE` and `START` of another arm are not inherited. `JUDGE=1` is ignored by the
+   single-agent arm. The keeper writes `/workspace/export/${RUN}_step{40,80,120,160,200}` as the run passes those steps; check
+   `/workspace/logs/keep_$RUN.log` after step 40. Without it only the last checkpoint survives.
 
    On ROCm (MI355X) add `PIN=0` when the run owns every GPU of the machine. Set `RAY_CPUS` to the number of CPU
    cores you have (default 28). The watchdog restarts the run from its latest checkpoint if the trainer dies or stalls.
@@ -109,8 +153,12 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
    - `teams/train_teams.jsonl`, any line: `"objective": "team_mean"`, `"div_count": "all"`, and `team_adv` equal to
      `team_reward` minus `loo_baseline` (the group mean). In the fourth arm the objective is `team_grpo` and `team_adv` is
      that difference divided by the standard deviation of the 8 teams' rewards.
-   - Step-0 evaluation is the SFT checkpoint in every arm: team any-correct about 0.86–0.94 on MATH-500 and about 0.5 on the
-     300 held-out problems. The arms should agree within about ±0.05.
+   - Step-0 evaluation is the SFT checkpoint in every team arm: team any-correct about 0.86–0.94 on MATH-500 and about 0.5 on
+     the 300 held-out problems. The arms should agree within about ±0.05.
+   - Single-agent arm: `run.env` contains `TEAM_SCORE=any_len NO_COMM=1 TEAM_N=1 TEAMS_PER=32 JUDGE=0`; every line of
+     `teams/train_teams.jsonl` is one sample (`"teams_per_problem": 32`, `"sends": 0.0`), with `team_adv` equal to
+     `team_reward` minus `loo_baseline`. Its step-0 evaluation is one base-model sample per problem: accuracy about 0.84 on
+     MATH-500 and about 0.39 on the held-out problems.
    - Step time: see "Step time and batch size" below before starting the other arms.
 
 4. **Pull results, from your machine** (any time; it exports the latest checkpoint as a Hugging Face model directory and
@@ -118,8 +166,8 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
 
        AT=now HOST=HOST RUNS="s3m_any_f1" DEST=~/models/s3math_rl bash ops/rl_rescue.sh
 
-   Only the latest trainer checkpoint is kept on the machine, so run this once after step 100 as well if you want that
-   checkpoint, and again at the end.
+   The checkpoints kept by `ops/rl_keep.sh` stay on the machine under `/workspace/export`; evaluate them there (next
+   section) and copy the ones you want with `rsync` or `tar` over ssh.
 
 5. **Tables:**
 
@@ -128,6 +176,67 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
 
    It prints the sampling statistics, the training curves, and the evaluation side by side on MATH-500, on all held-out
    Polaris problems and on three difficulty strata of them, with paired differences between the arms.
+
+## Evaluation: pass@K and approach diversity at six checkpoints
+
+The in-training evaluation is one team per problem. This one is the evaluation the comparison rests on. Run it on the
+training machine once the run has finished (the GPUs must be free).
+
+**What is evaluated**
+
+- **Checkpoints:** steps 0, 40, 80, 120, 160 and 200 of every arm. Step 0 is the start model, evaluated once and shared: the
+  SFT checkpoint in team mode for the four team arms, the base model in single-agent mode for the fifth.
+- **Problems, all held out from training:** the 300 held-out Polaris problems (`data/polaris_test.jsonl`), AIME25 (30),
+  BeyondAIME (100) and Minerva (272). The last three are the sets Poly-EPO reports; `prep_eval_sets.py` downloads them
+  from Hugging Face on first use.
+- **Samples:** 16 independent teams of 4 per problem in the team arms, 64 independent samples per problem in the
+  single-agent arm. Temperature 1.0, the training prompt and allowance.
+
+**What is reported** (`passk.py`; definitions at the top of that file)
+
+1. **pass@K for K = 4, 8, 16, 32, 64 agents.** For a team arm that is 1, 2, 4, 8 and 16 teams: the chance that at least
+   one of them contains a correct agent, averaged over every choice of that many of the 16 teams. For the single-agent
+   arm it is the chance that at least one of K independent samples is correct, also for K = 1 and 2. The comparison is at
+   equal K: one team against pass@4 of the single-agent model, two teams against pass@8, and so on.
+2. **Diversity of approaches**, per group of four solutions (a team, or four independent samples), by the training judge:
+   - distinct approaches among all four solutions, right or wrong;
+   - distinct approaches among the correct solutions, over teams with at least one correct agent;
+   - the share of teams with two or more distinct correct approaches.
+3. **Also in the table:** agent accuracy, messages sent per agent, tokens per agent. A team and four independent samples
+   do not use the same number of tokens, so read pass@K next to the token column.
+4. **Held-out Polaris by difficulty:** the same columns on the three strata (no, one or two, three or four of 4 base-model
+   agents correct).
+
+**Commands, on the machine, in `sync_comm/s3_math`**
+
+    # step 0, once per start model
+    bash ops/passk.sh /workspace/ckpt/sft_r1/update_45 sft_step0  "0 1 2 3 4 5 6 7" team
+    bash ops/passk.sh /workspace/ckpt/base             base_step0 "0 1 2 3 4 5 6 7" solo
+    # every kept checkpoint of a run (team arms: team; s3m_solo_f1: solo)
+    for s in 40 80 120 160 200; do
+      bash ops/passk.sh /workspace/export/${RUN}_step$s ${RUN}_step$s "0 1 2 3 4 5 6 7" team
+    done
+    # all results so far as one table
+    python3 passk.py --table /workspace/runs/passk
+
+Each call serves the checkpoint and a judge replica on every listed GPU, generates, judges, prints its table and stops
+the servers. Results are in `/workspace/runs/passk/<tag>/`: `<set>_passk.json` (the numbers, with per-problem counts for
+paired comparisons between arms) and `<set>.jsonl` (the solutions). A rerun with the same tag continues where it stopped.
+**Send back the `*_passk.json` files of every checkpoint**; they are small.
+
+**Cost: an estimate that may be wrong.** One checkpoint is 702 problems × 16 teams × 4 agents, about 45,000 agent runs and
+11,000 judge calls. Extrapolated from training rollouts, that is roughly 1 hour on 8x B200, so about 5 hours per arm for
+its five checkpoints and about 27 hours for everything. That is close to the training time of the whole batch. The first
+call prints the seconds each set took; multiply out before starting the rest.
+
+If it is clearly too expensive, reduce in this order and tell us what you used:
+
+1. Keep 16 teams at steps 0, 120 and 200, and use 4 teams (pass@4, 8 and 16 only) at steps 40, 80 and 160: pass `4` as
+   the fifth argument of `ops/passk.sh`.
+2. Use 8 teams (up to pass@32) everywhere.
+
+Do not drop checkpoints, sets or arms: every arm needs the same sets at steps from throughout training, and the same
+number of teams at a given step in every arm.
 
 ## Step time and batch size
 
@@ -171,6 +280,11 @@ the fractions to change.
    hard stratum, where standardising gives a rare success more weight, and at tokens per agent.
 5. **By difficulty.** The hard stratum (problems no base-model agent solved) is the nearest thing we have to an
    out-of-distribution test in math.
+6. **Teams against the single-agent model, from the pass@K tables.** One trained team against pass@4 of the trained
+   single-agent model, at the same step and on the same set; then the whole curve to K = 64. If the diversity arm's
+   teams cover more approaches, its pass@K should keep rising with K where the single-agent model and normal MARL
+   flatten. Also compare distinct correct approaches per group of four: a team against four independent samples.
+7. **Across checkpoints.** Whether a gap is there from early on, opens late, or closes; one final number hides that.
 
 Report differences with the paired standard error the script prints, and remember it covers evaluation noise only: this is
 one seed per arm.
@@ -182,13 +296,24 @@ In this order, same settings:
 1. Seed 2 of the first three arms (`SEED=2`, names `s3m_*_f2`).
 2. Diversity with dynamic sampling on the diversity bonus as well: also drop problems where no team has two distinct correct
    approaches (about 40% of problems). This needs a small change to the filter metric; it is not implemented.
-3. No-communication controls at matched compute: single-agent GRPO scored by pass@4, and Poly-EPO without the message board.
+3. Poly-EPO without the message board (the diversity counterpart of the single-agent arm), and the single-agent arm
+   started from the SFT checkpoint.
 
 ## Status of the code
 
 `FILTER_METRIC=own_score`, `JUDGE=1` for the baselines, `HELDOUT=all` and `rl_report.py` were written on Dec 8 after the last
-runs, `OBJECTIVE=team_mean` and `DIV_COUNT=all` on Dec 9, and no run has used 8 GPUs or a B200 with this
+runs, `OBJECTIVE=team_mean` and `DIV_COUNT=all` that evening, and no run has used 8 GPUs or a B200 with this
 launcher. They are checked locally (syntax, the evaluation set, the report on the earlier logs) but have not been run on a
-machine, so watch the first run through step 1 before starting the others. `OBJECTIVE=team_grpo DIV_COUNT=correct
+machine, so watch the first run through step 1 before starting the others.
+
+Written later the same evening and also not yet run on a machine: `ARM=solo_len`, `ops/rl_keep.sh`, `ops/passk.sh`,
+`passk.py` and `prep_eval_sets.py`. What has been checked: the launcher writes the single-agent settings shown above;
+`prep_eval_sets.py` produces the three sets (30, 100 and 272 problems); `passk.py` reproduces the known step-0 numbers from
+the Dec 5 evaluation files (0.640 and 0.517) and its pass@K formula matches brute-force enumeration. Not checked: the
+single-agent arm inside the trainer, the keeper against a live run, and `ops/passk.sh` end to end. For the single-agent arm
+watch step 1 as for the others; for the evaluation, try one call with a small set first, for example
+`bash ops/passk.sh /workspace/ckpt/sft_r1/update_45 try "0 1" team 2 "aime25:30"`. `rl_report.py` has not been adapted to
+the single-agent arm; use the pass@K table for it. Minerva answers are graded with the same checker as everything else
+(`math_verify`), which is strict on numerical answers; it is the same for every arm. `OBJECTIVE=team_grpo DIV_COUNT=correct
 FILTER_METRIC=any_correct DIFFICULTY=1 OVERSAMPLE=14` on 4 GPUs, without `PROMPTS`, `MINI`, `JUDGE` and `HELDOUT`,
 reproduces the Dec 8 runs.
