@@ -12,10 +12,10 @@
 #   OBJECTIVE=team_grpo also divides by their standard deviation (every run up to Dec 8).
 # All arms: plain prompt (protocol.py m_plain), no opening round, 128-token pieces, PROMPTS problems x 8 teams x 4.
 # PLAT defaults to cuda when nvidia-smi exists, else rocm (MI355X). The two differ only in engine settings:
-#   cuda  no speculative decoding, rollout engine 35% of the card, 16k-token micro-batches for the update and the log-prob pass.
+#   cuda  no speculative decoding, rollout engine 35% of the card (50% on a B200), 16k-token micro-batches for the update and the log-prob pass.
 #         Keep 16k on any card: without flash-attn the trainer runs dense masked attention over the whole packed micro-batch, so
 #         cost per token grows with its length (4x B300, same batch: update 301 s at 64k, 84-109 s at 16k). The judge (65k context,
-#         about 30 GB): JUDGE_UTIL 0.12 on a 275 GB card; on a 96 GB card serve it on a spare GPU and pass REMOTE_JUDGE_URL
+#         about 30 GB): JUDGE_UTIL is set from the card size (0.12 on a 275 GB card, 0.18 on a 183 GB one); on a 96 GB card serve it on a spare GPU and pass REMOTE_JUDGE_URL
 #   rocm  aiter unified attention, MTP drafts (the checkpoint needs the base model's mtp.* tensors: ops/graft_mtp.py),
 #         rollout engine 45% of a 192 GB card, 64k-token micro-batches, one judge replica on each of the run's GPUs
 # DIFFICULTY=1 trains on the problems of data/rl/train_difficulty_index.json that are inside its band (about 50% team success after SFT;
@@ -34,7 +34,12 @@ RUN=${RUN:?}; O=/workspace/ckpt/$RUN; mkdir -p $O/data
 if [ ! -f $O/run.env ]; then
   MODEL=${MODEL:?}; ARM=${ARM:-any_len}; G=${GPUS:?}; N=$(echo $G | tr , '\n' | wc -l); J=1; case $ARM in any_len|acc_len) J=0;; esac; J=${JUDGE:-$J}
   PLAT=${PLAT:-$(command -v nvidia-smi > /dev/null && echo cuda || echo rocm)}
-  if [ $PLAT = cuda ]; then DEV="CUDA_VISIBLE_DEVICES=$G"; D_MTP=False; D_UTIL=0.35; D_ACT=16384; D_LOGP=16384; D_JU=0.13
+  if [ $PLAT = cuda ]; then DEV="CUDA_VISIBLE_DEVICES=$G"; D_MTP=False; D_ACT=16384; D_LOGP=16384
+    # memory split from the card size (MiB): judge about 32 GB; rollout engine 35% of the card, or about 92 GB on cards over 150 GB
+    # (B200 183 GB: 0.50 and 0.18; B300 275 GB: 0.35 and 0.12). The trainer itself peaked at 32 GB per card on B300.
+    MEM=${CARD_MIB:-$(nvidia-smi --query-gpu=memory.total --format=csv,noheader,nounits | head -1)}
+    D_JU=$(awk -v m=$MEM 'BEGIN{j = 0.13; if (m > 150000) j = int(32000 / m * 100 + 0.999) / 100; printf "%.2f", j}')   # smaller cards: as before
+    D_UTIL=$(awk -v m=$MEM 'BEGIN{u = 0.35; if (m > 150000 && 92000 / m > u) u = 92000 / m; printf "%.2f", u}')
   else DEV="GPUS=$G"; [ "${PIN:-1}" = 0 ] && DEV="PINNED=0"; D_MTP=True; D_UTIL=0.45; D_ACT=65536; D_LOGP=65536; D_JU=0.1; fi
   cp /workspace/sync_comm/s3_math/data/rl/*.parquet $O/data/
   if [ "${DIFFICULTY:-0}" = 1 ]; then   # keep only the problems in the difficulty band (difficulty_index.py); filters this run's copy

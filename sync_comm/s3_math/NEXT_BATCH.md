@@ -66,8 +66,8 @@ a second rollout wave in some steps; the other two almost never.
 
 ## How to run one arm
 
-The scripts assume an 8-GPU machine reachable as `ssh HOST`, with `/workspace` writable and one of the vLLM images named at
-the top of `ops/pod_setup.sh`. The runs so far used 4x MI355X (ROCm) and, earlier, RTX PRO 6000 and B300 (CUDA); the platform
+The runs are planned on one node of 8x B200 per arm (CUDA). The scripts assume it is reachable as `ssh HOST`, with
+`/workspace` writable and one of the vLLM images named at the top of `ops/pod_setup.sh`. The runs so far used 4x MI355X (ROCm) and, earlier, RTX PRO 6000 and B300 (CUDA); the platform
 is detected automatically. The launcher was written for cards of 96 GB or more; see the notes at the top of `ops/rl_start.sh` for smaller ones
 (the judge then goes on a spare GPU). `/workspace/ckpt` needs about 100 GB (one trainer checkpoint is 57 GB and only the latest is kept).
 
@@ -83,27 +83,31 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
 
        . /workspace/s3verl/venv/bin/activate; cd /workspace/sync_comm/s3_math
        export RUN=s3m_any_f1 ARM=any_len        # or s3m_acc_f1 / acc_len, s3m_poly_f1 / poly_len
-       ( MODEL=/workspace/ckpt/sft_r1/update_45 GPUS=0,1,2,3,4,5,6,7 PIN=0 SEED=1 STEPS=200 \
+       ( MODEL=/workspace/ckpt/sft_r1/update_45 GPUS=0,1,2,3,4,5,6,7 SEED=1 STEPS=200 \
          PROMPTS=16 MINI=8 OVERSAMPLE=32 JUDGE=1 \
          HELDOUT=all VAL_BATCH=400 TEST_FREQ=20 SAVE_FREQ=10 RAY_CPUS=64 \
          setsid nohup bash ops/rl_start.sh > /workspace/logs/rl_start_$RUN.log 2>&1 < /dev/null & )
        ( FINAL=200 setsid nohup bash ops/rl_watchdog.sh > /workspace/logs/watchdog_$RUN.log 2>&1 < /dev/null & )
 
-   `PIN=0` is for ROCm when the run owns every GPU of the machine; leave it out on CUDA. Set `RAY_CPUS` to the number of CPU
+   On ROCm (MI355X) add `PIN=0` when the run owns every GPU of the machine. Set `RAY_CPUS` to the number of CPU
    cores you have (default 28). The watchdog restarts the run from its latest checkpoint if the trainer dies or stalls.
    The settings are written to `/workspace/ckpt/$RUN/run.env` on the first start and reused on every restart; to change a
    setting, remove that directory and start again.
 
 3. **Check the start** (`tail -f /workspace/ckpt/$RUN/train.log`). The step-0 evaluation comes first, then step 1.
 
-   - `/workspace/ckpt/$RUN/run.env` contains `OBJECTIVE=team_mean DIV_COUNT=all PROMPTS=16 MINI=8 OVERSAMPLE=32`.
+   - `/workspace/ckpt/$RUN/run.env` contains `OBJECTIVE=team_mean DIV_COUNT=all PROMPTS=16 MINI=8 OVERSAMPLE=32`, and on
+     B200 `PLAT=cuda GPU_UTIL=0.50 JUDGE_UTIL=0.18` (the launcher sets the memory split from the card size: rollout engine
+     about 92 GB, judge about 32 GB, and the trainer peaked at 32 GB per card on B300).
    - `teams/oversample.jsonl`, first line: `"metric": "own_score"`, `"rolled": 32` or more, 16 entries in `"kept"`.
    - `teams/train_teams.jsonl`, any line: `"objective": "team_mean"`, `"div_count": "all"`, and `team_adv` equal to
      `team_reward` minus `loo_baseline` (the group mean).
    - Step-0 evaluation is the SFT checkpoint in every arm: team any-correct about 0.86–0.94 on MATH-500 and about 0.5 on the
      300 held-out problems. The three arms should agree within about ±0.05.
-   - Step time: 160–180 s on 4x MI355X with half this batch. With twice the GPUs and twice the batch it should be similar;
-     this has not been measured.
+   - Step time: not measured on B200. The nearest measurement is 4x B300 with half this batch and no oversampling, the same
+     number of training trajectories per GPU: 173 s per step (`timing_s/gen` 60, `timing_s/old_log_prob` 15,
+     `timing_s/update_actor` 87, `timing_s/update_weights` 9). Expect about 190–260 s here: the rollout carries twice the
+     agents per GPU. `train.log` prints these four numbers every step.
 
 4. **Pull results, from your machine** (any time; it exports the latest checkpoint as a Hugging Face model directory and
    copies it with the logs and transcripts):
@@ -120,8 +124,13 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
    It prints the sampling statistics, the training curves, and the evaluation side by side on MATH-500, on all held-out
    Polaris problems and on three difficulty strata of them, with paired differences between the arms.
 
-A 200-step run should take about 10 hours on 8 GPUs of that class (about 9.5 hours of training steps plus 11 evaluations);
-this is an estimate from the Dec 8 step times on 4 GPUs with half the batch, not a measurement.
+A 200-step run should take about 11–15 hours on 8x B200; this is an estimate from the 4x B300 step times, not a measurement.
+
+**Batch size on this node.** Memory is not the limit (about 155 of 183 GB per card are used); time is. On CUDA the update and
+the log-prob pass are about 60% of a step and grow in proportion to the problems trained on, about 6–7 s per problem on 8
+GPUs. Training on 32 problems per step (`PROMPTS=32 MINI=16 OVERSAMPLE=64`, 1,024 trajectories, Poly-EPO's number) should
+cost about 5–6 minutes per step, 17–20 hours per run, and puts 256 agents on each GPU during the rollout, which no run has
+done. Keep 16 unless the first steps show `timing_s/gen` well under 60 s. All three arms must use the same batch.
 
 ## What to look at
 
