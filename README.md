@@ -138,6 +138,8 @@ On a 4-GPU pod, after `ops/rl_bringup.sh HOST` (environment, judge, data) and fr
     RUN=my_run MODEL=/workspace/ckpt/math/sft/update_45 ARM=poly_len GPUS=0,1,2,3 PIN=0 SEED=1 STEPS=200 \
       DIFFICULTY=1 OVERSAMPLE=14 VAL_BATCH=196 bash ops/rl_start.sh
 
+The launcher's defaults since Dec 9 follow Poly-EPO (`OBJECTIVE=team_mean`: no division by the standard deviation;
+`DIV_COUNT=all`: approaches of all solutions count); the runs above used `OBJECTIVE=team_grpo DIV_COUNT=correct`.
 `ARM` is `any_len`, `acc_len`, `poly_len` or `div_len`; `DIFFICULTY=1` trains on the band; `OVERSAMPLE=14` turns on dynamic
 sampling; `PIN=0` is for a ROCm run that owns every GPU of the pod. On ROCm the SFT checkpoint first needs the base model's
 `mtp.*` tensors (`ops/graft_mtp.py CKPT_DIR BASE_DIR`). The header of `ops/rl_start.sh` documents every switch.

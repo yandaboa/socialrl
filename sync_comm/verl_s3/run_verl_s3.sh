@@ -31,7 +31,7 @@ MODE=${MODE:-sync}; NGPU=${NGPU:-4}; # batch: PROMPTS problems x TEAMS_PER teams
 # The runs up to step 260 were PROMPTS=64 MINI=32 TEAM_N=8 TEAMS_PER=1 (per-agent Poly-EPO advantage inside one team of 8).
 PROMPTS=${PROMPTS:-16}; MINI=${MINI:-8}; TEAM_N=${TEAM_N:-4}; TEAMS_PER=${TEAMS_PER:-8}; export S3_TEAM_N=$TEAM_N S3_TEAMS_PER_PROBLEM=$TEAMS_PER
 # TEAM_SCORE: what a team is scored on. set = mean correctness x distinct clusters / team size; acc = mean correctness only (no diversity term)
-export S3_TEAM_SCORE=${TEAM_SCORE:-set}
+export S3_TEAM_SCORE=${TEAM_SCORE:-set} S3_DIV_COUNT=${DIV_COUNT:-all}
 # Judge-free MARL baselines (Nov 17): TEAM_SCORE=any (1 if any member is correct) | any_len (s^3 paper: any x (1 - LEN_LAMBDA x min(1, team tokens / (TEAM_N x L))),
 # L = allowance + final-answer budget = 7168); OBJECTIVE=team_grpo = the paper's advantage (team reward standardised over the problem's teams).
 # JUDGE=0 skips the clustering judge entirely; SAVE_ALL_VAL=1 keeps every eval transcript for offline judging.

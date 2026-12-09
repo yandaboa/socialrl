@@ -4,9 +4,13 @@
 # Usage: RUN=name MODEL=/workspace/ckpt/sft_r1/update_45 ARM=any_len|acc_len|poly_len|div_len GPUS=0,1 [SEED=1 STEPS=200 PROMPTS=8 MINI=4 PLAT=cuda|rocm] ops/rl_start.sh
 #   any_len   normal MARL, the s^3 reward: any-correct x length discount (no judge)
 #   acc_len   average success rate of the team's members x the same discount (no judge)
-#   poly_len  mean correctness x distinct approaches among the correct solutions / n x the same discount (judge)
+#   poly_len  mean correctness x distinct approaches / n x the same discount (judge)
 #   div_len   (half any-correct + half that count / n) x the same discount (judge)
-# All arms: plain prompt (protocol.py m_plain), no opening round, 128-token pieces, team_grpo advantage, PROMPTS problems x 8 teams x 4.
+# DIV_COUNT=all (default, the Poly-EPO count): approaches of all solutions, right or wrong, except the judge's degenerate cluster;
+#   DIV_COUNT=correct: approaches of the correct solutions only (every run up to Dec 8).
+# OBJECTIVE=team_mean (default, as Poly-EPO and Dr. GRPO): a team's advantage is its score minus the mean over the problem's 8 teams;
+#   OBJECTIVE=team_grpo also divides by their standard deviation (every run up to Dec 8).
+# All arms: plain prompt (protocol.py m_plain), no opening round, 128-token pieces, PROMPTS problems x 8 teams x 4.
 # PLAT defaults to cuda when nvidia-smi exists, else rocm (MI355X). The two differ only in engine settings:
 #   cuda  no speculative decoding, rollout engine 35% of the card, 16k-token micro-batches for the update and the log-prob pass.
 #         Keep 16k on any card: without flash-attn the trainer runs dense masked attention over the whole packed micro-batch, so
@@ -41,7 +45,7 @@ if [ ! -f $O/run.env ]; then
     HELDOUT=all python3 /workspace/sync_comm/s3_math/difficulty_index.py val /workspace/sync_comm/s3_math/data/rl/val.parquet $O/data/val.parquet || exit 1
   fi
   cat > $O/run.env <<EOT
-export $DEV PLAT=$PLAT NGPU=$N MODEL_PATH=$MODEL PROMPT=m_plain OPENING=0 PIECE=128 TEAM_SCORE=$ARM OBJECTIVE=team_grpo \\
+export $DEV PLAT=$PLAT NGPU=$N MODEL_PATH=$MODEL PROMPT=m_plain OPENING=0 PIECE=128 TEAM_SCORE=$ARM OBJECTIVE=${OBJECTIVE:-team_mean} DIV_COUNT=${DIV_COUNT:-all} \\
   JUDGE=$J JUDGE_STRICT=2 JUDGE_GPUS="$(echo $G | tr , ' ')" JUDGE_UTIL=${JUDGE_UTIL:-$D_JU} JUDGE_MODEL=/workspace/models/judge ${REMOTE_JUDGE_URL:+REMOTE_JUDGE_URL=$REMOTE_JUDGE_URL} SAVE_ALL_VAL=1 LEN_LAMBDA=0.25 EXP=$RUN STEPS=${STEPS:-200} PROMPTS=${PROMPTS:-8} MINI=${MINI:-4} \\
   DATA_SEED=${SEED:-1} PIN_SHM=0 MTP=${MTP:-$D_MTP} GPU_UTIL=${GPU_UTIL:-$D_UTIL} ACTOR_MAX_TOK=${ACTOR_MAX_TOK:-$D_ACT} LOGP_MAX_TOK=${LOGP_MAX_TOK:-$D_LOGP} \\
   TEST_FREQ=${TEST_FREQ:-10} SAVE_FREQ=${SAVE_FREQ:-10} FREE_CACHE=False MODE=sync RAY_CPUS=${RAY_CPUS:-28} OVERSAMPLE=${OVERSAMPLE:-0} FILTER_METRIC=${FILTER_METRIC:-own_score} VAL_BATCH=${VAL_BATCH:-100}

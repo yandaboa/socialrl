@@ -46,10 +46,15 @@ OBJECTIVE = os.environ.get("S3_OBJECTIVE", "team_loo" if TEAMS_PER > 1 else "mem
 # "correct_div" = distinct approaches among the correct solutions / team size (a wrong or unfinished solution earns nothing)
 # "any_len" | "poly_len" | "div_len" | "acc_len": the s^3 length-discounted scores (normal MARL and the two diversity arms; poly_len and div_len need the judge)
 TEAM_SCORE = os.environ.get("S3_TEAM_SCORE", "set")
+# Diversity count of poly_len / div_len: "all" = distinct approaches among all solutions except the judge's degenerate cluster 100
+# (the Poly-EPO count: a different approach counts even when its answer is wrong); "correct" = among the correct solutions only
+# (every run up to Dec 8).
+DIV_COUNT = os.environ.get("S3_DIV_COUNT", "all")
 # "any"     = 1 if any member's answer is correct, else 0 (simplest MARL team reward)
 # "any_len" = s^3 paper (arXiv 2611.08615) reward: any x (1 - LEN_LAMBDA x min(1, team tokens / (TEAM_N x LEN_L))); failures cost nothing
 LEN_LAMBDA = float(os.environ.get("S3_LEN_LAMBDA", "0.25"))
 # team_grpo objective (s^3 paper): A_k = (f_k - mean f) / (std f + 1e-8) over the TEAMS_PER teams of a problem, same A for every member token
+# team_mean objective (Poly-EPO, Dr. GRPO): A_k = f_k - mean f, no division by the std
 USE_JUDGE = os.environ.get("S3_JUDGE", "1") == "1"       # 0: no clustering judge (rewards that do not need one); clusters logged as -1
 SAVE_ALL_VAL = os.environ.get("S3_SAVE_ALL_VAL", "0") == "1"   # save every eval team's full transcripts (for offline judging later)
 ALLOWANCE = int(os.environ.get("S3_ALLOWANCE", "6144"))
@@ -254,6 +259,7 @@ class VerlS3(S3Rollout):
         any_ok = float(max(sc) if sc else 0)
         fins = [_boxed(t) for t in texts]; fins = [f[-1] for f in fins if f]
         uniq_correct = len({c for c, s_ in zip(cl, sc) if s_ and c != 100})     # distinct approaches among the CORRECT solutions
+        d_cnt = max(uniq, 0) if DIV_COUNT == "all" else uniq_correct     # the count the diversity arms are paid for
         t_all = time.time() - t0
         vs = [v for k, v in self.ver.items() if not k.endswith("-probe")] or list(self.ver.values()) or [[self.global_step, self.global_step]]
         ver_min, ver_max = min(v[0] for v in vs), max(v[1] for v in vs)
@@ -262,11 +268,11 @@ class VerlS3(S3Rollout):
         disc = 1 - LEN_LAMBDA * len_frac      # the s^3 length discount, shared by every *_len team score
         # own_score = the active team score before the length discount. The oversampling filter (FILTER_METRIC=own_score) drops a problem
         # when it is identical for all of its teams, i.e. when the length discount would be the only source of advantage.
-        own = {"any_len": any_ok, "acc_len": float(np.mean(sc)), "poly_len": float(np.mean(sc)) * uniq_correct / n, "div_len": 0.5 * any_ok + 0.5 * uniq_correct / n}.get(TEAM_SCORE, any_ok)
+        own = {"any_len": any_ok, "acc_len": float(np.mean(sc)), "poly_len": float(np.mean(sc)) * d_cnt / n, "div_len": 0.5 * any_ok + 0.5 * d_cnt / n}.get(TEAM_SCORE, any_ok)
         rec = {"any_correct": any_ok, "own_score": round(float(own), 6), "score_any_len": any_ok * disc, "team_tokens": team_tok, "len_frac": len_frac,
-               # diversity arms with the same discount and the same count (distinct approaches among the correct solutions):
+               # diversity arms with the same discount and the same count (S3_DIV_COUNT: all approaches, or those of the correct solutions):
                # poly = mean correctness x count / n, div = half any-correct + half count / n, acc = mean correctness
-               "score_poly_len": float(np.mean(sc)) * uniq_correct / n * disc, "score_div_len": (0.5 * any_ok + 0.5 * uniq_correct / n) * disc, "score_acc_len": float(np.mean(sc)) * disc,
+               "score_poly_len": float(np.mean(sc)) * d_cnt / n * disc, "score_div_len": (0.5 * any_ok + 0.5 * d_cnt / n) * disc, "div_count": DIV_COUNT, "score_acc_len": float(np.mean(sc)) * disc,
                "answers_distinct": len(set(fins)), "n_boxed": len(fins), "sim4": pair_sim(texts), "judged": int(USE_JUDGE),
                "judge_fail": judge_fail, "adopt": float(np.mean([a == 1 for a in adopt])), "own_answer": float(np.mean([a == 0 for a in adopt])),
                "boxed_sent": float(np.mean([any("\\boxed" in e.get("text", "") for e in st["events"] if e["type"] == "send") for st in res])), "clusters_correct": uniq_correct, "correct_div": uniq_correct / n, "step": self.start_step if self.start_step is not None else self.global_step, "ver_min": ver_min, "ver_max": ver_max,
@@ -346,6 +352,10 @@ async def _group(tasks):
             base = (sum(f) - f[k]) / (len(teams) - 1)
             t["adv"] = np.full(len(t["sc"]), f[k] - base)
             t["rec"].update(team_adv=f[k] - base, loo_baseline=base, team_score=TEAM_SCORE)
+        elif OBJECTIVE == "team_mean" and len(teams) > 1:      # Poly-EPO / Dr. GRPO: score minus the group mean, no division by the std
+            a = f[k] - np.mean(f)
+            t["adv"] = np.full(len(t["sc"]), a)
+            t["rec"].update(team_adv=float(a), loo_baseline=float(np.mean(f)), team_score=TEAM_SCORE)
         elif OBJECTIVE == "team_grpo" and len(teams) > 1:
             a = (f[k] - np.mean(f)) / (np.std(f, ddof=1) + 1e-8)
             t["adv"] = np.full(len(t["sc"]), a)

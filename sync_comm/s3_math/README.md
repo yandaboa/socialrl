@@ -69,6 +69,13 @@ Files: summaries under `runs/pod/eval/<model>/` (not tracked; copies of the summ
 Same start, same data order, plain prompt, 8 problems × 8 teams × 4 agents per step, `team_grpo` advantage, lr 1e-6.
 `any_len` = any-correct × length discount (the s³ reward); `poly_len` = mean correctness × distinct approaches among
 the correct solutions / 4 × the same discount; `div_len` = (half any-correct + half that count / 4) × the same discount.
+
+
+**Launcher defaults changed on Dec 9** to match Poly-EPO: `OBJECTIVE=team_mean` (a team's advantage is its score minus the
+mean of the problem's teams, no division by the standard deviation) and `DIV_COUNT=all` (approaches of all solutions count,
+not only those of the correct ones). Everything reported in this file up to Dec 8 was run with
+`OBJECTIVE=team_grpo DIV_COUNT=correct`; pass both to reproduce it.
+
 The normal-MARL arm runs without a judge, so its logged `clusters_correct` is a placeholder: comparing diversity across
 arms needs the saved evaluation transcripts judged offline.
 
