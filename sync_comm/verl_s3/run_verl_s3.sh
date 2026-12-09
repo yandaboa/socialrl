@@ -84,10 +84,13 @@ for i in $(seq 120); do ok=1; for u in "${JURLS[@]}"; do curl -s -m 3 ${u%/v1}/v
 [ $ok = 1 ] || { echo "judge failed"; exit 1; }
 fi
 echo "judge up $(date -u)"
-# OVERSAMPLE=N (more than PROMPTS): dynamic sampling. Every step rolls out N problems at once, drops those where FILTER_METRIC
-# (default any_correct) is the same for all teams, i.e. all fail or all succeed, and trains on PROMPTS of the rest (oversample_sampler.py).
+# OVERSAMPLE=N (more than PROMPTS): dynamic sampling. Every step rolls out N problems at once, drops those where FILTER_METRIC is the
+# same for all teams, and trains on PROMPTS of the rest (oversample_sampler.py). FILTER_METRIC=own_score (default): the arm's team score
+# before the length discount, so a problem is dropped only when length would be the only source of advantage (any_len: all teams
+# succeed or all fail; acc_len: the same number of correct agents in every team; poly_len / div_len: in practice all teams fail).
+# FILTER_METRIC=any_correct is the Dec 8 2026 filter for every arm.
 OS_ARGS=""
-if [ "${OVERSAMPLE:-0}" -gt "$PROMPTS" ]; then export S3_OVERSAMPLE=$OVERSAMPLE S3_FILTER_METRIC=${FILTER_METRIC:-any_correct}
+if [ "${OVERSAMPLE:-0}" -gt "$PROMPTS" ]; then export S3_OVERSAMPLE=$OVERSAMPLE S3_FILTER_METRIC=${FILTER_METRIC:-own_score}
   OS_ARGS="data.gen_batch_size=1 trainer.v1.sampler.custom_sampler.path=$V/oversample_sampler.py trainer.v1.sampler.custom_sampler.name=OversampleBuffer"; fi
 cd $OUT
 python3 -m verl.trainer.main_ppo \

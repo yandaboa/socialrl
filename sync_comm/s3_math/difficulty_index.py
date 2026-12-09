@@ -3,6 +3,7 @@
   python difficulty_index.py build [LO HI]              counts -> data/rl/train_difficulty_index.json  (default band 1 2)
   python difficulty_index.py apply IN.parquet OUT.parquet [INDEX.json]   keep the in-band rows of a run's own copy
   python difficulty_index.py val IN_VAL.parquet OUT.parquet [INDEX.json]  add the held-out Polaris problems of the band to a run's evaluation set
+                                                          (HELDOUT=all in the environment: all 300 held-out problems)
 
 The counter is the number of correct answers out of 4 independent single agents (base model, plain prompt, no message board:
 gen_teams.py --no-comm 1) on a random sample of data/rl/train.parquet, from runs/difficulty/base_nocomm_train*.jsonl
@@ -69,6 +70,7 @@ def build(lo, hi):
                          "basis": f"post-SFT (update 45) teams on the {cal_n} held-out Polaris problems with the same base counts, weighted by this sample's counts"},
            "direct_check": direct_check(k), "calibration_polaris_test": cal,
            "heldout_band": sorted(i for i, c in n_correct(CAL_BASE).items() if lo <= c <= hi),   # ids of data/polaris_test.jsonl in the band
+           "heldout_counts": dict(sorted(n_correct(CAL_BASE).items())),                           # the same count for all 300 held-out problems
            "columns": ["row", "polaris_index", "n_correct", "n_samples"], "problems": probs}
     with open(INDEX, "w") as f:
         f.write(json.dumps({k_: v for k_, v in out.items() if k_ != "problems"}, indent=1)[:-2] + ',\n "problems": [\n'
@@ -92,16 +94,16 @@ def apply(src, dst, index=INDEX):
 
 
 def val(src, dst, index=INDEX):
-    """The trainer's evaluation set plus the held-out Polaris problems of the band (data_source polaris_heldout)."""
+    """The trainer's evaluation set plus the held-out Polaris problems of the band (data_source polaris_heldout); HELDOUT=all: all 300."""
     import pandas as pd
-    ix = json.load(open(index)); ids = set(ix["heldout_band"])
+    ix = json.load(open(index)); ids = set(ix["heldout_counts"] if os.environ.get("HELDOUT") == "all" else ix["heldout_band"])
     v = pd.read_parquet(src); v = v[v["data_source"] != "polaris_heldout"]
     rows = [{"data_source": "polaris_heldout", "prompt": [{"role": "user", "content": d["problem"]}], "agent_name": v.iloc[0]["agent_name"], "ability": "math",
              "reward_model": {"style": "rule", "ground_truth": d["answer"]}, "extra_info": {"problem": d["problem"], "answer": d["answer"], "index": int(d["id"].split("/")[1])}}
             for d in map(json.loads, open(os.path.join(HERE, "data", "polaris_test.jsonl"))) if d["id"] in ids]
     assert len(rows) == len(ids), "held-out problems missing from data/polaris_test.jsonl"
     out = pd.concat([v, pd.DataFrame(rows)], ignore_index=True); out.to_parquet(dst)
-    print(f"evaluation set: {len(v)} + {len(rows)} held-out Polaris problems in the band -> {dst}")
+    print(f"evaluation set: {len(v)} + {len(rows)} held-out Polaris problems ({'all' if os.environ.get('HELDOUT') == 'all' else 'band'}) -> {dst}")
 
 
 if __name__ == "__main__":

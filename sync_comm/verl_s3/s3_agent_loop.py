@@ -260,7 +260,10 @@ class VerlS3(S3Rollout):
         # step = policy version the team started on (sync: the only one); ver_min..ver_max = versions that generated its tokens
         adopt = [adopted(st["transcript"], t) for st, t in zip(res, texts)]
         disc = 1 - LEN_LAMBDA * len_frac      # the s^3 length discount, shared by every *_len team score
-        rec = {"any_correct": any_ok, "score_any_len": any_ok * disc, "team_tokens": team_tok, "len_frac": len_frac,
+        # own_score = the active team score before the length discount. The oversampling filter (FILTER_METRIC=own_score) drops a problem
+        # when it is identical for all of its teams, i.e. when the length discount would be the only source of advantage.
+        own = {"any_len": any_ok, "acc_len": float(np.mean(sc)), "poly_len": float(np.mean(sc)) * uniq_correct / n, "div_len": 0.5 * any_ok + 0.5 * uniq_correct / n}.get(TEAM_SCORE, any_ok)
+        rec = {"any_correct": any_ok, "own_score": round(float(own), 6), "score_any_len": any_ok * disc, "team_tokens": team_tok, "len_frac": len_frac,
                # diversity arms with the same discount and the same count (distinct approaches among the correct solutions):
                # poly = mean correctness x count / n, div = half any-correct + half count / n, acc = mean correctness
                "score_poly_len": float(np.mean(sc)) * uniq_correct / n * disc, "score_div_len": (0.5 * any_ok + 0.5 * uniq_correct / n) * disc, "score_acc_len": float(np.mean(sc)) * disc,
@@ -386,7 +389,7 @@ class S3TeamAgentLoop(AgentLoopBase):
         extra = {"acc": float(team["sc"][k % TEAM_N]), "team_acc": rec["acc"], "clusters": float(rec["clusters"]), "set_score": rec["set_score"],
                  "sends": float(st["n_send"]), "recv": float(st["n_recv"]), "pushes": float(st["n_push"]), "stop": float(st["finish"] == "stop"),
                  "gen_tokens": float(st["used"] + st.get("final_used", 0)), "team_adv": float(team["adv"][k % TEAM_N]),
-                 "any_correct": rec["any_correct"], "len_frac": rec["len_frac"], "sim4": rec["sim4"], "answers_distinct": float(rec["answers_distinct"]),
+                 "any_correct": rec["any_correct"], "own_score": rec["own_score"], "len_frac": rec["len_frac"], "sim4": rec["sim4"], "answers_distinct": float(rec["answers_distinct"]),
                  "adopt": rec["adopt"], "team_reward": float(rec.get("team_reward", 0.0))}
         return AgentLoopOutput(prompt_ids=st["seq"][:pl], response_ids=resp, response_mask=mask, response_logprobs=lps, reward_score=float(team["adv"][k % TEAM_N]),
                                num_turns=1 + len(st["transcript"]), metrics=AgentLoopMetrics(generate_sequences=rec["t_rollout"], compute_score=rec["t_judge"]),

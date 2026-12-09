@@ -293,6 +293,20 @@ wave in more than half of the steps (16–18 problems rolled out per step instea
 8 kept per step it stays at 0.53–0.64 by construction. A longer run needs either a larger `OVERSAMPLE` or a harder band
 (for example base count 0–1) once the all-succeed share passes about a third.
 
+**The filter was too strict for these two arms.** It dropped every problem where all 8 teams had a correct agent, but in
+97% (average success) and 100% (polychromic) of those problems the arm's own score still differed between teams (mean agent
+accuracy 0.75), and they are the problems where the diversity term is most active (some team has two or more distinct correct
+approaches in 92–98% of problems with agent pass rate above 0.8, against 20–34% below 0.2). That filter is right only for the
+any-correct reward. Since Dec 8 the default is `FILTER_METRIC=own_score`: a problem is dropped only when the arm's team score
+before the length discount is identical for its 8 teams, i.e. when length would be the only source of advantage (`any_len`:
+all teams succeed or all fail; `acc_len`: the same number of correct agents in every team; `poly_len`: in practice all teams
+fail). This matters most for normal MARL: `team_grpo` divides by the standard deviation over the 8 teams, so a problem every
+team solves gets full-size advantages from length alone, and in the unfiltered `any_len` run above that was 20% of the training
+problems. On all of Polaris the own-score filter would drop 32–44% of the problems for `any_len` and 11–20% for `acc_len` /
+`poly_len`. `FILTER_METRIC=any_correct` reproduces the Dec 8 runs; `HELDOUT=all` evaluates on all 300 held-out Polaris problems
+(their base counts are in the index, `heldout_counts`). Not yet run on a pod. The next batch that uses it, with a run guide, is in
+`NEXT_BATCH.md`; `rl_report.py` prints the tables for any set of runs.
+
 Checkpoints (HF format, local only): `~/models/s3math_rl/s3m_acc_os_s1_step{60,110,120}` and `s3m_poly_os_s1_step{50,100,110}`;
 logs and transcripts in `~/models/s3math_rl/logs/<run>/`. The later checkpoints on the pods (steps 130 and 120) were not pulled.
 On Hugging Face (`yandabao/s3-diversity-marl`): `math/rl/band_acc_len_step{110,120}` and `math/rl/band_poly_len_step110`; unlike the

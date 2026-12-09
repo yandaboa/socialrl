@@ -4,8 +4,9 @@ Every training step rolls out S3_OVERSAMPLE problems at once instead of the trai
 filter metric is identical for every trajectory, and trains on train-batch-size of the rest:
 
   rolled out   S3_OVERSAMPLE problems x teams per problem x agents           (default 14 x 8 x 4)
-  dropped      problems where S3_FILTER_METRIC is the same for all teams: with the default `any_correct` these are the
-               problems where all teams fail or all teams succeed
+  dropped      problems where S3_FILTER_METRIC is the same for all teams. Default `own_score`: the arm's team score before the
+               length discount (s3_agent_loop.py), so only problems where length would be the only source of advantage are dropped.
+               `any_correct` drops every problem where all teams fail or all teams have a correct agent (the Dec 8 2026 runs)
   trained on   the first train_batch_size problems that are left (8); the surplus is discarded, never kept for a later step
   short step   if fewer than train_batch_size are left once everything has finished, 2 new problems per missing one are
                rolled out (a second wave; rare when S3_OVERSAMPLE is large enough)
@@ -14,7 +15,7 @@ verl's own filter (algorithm.filter_groups) starts with exactly the train batch 
 costs a second full-length rollout wave in most steps; here the spare problems run alongside the first wave.
 
 Enable from run_verl_s3.sh with OVERSAMPLE=14 (sets data.gen_batch_size=1 and trainer.v1.sampler.custom_sampler.*).
-Each step appends one line to $S3_LOG_DIR/oversample.jsonl: what was rolled out, dropped (all fail / all succeed), kept.
+Each step appends one line to $S3_LOG_DIR/oversample.jsonl: what was rolled out, dropped (low = all teams score 0, high = tied above 0), kept.
 teams/train_teams.jsonl still has every rolled-out team; join on problem_uid with the `kept` list to get the trained-on ones.
 """
 import json
@@ -25,7 +26,7 @@ from verl.trainer.ppo.v1.replay_buffer import ReplayBuffer, _accumulate_eviction
 from verl.utils.skip import SkipManager
 
 OVERSAMPLE = int(os.environ.get("S3_OVERSAMPLE", "14"))
-METRIC = os.environ.get("S3_FILTER_METRIC", "any_correct")
+METRIC = os.environ.get("S3_FILTER_METRIC", "own_score")
 LOG_DIR = os.environ.get("S3_LOG_DIR", "")
 
 

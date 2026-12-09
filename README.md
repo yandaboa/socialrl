@@ -50,6 +50,9 @@ a judge model (math). `poly` and `div` use the same count.
 
 `sync_comm/RESULTS_BLURB.md` is a one-page summary of the maze and the first math results.
 
+**Next:** `sync_comm/s3_math/NEXT_BATCH.md` is the plan and run guide for the next batch of math runs (normal MARL, average
+success and the polychromic objective on all of Polaris, each filtered on its own score before the length discount).
+
 ### Maze exploration (Qwen/Qwen3-1.7B)
 
 Explorers walk a tree maze and post which door they take and which branches are exhausted. Training mazes have many
@@ -138,4 +141,4 @@ On a 4-GPU pod, after `ops/rl_bringup.sh HOST` (environment, judge, data) and fr
 `ARM` is `any_len`, `acc_len`, `poly_len` or `div_len`; `DIFFICULTY=1` trains on the band; `OVERSAMPLE=14` turns on dynamic
 sampling; `PIN=0` is for a ROCm run that owns every GPU of the pod. On ROCm the SFT checkpoint first needs the base model's
 `mtp.*` tensors (`ops/graft_mtp.py CKPT_DIR BASE_DIR`). The header of `ops/rl_start.sh` documents every switch.
-`python3 overnight_report.py LOG_ROOT` prints the tables of the Dec 8 runs.
+`python3 overnight_report.py LOG_ROOT` prints the tables of the Dec 8 runs; `rl_report.py RUN:LABEL ...` does the same for any set of runs.
