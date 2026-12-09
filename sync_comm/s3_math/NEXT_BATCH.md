@@ -53,8 +53,8 @@ discount, the filter below, and a local judge (Qwen3-4B-Instruct; Poly-EPO used 
 - **Model:** Qwen3.5-4B-Base after SFT, `math/sft/update_45` in https://huggingface.co/yandabao/s3-diversity-marl.
 - **Training problems:** all of Polaris (`data/rl/train.parquet`, 45,291 problems). No difficulty band.
 - **Batch:** each step rolls out 16 problems × 8 teams × 4 agents and trains on 8 problems (256 agent trajectories), in two
-  gradient updates of 4 problems. This is the batch of every run up to Dec 8; it is what 200 steps in about 6–7 hours on one
-  node allows (see the step-time check below, which has a smaller fallback).
+  gradient updates of 4 problems. This is the batch of every run up to Dec 8. The time budget is about 6–8 hours per run on
+  one node; if the measured step time does not allow that, change the batch as described under "Step time and batch size".
 - **Filter (`FILTER_METRIC=own_score`, the default):** a problem is dropped when the arm's score before the length discount
   is the same for all 8 teams, so that length is never the only source of advantage. For `any_len` that means all teams
   succeed or all fail; for `acc_len`, the same number of correct agents in every team; for `poly_len`, in practice all teams
@@ -111,16 +111,7 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
      that difference divided by the standard deviation of the 8 teams' rewards.
    - Step-0 evaluation is the SFT checkpoint in every arm: team any-correct about 0.86–0.94 on MATH-500 and about 0.5 on the
      300 held-out problems. The arms should agree within about ±0.05.
-   - **Step time decides the batch.** Nothing has been measured on B200. The nearest measurement is 4x B300 with this batch
-     and no oversampling: 173 s per step (`timing_s/gen` 60, `timing_s/old_log_prob` 15, `timing_s/update_actor` 87,
-     `timing_s/update_weights` 9; `train.log` prints these every step). With twice the GPUs the update and log-prob pass
-     should halve and the rollout should stay about the same, so expect about 120 s. Start one arm first and read
-     `timing_s/step` over steps 2–6:
-       - **100 s or less:** 200 steps fit in about 6 hours. Start the other arms with the same command.
-       - **100–120 s:** 200 steps take 6–7 hours. Keep the batch if that is acceptable.
-       - **More, or 6 hours is a hard limit:** stop the run, remove `/workspace/ckpt/$RUN`, and start every arm with
-         `PROMPTS=6 MINI=3 OVERSAMPLE=12` (about 15% less time per step). If that is still above 100 s, tell us.
-     Every arm must use the same batch and the same number of steps.
+   - Step time: see "Step time and batch size" below before starting the other arms.
 
 4. **Pull results, from your machine** (any time; it exports the latest checkpoint as a Hugging Face model directory and
    copies it with the logs and transcripts):
@@ -138,11 +129,33 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
    It prints the sampling statistics, the training curves, and the evaluation side by side on MATH-500, on all held-out
    Polaris problems and on three difficulty strata of them, with paired differences between the arms.
 
-A 200-step run should take about 6.5–7.5 hours on 8x B200 with 8 problems per step, and about 6 hours with 6: 200 steps,
-eleven evaluations of 400 teams (about 25 minutes in total) and the start-up. These are estimates from the 4x B300 step
-times, not measurements. Memory is not what limits the batch (about 155 of 183 GB per card are used); on CUDA the update
-and the log-prob pass take time in proportion to the problems trained on, and the rollout takes about a minute whatever
-the batch. For reference, 16 problems per step would take about 11–15 hours.
+## Step time and batch size
+
+**The time figures in this guide are estimates and may be wrong.** Nothing has been run on B200, on 8 GPUs, or with this
+exact configuration. They are extrapolated from one run on 4x B300 with the same batch and no oversampling: 173 s per step
+(`timing_s/gen` 60, `timing_s/old_log_prob` 15, `timing_s/update_actor` 87, `timing_s/update_weights` 9). The extrapolation
+assumes that with twice the GPUs the update and log-prob pass halve and the rollout stays the same, which gives about 120 s
+per step and 6.5–7.5 hours for 200 steps, eleven evaluations of 400 teams and the start-up. A B200 may be slower than a
+B300, the rollout now carries twice the problems, and the arms get faster or slower as their outputs get shorter or longer,
+so treat this as a guess and trust what you measure.
+
+Start one arm first. `train.log` prints the four timings above and `timing_s/step` every step; average steps 2–6 and
+multiply by 200, plus about half an hour for evaluations and start-up.
+
+- **Inside about 6–8 hours:** start the other arms with the same command.
+- **Clearly outside:** choose the batch yourself. What must hold:
+  - 200 steps in every arm, and the same batch in every arm.
+  - `MINI` is half of `PROMPTS` (two gradient updates per step) and `OVERSAMPLE` is twice `PROMPTS`.
+  - `PROMPTS` is the number of problems trained on per step; each brings 8 teams of 4 agents, so 32 trajectories.
+  - To change it, stop the run, remove `/workspace/ckpt/$RUN`, and start again: a run reads its settings from `run.env`.
+  - Tell us the batch you used and the step times you saw.
+
+For scale, under the same assumptions: `PROMPTS=6 MINI=3 OVERSAMPLE=12` is about 15% faster per step, and `PROMPTS=16 MINI=8
+OVERSAMPLE=32` roughly doubles the time. On CUDA the update and the log-prob pass take time in proportion to the problems
+trained on; the rollout took about a minute whatever the batch. Memory is not expected to be the limit: the launcher gives
+the rollout engine about 92 GB and the judge about 32 GB of each 183 GB card, and the trainer peaked at 32 GB per card on
+B300. That split is also untested on B200; if a process fails to start for lack of memory, `GPU_UTIL` and `JUDGE_UTIL` are
+the fractions to change.
 
 ## What to look at
 
