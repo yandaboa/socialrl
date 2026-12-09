@@ -122,7 +122,7 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
 
        AT=now HOST=HOST RUNS="s3m_any_f1" DEST=~/models/s3math_rl bash ops/rl_rescue.sh
 
-   Only the latest trainer checkpoint is kept on the machine, so run this once after step 100 as well if you want that
+   Only the latest trainer checkpoint is kept on the machine, so run this once after step 60 as well if you want that
    checkpoint, and again at the end.
 
 5. **Tables:**
