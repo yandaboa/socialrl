@@ -52,17 +52,16 @@ discount, the filter below, and a local judge (Qwen3-4B-Instruct; Poly-EPO used 
 
 - **Model:** Qwen3.5-4B-Base after SFT, `math/sft/update_45` in https://huggingface.co/yandabao/s3-diversity-marl.
 - **Training problems:** all of Polaris (`data/rl/train.parquet`, 45,291 problems). No difficulty band.
-- **Batch:** each step rolls out 32 problems × 8 teams × 4 agents and trains on 16 problems (512 agent trajectories), in
-  two gradient updates of 8 problems. This is for an 8-GPU machine; the runs up to Dec 8 trained on 8 problems on 4 GPUs.
+- **Batch:** each step rolls out 16 problems × 8 teams × 4 agents and trains on 8 problems (256 agent trajectories), in two
+  gradient updates of 4 problems. This is the batch of every run up to Dec 8; it is what 200 steps in about 6–7 hours on one
+  node allows (see the step-time check below, which has a smaller fallback).
 - **Filter (`FILTER_METRIC=own_score`, the default):** a problem is dropped when the arm's score before the length discount
   is the same for all 8 teams, so that length is never the only source of advantage. For `any_len` that means all teams
   succeed or all fail; for `acc_len`, the same number of correct agents in every team; for `poly_len`, in practice all teams
-  fail. If fewer than 16 problems are left, the sampler rolls out more.
+  fail. If fewer than 8 problems are left, the sampler rolls out more.
 - **Judge on in every arm (`JUDGE=1`):** the two baselines do not use the judge in their reward, but with it on every arm logs
   the same approach count and pays the same judge time.
-- **Length:** 100 steps, learning rate 1e-6, seed 1. With 16 problems per step this is the same number of training
-  trajectories as the 200-step runs up to Dec 8 (51,200), in half as many gradient updates of twice the size. It is set by
-  the time budget, about 6 hours per run on one node.
+- **Length:** 200 steps, learning rate 1e-6, seed 1.
 - **Evaluation every 20 steps** (and before training) on MATH-500 (100 problems) and all 300 held-out Polaris problems, one
   team each.
 
@@ -90,11 +89,11 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
        . /workspace/s3verl/venv/bin/activate; cd /workspace/sync_comm/s3_math
        export RUN=s3m_any_f1 ARM=any_len        # or s3m_acc_f1 / acc_len, s3m_poly_f1 / poly_len
        # fourth arm: export RUN=s3m_polystd_f1 ARM=poly_len OBJECTIVE=team_grpo
-       ( MODEL=/workspace/ckpt/sft_r1/update_45 GPUS=0,1,2,3,4,5,6,7 SEED=1 STEPS=100 \
-         PROMPTS=16 MINI=8 OVERSAMPLE=32 JUDGE=1 \
+       ( MODEL=/workspace/ckpt/sft_r1/update_45 GPUS=0,1,2,3,4,5,6,7 SEED=1 STEPS=200 \
+         PROMPTS=8 MINI=4 OVERSAMPLE=16 JUDGE=1 \
          HELDOUT=all VAL_BATCH=400 TEST_FREQ=20 SAVE_FREQ=20 RAY_CPUS=64 \
          setsid nohup bash ops/rl_start.sh > /workspace/logs/rl_start_$RUN.log 2>&1 < /dev/null & )
-       ( FINAL=100 setsid nohup bash ops/rl_watchdog.sh > /workspace/logs/watchdog_$RUN.log 2>&1 < /dev/null & )
+       ( FINAL=200 setsid nohup bash ops/rl_watchdog.sh > /workspace/logs/watchdog_$RUN.log 2>&1 < /dev/null & )
 
    On ROCm (MI355X) add `PIN=0` when the run owns every GPU of the machine. Set `RAY_CPUS` to the number of CPU
    cores you have (default 28). The watchdog restarts the run from its latest checkpoint if the trainer dies or stalls.
@@ -103,26 +102,32 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
 
 3. **Check the start** (`tail -f /workspace/ckpt/$RUN/train.log`). The step-0 evaluation comes first, then step 1.
 
-   - `/workspace/ckpt/$RUN/run.env` contains `OBJECTIVE=team_mean` (`team_grpo` in the fourth arm) `DIV_COUNT=all PROMPTS=16 MINI=8 OVERSAMPLE=32`, and on
+   - `/workspace/ckpt/$RUN/run.env` contains `OBJECTIVE=team_mean` (`team_grpo` in the fourth arm) `DIV_COUNT=all PROMPTS=8 MINI=4 OVERSAMPLE=16`, and on
      B200 `PLAT=cuda GPU_UTIL=0.50 JUDGE_UTIL=0.18` (the launcher sets the memory split from the card size: rollout engine
      about 92 GB, judge about 32 GB, and the trainer peaked at 32 GB per card on B300).
-   - `teams/oversample.jsonl`, first line: `"metric": "own_score"`, `"rolled": 32` or more, 16 entries in `"kept"`.
+   - `teams/oversample.jsonl`, first line: `"metric": "own_score"`, `"rolled": 16` or more, 8 entries in `"kept"`.
    - `teams/train_teams.jsonl`, any line: `"objective": "team_mean"`, `"div_count": "all"`, and `team_adv` equal to
      `team_reward` minus `loo_baseline` (the group mean). In the fourth arm the objective is `team_grpo` and `team_adv` is
      that difference divided by the standard deviation of the 8 teams' rewards.
    - Step-0 evaluation is the SFT checkpoint in every arm: team any-correct about 0.86–0.94 on MATH-500 and about 0.5 on the
      300 held-out problems. The arms should agree within about ±0.05.
-   - Step time: not measured on B200. The nearest measurement is 4x B300 with half this batch and no oversampling, the same
-     number of training trajectories per GPU: 173 s per step (`timing_s/gen` 60, `timing_s/old_log_prob` 15,
-     `timing_s/update_actor` 87, `timing_s/update_weights` 9). Expect about 190–260 s here: the rollout carries twice the
-     agents per GPU. `train.log` prints these four numbers every step.
+   - **Step time decides the batch.** Nothing has been measured on B200. The nearest measurement is 4x B300 with this batch
+     and no oversampling: 173 s per step (`timing_s/gen` 60, `timing_s/old_log_prob` 15, `timing_s/update_actor` 87,
+     `timing_s/update_weights` 9; `train.log` prints these every step). With twice the GPUs the update and log-prob pass
+     should halve and the rollout should stay about the same, so expect about 120 s. Start one arm first and read
+     `timing_s/step` over steps 2–6:
+       - **100 s or less:** 200 steps fit in about 6 hours. Start the other arms with the same command.
+       - **100–120 s:** 200 steps take 6–7 hours. Keep the batch if that is acceptable.
+       - **More, or 6 hours is a hard limit:** stop the run, remove `/workspace/ckpt/$RUN`, and start every arm with
+         `PROMPTS=6 MINI=3 OVERSAMPLE=12` (about 15% less time per step). If that is still above 100 s, tell us.
+     Every arm must use the same batch and the same number of steps.
 
 4. **Pull results, from your machine** (any time; it exports the latest checkpoint as a Hugging Face model directory and
    copies it with the logs and transcripts):
 
        AT=now HOST=HOST RUNS="s3m_any_f1" DEST=~/models/s3math_rl bash ops/rl_rescue.sh
 
-   Only the latest trainer checkpoint is kept on the machine, so run this once after step 60 as well if you want that
+   Only the latest trainer checkpoint is kept on the machine, so run this once after step 100 as well if you want that
    checkpoint, and again at the end.
 
 5. **Tables:**
@@ -133,26 +138,21 @@ is detected automatically. The launcher was written for cards of 96 GB or more; 
    It prints the sampling statistics, the training curves, and the evaluation side by side on MATH-500, on all held-out
    Polaris problems and on three difficulty strata of them, with paired differences between the arms.
 
-A 100-step run should take about 5.5–7 hours on 8x B200: 100 steps at 170–230 s, six evaluations of 400 teams and the start-up.
-This is an estimate from the 4x B300 step times, not a measurement. Look at `timing_s/step` after the first five steps: above
-about 200 s the run will not finish in 6 hours. Do not shorten one arm on its own; every arm must run the same number of
-steps, so tell us and we will pick a common length.
-
-**Batch size on this node.** Memory is not the limit (about 155 of 183 GB per card are used); time is. On CUDA the update and
-the log-prob pass are about 60% of a step and grow in proportion to the problems trained on, about 6–7 s per problem on 8
-GPUs. Training on 32 problems per step (`PROMPTS=32 MINI=16 OVERSAMPLE=64`, 1,024 trajectories, Poly-EPO's number) should
-cost about 5–6 minutes per step, 9–10 hours per 100 steps, and puts 256 agents on each GPU during the rollout, which no run has
-done. Keep 16. All arms must use the same batch.
+A 200-step run should take about 6.5–7.5 hours on 8x B200 with 8 problems per step, and about 6 hours with 6: 200 steps,
+eleven evaluations of 400 teams (about 25 minutes in total) and the start-up. These are estimates from the 4x B300 step
+times, not measurements. Memory is not what limits the batch (about 155 of 183 GB per card are used); on CUDA the update
+and the log-prob pass take time in proportion to the problems trained on, and the rollout takes about a minute whatever
+the batch. For reference, 16 problems per step would take about 11–15 hours.
 
 ## What to look at
 
 1. **Normal MARL, with the length-only problems removed.** Tokens per agent, agent accuracy and the share of solved teams
-   with all four agents correct, from step 0 to 100. If it still gets shorter and less accurate, the reward itself causes the
+   with all four agents correct, from step 0 to 200. If it still gets shorter and less accurate, the reward itself causes the
    collapse; if it holds, the unfiltered problems did.
 2. **Diversity against average success.** This comparison isolates the diversity term. The training reward now counts all
    approaches, but the outcome we report is still the diversity of correct solutions. Main columns: teams with two or more
-   distinct correct approaches, and team any-correct, on held-out Polaris, at steps 60–100 (the same amount of training data as steps 120–200 of the earlier runs). On Dec 8
-   there was no difference up to step 120.
+   distinct correct approaches, and team any-correct, on held-out Polaris, at steps 100–200. On Dec 8 there was no difference
+   up to step 120.
 3. **Diversity against normal MARL.** The comparison with the standard reward.
 4. **Diversity with and without the standardised advantage** (`s3m_poly_f1` against `s3m_polystd_f1`). Look first at the
    hard stratum, where standardising gives a rare success more weight, and at tokens per agent.
@@ -166,7 +166,7 @@ one seed per arm.
 
 In this order, same settings:
 
-1. Seed 2 of the first three arms (`SEED=2`, names `s3m_*_f2`), and 200 steps if the time is there.
+1. Seed 2 of the first three arms (`SEED=2`, names `s3m_*_f2`).
 2. Diversity with dynamic sampling on the diversity bonus as well: also drop problems where no team has two distinct correct
    approaches (about 40% of problems). This needs a small change to the filter metric; it is not implemented.
 3. No-communication controls at matched compute: single-agent GRPO scored by pass@4, and Poly-EPO without the message board.
@@ -174,8 +174,8 @@ In this order, same settings:
 ## Status of the code
 
 `FILTER_METRIC=own_score`, `JUDGE=1` for the baselines, `HELDOUT=all` and `rl_report.py` were written on Dec 8 after the last
-runs, `OBJECTIVE=team_mean` and `DIV_COUNT=all` on Dec 9, and no run has used 8 GPUs or 16 training problems per step with
-this launcher. They are checked locally (syntax, the evaluation set, the report on the earlier logs) but have not been run on a
+runs, `OBJECTIVE=team_mean` and `DIV_COUNT=all` on Dec 9, and no run has used 8 GPUs or a B200 with this
+launcher. They are checked locally (syntax, the evaluation set, the report on the earlier logs) but have not been run on a
 machine, so watch the first run through step 1 before starting the others. `OBJECTIVE=team_grpo DIV_COUNT=correct
 FILTER_METRIC=any_correct DIFFICULTY=1 OVERSAMPLE=14` on 4 GPUs, without `PROMPTS`, `MINI`, `JUDGE` and `HELDOUT`,
 reproduces the Dec 8 runs.
