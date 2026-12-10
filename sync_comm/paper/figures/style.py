@@ -8,7 +8,7 @@ plt.rcParams.update({
     "mathtext.fontset": "stix",
     "font.size": 9, "axes.titlesize": 9.5, "axes.titleweight": "bold",
     "axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
-    "legend.fontsize": 7, "legend.frameon": False,
+    "legend.fontsize": 9, "legend.frameon": False,
     "figure.dpi": 300, "savefig.dpi": 300, "savefig.bbox": "tight",
     "savefig.pad_inches": 0.02, "pdf.fonttype": 42,
     "axes.spines.top": False, "axes.spines.right": False,

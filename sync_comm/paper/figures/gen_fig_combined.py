@@ -32,7 +32,7 @@ for k, panel in enumerate(L.PANELS):
     if k // 3 == 2: ax.set_xlabel("Training step")
     if k == 0: legend = handles
 fig.tight_layout(w_pad=1.2, h_pad=1.2)
-fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, handlelength=1.6, columnspacing=1.6, fontsize=8)
+fig.legend(handles=legend, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, handlelength=1.8, columnspacing=1.8, fontsize=10)
 save(fig, "dynamics")
 
 # held-out success, both maze settings
@@ -40,7 +40,7 @@ fig, axes = plt.subplots(1, 2, figsize=(W, 2.5))
 for ax, s in zip(axes, SETTING): B.draw(ax, s, label_size=6)
 axes[0].set_ylabel("Team success rate")
 fig.tight_layout(w_pad=1.5)
-fig.legend(handles=B.HANDLES, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2, handlelength=1.2, columnspacing=1.6, fontsize=8)
+fig.legend(handles=B.HANDLES, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=2, handlelength=1.2, columnspacing=1.8, fontsize=10)
 save(fig, "maze_ood")
 
 # diversity against out-of-distribution success, both maze settings
@@ -48,5 +48,5 @@ fig, axes = plt.subplots(1, 2, figsize=(W, 2.6))
 for ax, s in zip(axes, SETTING): S.draw(ax, s)
 axes[0].set_ylabel("Out-of-distribution success rate")
 fig.tight_layout(w_pad=1.5)
-fig.legend(handles=S.HANDLES, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=5, handletextpad=0.2, columnspacing=1.6, fontsize=8)
+fig.legend(handles=S.HANDLES, loc="upper center", bbox_to_anchor=(0.5, 0.02), ncol=5, handletextpad=0.2, columnspacing=1.8, fontsize=10)
 save(fig, "diversity_ood")
