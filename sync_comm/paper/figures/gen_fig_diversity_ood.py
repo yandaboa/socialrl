@@ -3,7 +3,7 @@
 x = distinct successful strategies per team in the last 10 training steps (what the diversity objectives reward: distinct
 exits in maze A, distinct arithmetic families among the exits in maze B), y = team success on the out-of-distribution test
 (A: one exit; B: no exit behind the easy family; 192 episodes per run).   python gen_fig_diversity_ood.py
-Writes fig_diversity_ood.{pdf,png}. The SFT start is the checkpoint every run starts from (x = the first training step,
+Writes fig_diversity_ood.{pdf,png} (both mazes) and fig_diversity_ood_{A,B}.{pdf,png} (one maze each). The SFT start is the checkpoint every run starts from (x = the first training step,
 averaged over the runs). r = Pearson correlation over the 16 RL runs of a setting (the start is not included)."""
 import os, sys
 import numpy as np
@@ -44,3 +44,8 @@ if __name__ == "__main__":
     axes[0][0].set_ylabel("Out-of-distribution success (%)")
     legend(fig, ["start"] + RL, line=False)
     save(fig, "diversity_ood")
+    for s in "AB":       # one maze per file, same physical scale
+        fig, axes = new(1, w=3.55, h=3.05, left=0.15, right=0.97, top=0.76, bottom=0.16)
+        panel(axes[0][0], s); axes[0][0].set_ylabel("Out-of-distribution success (%)")
+        legend(fig, ["start"] + RL, line=False, ncol=3)
+        save(fig, f"diversity_ood_{s}")

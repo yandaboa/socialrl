@@ -74,10 +74,10 @@ def handle(arm, line=True):
                   markeredgewidth=0.5, label=name)
 
 
-def legend(fig, arms, y=0.985, line=True, patch=False, **kw):
+def legend(fig, arms, y=0.985, line=True, patch=False, ncol=None, **kw):
     """one frameless row of method names, centred above the panels (line + marker, marker only, or a colour patch for bars)"""
     hs = [Patch(facecolor=ARMS[a][1], edgecolor="none", label=ARMS[a][0]) for a in arms] if patch else [handle(a, line) for a in arms]
-    fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, y), ncol=len(arms), handlelength=1.0 if patch else 2.0 if line else 0.8, handleheight=0.8,
+    fig.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.5, y), ncol=ncol or len(arms), handlelength=1.0 if patch else 2.0 if line else 0.8, handleheight=0.8,
                columnspacing=1.8, handletextpad=0.5, borderaxespad=0, **kw)
 
 

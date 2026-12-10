@@ -5,8 +5,8 @@ Style: the "Modern Minimal" look of the `academic-plotting` skill (Orchestra Res
 | Script | Writes | Shows |
 |---|---|---|
 | `gen_fig_dynamics.py` | `fig_dynamics`, `fig_dynamics_maze_A`, `fig_dynamics_maze_B`, `fig_dynamics_math` | team success, agents that succeed and distinct successful strategies per team over training |
-| `gen_fig_maze_ood.py` | `fig_maze_ood` | held-out team success in distribution and out of distribution, maze A and B |
-| `gen_fig_diversity_ood.py` | `fig_diversity_ood` | per run: distinct strategies at the end of training against out-of-distribution success |
+| `gen_fig_maze_ood.py` | `fig_maze_ood`, `fig_maze_ood_A`, `fig_maze_ood_B` | held-out team success in distribution and out of distribution, maze A and B; error bars = one standard error over the four seeds |
+| `gen_fig_diversity_ood.py` | `fig_diversity_ood`, `fig_diversity_ood_A`, `fig_diversity_ood_B` | per run: distinct strategies at the end of training against out-of-distribution success |
 
 Each script writes a PDF (for LaTeX) and a 300-dpi PNG. Run them with `~/.venvs/s3explore/bin/python`. They read `../figs/maze_data.py`, `s3_explore/seeds_report.py` and `results/`.
 
