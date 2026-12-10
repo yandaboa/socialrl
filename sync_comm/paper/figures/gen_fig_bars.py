@@ -18,12 +18,14 @@ from style import FIG_SINGLE, METHODS, SETTING
 HERE = Path(__file__).parent
 DATA = HERE / "data"
 GROUP_BREAK = 0.5   # dotted separator between the SFT start and the trained methods
+HANDLES = [Patch(facecolor="#6B7F8C", alpha=.35, hatch="////", edgecolor="#6B7F8C", label="In distribution"),
+           Patch(facecolor="#6B7F8C", label="Out of distribution")]
 
 
-def panel(s):
+def draw(ax, s, label_size=5.6):
+    """the bars of one setting, with its name as the title (no y label or legend)"""
     name, tag = SETTING[s]
     rows = {r["method"]: r for r in csv.DictReader(open(DATA / f"ood_{tag}.csv"))}
-    fig, ax = plt.subplots(figsize=FIG_SINGLE)
     x, w = np.arange(len(METHODS)), 0.38
     for i, m in enumerate(METHODS):
         c = METHODS[m][1]; r = rows[m]
@@ -34,16 +36,17 @@ def panel(s):
             ax.bar(i + off, v, w, color=c, zorder=3, **kw)
             if se > 0:
                 ax.errorbar(i + off, v, yerr=[[v - lo], [hi - v]], color="#333", lw=0.7, capsize=1.6, capthick=0.7, zorder=4)
-            ax.text(i + off, hi + 0.012, f"{v:.2f}", ha="center", va="bottom", fontsize=5.6, **tkw)
+            ax.text(i + off, hi + 0.012, f"{v:.2f}", ha="center", va="bottom", fontsize=label_size, **tkw)
     ax.axvline(GROUP_BREAK, color="#999", lw=0.6, ls=":", zorder=1)
     ax.set_xticks(x, [METHODS[m][0] for m in METHODS]); ax.tick_params(axis="x", length=0)
-    ax.set_ylabel("Team success rate"); ax.set_ylim(0, 1.12); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0]); ax.set_title(name)
-    ax.legend(handles=[Patch(facecolor="#6B7F8C", alpha=.35, hatch="////", edgecolor="#6B7F8C", label="In distribution"),
-                       Patch(facecolor="#6B7F8C", label="Out of distribution")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, handlelength=1.2, columnspacing=0.9)
-    fig.savefig(HERE / f"fig_{tag}_ood.pdf"); fig.savefig(HERE / f"fig_{tag}_ood.png"); plt.close(fig)
-    print("wrote", f"fig_{tag}_ood")
+    ax.set_ylim(0, 1.12); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0]); ax.set_title(name)
 
 
 if __name__ == "__main__":
-    for s in SETTING: panel(s)
+    for s in SETTING:
+        tag = SETTING[s][1]
+        fig, ax = plt.subplots(figsize=FIG_SINGLE)
+        draw(ax, s); ax.set_ylabel("Team success rate")
+        ax.legend(handles=HANDLES, loc="upper center", bbox_to_anchor=(0.5, -0.12), ncol=2, handlelength=1.2, columnspacing=0.9)
+        fig.savefig(HERE / f"fig_{tag}_ood.pdf"); fig.savefig(HERE / f"fig_{tag}_ood.png"); plt.close(fig)
+        print("wrote", f"fig_{tag}_ood")

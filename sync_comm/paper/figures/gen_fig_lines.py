@@ -36,10 +36,11 @@ def read(stem):
     return {k: np.array([float(r[k]) if r[k] != "" else np.nan for r in rows]) for k in rows[0]}
 
 
-for stem, title, ylabel, ylim, max_step, xtick in PANELS:
+def draw(ax, panel):
+    """the curves and the x axis of one panel (no title, labels or legend); returns the legend handles and the end values"""
+    stem, _, _, ylim, max_step, xtick = panel
     d = read(stem); steps = d["step"]; keep = steps <= max_step
     assert steps.max() == max_step, (stem, steps.max())
-    fig, ax = plt.subplots(figsize=FIG_SINGLE)
     for col in d:                                   # the single runs, faint, behind
         run, _, seed = col.partition(":")
         if seed: ax.plot(steps[keep], d[col][keep], color=METHODS[run][1], lw=0.6, alpha=0.2, zorder=2)
@@ -48,17 +49,24 @@ for stem, title, ylabel, ylim, max_step, xtick in PANELS:
         if run in d:
             label, color, _ = METHODS[run]
             handles[run], = ax.plot(steps[keep], d[run][keep], color=color, label=label, zorder=3)
-    handles = [handles[m] for m in METHODS if m in handles]
     ax.set_xlim(0, max_step)
     ax.set_xticks(range(0, max_step + 1, xtick))
-    ax.set_xlabel("Training step")
-    ax.set_ylabel(ylabel)
     if ylim:
         ax.set_ylim(*ylim)
-    ax.set_title(title)
-    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.24),
-              ncol=3 if len(handles) > 4 else 2, handlelength=1.6, columnspacing=0.9)
-    fig.savefig(HERE / f"fig_{stem}.pdf")
-    fig.savefig(HERE / f"fig_{stem}.png")
-    plt.close(fig)
-    print("wrote", f"fig_{stem}", "| end values", {m: round(float(d[m][keep][-1]), 3) for m in METHODS if m in d})
+    return [handles[m] for m in METHODS if m in handles], {m: round(float(d[m][keep][-1]), 3) for m in METHODS if m in d}
+
+
+if __name__ == "__main__":
+    for panel in PANELS:
+        stem, title, ylabel = panel[:3]
+        fig, ax = plt.subplots(figsize=FIG_SINGLE)
+        handles, ends = draw(ax, panel)
+        ax.set_xlabel("Training step")
+        ax.set_ylabel(ylabel)
+        ax.set_title(title)
+        ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.24),
+                  ncol=3 if len(handles) > 4 else 2, handlelength=1.6, columnspacing=0.9)
+        fig.savefig(HERE / f"fig_{stem}.pdf")
+        fig.savefig(HERE / f"fig_{stem}.png")
+        plt.close(fig)
+        print("wrote", f"fig_{stem}", "| end values", ends)
