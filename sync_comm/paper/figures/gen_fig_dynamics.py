@@ -6,12 +6,12 @@ Writes fig_dynamics.{pdf,png} (three rows) and fig_dynamics_{maze_A,maze_B,math}
 Maze rows: the training batches themselves (64 teams per step, 5-step rolling mean). Thin lines are the single runs (seeds
 1-4), the thick line with markers is their mean, the number at the right is the mean at the end of training.
 Math row: the in-training evaluation on MATH-500 (100 teams every 10 steps), one run per objective. The polychromic run is two
-runs joined at step 100 (weights only). Open markers: the same count by the stronger judge (DeepSeek) on the same evaluations.
+runs joined at step 100 (weights only). Approaches are counted by the in-training judge (Qwen3-4B-Instruct).
 Needs s3_explore/seeds_report.py and results/ (set PYTHONPATH and SYNC_COMM if they are not next to this checkout)."""
 import json, os, sys
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "figs"))
-from mmstyle import new, save, smooth, legend, end_labels, row_label, baseline, ARMS, SEC
+from mmstyle import new, save, smooth, legend, end_labels, row_label, baseline, ARMS
 from maze_data import arm_curves, mean_curve, LAST
 
 ROOT = os.environ.get("SYNC_COMM", os.path.join(D, "..", ".."))
@@ -52,7 +52,7 @@ def math_data():
         rs = sorted((r for r in rows if r["arm"] == arm), key=lambda r: r["step"]); seen, keep = set(), []
         for r in rs:                      # step 100 of the polychromic arm was evaluated by both runs: the curve keeps the first
             if r["step"] not in seen: keep.append(r); seen.add(r["step"])
-        out[key] = (keep, [(r["step"], r["deepseek_distinct_correct"]) for r in rs if r.get("deepseek_distinct_correct") is not None])
+        out[key] = keep
     return out
 
 
@@ -63,16 +63,12 @@ MATH = [("Team success (%)", lambda r: 100 * r["any_correct"], 100, [0, 50, 100]
 
 def math_row(axes, xlabel=True):
     data = math_data()
-    for i, (ax, (title, fn, ymax, yt, fmt)) in enumerate(zip(axes, MATH)):
+    for ax, (title, fn, ymax, yt, fmt) in zip(axes, MATH):
         frame(ax, 200, ymax, [0, 100, 200], yt, title, xlabel); ends = []
         for a in ("team", "poly"):
-            keep, audit = data[a]; x = np.array([r["step"] for r in keep]); y = np.array([fn(r) for r in keep])
+            keep = data[a]; x = np.array([r["step"] for r in keep]); y = np.array([fn(r) for r in keep])
             mean_line(ax, a, x, y, 4); ends.append((float(y[-1]), ARMS[a][1]))
-            if i == 2:
-                ax.plot([s for s, _ in audit], [v for _, v in audit], ls="none", marker=ARMS[a][2], markersize=4.2, markerfacecolor="white", markeredgecolor=ARMS[a][1],
-                        markeredgewidth=1.0, zorder=4)
         end_labels(ax, ends, ymax, fmt, 200 * 1.05)
-        if i == 2: ax.text(0.02, 0.07, "Open markers: stronger judge", transform=ax.transAxes, fontsize=7.5, color=SEC)
 
 
 ROWS = [("Maze A", lambda axes, xl: maze_row(axes, "A", xl), RL, "maze_A"), ("Maze B", lambda axes, xl: maze_row(axes, "B", xl), RL, "maze_B"),
