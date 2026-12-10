@@ -1,0 +1,13 @@
+# Paper figures
+
+Style: the "Modern Minimal" look of the `academic-plotting` skill (Orchestra Research, `AI-Research-SKILLs/20-ml-paper-writing/academic-plotting`), applied to data charts. The shared settings are in `mmstyle.py`. Every figure is 6.75 in wide (ICML full width); pass `w=5.5` to `new()` for NeurIPS or ICLR.
+
+| Script | Writes | Shows |
+|---|---|---|
+| `gen_fig_dynamics.py` | `fig_dynamics`, `fig_dynamics_maze_A`, `fig_dynamics_maze_B`, `fig_dynamics_math` | team success, agents that succeed and distinct successful strategies per team over training |
+| `gen_fig_maze_ood.py` | `fig_maze_ood` | held-out team success in distribution and out of distribution, maze A and B |
+| `gen_fig_diversity_ood.py` | `fig_diversity_ood` | per run: distinct strategies at the end of training against out-of-distribution success |
+
+Each script writes a PDF (for LaTeX) and a 300-dpi PNG. Run them with `~/.venvs/s3explore/bin/python`. They read `../figs/maze_data.py`, `s3_explore/seeds_report.py` and `results/`.
+
+`fonts/` holds Inter Regular and SemiBold (SIL Open Font License 1.1, from Google Fonts), so the figures render the same on any machine.
