@@ -5,7 +5,7 @@ Style: the guide at `/home/yandabao/socialrl/style.MD` (ICML-style, one image pe
 | Script | Writes | Shows |
 |---|---|---|
 | `export_data.py` | `data/*.csv` | the numbers behind every chart, read from the logs (exact, nothing digitised) |
-| `gen_fig_lines.py` | `fig_base_exploration_{success,exited,strategies}`, `fig_exploration_math_{success,exited,strategies}`, `fig_math_{success,agents_solve,correct_approaches}` | training dynamics, one panel per file |
+| `gen_fig_lines.py` | `fig_base_exploration_{success,exited,strategies,messages,read}`, `fig_exploration_math_{success,exited,strategies,messages,read}`, `fig_math_{success,agents_solve,correct_approaches}` | training dynamics, one panel per file; `messages` = messages posted to the board per team, `read` = messages read per team (`messages` and `n_read_messages` in the training records) |
 | `gen_fig_bars.py` | `fig_base_exploration_ood`, `fig_exploration_math_ood` | held-out team success per method, in distribution (light, hatched) and out of distribution (solid); error bars = one standard error over the four seeds |
 | `gen_fig_scatter.py` | `fig_base_exploration_diversity_ood`, `fig_exploration_math_diversity_ood` | per run: distinct strategies at the end of training against out-of-distribution success |
 | `gen_fig_combined.py` | `fig_dynamics`, `fig_maze_ood`, `fig_diversity_ood` | the same panels as multi-panel figures at full width (6.75 in): 3 x 3 dynamics, both bar charts, both scatters |

@@ -18,14 +18,16 @@ Points diversity_ood_<setting>.csv: per run, distinct successful strategies per 
 import csv, json, os, sys, statistics as st
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(D, "..", "figs"))
-from maze_data import RUNS, START, OOD, ID, LAST, R, arm_curves, load, cell
+from maze_data import RUNS, START, OOD, ID, LAST, R, METRICS, arm_curves, load, cell
+METRICS["messages"] = lambda r, s: r["messages"]            # messages posted to the board per team
+METRICS["read"] = lambda r, s: r["n_read_messages"]         # messages read per team
 from style import SETTING
 
 ROOT = os.environ.get("SYNC_COMM", os.path.join(D, "..", ".."))
 OUT = os.path.join(D, "data"); os.makedirs(OUT, exist_ok=True)
 ARM = {"team": "s3", "mean": "avg", "poly": "poly", "div": "sum"}      # name in the logs -> name in the paper
 SAVE_FREQ = {"A": 25, "B": 20}                                         # steps between saved checkpoints (run.env)
-SCALE = {"success": 0.01, "exited": 1.0, "strategies": 1.0}            # success is logged in percent: write a rate
+SCALE = {"success": 0.01, "exited": 1.0, "strategies": 1.0, "messages": 1.0, "read": 1.0}            # success is logged in percent: write a rate
 
 
 def smooth(y, k=5):
@@ -49,7 +51,7 @@ for s in "AB":
     cut = min(min(last.values()), LAST[s]) // SAVE_FREQ[s] * SAVE_FREQ[s]
     print(SETTING[s][0], "cut at step", cut, "| runs that ended before the planned", LAST[s], ":", {k: v for k, v in last.items() if v < LAST[s]})
     steps = np.arange(1, cut + 1)
-    for metric in ("success", "exited", "strategies"):
+    for metric in ("success", "exited", "strategies", "messages", "read"):
         cols = {}
         for a, name in ARM.items():
             per = []

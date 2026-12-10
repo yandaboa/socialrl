@@ -24,7 +24,8 @@ def save(fig, name):
 # training dynamics: one row per setting, the y label of a panel is its title
 fig, axes = plt.subplots(3, 3, figsize=(W, 5.6))
 rows = [SETTING["A"][0], SETTING["B"][0], "Math"]
-for k, panel in enumerate(L.PANELS):
+GRID = [p for p in L.PANELS if not p[0].endswith(("_messages", "_read"))]
+for k, panel in enumerate(GRID):
     ax = axes[k // 3][k % 3]
     handles, _ = L.draw(ax, panel)
     ax.set_title(panel[2], fontsize=8.5)
