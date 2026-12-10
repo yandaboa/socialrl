@@ -11,4 +11,6 @@ Style: the "Modern Minimal" look of the `academic-plotting` skill (Orchestra Res
 
 Each script writes a PDF (for LaTeX) and a 300-dpi PNG. Run them with `~/.venvs/s3explore/bin/python`. They read `../figs/maze_data.py`, `s3_explore/seeds_report.py` and `results/`.
 
-`fonts/` holds Inter Regular and SemiBold (SIL Open Font License 1.1, from Google Fonts), so the figures render the same on any machine.
+`fonts/` holds Inter Regular, SemiBold and their italics (SIL Open Font License 1.1, from Google Fonts), so the figures render the same on any machine.
+
+Names in the figures follow the paper: the objectives are $s^3$, $s_{\text{avg}}$ (average success), $s_{\text{poly}}$ (polychromic) and $s_{\text{sum}}$ (sum), set as math in `mmstyle.ARMS`; maze A is "Base Exploration" and maze B is "Exploration-Math" (`mmstyle.SETTING`). File names keep `maze_A` / `_A` and `maze_B` / `_B`.

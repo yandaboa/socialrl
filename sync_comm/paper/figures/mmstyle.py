@@ -16,7 +16,7 @@ from matplotlib.patches import Patch
 
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)   # the fallback fonts have no weight 600: Inter does, and it is the one used
 D = os.path.dirname(os.path.abspath(__file__))
-for f in ("Inter-Regular.ttf", "Inter-SemiBold.ttf"):
+for f in ("Inter-Regular.ttf", "Inter-SemiBold.ttf", "Inter-Italic.ttf", "Inter-SemiBoldItalic.ttf"):
     font_manager.fontManager.addfont(os.path.join(D, "fonts", f))
 
 FULL = 6.75                 # full text width in inches (ICML; NeurIPS and ICLR are 5.5: pass w=5.5 to new())
@@ -24,12 +24,13 @@ INK = "#2E3440"             # Nord polar night: titles, values
 SEC = "#6B7280"             # the skill's thin-line grey: tick labels, axis labels, notes
 RULE = "#9AA3B2"            # axis line
 GRID = "#D8DEE9"            # Nord snow storm: grid
-# arm -> (name, colour, marker). Baselines are grey and recede, our two objectives carry the colour.
+SETTING = {"A": "Base Exploration", "B": "Exploration-Math"}   # the two maze settings, by their names in the paper
+# arm -> (name, colour, marker). The names are the paper's symbols, set as math (italic s, upright subscript). Baselines are grey and recede, our two objectives carry the colour.
 ARMS = {"start": ("SFT start", "#D8DEE9", "X"),
-        "team": ("s³", "#4C566A", "o"),
-        "mean": ("Average success", "#B0BEC5", "s"),
-        "poly": ("Polychromic", "#BF616A", "^"),      # Nord aurora red
-        "div": ("Sum", "#5E81AC", "D")}               # Nord frost blue
+        "team": (r"$s^{\mathrm{3}}$", "#4C566A", "o"),
+        "mean": (r"$s_{\mathrm{avg}}$", "#B0BEC5", "s"),
+        "poly": (r"$s_{\mathrm{poly}}$", "#BF616A", "^"),      # Nord aurora red
+        "div": (r"$s_{\mathrm{sum}}$", "#5E81AC", "D")}               # Nord frost blue
 
 plt.rcParams.update({
     "font.family": ["Inter", "Arial", "DejaVu Sans"], "font.size": 8, "text.color": INK,
@@ -40,6 +41,7 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.spines.bottom": False, "axes.edgecolor": RULE, "axes.linewidth": 0.7,
     "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRID, "grid.linewidth": 0.6, "grid.linestyle": "-", "axes.axisbelow": True,
     "legend.frameon": False, "legend.fontsize": 8, "lines.linewidth": 1.7, "lines.markersize": 4,
+    "mathtext.fontset": "custom", "mathtext.rm": "Inter", "mathtext.it": "Inter:italic", "mathtext.bf": "Inter:semibold", "mathtext.default": "it",
     "figure.dpi": 150, "savefig.dpi": 300, "pdf.fonttype": 42, "ps.fonttype": 42,
 })
 

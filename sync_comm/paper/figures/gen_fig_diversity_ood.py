@@ -8,7 +8,7 @@ averaged over the runs). r = Pearson correlation over the 16 RL runs of a settin
 import os, sys
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "figs"))
-from mmstyle import new, save, legend, baseline, ARMS, INK, SEC
+from mmstyle import new, save, legend, baseline, ARMS, INK, SEC, SETTING
 from maze_data import arm_curves, RUNS, START, OOD, load, cell
 
 RL = ["team", "mean", "poly", "div"]
@@ -34,7 +34,7 @@ def panel(ax, s):
     r = float(np.corrcoef([p[1] for p in pts], [p[2] for p in pts])[0, 1])
     ax.text(0.98, 0.1, f"r = {r:.2f}  ({len(pts)} runs)", transform=ax.transAxes, ha="right", fontsize=7.5, color=SEC)
     ax.set_xlim(-XMAX[s] * 0.04, XMAX[s] * 1.04); ax.set_ylim(-4, 110); ax.set_xticks(range(XMAX[s] + 1)); ax.set_yticks([0, 50, 100])
-    ax.set_title(f"Maze {s}"); ax.set_xlabel(XLABEL[s]); baseline(ax)
+    ax.set_title(SETTING[s]); ax.set_xlabel(XLABEL[s]); baseline(ax)
     print(s, "r =", round(r, 2), "n =", len(pts), "start", [round(v, 2) for v in start[1:]])
 
 

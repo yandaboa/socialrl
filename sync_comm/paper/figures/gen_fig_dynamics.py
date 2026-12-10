@@ -11,7 +11,7 @@ Needs s3_explore/seeds_report.py and results/ (set PYTHONPATH and SYNC_COMM if t
 import json, os, sys
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "figs"))
-from mmstyle import new, save, smooth, legend, end_labels, row_label, baseline, ARMS
+from mmstyle import new, save, smooth, legend, end_labels, row_label, baseline, ARMS, SETTING
 from maze_data import arm_curves, mean_curve, LAST
 
 ROOT = os.environ.get("SYNC_COMM", os.path.join(D, "..", ".."))
@@ -71,7 +71,7 @@ def math_row(axes, xlabel=True):
         end_labels(ax, ends, ymax, fmt, 200 * 1.05)
 
 
-ROWS = [("Maze A", lambda axes, xl: maze_row(axes, "A", xl), RL, "maze_A"), ("Maze B", lambda axes, xl: maze_row(axes, "B", xl), RL, "maze_B"),
+ROWS = [(SETTING["A"], lambda axes, xl: maze_row(axes, "A", xl), RL, "maze_A"), (SETTING["B"], lambda axes, xl: maze_row(axes, "B", xl), RL, "maze_B"),
         ("Math", math_row, ["team", "poly"], "math")]
 
 if __name__ == "__main__":

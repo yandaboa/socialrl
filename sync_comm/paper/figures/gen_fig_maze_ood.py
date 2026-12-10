@@ -7,7 +7,7 @@ Tests: A in distribution = every dead end an exit, out of distribution = one exi
 setting, out of distribution = no exit behind the easy arithmetic family."""
 import os, sys, statistics as st
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); sys.path.insert(0, os.path.join(D, "..", "figs"))
-from mmstyle import new, save, legend, baseline, ARMS, INK
+from mmstyle import new, save, legend, baseline, ARMS, INK, SETTING
 from maze_data import RUNS, START, OOD, ID, load, cell
 
 ORDER = ["start", "team", "mean", "poly", "div"]
@@ -34,7 +34,7 @@ def panel(ax, s, verbose=False):
             ax.text(x, hi + 2.5, f"{m:.0f}", ha="center", va="bottom", fontsize=7.5, fontweight=600, color=INK)
             if verbose: print(s, name, ARMS[arm][0], f"mean {m:.1f}  se {se:.1f}", [round(v, 1) for v in vs])
     ax.set_xticks(range(len(TESTS))); ax.set_xticklabels([t for t, _ in TESTS], fontsize=8, color=INK)
-    ax.set_xlim(-0.52, len(TESTS) - 0.48); ax.set_ylim(0, 114); ax.set_yticks([0, 50, 100]); ax.set_title(f"Maze {s}"); baseline(ax, zorder=4)
+    ax.set_xlim(-0.52, len(TESTS) - 0.48); ax.set_ylim(0, 114); ax.set_yticks([0, 50, 100]); ax.set_title(SETTING[s]); baseline(ax, zorder=4)
 
 
 if __name__ == "__main__":
