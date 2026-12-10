@@ -21,14 +21,17 @@ What the private text shows and the board does not (read before writing the capt
                and agent_110 both slip in that substitution and nobody reconciles the two different answers on the board."""
 import os, sys, json
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-from mmstyle import plt, save, ARMS, INK, SEC, FULL
+from style import plt, METHODS
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FULL, INK, SEC = 6.75, "#222222", "#555555"   # ICML full width; text and secondary-text colours
 from matplotlib.patches import FancyBboxPatch
 
-PROBLEM = "Find the roots of  (x − 3)³ + (x − 7)³ = (2x − 10)³."
+PROBLEM = r"Find the roots of  $(x-3)^3+(x-7)^3=(2x-10)^3$."
 C, R, T = "CLAIM", "REPORT", "think"
-SRC = {"team": "s3m_any_s1/teams/samples/val_step200_be334c0f.json", "poly": "s3m_poly_s1_from100/teams/samples/val_step100_e953a0a0.json"}
+SRC = {"s3": "s3m_any_s1/teams/samples/val_step200_be334c0f.json", "poly": "s3m_poly_s1_from100/teams/samples/val_step100_e953a0a0.json"}
 TEAMS = [
-    ("team", "2 of 4 correct  ·  no agent changes method  ·  684 tokens/agent", [
+    ("s3", "2 of 4 correct  ·  no agent changes method  ·  684 tokens/agent", [
         (C, "agent_74", "substitute a linear expression for a symmetry | let y = x - 5 to centre the equation", None),
         (C, "agent_44", "factor difference of cubes | (a^3 + b^3 = (a+b)(a^2-ab+b^2))", None),
         (C, "agent_51", "Factoring difference of cubes | (a³+b³) formula to factor the given equation", None),
@@ -58,7 +61,7 @@ TEAMS = [
     ]),
 ]
 
-FS, LH = 7.0, 0.122            # text size (pt) and line height (in)
+FS, LH = 7.5, 0.125            # text size (pt) and line height (in)
 PAD, GAP = 0.04, 0.04          # padding inside a message box and space between rows (in)
 CARD, BOX, OK, BAD = "#F1F3F7", "#FFFFFF", "#4F8A5B", "#C2703D"
 GUT, MARK = 0.53, 0.2          # width of the agent-name gutter and of the verdict mark (in)
@@ -116,24 +119,24 @@ def wrap(s, wmax, first=0.0):
 
 
 def column(x0, w, arm, summary, rows):
-    name, col, _ = ARMS[arm]; y = TOP + 0.19
+    name, col, _ = METHODS[arm]; y = TOP + 0.19
     ax.add_patch(FancyBboxPatch((x0 + 0.1, y - 0.05), 0.09, 0.09, boxstyle="round,pad=0,rounding_size=0.02", fc=col, ec="none"))
-    ax.text(x0 + 0.26, y - 0.005, name, fontsize=9.5, fontweight=600, color=INK, va="center")
+    ax.text(x0 + 0.26, y - 0.005, name, fontsize=9.5, fontweight="bold", color=INK, va="center")
     y += 0.2; ax.text(x0 + 0.1, y, summary, fontsize=FS, color=SEC, va="center")
     assert width(summary) <= w - 0.2, summary
     y += 0.16; tw = w - 0.2 - GUT - MARK
     for kind, agent, text, ok in rows:
-        board = kind != T; tag = kind if board else ""; tagw = width(tag, 600) + 0.06 if tag else 0
+        board = kind != T; tag = kind if board else ""; tagw = width(tag, "bold") + 0.06 if tag else 0
         lines = wrap(text, tw - 2 * PAD, tagw); top = PAD if board else 0.005; h = len(lines) * LH + (2 * PAD if board else 0.01)
-        ax.text(x0 + 0.1, y + top + LH * 0.5, agent, fontsize=6.6, color=SEC, va="center")
+        ax.text(x0 + 0.1, y + top + LH * 0.5, agent, fontsize=7, color=SEC, va="center")
         xt = x0 + 0.1 + GUT
         if board:
             ax.add_patch(FancyBboxPatch((xt, y), tw, h, boxstyle="round,pad=0,rounding_size=0.045", fc=BOX, ec="none"))
-            ax.text(xt + PAD, y + top + LH * 0.5, tag, fontsize=FS, fontweight=600, color=INK, va="center")
+            ax.text(xt + PAD, y + top + LH * 0.5, tag, fontsize=FS, fontweight="bold", color=INK, va="center")
         for i, line in enumerate(lines):
             ax.text(xt + PAD + (tagw if i == 0 else 0), y + top + LH * (i + 0.5), line, fontsize=FS, color=INK if board else SEC, va="center")
         if ok is not None:
-            ax.text(xt + tw + MARK * 0.5, y + top + LH * 0.5, "✓" if ok else "✗", fontsize=8.5, fontweight=600, color=OK if ok else BAD, ha="center", va="center")
+            ax.text(xt + tw + MARK * 0.5, y + top + LH * 0.5, "✓" if ok else "✗", family="DejaVu Sans", fontsize=8, fontweight="bold", color=OK if ok else BAD, ha="center", va="center")
         y += h + GAP
     y += 0.06
     ax.add_patch(FancyBboxPatch((x0, TOP), w, y - TOP, boxstyle="round,pad=0,rounding_size=0.08", fc=CARD, ec="none", zorder=0))
@@ -145,10 +148,10 @@ def draw(teams, name):
     fig = plt.figure(figsize=(FULL, 9), dpi=300); ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off"); ax.set_xlim(0, FULL); ax.set_ylim(9, 0)
     rend = fig.canvas.get_renderer(); W = (FULL - 0.3) / 2
     H = max(column(0.1 + i * (W + 0.1), W, arm, summary, rows) for i, (arm, summary, rows) in enumerate(teams)) + 0.08
-    ax.text(0.1, 0.16, PROBLEM, fontsize=10, fontweight=600, color=INK, va="center")
+    ax.text(0.1, 0.16, PROBLEM, fontsize=10, fontweight="bold", color=INK, va="center")
     ax.text(FULL - 0.1, 0.16, "MATH-500 validation, after 200 training steps", fontsize=7.5, color=SEC, va="center", ha="right")
     fig.set_size_inches(FULL, H); ax.set_ylim(H, 0)
-    save(fig, name); plt.close(fig)
+    fig.savefig(os.path.join(HERE, f"fig_{name}.pdf")); fig.savefig(os.path.join(HERE, f"fig_{name}.png")); plt.close(fig); print("wrote", f"fig_{name}")
 
 
 check()

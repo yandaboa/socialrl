@@ -1,16 +1,24 @@
 # Paper figures
 
-Style: the "Modern Minimal" look of the `academic-plotting` skill (Orchestra Research, `AI-Research-SKILLs/20-ml-paper-writing/academic-plotting`), applied to data charts. The shared settings are in `mmstyle.py`. Every figure is 6.75 in wide (ICML full width); pass `w=5.5` to `new()` for NeurIPS or ICLR.
+Style: the guide at `/home/yandabao/socialrl/style.MD` (ICML-style, one image per panel). Its rcParams and sizes are in `style.py`, with this paper's method names and colours: SFT start grey, $s^3$ blue, $s_{\text{avg}}$ teal, $s_{\text{poly}}$ orange, $s_{\text{sum}}$ red, the same in every figure. Maze A is "Base Exploration" and maze B is "Exploration-Math".
 
 | Script | Writes | Shows |
 |---|---|---|
-| `gen_fig_dynamics.py` | `fig_dynamics`, `fig_dynamics_maze_A`, `fig_dynamics_maze_B`, `fig_dynamics_math` | team success, agents that succeed and distinct successful strategies per team over training |
-| `gen_fig_maze_ood.py` | `fig_maze_ood`, `fig_maze_ood_A`, `fig_maze_ood_B` | held-out team success in distribution and out of distribution, maze A and B; error bars = one standard error over the four seeds |
-| `gen_fig_diversity_ood.py` | `fig_diversity_ood`, `fig_diversity_ood_A`, `fig_diversity_ood_B` | per run: distinct strategies at the end of training against out-of-distribution success |
-| `gen_fig_trace_math.py` | `fig_trace_math`, `fig_trace_math_short` | what the agents say: the message board of an s³ team and a polychromic team on the same MATH-500 problem at step 200, quoted from the logs (the script checks every quote against them); `_short` cuts claims to the method name |
+| `export_data.py` | `data/*.csv` | the numbers behind every chart, read from the logs (exact, nothing digitised) |
+| `gen_fig_lines.py` | `fig_base_exploration_{success,exited,strategies}`, `fig_exploration_math_{success,exited,strategies}`, `fig_math_{success,agents_solve,correct_approaches}` | training dynamics, one panel per file |
+| `gen_fig_bars.py` | `fig_base_exploration_ood`, `fig_exploration_math_ood` | held-out team success per method, in distribution (light, hatched) and out of distribution (solid); error bars = one standard error over the four seeds |
+| `gen_fig_scatter.py` | `fig_base_exploration_diversity_ood`, `fig_exploration_math_diversity_ood` | per run: distinct strategies at the end of training against out-of-distribution success |
+| `gen_fig_trace_math.py` | `fig_trace_math`, `fig_trace_math_short` | what the agents say: the message board of an $s^3$ team and an $s_{\text{poly}}$ team on the same MATH-500 problem at step 200, quoted from the logs (the script checks every quote against them); `_short` cuts claims to the method name |
 
-Each script writes a PDF (for LaTeX) and a 300-dpi PNG. Run them with `~/.venvs/s3explore/bin/python`. They read `../figs/maze_data.py`, `s3_explore/seeds_report.py` and `results/`.
+Each script writes a PDF (for LaTeX) and a 300-dpi PNG. Charts are 3.25 in wide (ICML single column); the trace is 6.75 in (full width).
 
-`fonts/` holds Inter Regular, SemiBold and their italics (SIL Open Font License 1.1, from Google Fonts), so the figures render the same on any machine.
+To regenerate: `python export_data.py` (needs `PYTHONPATH=<checkout>/sync_comm/s3_explore` and the `results/` folder), then the three chart scripts, which read only `data/`. Use `~/.venvs/s3explore/bin/python`. The trace script reads `~/models/s3math_rl/logs`.
 
-Names in the figures follow the paper: the objectives are $s^3$, $s_{\text{avg}}$ (average success), $s_{\text{poly}}$ (polychromic) and $s_{\text{sum}}$ (sum), set as math in `mmstyle.ARMS`; maze A is "Base Exploration" and maze B is "Exploration-Math" (`mmstyle.SETTING`). File names keep `maze_A` / `_A` and `maze_B` / `_B`.
+Cut-off of the training curves (the guide's rule: the earliest checkpoint every run reached):
+- Base Exploration: step 50. One $s^3$ run (seed 3) stopped at step 50; every other run reached step 75. Checkpoints are saved every 25 steps.
+- Exploration-Math: step 60 (all runs).
+- Math: step 200 (both runs).
+
+The bars and the scatter use each run's own last checkpoint, so in Base Exploration they are from step 75 for every run except that one.
+
+The earlier versions of these figures (Modern Minimal style, combined multi-panel files, `mmstyle.py`) are in the git history at commit `937e629`.
