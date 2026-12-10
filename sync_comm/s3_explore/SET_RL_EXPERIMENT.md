@@ -186,14 +186,22 @@ on one test).
 Held-out evaluation as before (`eval_explore.py`, `ops/rl_eval.sh`): 32 held-out mazes x 6 evaluation seeds = 192 team
 attempts per test, one team per attempt, temperature 0.7, the episode stops at the first exit.
 
-| Maze | Tests (the first is the one to read) |
-|---|---|
-| A | one exit at allowance 4,000; one exit at 2,500; every dead end an exit at 2,500 |
-| B, allowance 3,000 | no exit behind the addition family; one exit; all exits open; each family forced |
+| Maze | Tests to read (the first is the headline) | Tests that only show whether something broke |
+|---|---|---|
+| A | one exit at allowance 4,000; one exit at 2,500 | every dead end an exit at 2,500 |
+| B, allowance 3,000 | one exit; one exit that is never behind the addition family (new) | no exit behind the addition family; all exits open; each family forced |
+
+The tests in the last column are already at 100% under the existing method (table below), so they cannot show an
+improvement. Run them anyway: a method that loses the existing result shows up there.
 
 In `ops/rl_eval.sh` notation: `sparse_a4000:comm:2:1:4000 sparse_a2500:comm:2:1:2500 dense_a2500:comm:2:all:2500` for A, and
-`blocked_a3000:comm:2:all:3000:blocked sparse_a3000:comm:2:1:3000:id id_a3000:comm:2:all:3000:id` plus the three
-`force_*` items for B (the math file is written by `ops/mean_launch.sh`).
+`sparse_a3000:comm:2:1:3000:id blocked_sparse_a3000:comm:2:1:3000:blocked blocked_a3000:comm:2:all:3000:blocked
+id_a3000:comm:2:all:3000:id` plus the three `force_*` items for B (the math file is written by `ops/mean_launch.sh`).
+
+The new test, `blocked_sparse_a3000`, has not been run before. It needs no new code: with the existing `blocked` entry of
+the math file and one exit, the 32 held-out mazes have their exit behind modular arithmetic (18) or multiplication (14) and
+never behind addition. In the existing one-exit test, 12 of the 32 exits are behind addition. Run the new test on the
+starting checkpoint and the anchor too.
 
 Report per run and test:
 
@@ -201,7 +209,8 @@ Report per run and test:
 2. **Best-of-k-teams success** for k = 1 to 6. Each held-out maze has 6 independent team attempts, one per seed. For a maze
    with s successes, the chance that at least one of k attempts succeeds is 1 - C(6 - s, k) / C(6, k); average over the 32
    mazes (`set_rl.best_of_k`; rows of `metrics.jsonl` carry `tree_index`, `eval_seed` and `success`). This is the readout
-   that differences between teams should show up in.
+   that differences between teams should show up in. It runs out of room quickly: if attempts were independent at 70%
+   success, k = 2 would already give 91% and k = 3 gives 97%, so k = 2 on the tests to read is the informative cell.
 3. The behaviour columns the existing reports use: distinct first doors per team, explorers exited per team, messages per
    team, and in B the share of explorers that get through each family.
 
@@ -209,9 +218,20 @@ During training, keep every column the per-team log has now, including what expl
 `first_unique`, and `first_family` in B). Attempted strategies are logged only; they do not enter the reward. Add per team:
 the reward variant and R, the set size, the raw and the final advantage, and the maze's mean set score.
 
-For reference, earlier results with two seeds each where two numbers are given (`FAIR_RESULTS.md`): on the first test of A
-the start scores 97.9 and `poly` 86.5 / 76.0; on the first test of B the rebuilt start scores 45.8 and `poly` 100.0 / 99.5,
-and on B's one-exit test 44.3 and 69.8 / 69.8. The anchors should land near the `poly` numbers.
+What the existing method scored on these tests (team success in %, two training seeds; from the stored evaluation
+summaries of the earlier runs, see `FAIR_RESULTS.md` and `RL_RESULTS.md`). The anchors repeat these configurations and
+should land near the `poly` column.
+
+| Maze | Test | Starting checkpoint | Existing `poly` | Room to improve |
+|---|---|---|---|---|
+| A | one exit, allowance 4,000 | 97.9 | 86.5 / 76.0 | 11 to 22 points, up to the start |
+| A | one exit, allowance 2,500 | 68.8 | 71.4 / 61.5 | some; standard errors of 3 to 5 points |
+| A | every dead end an exit | 100 | 100 / 100 | none |
+| B | one exit | 44.3 | 69.8 / 69.8 | 30 points |
+| B | one exit, never behind addition | not run | not run | unknown; expected below the one-exit number |
+| B | no exit behind addition | 45.8 | 100.0 / 99.5 | none |
+| B | all exits open | 100 | 100 / 100 | none |
+| B | each family forced | 53 to 100 | 100 / 100 | none |
 
 ## 7. Checks before launching
 
@@ -234,8 +254,15 @@ and on B's one-exit test 44.3 and 69.8 / 69.8. The anchors should land near the 
   earlier normal-MARL runs collapsed to one explorer walking while three idle; watch explorers exited per team.
 - **Learning rate.** 4e-6 was only ever used with standardised advantages, which are roughly two to three times larger
   than the ones here. The optimizer should mostly absorb that; the anchors against `X_share_n1` show if it does not.
-- **One seed.** Earlier two-seed runs differed between seeds by as much as objectives differed from each other. Read
-  effects that hold across both rewards and both mazes, not single cells.
+- **One seed.** Earlier two-seed runs differed between seeds by as much as objectives differed from each other: the two
+  `poly` seeds in A are 10.5 points apart on the headline test. Read effects that hold across both rewards and both mazes,
+  not single cells.
+- **Little room above the existing method.** Most tests are at 100% already, and where they are not, the existing teams
+  already spread out: in A they cover 2.6 to 2.7 distinct first doors against 2.81 for the start, and what they lost is
+  backing out after a teammate reports a branch exhausted (97% for the start, 55% and 74% for `poly`). In B's one-exit test
+  they enter the exit's first door in 92 to 95% of attempts and fail inside the branch, with about 1.2 explorers per team
+  out of allowance. So this experiment detects harm more easily than benefit. The floor is far below: on A's headline test
+  normal MARL scored 33.9 / 0.0 and average success 38.0 / 54.2.
 
 ## 9. Decisions and reasons
 
