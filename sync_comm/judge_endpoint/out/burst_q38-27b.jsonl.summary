@@ -1,0 +1,1 @@
+{"model": "judge", "protocol": "strict2", "think": "off", "items": 128, "ok": 128, "wall": 89.8, "calls": 128, "tin": 2438495, "tout": 33832, "fails": 0, "concurrency": 128, "err": null}

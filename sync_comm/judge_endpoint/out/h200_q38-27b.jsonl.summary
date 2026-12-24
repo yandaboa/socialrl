@@ -1,0 +1,1 @@
+{"model": "judge", "protocol": "strict2", "think": "off", "items": 900, "ok": 899, "wall": 630.3, "calls": 901, "tin": 16793970, "tout": 248520, "fails": 2, "concurrency": 128, "err": "AttributeError(\"'NoneType' object has no attribute 'group'\")"}

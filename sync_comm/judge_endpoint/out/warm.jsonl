@@ -1,0 +1,16 @@
+{"id": "h_poly200|polaris/12508|raw", "groups": [1, 2, 1, 2], "pair_same": null, "t": 9.624706268310547, "tin": 12351, "tout": 276, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/20508|raw", "groups": [1, 2, 3, 2], "pair_same": null, "t": 9.655738592147827, "tin": 12985, "tout": 272, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/14210|raw", "groups": [1, 2, 2, 1], "pair_same": null, "t": 9.311567306518555, "tin": 21874, "tout": 242, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/26213|raw", "groups": [1, 1, 1, 2], "pair_same": null, "t": 10.157098531723022, "tin": 20323, "tout": 340, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/47557|raw", "groups": [1, 1, 1, 2], "pair_same": null, "t": 9.264564990997314, "tin": 15711, "tout": 247, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/18135|raw", "groups": [1, 2, 3, 2], "pair_same": null, "t": 8.72424054145813, "tin": 17219, "tout": 194, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/46029|raw", "groups": [1, 1, 1, 1], "pair_same": null, "t": 8.765667200088501, "tin": 5227, "tout": 199, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/10113|raw", "groups": [1, 2, 3, 4], "pair_same": null, "t": 9.78982138633728, "tin": 15137, "tout": 290, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/11108|raw", "groups": [1, 100, 1, 1], "pair_same": null, "t": 9.857957124710083, "tin": 13338, "tout": 303, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/9023|raw", "groups": [1, 2, 1, 1], "pair_same": null, "t": 10.083813428878784, "tin": 18788, "tout": 322, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/13422|raw", "groups": [1, 1, 1, 2], "pair_same": null, "t": 10.156383037567139, "tin": 15351, "tout": 340, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/8144|raw", "groups": [1, 1, 1, 1], "pair_same": null, "t": 9.919852256774902, "tin": 20670, "tout": 306, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/5024|raw", "groups": [1, 1, 1, 1], "pair_same": null, "t": 10.046766996383667, "tin": 14466, "tout": 322, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/44489|raw", "groups": [1, 1, 1, 1], "pair_same": null, "t": 9.022996187210083, "tin": 21559, "tout": 223, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/48910|raw", "groups": [1, 2, 1, 1], "pair_same": null, "t": 9.891394138336182, "tin": 28648, "tout": 295, "calls": 1, "fails": 0}
+{"id": "h_poly200|polaris/49985|raw", "groups": [1, 1, 1, 1], "pair_same": null, "t": 9.795441389083862, "tin": 22986, "tout": 288, "calls": 1, "fails": 0}
