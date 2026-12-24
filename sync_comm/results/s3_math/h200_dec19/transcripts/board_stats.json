@@ -1,0 +1,392 @@
+{
+ "SFT start": {
+  "teams": 4800,
+  "claims_per_team": 5.304375,
+  "reports_per_team": 3.44125,
+  "other_msgs_per_team": 0.0016666666666666668,
+  "agents_claiming": 3.978125,
+  "agents_reporting": 3.156458333333333,
+  "teams_with_report": 0.9722916666666667,
+  "claim_chars": 133.45770147973963,
+  "distinct_names_per_1000_claims": 636.6599897883037,
+  "names_used_once_share": 0.5748792270531401,
+  "common_vocab_share": 0.5108597462786222,
+  "distinct_answers": 2.046875,
+  "all_four_same_answer": 0.16916666666666666,
+  "wrong_consensus": 0.199375,
+  "any_correct": 0.49916666666666665,
+  "correct_per_team": 1.209375,
+  "tokens_per_agent": 3020.97765625,
+  "at_token_cap": 0.21536458333333333,
+  "quotes_rules": 0.0008854166666666666,
+  "rounds": 7.635677083333333,
+  "finish": {
+   "stop": 14394,
+   "spent": 2472,
+   "final": 1669,
+   "idle": 505
+  },
+  "top_names": [
+   [
+    "coordinate geometry",
+    865
+   ],
+   [
+    "coordinates",
+    469
+   ],
+   [
+    "complementary counting",
+    351
+   ],
+   [
+    "geometry",
+    192
+   ],
+   [
+    "completing the square",
+    185
+   ],
+   [
+    "substitution",
+    160
+   ],
+   [
+    "power of a point",
+    105
+   ],
+   [
+    "lagrange multipliers",
+    90
+   ],
+   [
+    "pigeonhole principle",
+    89
+   ],
+   [
+    "law of cosines",
+    82
+   ],
+   [
+    "modular arithmetic",
+    79
+   ],
+   [
+    "direct substitution",
+    78
+   ]
+  ]
+ },
+ "diversity 100": {
+  "teams": 4800,
+  "claims_per_team": 4.028958333333334,
+  "reports_per_team": 2.5589583333333334,
+  "other_msgs_per_team": 0.000625,
+  "agents_claiming": 3.787916666666667,
+  "agents_reporting": 2.404375,
+  "teams_with_report": 0.8475,
+  "claim_chars": 141.64768328373015,
+  "distinct_names_per_1000_claims": 683.6444490407983,
+  "names_used_once_share": 0.6271265318785874,
+  "common_vocab_share": 0.4971301515073168,
+  "distinct_answers": 1.67,
+  "all_four_same_answer": 0.23145833333333332,
+  "wrong_consensus": 0.15916666666666668,
+  "any_correct": 0.628125,
+  "correct_per_team": 1.75375,
+  "tokens_per_agent": 4296.7809375,
+  "at_token_cap": 0.4038541666666667,
+  "quotes_rules": 0.01359375,
+  "rounds": 6.701875,
+  "finish": {
+   "stop": 11159,
+   "spent": 4010,
+   "final": 3749,
+   "idle": 186
+  },
+  "top_names": [
+   [
+    "complementary counting",
+    442
+   ],
+   [
+    "coordinate geometry",
+    438
+   ],
+   [
+    "coordinates",
+    270
+   ],
+   [
+    "geometry",
+    155
+   ],
+   [
+    "completing the square",
+    121
+   ],
+   [
+    "pigeonhole principle",
+    115
+   ],
+   [
+    "constraint propagation",
+    113
+   ],
+   [
+    "mass point geometry",
+    86
+   ],
+   [
+    "direct counting",
+    70
+   ],
+   [
+    "lagrange multipliers",
+    61
+   ],
+   [
+    "substitution",
+    55
+   ],
+   [
+    "power of a point",
+    53
+   ]
+  ]
+ },
+ "diversity 200": {
+  "teams": 4800,
+  "claims_per_team": 4.006875,
+  "reports_per_team": 3.146875,
+  "other_msgs_per_team": 0.0004166666666666667,
+  "agents_claiming": 3.810416666666667,
+  "agents_reporting": 2.8339583333333334,
+  "teams_with_report": 0.9535416666666666,
+  "claim_chars": 151.39585218253967,
+  "distinct_names_per_1000_claims": 756.8242083918266,
+  "names_used_once_share": 0.7032704206312068,
+  "common_vocab_share": 0.5506161285290906,
+  "distinct_answers": 1.9,
+  "all_four_same_answer": 0.23729166666666668,
+  "wrong_consensus": 0.23541666666666666,
+  "any_correct": 0.5664583333333333,
+  "correct_per_team": 1.58875,
+  "tokens_per_agent": 3934.6121875,
+  "at_token_cap": 0.2761458333333333,
+  "quotes_rules": 0.14828125,
+  "rounds": 7.486041666666667,
+  "finish": {
+   "stop": 12419,
+   "final": 4236,
+   "spent": 2099,
+   "idle": 357
+  },
+  "top_names": [
+   [
+    "complementary counting",
+    605
+   ],
+   [
+    "coordinate geometry",
+    367
+   ],
+   [
+    "coordinates",
+    132
+   ],
+   [
+    "constraint propagation",
+    106
+   ],
+   [
+    "vector geometry",
+    103
+   ],
+   [
+    "geometry",
+    89
+   ],
+   [
+    "pigeonhole principle",
+    77
+   ],
+   [
+    "law of sines",
+    60
+   ],
+   [
+    "completing the square",
+    48
+   ],
+   [
+    "lagrange multipliers",
+    47
+   ],
+   [
+    "complement counting",
+    41
+   ],
+   [
+    "modular arithmetic",
+    38
+   ]
+  ]
+ },
+ "MARL 100": {
+  "teams": 4800,
+  "claims_per_team": 4.252916666666667,
+  "reports_per_team": 2.109166666666667,
+  "other_msgs_per_team": 0.0022916666666666667,
+  "agents_claiming": 3.8854166666666665,
+  "agents_reporting": 2.0320833333333335,
+  "teams_with_report": 0.8095833333333333,
+  "claim_chars": 120.64658126653438,
+  "distinct_names_per_1000_claims": 594.0531008131675,
+  "names_used_once_share": 0.5318408935044577,
+  "common_vocab_share": 0.4867737826981483,
+  "distinct_answers": 1.9125,
+  "all_four_same_answer": 0.15645833333333334,
+  "wrong_consensus": 0.100625,
+  "any_correct": 0.6652083333333333,
+  "correct_per_team": 1.74,
+  "tokens_per_agent": 4543.48421875,
+  "at_token_cap": 0.47208333333333335,
+  "quotes_rules": 0.0033854166666666668,
+  "rounds": 6.430364583333334,
+  "finish": {
+   "stop": 9790,
+   "final": 5214,
+   "spent": 3936,
+   "idle": 231
+  },
+  "top_names": [
+   [
+    "coordinates",
+    720
+   ],
+   [
+    "coordinate geometry",
+    616
+   ],
+   [
+    "complementary counting",
+    241
+   ],
+   [
+    "substitution",
+    189
+   ],
+   [
+    "geometry",
+    164
+   ],
+   [
+    "law of cosines",
+    150
+   ],
+   [
+    "completing the square",
+    148
+   ],
+   [
+    "direct deduction",
+    111
+   ],
+   [
+    "direct counting",
+    103
+   ],
+   [
+    "direct substitution",
+    101
+   ],
+   [
+    "pigeonhole principle",
+    88
+   ],
+   [
+    "law of sines",
+    88
+   ]
+  ]
+ },
+ "MARL 200": {
+  "teams": 4800,
+  "claims_per_team": 3.8854166666666665,
+  "reports_per_team": 1.2545833333333334,
+  "other_msgs_per_team": 0.0020833333333333333,
+  "agents_claiming": 3.763125,
+  "agents_reporting": 1.2170833333333333,
+  "teams_with_report": 0.6735416666666667,
+  "claim_chars": 120.08642981150794,
+  "distinct_names_per_1000_claims": 621.8766756032171,
+  "names_used_once_share": 0.5602144772117963,
+  "common_vocab_share": 0.4710991957104558,
+  "distinct_answers": 2.0395833333333333,
+  "all_four_same_answer": 0.11666666666666667,
+  "wrong_consensus": 0.0875,
+  "any_correct": 0.64375,
+  "correct_per_team": 1.625625,
+  "tokens_per_agent": 5523.911979166666,
+  "at_token_cap": 0.6704166666666667,
+  "quotes_rules": 0.001875,
+  "rounds": 5.298229166666666,
+  "finish": {
+   "final": 8807,
+   "stop": 6006,
+   "spent": 4163,
+   "idle": 209
+  },
+  "top_names": [
+   [
+    "coordinates",
+    502
+   ],
+   [
+    "coordinate geometry",
+    377
+   ],
+   [
+    "positional deduction",
+    250
+   ],
+   [
+    "geometry",
+    226
+   ],
+   [
+    "law of cosines",
+    168
+   ],
+   [
+    "substitution",
+    154
+   ],
+   [
+    "complementary counting",
+    144
+   ],
+   [
+    "completing the square",
+    139
+   ],
+   [
+    "symmetry",
+    97
+   ],
+   [
+    "law of sines",
+    95
+   ],
+   [
+    "case analysis",
+    91
+   ],
+   [
+    "algebraic manipulation",
+    81
+   ]
+  ]
+ }
+}
