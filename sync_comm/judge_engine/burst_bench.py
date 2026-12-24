@@ -1,7 +1,8 @@
 """Replay one RL step's judge burst against a judge endpoint and report what the trainer waits for.
 
-Builds the exact request rl_judge.cluster_one sends (Poly-EPO clustering rubric, 8000-char head view, json_schema output,
-thinking off, temperature 0) from saved team samples, fires N of them on an arrival schedule spread over WINDOW seconds,
+Builds the request rl_judge.cluster_one sends (Poly-EPO clustering rubric without the strict team rules, full solutions,
+json_schema output, thinking off, temperature 0) from saved team samples (S3_JUDGE_MAX_CHARS=8000: the 8000-char head view
+the November numbers in README.md were measured with), fires N of them on an arrival schedule spread over WINDOW seconds,
 and prints: drain (last completion - last arrival: the time the trainer actually blocks), makespan, latency percentiles,
 token totals, achieved prefill throughput, and the prefix-cache hit rate / MTP acceptance scraped from vLLM /metrics.
 
@@ -18,7 +19,8 @@ from openai import AsyncOpenAI  # noqa: E402
 
 def build(d):
     rs = [(a["text"] or "") for a in d["agents"]]
-    rs = [(r if len(r) <= rl_judge.MAX_CHARS else r[:rl_judge.MAX_CHARS] + "\n...[truncated]") for r in rs]
+    if rl_judge.MAX_CHARS:      # 0 = full solutions, as in rl_judge.cluster_one
+        rs = [(r if len(r) <= rl_judge.MAX_CHARS else r[:rl_judge.MAX_CHARS] + "\n...[truncated]") for r in rs]
     sp, up = rl_judge.math_cluster_fn(d["problem"], rs)
     n = len(rs)
     item = {"type": "object", "properties": {"chain_of_thought": {"type": "string"}, "cluster_id": {"type": "integer"}}, "required": ["chain_of_thought", "cluster_id"]}

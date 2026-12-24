@@ -44,7 +44,8 @@ Gated DeltaNet (48/64 layers) costs only 5-12% of prefill; it is not the bottlen
 # on the GPU box
 python make_ptpc.py <Qwen/Qwen3.8-27B snapshot dir> /workspace/models/Qwen3.8-27B-FP8-PTPC     # ~3 min, 30 GB
 NGPU=4 PORT=8100 MODEL=/workspace/models/Qwen3.8-27B-FP8-PTPC bash serve_judge.sh            # ~3 min startup
-python burst_bench.py http://HOST:8100/v1 ../results/s3base_who/samples --n 1024 --window 30 --arrival ramp --out r.json
+# S3_JUDGE_MAX_CHARS=8000 reproduces the numbers above; without it the judge gets the full solutions, as in training now
+S3_JUDGE_MAX_CHARS=8000 python burst_bench.py http://HOST:8100/v1 ../results/s3base_who/samples --n 1024 --window 30 --arrival ramp --out r.json
 # trainer: export JUDGE_URL=http://HOST:8100/v1   (single URL; DP balancing is server-side)
 ```
 
