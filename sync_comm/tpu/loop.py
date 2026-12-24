@@ -158,8 +158,16 @@ class Pool:
 
         async def one(cl):
             base = str(cl.base_url).rstrip("/").removesuffix("/v1")
-            r = await cl.post(base + "/collective_rpc", json={"method": "load_weights_from", "args": [gs if cl in remote else weights_dir]}, timeout=1800); r.raise_for_status()
-            await cl.post(base + "/reset_prefix_cache", timeout=300)
+            async def post(path, **kw):      # the server may close an idle connection just as it is reused (ended a run at step 368, Dec 24); both calls can be repeated
+                for k in range(4):
+                    try:
+                        return await cl.post(base + path, **kw)
+                    except (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError, httpx.ConnectError) as e:
+                        if k == 3:
+                            raise
+                        say(f"{base}{path}: {e!r}, trying again"); await asyncio.sleep(1 + k)
+            r = await post("/collective_rpc", json={"method": "load_weights_from", "args": [gs if cl in remote else weights_dir]}, timeout=1800); r.raise_for_status()
+            await post("/reset_prefix_cache", timeout=300)
             return r.text[:120]
         uniq = list({str(c.base_url): c for c in self.clients}.values())      # a server listed several times (a larger share of the teams) loads once
         out = await asyncio.gather(*(one(c) for c in uniq))
