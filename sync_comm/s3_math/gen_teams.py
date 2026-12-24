@@ -53,6 +53,9 @@ async def main(a):
             res = await ro.run_team(k, p["problem"], a.n, a.seed + 100003 * (k + a.offset * a.teams_per) + 17 * t)
         except Exception as e:
             print(f"team {p['id']} failed: {e!r}"[:300], flush=True); return
+        bad = [r["err"] for r in res if r["finish"] == "error"]
+        if bad:         # a request failed (server down, timeout): not a result. Leave the team out so that a rerun does it again
+            print(f"team {p['id']}/{t} not written, request error: {bad[0]}"[:300], flush=True); return
         sc = await loop.run_in_executor(pool, grade, ([r["text"] for r in res], p["answer"]))
         agents = [{"agent_id": r["agent_id"], "resp_ids": r["ids"][r["prompt_len"]:], "mask": r["mask"][r["prompt_len"]:], "prompt_len": r["prompt_len"], "text": r["text"],
                    "answer": r["answer"], "correct": int(s), "finish": r["finish"], "err": r["err"], "gen_tokens": r["gen_tokens"], "events": r["events"], "transcript": r["transcript"],

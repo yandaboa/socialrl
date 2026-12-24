@@ -9,17 +9,27 @@
 # Memory per card: POLICY_UTIL (default 0.50) for the policy, JUDGE_UTIL (default 0.18, needs about 30 GB) for the judge.
 M=${1:?}; TAG=${2:?}; GPUS=${3:?}; MODE=${4:?}; TEAMS=${5:-16}; SETS=${6:-"polaris_test:300 aime25:30 beyondaime:100 minerva:272"}
 case $MODE in team) NC=0;; solo) NC=1;; *) echo "MODE must be team or solo"; exit 1;; esac
-. /workspace/s3verl/venv/bin/activate; cd /workspace/sync_comm/s3_math; O=/workspace/runs/passk/$TAG; mkdir -p $O
+W=$(cd "$(dirname "$(readlink -f "$0")")/../../.." && pwd); . $([ -d $W/venv ] && echo $W/venv || echo $W/s3verl/venv)/bin/activate; ulimit -n $(ulimit -Hn) 2>/dev/null
+cd $W/sync_comm/s3_math; O=$W/runs/passk/$TAG; mkdir -p $O      # W: the directory that holds sync_comm (/workspace on a pod)
 [ -f $M/config.json ] || { echo "no model at $M"; exit 1; }
 for s in $SETS; do [ -f data/${s%%:*}.jsonl ] || { python3 prep_eval_sets.py data || exit 1; break; }; done
+# stop: kill this run's servers and wait until they are gone. A server takes seconds to exit after the signal and still answers
+# on its port meanwhile; without the wait the next call on the same GPUs took it for its own server (ops/serve.sh: "already up")
+# and then ran against nothing. For the same reason every call first clears whatever is on its ports.
+stop() {
+  local pids=""; for g in $GPUS; do for p in $((8210+g)) $((8300+g)); do pids="$pids $(pgrep -f "[v]llm serve.*--port $p ")"; done; done
+  [ -n "$(echo $pids)" ] || return 0
+  kill $pids 2>/dev/null; for i in $(seq 60); do alive=0; for x in $pids; do kill -0 $x 2>/dev/null && alive=1; done; [ $alive = 0 ] && break; sleep 2; done
+  kill -9 $pids 2>/dev/null; sleep 3
+}
+stop
 U=""; J=""
 for g in $GPUS; do
   UTIL=${POLICY_UTIL:-0.50} SEQS=${SEQS:-384} bash ops/serve.sh $M policy $((8210+g)) $g &
-  UTIL=${JUDGE_UTIL:-0.18} SEQS=256 TEXT_ONLY=1 EXTRA_ARGS="--max-num-batched-tokens 65536" bash ops/serve.sh ${JUDGE_MODEL:-/workspace/models/judge} judge $((8300+g)) $g 65536 &
+  UTIL=${JUDGE_UTIL:-0.18} SEQS=256 TEXT_ONLY=1 EXTRA_ARGS="--max-num-batched-tokens 65536" bash ops/serve.sh ${JUDGE_MODEL:-$W/models/judge} judge $((8300+g)) $g 65536 &
   U="${U}http://127.0.0.1:$((8210+g))/v1,"; J="${J}http://127.0.0.1:$((8300+g))/v1,"
 done; wait
-stop() { for g in $GPUS; do for p in $((8210+g)) $((8300+g)); do for pid in $(pgrep -f "[v]llm serve.*--port $p "); do kill $pid; done; done; done; }
-for g in $GPUS; do for p in $((8210+g)) $((8300+g)); do curl -s -m 5 localhost:$p/v1/models > /dev/null || { echo "server on :$p did not start (see /workspace/logs/serve_$p.log)"; stop; exit 1; }; done; done
+for g in $GPUS; do for p in $((8210+g)) $((8300+g)); do curl -s -m 5 localhost:$p/v1/models > /dev/null || { echo "server on :$p did not start (see $W/logs/serve_$p.log)"; stop; exit 1; }; done; done
 t0=$(date +%s)
 for s in $SETS; do n=${s%%:*}; c=${s##*:}
   python3 gen_teams.py --urls $U --tok $M --prompt m_plain --no-comm $NC --problems data/$n.jsonl --count $c --teams-per $TEAMS --lean 1 \

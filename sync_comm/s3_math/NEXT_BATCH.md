@@ -306,12 +306,22 @@ runs, `OBJECTIVE=team_mean` and `DIV_COUNT=all` that evening, and no run has use
 launcher. They are checked locally (syntax, the evaluation set, the report on the earlier logs) but have not been run on a
 machine, so watch the first run through step 1 before starting the others.
 
-Written later the same evening and also not yet run on a machine: `ARM=solo_len`, `ops/rl_keep.sh`, `ops/passk.sh`,
-`passk.py` and `prep_eval_sets.py`. What has been checked: the launcher writes the single-agent settings shown above;
-`prep_eval_sets.py` produces the three sets (30, 100 and 272 problems); `passk.py` reproduces the known step-0 numbers from
-the Dec 5 evaluation files (0.640 and 0.517) and its pass@K formula matches brute-force enumeration. Not checked: the
-single-agent arm inside the trainer, the keeper against a live run, and `ops/passk.sh` end to end. For the single-agent arm
-watch step 1 as for the others; for the evaluation, try one call with a small set first, for example
+Written later the same evening: `ARM=solo_len`, `ops/rl_keep.sh`, `ops/passk.sh`, `passk.py` and `prep_eval_sets.py`. These
+were run on Dec 9 on 4x MI355X (ROCm), not on B200 or CUDA, and no problem was found:
+
+- **Single-agent arm:** two steps from the base model with the start command above (`STEPS=2`). Each step rolled 16
+  problems × 32 samples and trained on 8; a sample's reward was its correctness × its length discount and its advantage the
+  reward minus the mean of its problem's 32; the filter dropped a problem where all 32 were wrong; no messages were sent. A
+  step took 118 s. Step-0 evaluation: 0.85 on MATH-500 and 0.34 on held-out Polaris (pass@1, one sample per problem).
+- **Keeper:** exported both steps as Hugging Face directories while that run was live (`KEEP="1 2"`).
+- **`ops/passk.sh`:** end to end in both modes, 2 teams per problem, one GPU per checkpoint: four team checkpoints on
+  MATH-500, held-out Polaris and AIME25, and the base model in `solo` mode. No judge failures in 3,580 teams. A trained
+  team checkpoint took about 2.8 GPU-seconds per team without speculative decoding, which puts the full evaluation of one
+  checkpoint (702 problems × 16 teams) near 9 GPU-hours, in line with the estimate above; B200 will differ.
+- `passk.py` also reproduces the known step-0 numbers from the Dec 5 evaluation files (0.640 and 0.517) and its pass@K
+  formula matches brute-force enumeration.
+
+On a new machine still watch step 1 of the first run, and try the evaluation on a small set first, for example
 `bash ops/passk.sh /workspace/ckpt/sft_r1/update_45 try "0 1" team 2 "aime25:30"`. `rl_report.py` has not been adapted to
 the single-agent arm; use the pass@K table for it. Minerva answers are graded with the same checker as everything else
 (`math_verify`), which is strict on numerical answers; it is the same for every arm. `OBJECTIVE=team_grpo DIV_COUNT=correct
